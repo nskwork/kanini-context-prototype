@@ -22,20 +22,27 @@ A person approves before anything is sent, and a person decides on every denial.
 
 **Route C: Medicare and Medicaid directly.** Who: Original Medicare, through its contractors (MACs), and Medicaid run by each state [55][60][61]. Today Original Medicare uses PA only for listed programs, by portal, esMD or fax, and returns a decision with a tracking number that must be on the claim [46][48][56]. Each state runs its own Medicaid process. Automated: the agent screens every program by state and date (the prototype already does), sends through esMD X12 278, and stores and tracks the tracking number [57]. Key dates: 7-day standard decisions for Original Medicare programs since 1 January 2025 [47][49]. Medicaid and CHIP are also Route A payers, so they move to ePA from 2027 [3][66].
 
-## Recommendation
+## First choice: provider side or payer side
+
+**Provider side: a PA agent for clinics.** Its value is where EHR-native ePA stops: payers without ePA, deadline tracking, requests for more information, appeals, and evidence from free-text notes [65]. Demand comes from EHR certification and the ePA measure (optional 2027, mandatory 2028) [13][15]. Effort is high. The client is a provider organisation, or an EHR or health IT vendor.
+
+**Payer side: helping payers build the CMS-0057-F Prior Authorization API** (CRD, DTR, PAS) by 1 January 2027, with a payer-rule store as the source of their coverage and documentation requirements [3][66]. In a WEDI survey fielded in February 2026, 10 percent of payers had not started [72]. KANINI Context's PA pattern, `PAT-PA-API`, is already payer-side. Effort is medium to high. The client is a Medicare Advantage, Medicaid, CHIP or exchange plan, or a state Medicaid agency.
+
+## Recommendation (if we choose the provider side)
 
 - **Start with Route A (ePA).** The date and the standards are fixed, and providers are pulled in by EHR certification and the ePA measure (optional in 2027, mandatory from 2028) [13][15].
-- **Keep the rule store as the double-check and the backup.** It cross-checks CRD answers and answers for payers without an API.
+- **Use the payer's CRD answer when it is offered; it is the authority.** The rule store is the backup for payers without CRD, and an early warning when the two disagree (for example, after a payer's policy changed).
 - **Give fallback routes for payers without ePA**, with a person approving every submission. The router turns Routes B and C into extra channels, not new products.
 
-The agent's lasting value is where EHR-native ePA stops: chart evidence for forms, the rule-store cross-check, payers without APIs, deadlines, and appeals [65]. Pilot one service across two or three payers, at least one with a live Medicare Advantage API and one reached through X12 278 or a website package. Choose the service on volume, payer readiness and the client's needs. Whether it is a drug is one factor: drug PA is outside CMS-0057-F until CMS-0062-P is final. The prototype's drug example was demo scope only.
+The agent's lasting value is where EHR-native ePA stops: chart evidence for forms, the rule store as backup and early warning, payers without APIs, deadlines, and appeals [65]. Pilot one service across two or three payers, at least one with a live Medicare Advantage API and one reached through X12 278 or a website package. Choose the service on volume, payer readiness and the client's needs. Whether it is a drug is one factor: drug PA is outside CMS-0057-F until CMS-0062-P is final. The prototype's drug example was demo scope only.
 
 ## Decisions needed on Friday
 
-1. Which route first.
-2. Which service to pilot.
-3. Whether the build-time and run-time split is confirmed: KANINI Context guides the team that builds the agent, and the deployed agent uses only the client's own data and never calls KANINI Context.
-4. Who the target client is: a provider, an EHR vendor or a payer.
-5. Whether KANINI curates payer rules as a service, or each client curates its own.
+1. Provider side or payer side.
+2. Which route first.
+3. Which service to pilot.
+4. Whether the build-time and run-time split is confirmed: KANINI Context guides the team that builds the agent, and the deployed agent uses only the client's own data and never calls KANINI Context.
+5. Who the target client is: a provider, an EHR vendor or a payer.
+6. Whether KANINI curates payer rules as a service, or each client curates its own.
 
 Prepared by NANDHU S K

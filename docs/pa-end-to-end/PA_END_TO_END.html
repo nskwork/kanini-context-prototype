@@ -100,8 +100,9 @@ ol li{overflow-wrap:anywhere}
 </ul>
 <p><strong>Recommendation (Part 5).</strong></p>
 <ul>
-<li>Focus on Route A: a provider-side ePA agent built on CRD, DTR and PAS, with the client's rule store as the check and fallback, and a human approval before every submission.</li>
-<li>Put its value where EHR-native ePA stops: chart evidence for documentation, the rule-store cross-check, channels for payers without APIs, deadlines, and follow-up and appeals.</li>
+<li><strong>First choice: provider side or payer side.</strong> KANINI could build a provider-side PA agent for clinics, or help impacted payers build their CMS-0057-F Prior Authorization API by 1 January 2027 (Part 5). The points below are the provider-side recommendation.</li>
+<li>Focus on Route A: a provider-side ePA agent built on CRD, DTR and PAS, and a human approval before every submission. The payer's CRD answer is the authority when offered; the client's rule store is the backup for payers without CRD and an early warning when the two disagree.</li>
+<li>Put its value where EHR-native ePA stops: chart evidence for documentation, the rule store as backup and early warning, channels for payers without APIs, deadlines, and follow-up and appeals.</li>
 <li>Pilot one service line across two or three payers: at least one with a live MA FHIR API and one reached through X12 278 or a portal package. Choose the service on volume, payer readiness and the client's needs. Whether it is a drug is one factor: drug PA is outside CMS-0057-F until CMS-0062-P is final.</li>
 </ul>
 <hr />
@@ -302,7 +303,7 @@ ol li{overflow-wrap:anywhere}
 </ul>
 <p><strong>What a provider-side agent would do.</strong></p>
 <ul>
-<li>Compare the CRD answer with the client's own rule store and flag differences.</li>
+<li>Use the payer's CRD answer as the authority. Compare it with the client's rule store only as an early warning: a difference (for example, after a payer's policy changed) is flagged to a person and to rule curation, and never overrides CRD.</li>
 <li>Prefill DTR from the chart and show what is missing.</li>
 <li>Assemble the PAS bundle.</li>
 <li>Subscribe to pended responses.</li>
@@ -656,7 +657,7 @@ ol li{overflow-wrap:anywhere}
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>1. Check</strong> (is PA needed, what is required)</td>
-<td style="text-align: left;"><strong>Today:</strong> payer PA lists and portals until the payer's CRD service is live [3]. <strong>Automated:</strong> CRD at order-select and order-sign through CDS Hooks [5], compared with the client's rule store. A "satisfied" answer with an authorization number ends the journey here [111]. <strong>[P]</strong> The rule store answers for UHC MA (<code>kanini_context/rules/uhc-ma-pa-list.json</code>), but a CRD call is not built</td>
+<td style="text-align: left;"><strong>Today:</strong> payer PA lists and portals until the payer's CRD service is live [3]. <strong>Automated:</strong> CRD at order-select and order-sign through CDS Hooks [5]; the payer's CRD answer is the authority, and the client's rule store answers only where CRD is not offered, or warns when the two disagree. A "satisfied" answer with an authorization number ends the journey here [111]. <strong>[P]</strong> The rule store answers for UHC MA (<code>kanini_context/rules/uhc-ma-pa-list.json</code>), but a CRD call is not built</td>
 <td style="text-align: left;"><strong>Today:</strong> code lists, medical policies, licensed criteria, portal lookups [32][33][35]. <strong>Automated:</strong> the client's rule store, curated from payer documents and kept current. <strong>[p]</strong> The method is proven (<code>rules_evaluate</code>); no commercial payer is loaded</td>
 <td style="text-align: left;"><strong>Today:</strong> program code lists, LCDs and billing articles, MAC sites [46]. <strong>Automated:</strong> screen every program bound to the state and date, plus LCD criteria. <strong>[P]</strong> TN and OH LCDs, every Original Medicare program screened (<code>kanini_context/rules/cms-pa-programs.json</code>, <code>mcd-lcd-*.json</code>)</td>
 </tr>
@@ -741,7 +742,7 @@ ol li{overflow-wrap:anywhere}
     A-&gt;&gt;P: CRD (CDS Hooks order-select or order-sign, with EHR FHIR access or prefetch)
     P--&gt;&gt;A: Coverage information: no PA, PA needed with documentation, or already satisfied
   end
-  A-&gt;&gt;A: Compare rule store and CRD answers
+  A-&gt;&gt;A: CRD answer decides when offered, rule store is backup and early warning
   alt No PA, or criteria not met, or unknown
     A--&gt;&gt;S: Decision card with source and reason
     Note over S: HUMAN: accept, or route to review
@@ -776,7 +777,7 @@ ol li{overflow-wrap:anywhere}
   end
   subgraph AGENT[&quot;Provider-side PA agent&quot;]
     direction TB
-    CHK[&quot;Requirement check&lt;br/&gt;client rule store first;&lt;br/&gt;CRD where the payer offers it&quot;]
+    CHK[&quot;Requirement check&lt;br/&gt;payer CRD decides when offered;&lt;br/&gt;rule store as backup and early warning&quot;]
     GATH[&quot;Documentation gathering&lt;br/&gt;DTR where available;&lt;br/&gt;otherwise chart extraction against&lt;br/&gt;the rule store&#39;s documentation lists&quot;]
     APPR{{&quot;Human approval&lt;br/&gt;clinician signs, staff approve&quot;}}
     ROUT[&quot;Submission router&quot;]
@@ -955,7 +956,7 @@ ol li{overflow-wrap:anywhere}
 <tr class="even">
 <td style="text-align: left;">Pattern (new)</td>
 <td style="text-align: left;"><code>PAT-PA-PROVIDER-AGENT</code> next to <code>PAT-PA-API</code></td>
-<td style="text-align: left;">Provider-side PA agent: rule store check, CRD/DTR/PAS client, channel router with fallbacks, clock tracker, human approval, audit (Parts 3 and 6)</td>
+<td style="text-align: left;">Provider-side PA agent: CRD/DTR/PAS client (CRD is the authority), rule store as backup and early warning, channel router with fallbacks, clock tracker, human approval, audit (Parts 3 and 6)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Guardrail (new)</td>
@@ -984,7 +985,7 @@ ol li{overflow-wrap:anywhere}
 <li><strong>Service for the pilot.</strong> Which service should the pilot cover? The prototype's drug example was demo scope only. Factors: volume, payer readiness, the client's needs, and coverage by the regulated channel (CMS-0057-F excludes drugs until CMS-0062-P is final).</li>
 <li><strong>Licensed content.</strong> Do clients hold licences for X12 code lists, InterQual or MCG criteria, and CPT descriptors (KANINI Context guardrail <code>GR-TRM-01</code>)?</li>
 <li><strong>Delivery form.</strong> Which form comes first: CDS Hooks service, SMART app, MCP server, or REST API (Part 6)?</li>
-<li><strong>EHR-native ePA.</strong> Some EHR vendors build CRD, DTR and PAS into the EHR and connect payers through their own networks [65]. For a client on such an EHR, should the agent focus on what the EHR does not do: the rule-store cross-check, fallback channels for payers without APIs, clock tracking, and follow-up and appeals?</li>
+<li><strong>EHR-native ePA.</strong> Some EHR vendors build CRD, DTR and PAS into the EHR and connect payers through their own networks [65]. For a client on such an EHR, should the agent focus on what the EHR does not do: the rule store as backup and early warning, fallback channels for payers without APIs, clock tracking, and follow-up and appeals?</li>
 <li><strong>Payer connections at scale.</strong> Does the agent register with each payer's authorization server, or connect through a clearinghouse or network hub? Who runs endpoint discovery (HRex [107]) and keeps credentials?</li>
 <li><strong>New rules.</strong> If CMS-0062-P and the CY 2028 MA proposal are finalized [67][75], FHIR becomes the HIPAA standard for PA and MA providers must use the plan's API. Does that change build or buy, and when?</li>
 <li><strong>Sensitive data.</strong> How will the agent hold back Part 2 records, self-pay orders and patient restrictions during CRD and DTR data exchange [115]?</li>
@@ -993,6 +994,46 @@ ol li{overflow-wrap:anywhere}
 </ol>
 <hr />
 <h2 id="part-5-options-and-recommendation">Part 5: options and recommendation</h2>
+<h3 id="first-choice-provider-side-or-payer-side">First choice: provider side or payer side</h3>
+<p>The routes below assume a provider-side agent. KANINI could also play on the payer side. This is the first decision for Friday.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Provider side: a PA agent for clinics</th>
+<th style="text-align: left;">Payer side: helping payers build the PA API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>What it is</strong></td>
+<td style="text-align: left;">An agent that runs the five steps for a provider organisation</td>
+<td style="text-align: left;">Helping impacted payers build the CMS-0057-F Prior Authorization API (CRD, DTR, PAS), with a payer-rule store as the source of their coverage and documentation requirements [3][66]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Value</strong></td>
+<td style="text-align: left;">Where EHR-native ePA stops: payers without ePA, deadline tracking, requests for more information, appeals, and evidence from free-text notes [65]. Demand from HTI-4 certification and the ePA measure (optional 2027, mandatory 2028) [13][15]</td>
+<td style="text-align: left;">A fixed date, 1 January 2027 (managed care by rating period, exchange plans by plan year) [66]. A WEDI survey fielded in February 2026 found 10 percent of payers had not started, down from 33 percent in October 2025 [72]; the CAQH 2025 Index found 63 percent of medical plans still developing their FHIR APIs [27][86]. KANINI Context's PA pattern, <code>PAT-PA-API</code>, is already payer-side (Part 4). If CMS-0062-P is finalized, the guides become required and FHIR replaces X12 278 [67]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Effort</strong></td>
+<td style="text-align: left;">High: CRD, DTR and PAS clients, EHR integration, a channel per payer</td>
+<td style="text-align: left;">Medium to high: FHIR services over the payer's own utilization management systems, conformance testing with Inferno [1]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Who the client is</strong></td>
+<td style="text-align: left;">Provider organisations, or EHR and health IT vendors</td>
+<td style="text-align: left;">Medicare Advantage organizations, Medicaid and CHIP managed care plans, state Medicaid and CHIP agencies, QHP issuers on the FFEs [2][3]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Main risk</strong></td>
+<td style="text-align: left;">EHR vendors offering native ePA through their own payer networks [65]</td>
+<td style="text-align: left;">The first deadline is one month away; later work depends on version updates and on CMS-0062-P [67]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rest of this part is the provider-side recommendation.</p>
+<h3 id="provider-side-options-by-route">Provider side: options by route</h3>
 <div class="tw"><table>
 <thead>
 <tr class="header">
@@ -1035,19 +1076,19 @@ ol li{overflow-wrap:anywhere}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Recommendation: Option 1, Route A.</strong> Build a provider-side ePA agent on CRD, DTR and PAS. Keep the client's rule store as the check and as the fallback when a payer has no API. Route other payers to X12 278 through a clearinghouse or esMD, with a human approval before every submission.</p>
+<p><strong>Provider-side recommendation: Option 1, Route A.</strong> Build a provider-side ePA agent on CRD, DTR and PAS. When the payer offers CRD, its answer is the authority. The client's rule store is the backup when a payer has no CRD, and an early warning when the two disagree (for example, after a payer's policy changed). A disagreement goes to a person and to rule curation; the agent never overrides the payer's CRD answer. Keep the rule store as the fallback when a payer has no API. Route other payers to X12 278 through a clearinghouse or esMD, with a human approval before every submission.</p>
 <p>Reasons:</p>
 <ul>
 <li>The date and the standards are fixed.</li>
 <li>Certification and incentive measures pull providers in from 2027 and 2028.</li>
-<li>The prototype's deterministic check carries over as the cross-check and the fallback.</li>
+<li>The prototype's deterministic check carries over as the backup and the early warning.</li>
 <li>The router makes Routes B and C additions of channels, not new products.</li>
-<li>The agent keeps its value on EHRs that already offer native ePA [65]. There it brings the rule-store cross-check, payers without APIs, deadlines and follow-up, rather than repeating CRD, DTR and PAS.</li>
+<li>The agent keeps its value on EHRs that already offer native ePA [65]. There it brings the rule store as backup and early warning, payers without APIs, deadlines and follow-up, rather than repeating CRD, DTR and PAS.</li>
 </ul>
 <p><strong>Positioning.</strong> A plain CRD, DTR and PAS client would compete with EHRs that already offer native ePA. The agent's lasting value is where EHR-native ePA stops:</p>
 <ul>
 <li>evidence from free-text notes turned into DTR answers, for a person to review;</li>
-<li>the rule-store cross-check;</li>
+<li>the rule store as backup for payers without CRD, and as an early warning when it disagrees with CRD;</li>
 <li>payers without APIs;</li>
 <li>deadlines, requests for more information, and appeals.</li>
 </ul>
@@ -1121,6 +1162,7 @@ ol li{overflow-wrap:anywhere}
 <h3 id="where-the-rule-store-and-human-approval-sit">Where the rule store and human approval sit</h3>
 <ul>
 <li><strong>Rule store.</strong> It runs inside the client's environment, next to the agent. It is read-only to the agent and updated only by the curation release. Every answer carries the rule reference, edition and source.</li>
+<li><strong>Rule store and CRD.</strong> When the payer offers CRD, its answer is the authority. The client's rule store is the backup when a payer has no CRD, and an early warning when the two disagree (for example, after a payer's policy changed). A disagreement goes to a person and to rule curation; the agent never overrides the payer's CRD answer.</li>
 <li><strong>Human approval.</strong> It sits between gather and submit, and again on every response that needs a choice: partial approval, denial or request for more information. A clinician signs clinical content. Staff approve submission.</li>
 </ul>
 <h3 id="fallback-when-a-payer-has-no-epa">Fallback when a payer has no ePA</h3>
