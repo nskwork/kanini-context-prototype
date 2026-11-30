@@ -133,6 +133,7 @@ CMS-0057-F named CRD 2.0.1, DTR 2.0.0 and PAS 2.0.1 [3]. Payers may use updated 
     - have medical professionals review clinical denials [16].
   - The AHIP letter on the pledge says the FHIR ePA will be "operational and available" by 1 January 2027. It also says at least 80 percent of electronic approvals with complete documentation will be answered in real time in 2027 [44].
   - No CMS source was found that counts payers live in production today (not verified).
+- **EHR vendor networks.** At least one EHR vendor offers payers a single FHIR-based connection to the providers on its EHR network. Payers then receive CRD, DTR and PAS traffic through that network instead of building one connection per provider [65]. This is a vendor statement, and the network size it gives is the vendor's own figure (not verified). Where a provider's EHR already offers ePA this way, a separate provider-side agent has to add value beyond the three guides.
 - **CAQH 2025 Index.**
   - 63 percent of medical plans are still developing their ePA FHIR APIs.
   - 20 percent of providers have begun implementation [27].
@@ -552,6 +553,7 @@ Proposed additions, each for council review through the normal pull request path
 6. **Use case for the pilot.** The current use case is a drug use case, so CMS-0057-F does not cover it. Should the pilot move to a non-drug service, or wait for CMS-0062-P?
 7. **Licensed content.** Do clients hold licences for X12 code lists, InterQual or MCG criteria, and CPT descriptors (KANINI Context guardrail `GR-TRM-01`)?
 8. **Delivery form.** Which form comes first: CDS Hooks service, SMART app, MCP server, or REST API (Part 6)?
+9. **EHR-native ePA.** Some EHR vendors build CRD, DTR and PAS into the EHR and connect payers through their own networks [65]. For a client on such an EHR, should the agent focus on what the EHR does not do: the rule-store cross-check, fallback channels for payers without APIs, clock tracking, and follow-up and appeals?
 
 ---
 
@@ -563,7 +565,7 @@ Proposed additions, each for council review through the normal pull request path
 | **Effort** | High: CRD, DTR and PAS clients, EHR integration, payer onboarding, Inferno testing [1] | High and per payer: rule curation for each payer, clearinghouse integration, state law tracking | Medium: esMD through a health information handler, LCD curation per MAC |
 | **Dependencies** | Payer APIs live; EHR support for CDS Hooks and SMART; drugs excluded until CMS-0062-P is final [11] | Clearinghouse contracts; payer documents; licensed criteria | Health information handler onboarding for esMD; MAC jurisdictions |
 | **Timing** | Payer APIs due 1 January 2027; real-time approvals pledged for 2027 [16][44] | No federal date; state dates (for example Washington 1 January 2027 [37]) | Programs keep changing (DMEPOS and IRF updates through 2027 [49][54]) |
-| **Risks** | Uneven payer readiness; version drift (2.0 versus 2.2) [3][11]; X12 licence for reason codes [25] | Portal automation breaches terms [30]; fragmented, fast-changing requirements | Narrow scope of services; volume small next to MA and commercial |
+| **Risks** | Uneven payer readiness; version drift (2.0 versus 2.2) [3][11]; X12 licence for reason codes [25]; EHR vendors offering native ePA through their own payer networks [65], which narrows the room for a separate agent to the steps the EHR does not cover | Portal automation breaches terms [30]; fragmented, fast-changing requirements | Narrow scope of services; volume small next to MA and commercial |
 
 **Recommendation: Option 1, Case A.** Build a provider-side ePA agent on CRD, DTR and PAS. Keep the client's rule store as the check and as the fallback when a payer has no API. Route other payers to X12 278 through a clearinghouse or esMD, with a human approval before every submission.
 
@@ -573,6 +575,7 @@ Reasons:
 - Certification and incentive measures pull providers in from 2027 and 2028.
 - The prototype's deterministic check carries over as the cross-check and the fallback.
 - The router makes Cases B and C additions of channels, not new products.
+- The agent keeps its value on EHRs that already offer native ePA [65]. There it brings the rule-store cross-check, payers without APIs, deadlines and follow-up, rather than repeating CRD, DTR and PAS.
 
 Pilot it on a non-drug service at one MA or Medicaid managed care payer that has a live or sandbox API. Keep the ESA and IV iron use case in the rule store until CMS-0062-P is final.
 
@@ -733,7 +736,7 @@ sequenceDiagram
 
 ## Not verified
 
-- **Step 0 link.** The athenahealth blog page returned HTTP 403 and was not read (`link_notes.md`).
+- **Step 0 link.** The athenahealth blog page returned HTTP 403 to automated access. It was read from a printed copy supplied on 30 November 2026 [65]. That copy has two gaps at page breaks (`link_notes.md`). Its figures (survey share, network size) are the vendor's and were not checked.
 - **eCFR and the Federal Register.** These redirected automated requests to a block page. CFR text was read from Cornell LII [18] to [23] and from the GovInfo annual edition [45]. No workaround was used.
 - **Original Medicare timeframes.** Decision timeframes for the ASC demonstration, WISeR, and the home health and IRF review choice demonstrations.
 - **Original Medicare FHIR API.** No production FHIR PA API for Original Medicare (DRLS is a prototype [58]).
@@ -815,5 +818,6 @@ All accessed on 30 November 2026. "LII" is the Legal Information Institute copy 
 62. Medicaid.gov, Alabama state plan amendment AL-19-0009 (cites section 1927(d)(5)). https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf
 63. CMS, Original Medicare (fee-for-service) appeals. https://www.cms.gov/medicare/appeals-grievances/fee-for-service
 64. CMS, Medicare managed care appeals. https://www.cms.gov/medicare/appeals-grievances/managed-care
+65. athenahealth (EHR vendor), blog "Medical ePA: How it fits inside the EHR workflow" (27 November 2026; read from a printed copy, as the site returned HTTP 403 to automated access). https://www.athenahealth.com/resources/blog/medical-electronic-prior-authorization-inside-ehr
 
 Prepared by NANDHU S K

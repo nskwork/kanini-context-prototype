@@ -235,6 +235,7 @@ ol li{overflow-wrap:anywhere}
 <li>The AHIP letter on the pledge says the FHIR ePA will be "operational and available" by 1 January 2027. It also says at least 80 percent of electronic approvals with complete documentation will be answered in real time in 2027 [44].</li>
 <li>No CMS source was found that counts payers live in production today (not verified).</li>
 </ul></li>
+<li><strong>EHR vendor networks.</strong> At least one EHR vendor offers payers a single FHIR-based connection to the providers on its EHR network. Payers then receive CRD, DTR and PAS traffic through that network instead of building one connection per provider [65]. This is a vendor statement, and the network size it gives is the vendor's own figure (not verified). Where a provider's EHR already offers ePA this way, a separate provider-side agent has to add value beyond the three guides.</li>
 <li><strong>CAQH 2025 Index.</strong>
 <ul>
 <li>63 percent of medical plans are still developing their ePA FHIR APIs.</li>
@@ -858,6 +859,7 @@ ol li{overflow-wrap:anywhere}
 <li><strong>Use case for the pilot.</strong> The current use case is a drug use case, so CMS-0057-F does not cover it. Should the pilot move to a non-drug service, or wait for CMS-0062-P?</li>
 <li><strong>Licensed content.</strong> Do clients hold licences for X12 code lists, InterQual or MCG criteria, and CPT descriptors (KANINI Context guardrail <code>GR-TRM-01</code>)?</li>
 <li><strong>Delivery form.</strong> Which form comes first: CDS Hooks service, SMART app, MCP server, or REST API (Part 6)?</li>
+<li><strong>EHR-native ePA.</strong> Some EHR vendors build CRD, DTR and PAS into the EHR and connect payers through their own networks [65]. For a client on such an EHR, should the agent focus on what the EHR does not do: the rule-store cross-check, fallback channels for payers without APIs, clock tracking, and follow-up and appeals?</li>
 </ol>
 <hr />
 <h2 id="part-5-options-and-recommendation">Part 5: options and recommendation</h2>
@@ -897,7 +899,7 @@ ol li{overflow-wrap:anywhere}
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Risks</strong></td>
-<td style="text-align: left;">Uneven payer readiness; version drift (2.0 versus 2.2) [3][11]; X12 licence for reason codes [25]</td>
+<td style="text-align: left;">Uneven payer readiness; version drift (2.0 versus 2.2) [3][11]; X12 licence for reason codes [25]; EHR vendors offering native ePA through their own payer networks [65], which narrows the room for a separate agent to the steps the EHR does not cover</td>
 <td style="text-align: left;">Portal automation breaches terms [30]; fragmented, fast-changing requirements</td>
 <td style="text-align: left;">Narrow scope of services; volume small next to MA and commercial</td>
 </tr>
@@ -910,6 +912,7 @@ ol li{overflow-wrap:anywhere}
 <li>Certification and incentive measures pull providers in from 2027 and 2028.</li>
 <li>The prototype's deterministic check carries over as the cross-check and the fallback.</li>
 <li>The router makes Cases B and C additions of channels, not new products.</li>
+<li>The agent keeps its value on EHRs that already offer native ePA [65]. There it brings the rule-store cross-check, payers without APIs, deadlines and follow-up, rather than repeating CRD, DTR and PAS.</li>
 </ul>
 <p>Pilot it on a non-drug service at one MA or Medicaid managed care payer that has a live or sandbox API. Keep the ESA and IV iron use case in the rule store until CMS-0062-P is final.</p>
 <hr />
@@ -1129,7 +1132,7 @@ ol li{overflow-wrap:anywhere}
 </table></div>
 <h2 id="not-verified">Not verified</h2>
 <ul>
-<li><strong>Step 0 link.</strong> The athenahealth blog page returned HTTP 403 and was not read (<code>link_notes.md</code>).</li>
+<li><strong>Step 0 link.</strong> The athenahealth blog page returned HTTP 403 to automated access. It was read from a printed copy supplied on 30 November 2026 [65]. That copy has two gaps at page breaks (<code>link_notes.md</code>). Its figures (survey share, network size) are the vendor's and were not checked.</li>
 <li><strong>eCFR and the Federal Register.</strong> These redirected automated requests to a block page. CFR text was read from Cornell LII [18] to [23] and from the GovInfo annual edition [45]. No workaround was used.</li>
 <li><strong>Original Medicare timeframes.</strong> Decision timeframes for the ASC demonstration, WISeR, and the home health and IRF review choice demonstrations.</li>
 <li><strong>Original Medicare FHIR API.</strong> No production FHIR PA API for Original Medicare (DRLS is a prototype [58]).</li>
@@ -1209,6 +1212,7 @@ ol li{overflow-wrap:anywhere}
 <li>Medicaid.gov, Alabama state plan amendment AL-19-0009 (cites section 1927(d)(5)). <a href="https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf">https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf</a></li>
 <li>CMS, Original Medicare (fee-for-service) appeals. <a href="https://www.cms.gov/medicare/appeals-grievances/fee-for-service">https://www.cms.gov/medicare/appeals-grievances/fee-for-service</a></li>
 <li>CMS, Medicare managed care appeals. <a href="https://www.cms.gov/medicare/appeals-grievances/managed-care">https://www.cms.gov/medicare/appeals-grievances/managed-care</a></li>
+<li>athenahealth (EHR vendor), blog "Medical ePA: How it fits inside the EHR workflow" (27 November 2026; read from a printed copy, as the site returned HTTP 403 to automated access). <a href="https://www.athenahealth.com/resources/blog/medical-electronic-prior-authorization-inside-ehr">https://www.athenahealth.com/resources/blog/medical-electronic-prior-authorization-inside-ehr</a></li>
 </ol>
 <p>Prepared by NANDHU S K</p>
 

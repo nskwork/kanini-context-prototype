@@ -6,9 +6,27 @@ Read on 30 November 2026.
 
 URL: https://www.athenahealth.com/resources/blog/medical-electronic-prior-authorization-inside-ehr
 
-- **Not read.** The page returned HTTP 403 (Forbidden) to automated access. No workaround was attempted.
-- **What it may contribute (not verified).** The title suggests an EHR vendor's view of medical ePA inside the EHR workflow. That would be the provider-side experience of CRD, DTR and PAS that Case A describes.
-- **To use it.** Someone opens it in a browser and adds a short summary here. Vendor claims should be read as marketing unless they cite CMS or HL7.
+- **How it was read.** The page returned HTTP 403 (Forbidden) to automated access, and no workaround was attempted. It was then read from a printed copy (PDF, 6 pages) supplied on 30 November 2026. The copy has two gaps at page breaks: the list of "three questions" (end of page 1) and the start of the workflow walk-through (between pages 2 and 3).
+- **What it is.** An EHR vendor's blog post, dated 27 November 2026, titled "Medical ePA: How it fits inside the EHR workflow". It is aimed at payers and promotes the vendor's payer product. It is marketing, not a regulatory source.
+
+**What it says.**
+
+- **Example.** It uses the same example as Input A: a patient with lower back pain needs an MRI, and the clinician must first find out whether PA is required.
+- **The problem.** Today the clinician leaves the EHR, logs into a payer portal, submits with whatever documentation is at hand, and often learns of a gap only after a denial. For payers this means more calls, faxes, manual reviews and resubmissions.
+- **The three guides as one sequence:**
+  - CRD answers "does this service require PA?" when the order is placed, through a direct API connection to the plan. It returns coverage and documentation requirements.
+  - DTR shows the plan's documentation template inside the EHR, prefilled from the chart (treatments, symptoms, exams, medications). Staff complete what is missing.
+  - PAS submits the request with the completed DTR documentation. The decision (approval, denial or request for more information) comes back in the EHR, with an "in progress" signal while the payer works.
+- **Timeframes.** Determinations within seven calendar days, or 72 hours for urgent requests, under CMS rules for impacted payers "such as Medicare Advantage plans and Medicaid and CHIP programs". Commercial and employer plans follow separate federal and state timeframes. This matches the CMS sources and supports the correction to Input A.
+- **API date.** Impacted payers have until 1 January 2027 to meet the API requirements.
+- **Network model.** The vendor offers payers one FHIR-based connection to the providers on its network. The network size it states is the vendor's own figure (data as of September 2026).
+- **Survey figure.** It says one in three insured adults call PA the single biggest burden of getting care, beyond cost. It links to a survey that was not checked (not verified).
+
+**What it contributes.**
+
+- A plain-language picture of the provider's experience of CRD, DTR and PAS inside the EHR, matching Diagram 2 and the Part 6 sequence.
+- An independent restatement that the 7-day and 72-hour clocks cover Medicare Advantage, Medicaid and CHIP.
+- A market signal used in Parts 4 and 5: EHR vendors are building native ePA and connecting payers through their own networks. A separate provider-side agent therefore has to add value beyond the three guides: the rule-store cross-check, channels for payers without APIs, deadline tracking, and follow-up and appeals.
 
 ## 2. CMS: Electronic Prior Authorization overview
 
