@@ -65,6 +65,6 @@ URL: https://www.cms.gov/priorities/electronic-prior-authorization/overview (las
 - The official 2027 date and the provider-side call to action.
 - The link between ePA and provider incentive programs (Promoting Interoperability and MIPS), which creates provider demand.
 - The pointer to Inferno test kits, used in Part 6 testing.
-- The pointer to CMS-0062-P, which matters because the prototype's use case is a drug use case and CMS-0057-F excludes drugs.
+- The pointer to CMS-0062-P, which matters when choosing a pilot service: CMS-0057-F excludes drugs until CMS-0062-P is final. This is one factor in the choice, not a constraint; the prototype's drug example was demo scope only.
 
 Prepared by NANDHU S K
