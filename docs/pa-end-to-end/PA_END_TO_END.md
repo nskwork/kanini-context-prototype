@@ -489,7 +489,7 @@ flowchart LR
   AGENT -. "de-identified signals: CRD and store disagree,<br/>source aging, channel changes" .-> RCUR
 ```
 
-KANINI Context has no line into the run-time box. The client's rule store is curated in its own pipeline (in the prototype: `curation/checks.py`, `curation/approve.py`, `release/build.py`). The dotted line is how the store stays current without sending patient data anywhere. The agent reports de-identified signals back to curation: counts of agreement and disagreement per rule (the prototype's `kc_client.feedback_count` table), aging sources, and payer channel changes. Whether KANINI supplies that curation as a service is an open question (Part 4).
+KANINI Context has no line into the run-time box. The client's rule store is the agent's ground truth at run time; it could also be held as a retrieval (RAG) index, but either way it sits with the client, not in KANINI Context. It is curated in its own pipeline (in the prototype: `curation/checks.py`, `curation/approve.py`, `release/build.py`). The dotted line is how the store stays current without sending patient data anywhere. The agent reports de-identified signals back to curation: counts of agreement and disagreement per rule (the prototype's `kc_client.feedback_count` table), aging sources, and payer channel changes. Whether KANINI supplies that curation as a service is an open question (Part 4).
 
 ### Diagram 2: the PA journey as swimlanes
 
@@ -722,6 +722,8 @@ This tests routing and fallback, not only the happy path. The ESA and IV iron ru
 | FHIR API backend | PAS-shaped `Claim/$submit` and `$inquire` passthrough; subscriptions [7]; CDex `$submit-attachment` [105] | EHRs that already have certified CRD, DTR and PAS clients | The agent adds routing, fallbacks, clocks and audit behind a PAS interface |
 | MCP server | Tools: `pa_check`, `pa_documentation`, `pa_prepare_submission`, `pa_submit` (approval-gated), `pa_status`, `pa_followup_draft` | AI applications and assistants | Same contract as the REST API; submission tools need an approval token |
 | Plain REST API | The same operations as JSON | Practice management, RCM and scheduling systems | OpenAPI contract; idempotency keys on submission |
+
+**Recommended starting point.** For a provider organisation, start inside the EHR: a CDS Hooks service at order time with a SMART app for the form, approval and status, because clinicians and staff then never leave the EHR. For a client that is another application (billing, scheduling, an EHR that already has its own ePA, or an AI assistant), start with the FHIR or REST API or the MCP server, because that application already has its own screens and needs only the operations. The agent core, the rules and the approvals are the same behind every plug-in point.
 
 ### Authentication and authorization
 

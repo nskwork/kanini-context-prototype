@@ -131,7 +131,7 @@ function beforeAfter(s, cfg) {
   lanes.forEach((l) => {
     s.addShape(pres.shapes.RECTANGLE, { x: MX, y: l.y, w: CW, h: l.h, fill: { color: l.fill }, line: { type: "none" }, objectName: `${l.name} lane` });
     const runs = [{ text: l.name, options: { breakLine: !!l.sub } }];
-    if (l.sub) runs.push({ text: l.sub, options: { fontSize: 11, bold: false, color: INK } });
+    if (l.sub) runs.push({ text: l.sub, options: { fontSize: 12, bold: false, color: INK } });
     label(s, runs, MX + 0.12, l.y, labW - 0.1, l.h, { size: 14, head: true, bold: true, color: BLUE, name: `${l.name} lane label` });
   });
   const [cl, ag, py] = lanes;
@@ -277,9 +277,9 @@ beforeAfter(s, {
   today: ["Look up the payer's PA list or website", "Copy notes and labs into the payer's form", "Send by website, fax or X12 278", "Check the website or wait for a letter", "Watch deadlines; call the payer"],
   pain: "the clinician leaves the EHR, and missing documents are often found only after a denial.",
   clinic: ["Order signed in the EHR", ["Clinician signs the answers", 1], ["Staff approve sending", 1], "Decision shown in the EHR", ["A person decides on a denial", 1]],
-  agent: ["Asks the payer: is PA needed?", "Fills the payer's form from the chart", "Sends the request", "Writes the decision back", "Tracks clocks; drafts appeals"],
+  agent: ["Asks the payer's CRD; rule store as backup", "Fills the payer's form from the chart", "Sends the request", "Writes the decision back", "Tracks clocks; drafts appeals"],
   payer: ["CRD: answers what is needed", "DTR: the payer's form", "PAS: receives the request", "PAS: approves, denies or asks", "Asks for more, or hears the appeal"],
-  plug: "a hook in the EHR at order signing, an app inside the EHR for the form and approval, and the payer's API.",
+  plug: "a hook and an app in the EHR, or the API or MCP server for other apps (slide 9); the payer's ePA API.",
 })
 caption(s, "the agent sits between the EHR and the payer; the payer's CRD answer decides, and a person approves.");
 s.addNotes([
@@ -296,9 +296,9 @@ beforeAfter(s, {
   today: ["Read each payer's lists and policies", "Gather evidence by hand", "Use the payer website, fax or phone", "Wait for a website message, letter or call", "Chase status; write appeals"],
   pain: "every payer wants different documents, and each request takes staff about 16 to 24 minutes.",
   clinic: ["Order signed in the EHR", ["Clinician confirms the evidence", 1], ["Staff approve; send packages", 1], "Answer shown in the EHR", ["A person decides on a denial", 1]],
-  agent: ["Rule store: PA needed? What to send?", "Matches the chart to the payer's list", "Sends X12 278, or builds a package", "Reads the reply; routes requests", "Tracks state or ERISA clocks; drafts appeals"],
+  agent: ["Client rule store: PA needed? What to send?", "Matches the chart to the payer's list", "Sends X12 278, or builds a package", "Reads the reply; routes requests", "Tracks state or ERISA clocks; drafts appeals"],
   payer: ["No API: lists and policies only", "The payer's document list", "Clearinghouse, website or fax", "X12 278 reply or letter", "Appeal, then external review"],
-  plug: "the same EHR hook and app, plus a clearinghouse connection. Staff send website and fax packages; no bots.",
+  plug: "the same plug-in points (slide 9), plus a clearinghouse for X12 278. Staff send packages; no bots.",
 })
 caption(s, "the agent does the reading and matching; staff approve and, where needed, press send.");
 s.addNotes([
@@ -310,16 +310,16 @@ s.addNotes([
 
 // ---------- 7. Route C: today and with the agent ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Route C, Medicare: before and after");
+title(s, "Route C, Medicare and Medicaid: before and after");
 beforeAfter(s, {
   today: ["Check CMS program lists and coverage rules", "Collect records against the checklist", "Send by portal, esMD or fax", "Wait for a letter with a tracking number", "Resubmit, or appeal after a claim denial"],
   pain: "program lists change often, and each program has its own clock and tracking number rules.",
   clinic: ["Order signed in the EHR", ["Clinician confirms the evidence", 1], ["Staff approve sending", 1], "Tracking number on the order", ["A person decides the next step", 1]],
-  agent: ["Screens every CMS program (built today)", "Matches the chart to the checklist", "Sends X12 278 through esMD", "Stores the tracking number", "Tracks validity; prepares resubmission"],
+  agent: ["Rule store screens every CMS program", "Matches the chart to the checklist", "Sends X12 278 through esMD", "Stores the tracking number", "Tracks validity; prepares resubmission"],
   payer: ["CMS program lists and coverage rules", "Program checklist", "esMD to the Medicare contractor", "Decision with a tracking number", "Resubmission; appeal after claim"],
-  plug: "the same EHR hook and app, plus esMD. Medicaid moves to Route A from 2027.",
+  plug: "the same plug-in points (slide 9), plus esMD for Medicare. Medicaid moves to Route A from 2027.",
 })
-caption(s, "the prototype already does step 1 here; the agent adds the esMD channel and the tracking.");
+caption(s, "the rows show Original Medicare; the prototype does step 1 today. Medicaid joins Route A from 2027.");
 s.addNotes([
   "Top row: Original Medicare uses PA only for named programs, such as hospital outpatient services, DMEPOS items, ambulance, the ASC demonstration, WISeR and the review choice demonstrations [46] to [54]. Staff send to the Medicare Administrative Contractor by portal, esMD, fax or mail [48][56].",
   "The decision carries a unique tracking number that must be on the claim; it is valid for 120 days for OPD, ASC and WISeR. A non-affirmation is resubmitted, and appeals start after a claim denial [48][63][90][93].",
@@ -331,7 +331,7 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "One journey: a person decides at each turn");
 {
-  const lanes = ["Clinic staff", "PA agent", "Payer"];
+  const lanes = ["Clinic EHR and staff", "PA agent", "Payer"];
   const ly0 = 1.65, lh = 1.45, lw = CW, labW = 1.3;
   lanes.forEach((n, i) => {
     const y = ly0 + i * lh;
@@ -387,7 +387,7 @@ title(s, "One agent that plugs into any EHR or app");
   const core = { x: 6.4, y: 2.0, w: 2.5, h: 2.15 };
   hosts.forEach(([h, hd, a, ad], i) => {
     box(s, `Host ${i + 1}`, MX, hy(i), 2.9, hh, h, hd, "system", { titleSize: 13 });
-    box(s, `Plug ${i + 1}`, 3.95, hy(i), 2.05, hh, a, ad, "system", { titleSize: 12, detailSize: 11 });
+    box(s, `Plug ${i + 1}`, 3.95, hy(i), 2.05, hh, a, ad, "system", { titleSize: 12, detailSize: 12 });
     s.addShape(pres.shapes.LINE, { x: MX + 2.94, y: hy(i) + hh / 2, w: 3.95 - MX - 2.98, h: 0, line: { color: BLUE, width: 1.5, beginArrowType: "triangle", endArrowType: "triangle" }, objectName: `Host link ${i + 1}` });
     const ty = Math.min(Math.max(hy(i) + hh / 2, core.y + 0.3), core.y + core.h - 0.3);
     arrow(s, 6.04, hy(i) + hh / 2, core.x - 0.04, ty, { color: BLUE, width: 1.5, name: `Plug link ${i + 1}` });
@@ -397,7 +397,7 @@ title(s, "One agent that plugs into any EHR or app");
   s.addShape(pres.shapes.LINE, { x: core.x + core.w / 2, y: core.y + core.h + 0.04, w: 0, h: 4.55 - core.y - core.h - 0.08, line: { color: BLUE, width: 1.5, beginArrowType: "triangle", endArrowType: "triangle" }, objectName: "Data link" });
   const px = 9.75, pw = CW + MX - 9.75;
   box(s, "Payer ePA", px, 2.0, pw, 1.45, "Payer offers ePA", "CRD, DTR and PAS (Route A). The payer's CRD answer decides", "system", { titleSize: 14, detailSize: 12 });
-  box(s, "Payer no ePA", px, 3.75, pw, 1.45, "No ePA", "X12 278, esMD, or a website or fax package staff send (Routes B and C)", "system", { titleSize: 14, detailSize: 12 });
+  box(s, "Payer no ePA", px, 3.75, pw, 1.45, "No ePA", "X12 278 by clearinghouse, esMD, or a package staff send (Route B, Original Medicare)", "system", { titleSize: 14, detailSize: 12 });
   arrow(s, core.x + core.w + 0.04, 2.72, px - 0.04, 2.72, { color: BLUE, name: "To ePA" });
   arrow(s, core.x + core.w + 0.04, 3.95, px - 0.04, 3.95, { color: BLUE, name: "To no ePA" });
   label(s, "first", core.x + core.w + 0.12, 2.38, 0.7, 0.28, { size: 12, bold: true, color: BLUE, name: "First choice label" });
@@ -413,41 +413,40 @@ s.addNotes([
   "Sources: document Part 6, integration options and fallback order.",
 ].join("\n"));
 
-// ---------- 10. Plugging in ----------
+// ---------- 10. Which plug-in point first ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Four ways to plug the agent into any EHR or app");
+title(s, "Which plug-in point to start with");
 {
   const cards = [
-    ["Inside the EHR at order time", "CDS Hooks", "Check at the moment an order is signed, in any EHR that supports hooks"],
-    ["An app launched from the EHR", "SMART on FHIR", "Gather, review and approve without leaving the EHR screen"],
-    ["An API for other systems", "FHIR or REST", "Billing, scheduling and EHRs that already have their own ePA"],
-    ["A server for AI assistants", "MCP server", "AI tools call the same operations; sending needs an approval token"],
+    ["CDS Hooks + SMART app", "EHR, any vendor", "Check at order signing; the form, approval and status open inside the EHR"],
+    ["FHIR API", "EHR with its own ePA", "The EHR keeps its CRD, DTR and PAS; the agent adds fallbacks, clocks and appeals"],
+    ["REST API", "Billing or front-desk system", "Same operations as JSON, for work done ahead of visits"],
+    ["MCP server", "AI assistant", "Same operations as tools; sending needs an approval token"],
   ];
   const w = 2.75, gap = (CW - 4 * w) / 3, y = 2.35, h = 3.55;
   const tags = [
-    ["Start here for a provider: CDS Hooks with a SMART app", MX, 2 * w + gap],
-    ["Start here for another application: API or MCP server", MX + 2 * (w + gap), 2 * w + gap],
+    ["Start here for a provider", MX, w],
+    ["Start here when the client is another application", MX + (w + gap), 3 * w + 2 * gap],
   ];
   tags.forEach(([t, x, tw], i) => {
     s.addText(t, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y: 1.68, w: tw, h: 0.48, fill: { color: "FFFFFF" }, line: { color: BLUE, width: 1.5 }, fontFace: BODY, fontSize: 14, bold: true, color: BLUE, align: "center", valign: "middle", margin: 2, objectName: `Recommended start ${i + 1}` });
   });
-  cards.forEach(([t, tech, d], i) => {
+  cards.forEach(([tech, host, d], i) => {
     const x = MX + i * (w + gap);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: MIST }, line: { type: "none" }, objectName: `Card ${i + 1}` });
     s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: y + 0.25, w: 0.56, h: 0.56, fill: { color: BLUE }, line: { type: "none" }, objectName: `Card number circle ${i + 1}` });
     label(s, String(i + 1), x + 0.3, y + 0.25, 0.56, 0.56, { size: 16, head: true, bold: true, color: "FFFFFF", align: "center", name: `Card number ${i + 1}` });
-    label(s, tech, x + 0.3, y + 0.95, w - 0.5, 0.45, { size: 18, head: true, bold: true, color: BLUE, name: `Card tech ${i + 1}` });
-    label(s, t, x + 0.3, y + 1.42, w - 0.5, 0.7, { size: 15, head: true, bold: true, valign: "top", name: `Card title ${i + 1}` });
-    label(s, d, x + 0.3, y + 2.2, w - 0.5, 1.2, { size: 14, valign: "top", name: `Card text ${i + 1}` });
+    label(s, tech, x + 0.3, y + 0.95, w - 0.5, 0.75, { size: 18, head: true, bold: true, color: BLUE, valign: "top", name: `Card tech ${i + 1}` });
+    label(s, `For: ${host}`, x + 0.3, y + 1.75, w - 0.5, 0.45, { size: 15, head: true, bold: true, valign: "top", name: `Card host ${i + 1}` });
+    label(s, d, x + 0.3, y + 2.35, w - 0.5, 1.1, { size: 14, valign: "top", name: `Card text ${i + 1}` });
   });
 }
-caption(s, "start where the client's users already work: clinicians in the EHR at order time, other apps through calls.");
+caption(s, "start where the client's users already work: clinicians in the EHR, other apps through calls.");
 s.addNotes([
-  "Recommended starting point. For a provider organisation, start inside the EHR: a CDS Hooks service for the check at order time, with a SMART app for gathering, review and approval. Clinicians and staff then never leave the EHR. For a client that is another application, such as billing, scheduling or an AI assistant, start with the API or the MCP server: it already has its own screens and needs only the operations.",
-  "CDS Hooks: the agent acts as a CRD service at order-select and order-sign. It passes on the payer's CRD answer where the payer offers CRD, and answers from the rule store otherwise. CRD servers must answer within 5 seconds for most hooks, so the agent needs a fallback card when a payer is slow [5][113][114].",
-  "SMART on FHIR: an app launched from the EHR with the patient in context, for the DTR form, the review screen, approval and status [6].",
-  "FHIR or REST API: for practice management, billing and scheduling systems, and for EHRs that already have certified CRD, DTR and PAS clients. MCP server: the same contract for AI assistants; submission tools need an approval token bound to a user, an order and a content hash [7].",
-  "Sources: document Part 6, integration options.",
+  "These are the same four plug-in points as slide 9, with the recommended starting point.",
+  "For a provider organisation, start inside the EHR: a CDS Hooks service at order signing with a SMART on FHIR app for the form, approval and status. Clinicians and staff then never leave the EHR. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [5][6][113][114].",
+  "For a client that is another application, start with an API or the MCP server: that application already has its own screens and needs only the operations. An EHR that already has certified CRD, DTR and PAS clients uses a PAS-shaped FHIR API, and the agent adds routing, fallbacks, clocks and audit behind it [7][65]. Billing and front-desk systems use the REST API. AI assistants use the MCP server; submission tools need an approval token bound to a user, an order and a content hash.",
+  "Sources: document Part 6, integration options and recommended starting point.",
 ].join("\n"));
 
 // ---------- 11. The agent inside ----------
@@ -458,7 +457,7 @@ title(s, "Inside the PA agent: six parts and one audit log");
     ["Check", "Payer CRD first; rule store as backup", "agent"],
     ["Gather", "DTR, or chart evidence vs lists", "agent"],
     ["Person approves", "Clinician signs, staff approve", "person"],
-    ["Route", "PAS, X12 278, website package, fax package", "agent"],
+    ["Route", "PAS, X12 278, esMD, or a package staff send", "agent"],
     ["Track deadlines", "Clocks by payer, state, program", "agent"],
     ["Follow-up", "Peer-to-peer briefs, appeal drafts", "agent"],
   ];
@@ -503,7 +502,7 @@ title(s, "Build time and run time stay separate");
   label(s, "Run time: client environment", rx + 0.25, fy + 0.15, rw - 0.5, 0.4, { size: 16, head: true, bold: true, color: BLUE, name: "Run time heading" });
   box(s, "PA agent", rx + 0.3, fy + 1.45, 1.9, 1.6, "PA agent", "Deployed", "agent");
   const sx = rx + 2.85, sw = 2.38, sh = 0.95;
-  const srcs = [["Client payer-rule store", "Reviewed rules and sources"], ["EHR", "Orders and chart"], ["Payer systems", "API, X12 278, website, fax"]];
+  const srcs = [["Client's own data", "Payer-rule store or RAG"], ["EHR", "Orders and chart"], ["Payer systems", "ePA API, X12 278, esMD"]];
   srcs.forEach(([t, d], i) => {
     const y = fy + 0.7 + i * 1.2;
     box(s, t, sx, y, sw, sh, t, d, "system", { detailSize: 12 });
@@ -516,7 +515,7 @@ title(s, "Build time and run time stay separate");
 caption(s, "the deployed agent does not call KANINI Context. It uses only the client's own data.");
 s.addNotes([
   "Build time: KANINI Context holds the regulations, standards, patterns and gates that tell the delivery team what a PA agent must implement, for example CMS-0057-F, CRD, DTR and PAS, the guardrails and the human review gates.",
-  "Run time: the deployed agent works inside the client's environment, with the client's payer-rule store, the EHR and the payer systems. The only link from build time to run time is the release.",
+  "Run time: the deployed agent works inside the client's environment, with the client's own data (the payer-rule store, or a RAG index), the EHR and the payer systems. The only link from build time to run time is the release.",
   "The rule store is curated in its own pipeline and updated by release. The agent can send de-identified signals back to curation, such as where CRD and the store disagree, without sending patient data anywhere.",
   "This split is to be confirmed on Friday: does the deployed agent never call KANINI Context, and does the rule store ship as the client's own run-time data?",
   "Sources: document Part 3, Diagram 1, and Part 4, open questions 1 to 4.",

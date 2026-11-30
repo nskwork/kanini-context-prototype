@@ -728,7 +728,7 @@ ol li{overflow-wrap:anywhere}
   ART -- &quot;release&quot; --&gt; AGENT
   RCUR[&quot;Rule curation for the store&lt;br/&gt;(sources, checks, approval)&quot;] --&gt; STORE
   AGENT -. &quot;de-identified signals: CRD and store disagree,&lt;br/&gt;source aging, channel changes&quot; .-&gt; RCUR</pre></div>
-<p>KANINI Context has no line into the run-time box. The client's rule store is curated in its own pipeline (in the prototype: <code>curation/checks.py</code>, <code>curation/approve.py</code>, <code>release/build.py</code>). The dotted line is how the store stays current without sending patient data anywhere. The agent reports de-identified signals back to curation: counts of agreement and disagreement per rule (the prototype's <code>kc_client.feedback_count</code> table), aging sources, and payer channel changes. Whether KANINI supplies that curation as a service is an open question (Part 4).</p>
+<p>KANINI Context has no line into the run-time box. The client's rule store is the agent's ground truth at run time; it could also be held as a retrieval (RAG) index, but either way it sits with the client, not in KANINI Context. It is curated in its own pipeline (in the prototype: <code>curation/checks.py</code>, <code>curation/approve.py</code>, <code>release/build.py</code>). The dotted line is how the store stays current without sending patient data anywhere. The agent reports de-identified signals back to curation: counts of agreement and disagreement per rule (the prototype's <code>kc_client.feedback_count</code> table), aging sources, and payer channel changes. Whether KANINI supplies that curation as a service is an open question (Part 4).</p>
 <h3 id="diagram-2-the-pa-journey-as-swimlanes">Diagram 2: the PA journey as swimlanes</h3>
 <div class="diagram"><pre class="mermaid">sequenceDiagram
   autonumber
@@ -1151,6 +1151,7 @@ ol li{overflow-wrap:anywhere}
 </tr>
 </tbody>
 </table></div>
+<p><strong>Recommended starting point.</strong> For a provider organisation, start inside the EHR: a CDS Hooks service at order time with a SMART app for the form, approval and status, because clinicians and staff then never leave the EHR. For a client that is another application (billing, scheduling, an EHR that already has its own ePA, or an AI assistant), start with the FHIR or REST API or the MCP server, because that application already has its own screens and needs only the operations. The agent core, the rules and the approvals are the same behind every plug-in point.</p>
 <h3 id="authentication-and-authorization">Authentication and authorization</h3>
 <ul>
 <li><strong>EHR launch.</strong> SMART App Launch with OAuth 2.0 and least-privilege user-level scopes (never broad wildcard scopes), so actions are taken as the signed-in user [4].</li>
