@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prior Authorization End to End</title>
+<style>
+:root{--bg:#ffffff;--fg:#1b2430;--muted:#5b6675;--line:#d9dee5;--accent:#1f4e9c;--head:#f3f5f8;--code:#f1f3f6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181e;--fg:#e4e8ee;--muted:#9aa5b3;--line:#2f3743;--accent:#7fb0ff;--head:#1c222a;--code:#1f262f}}
+:root[data-theme="dark"]{--bg:#14181e;--fg:#e4e8ee;--muted:#9aa5b3;--line:#2f3743;--accent:#7fb0ff;--head:#1c222a;--code:#1f262f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 12px}
+h2{font-size:1.5rem;margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:1.2rem;margin:32px 0 8px}
+a{color:var(--accent)}
+p,li{max-width:80ch}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--head);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0;background:var(--bg)}
+pre.mermaid{margin:0;text-align:center;background:transparent}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+ol li{overflow-wrap:anywhere}
+@media print{h2{break-before:page}.diagram{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="prior-authorization-end-to-end-three-kinds-of-payer-and-where-kaninis-work-fits">Prior authorization end to end: three kinds of payer, and where KANINI's work fits</h1>
+<p>Research and design only. No application code was written or changed. Status as of 30 November 2026. Every regulatory, standards, date, payer and program claim carries a source number from the list at the end. Anything that could not be read in an official source is marked "not verified".</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#one-page-summary">One-page summary</a></li>
+<li><a href="#part-1-the-three-cases">Part 1: the three cases</a></li>
+<li><a href="#part-2-the-journey-matrix">Part 2: the journey matrix</a></li>
+<li><a href="#part-3-system-diagrams">Part 3: system diagrams</a></li>
+<li><a href="#part-4-where-the-existing-work-fits">Part 4: where the existing work fits</a></li>
+<li><a href="#part-5-options-and-recommendation">Part 5: options and recommendation</a></li>
+<li><a href="#part-6-a-pluggable-epa-agent-design-only">Part 6: a pluggable ePA agent (design only)</a></li>
+<li><a href="#corrections-to-the-inputs">Corrections to the inputs</a></li>
+<li><a href="#not-verified">Not verified</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+<hr />
+<h2 id="one-page-summary">One-page summary</h2>
+<p><strong>The question.</strong> The prototype answers the first question of prior authorization (PA): does this order need PA, and are the criteria met. The rest of the journey is gather, submit, response and follow-up. How each step works depends on the kind of payer.</p>
+<p><strong>Three cases.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Case A: ePA under CMS-0057-F</th>
+<th style="text-align: left;">Case B: payers without ePA</th>
+<th style="text-align: left;">Case C: Medicare and Medicaid directly</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Who</td>
+<td style="text-align: left;">Medicare Advantage (MA), Medicaid and CHIP fee-for-service (FFS), Medicaid managed care, CHIP managed care, QHP issuers on the Federally Facilitated Exchanges [2][3]</td>
+<td style="text-align: left;">Commercial and other private plans outside the rule (employer and fully insured plans)</td>
+<td style="text-align: left;">Original Medicare, run through Medicare Administrative Contractors (MACs) [55]; Medicaid and CHIP FFS run by each state</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Channel in 2027</td>
+<td style="text-align: left;">FHIR Prior Authorization API, with HL7 Da Vinci CRD, DTR and PAS recommended [3][4]</td>
+<td style="text-align: left;">Payer portals, multi-payer portals, X12 278 through clearinghouses, phone and fax [26][32][33]</td>
+<td style="text-align: left;">MAC portals, esMD (including X12 278), fax and mail [48][56][57]; state portals for Medicaid FFS [60][61]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Required dates</td>
+<td style="text-align: left;">72 hours expedited and 7 calendar days standard from 1 January 2026; specific denial reason from 2026; API by 1 January 2027 [3]</td>
+<td style="text-align: left;">Set by state law and ERISA, for example Washington's 2027 API mandate and response times [37][45]</td>
+<td style="text-align: left;">Original Medicare programs: 7 calendar days standard for OPD and DMEPOS since 1 January 2025 [47][49]; Medicaid and CHIP FFS are Case A payers [21][23]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Drugs</td>
+<td style="text-align: left;">Excluded from CMS-0057-F [3]; CMS-0062-P proposes to add them from 1 October 2027 [11]</td>
+<td style="text-align: left;">Pharmacy benefit uses NCPDP SCRIPT ePA [41]</td>
+<td style="text-align: left;">Medicaid outpatient drugs: 24-hour response (from a state plan) [62]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The journey.</strong> Five steps: check, gather, submit, response, follow-up. The payer can answer approved, denied, pended, more information needed, or partly approved. Follow-up covers deadlines, status, peer-to-peer review and appeals.</p>
+<p><strong>Where KANINI's work sits.</strong></p>
+<ul>
+<li><strong>KANINI Context is the build-time context.</strong> It tells a team building a PA agent what it must implement: CMS-0057-F, CRD, DTR and PAS, the guardrails, and the gates. Today it holds CMS-0057-F and the Da Vinci guides, but only for payer projects. Its one PA pattern, <code>PAT-PA-API</code>, is the payer-side API stack. It has no provider-side pattern.</li>
+<li><strong>The prototype's payer-rule store is the agent's run-time ground truth.</strong> It covers the check step for one use case, and parts of gather and submit (documentation lists, decision clocks, the payer's channels). It does not submit, track or appeal.</li>
+</ul>
+<p><strong>The main finding.</strong> CMS-0057-F makes ePA a regulated channel from 1 January 2027, but only for impacted payers and only for items and services that are not drugs [3]. The prototype's use case (ESAs and IV iron) is a drug use case, so that channel will not carry it until CMS-0062-P is final. CMS-0062-P was still a proposed rule on 30 November 2026 [12]. On the provider side, HTI-4 created EHR certification criteria for CRD, DTR and PAS [13]. The CMS ePA measure is optional with bonus points in 2027 and mandatory from 2028, for hospitals and for MIPS clinicians [1][15]. Provider demand for ePA tools therefore has a date.</p>
+<p><strong>Recommendation (Part 5).</strong></p>
+<ul>
+<li>Focus on Case A: a provider-side ePA agent built on CRD, DTR and PAS, with the client's rule store as the check and fallback, and a human approval before every submission.</li>
+<li>Pilot it on a non-drug service for one MA or Medicaid managed care payer with a live API, while the drug use case waits for CMS-0062-P.</li>
+</ul>
+<hr />
+<h2 id="part-1-the-three-cases">Part 1: the three cases</h2>
+<h3 id="case-a-epa-under-cms-0057-f">Case A: ePA under CMS-0057-F</h3>
+<p><strong>Who it applies to.</strong></p>
+<ul>
+<li><strong>Impacted payers:</strong> Medicare Advantage organizations, state Medicaid and CHIP fee-for-service programs, Medicaid managed care plans, CHIP managed care entities, and QHP issuers on the Federally Facilitated Exchanges (FFEs) [2][3].</li>
+<li><strong>Original Medicare:</strong> not an impacted payer [2].</li>
+<li><strong>QHP issuers on the FFEs:</strong> excluded from the decision timeframe provision only [3]. CMS-0062-P proposes to add 7-day and 72-hour non-drug timeframes for them from 1 October 2027 [11].</li>
+</ul>
+<p><strong>What the rule requires, and from when.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Decide expedited requests within 72 hours and standard requests within 7 calendar days (not QHP issuers on the FFEs)</td>
+<td style="text-align: left;">1 January 2026</td>
+<td style="text-align: left;">[3]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Give a specific reason for every denial, by any channel (portal, fax, email, mail or phone)</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">[3]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Publicly report PA metrics; first report</td>
+<td style="text-align: left;">by 31 March 2026</td>
+<td style="text-align: left;">[3]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prior Authorization API, Provider Access API, Payer-to-Payer API, PA data in the Patient Access API</td>
+<td style="text-align: left;">1 January 2027 (exact dates vary by payer type)</td>
+<td style="text-align: left;">[3]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">None of the rule's policies apply to PA for drugs</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">[3]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same timeframes appear in each program's regulation:</p>
+<ul>
+<li><strong>MA:</strong> 42 CFR 422.568(b)(1) and 422.572(a) [18][19].</li>
+<li><strong>Medicaid FFS:</strong> 42 CFR 440.230(e)(1), "unless a shorter minimum timeframe is established under State law" [21].</li>
+<li><strong>Medicaid managed care:</strong> 42 CFR 438.210(d), extendable by up to 14 days [22].</li>
+<li><strong>CHIP:</strong> 42 CFR 457.495(d) [23].</li>
+</ul>
+<p>CMS lists all of these together in its FAQ [24].</p>
+<p>MA has stricter clocks for Part B drugs:</p>
+<ul>
+<li><strong>Standard:</strong> 72 hours, which may not be extended [18].</li>
+<li><strong>Expedited:</strong> 24 hours [19].</li>
+<li><strong>Late decisions:</strong> a decision that is not made in time is itself an adverse determination, and it can be appealed [18].</li>
+</ul>
+<p><strong>The Prior Authorization API.</strong> The API must:</p>
+<ul>
+<li>list covered items and services;</li>
+<li>identify documentation requirements;</li>
+<li>support a PA request and response;</li>
+<li>say whether the payer approves (and until when), denies (with a specific reason) or asks for more information [3].</li>
+</ul>
+<p>The CMS workflow [4] shows these steps from inside the EHR:</p>
+<ol type="1">
+<li>Coverage requirements discovery through CRD and CDS Hooks.</li>
+<li>Documentation through a SMART app (DTR).</li>
+<li>The request and decision through PAS.</li>
+</ol>
+<p>USCDI, FHIR, US Core and SMART App Launch are required. CRD, DTR and PAS are recommended [4].</p>
+<p><strong>The Da Vinci guides and how they reach the EHR.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Guide</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">How it reaches the EHR</th>
+<th style="text-align: left;">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CRD (Coverage Requirements Discovery)</td>
+<td style="text-align: left;">The EHR asks the payer, during ordering, whether coverage applies, whether PA is needed and what documentation is required</td>
+<td style="text-align: left;">CDS Hooks. Six hooks: appointment-book, encounter-start, encounter-discharge, order-dispatch, order-select and order-sign. Clients must support order-sign for the order types they support [5]</td>
+<td style="text-align: left;">2.2.1, published 27 March 2026 [5]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DTR (Documentation Templates and Rules)</td>
+<td style="text-align: left;">The payer supplies FHIR Questionnaires with CQL logic. The EHR fills in what it can from the chart, and the clinician completes the rest</td>
+<td style="text-align: left;">A SMART on FHIR app, or the same function built into the EHR [6]</td>
+<td style="text-align: left;">2.2.0, published 27 March 2026 [6]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PAS (Prior Authorization Support)</td>
+<td style="text-align: left;">Sends the request as a FHIR Claim bundle and receives the decision as a ClaimResponse</td>
+<td style="text-align: left;">FHIR API: <code>Claim/$submit</code> for requests, updates and cancels; <code>$inquire</code> for status; R4 subscriptions (R5 backport) for updates on pended requests [7]</td>
+<td style="text-align: left;">2.2.1, published 27 March 2026 [7]</td>
+</tr>
+</tbody>
+</table></div>
+<p>CMS-0057-F named CRD 2.0.1, DTR 2.0.0 and PAS 2.0.1 [3]. Payers may use updated versions [3]. CMS-0062-P proposes the 2.2 versions [11].</p>
+<p><strong>PAS and X12 278.</strong></p>
+<ul>
+<li>HIPAA names X12 278 as the standard for the referral certification and authorization transaction. PAS was built to be converted to and from X12 278 by an intermediary [8].</li>
+<li>On 28 February 2024, CMS announced enforcement discretion [9][10]. It will take no HIPAA enforcement action against covered entities that choose not to use X12 278 as part of an electronic FHIR prior authorization process. The letter states no end date [9].</li>
+<li>Covered entities may also keep an X12-only PA transaction [3].</li>
+<li>CMS-0062-P proposes that HHS adopt FHIR and FHIR implementation guides for the PA-related HIPAA transactions, and the Da Vinci CDex guide for attachments [11]. Compliance would be 24 months after the final rule (36 months for small health plans) [11]. The CMS fact sheet does not say whether FHIR would replace X12 278 or sit beside it (not verified).</li>
+<li>PAS carries X12 278 Review Decision Reason Codes. X12 maintains and copyrights these codes, so using them needs an X12 licence check [25].</li>
+</ul>
+<p><strong>Drugs.</strong> CMS-0057-F does not apply to drugs [3]. CMS-0062-P was released on 10 April 2026 [11]. Its comment period closed on 15 June 2026, and it was still a proposed rule on the CMS page last modified 8 October 2026 [12]. It proposes:</p>
+<ul>
+<li>drugs under the medical benefit in the PA APIs;</li>
+<li>NCPDP SCRIPT, Formulary and Benefit, and RTPB for pharmacy-benefit drugs at Medicaid, CHIP and FFE QHP issuers;</li>
+<li>24-hour drug decisions for Medicaid and CHIP;</li>
+<li>72 hours standard and 24 hours expedited for FFE QHP issuers;</li>
+<li>most of it from 1 October 2027 [11].</li>
+</ul>
+<p><strong>Readiness: what is live today and what comes in 2027.</strong></p>
+<ul>
+<li><strong>Payers.</strong>
+<ul>
+<li>The APIs are required from 1 January 2027. CMS asks providers to start testing now [1].</li>
+<li>The June 2025 industry pledge commits the signing plans to:
+<ul>
+<li>standardize ePA on FHIR;</li>
+<li>reduce the services subject to PA by 1 January 2026;</li>
+<li>give real-time approvals for most requests by 2027;</li>
+<li>have medical professionals review clinical denials [16].</li>
+</ul></li>
+<li>The AHIP letter on the pledge says the FHIR ePA will be "operational and available" by 1 January 2027. It also says at least 80 percent of electronic approvals with complete documentation will be answered in real time in 2027 [44].</li>
+<li>No CMS source was found that counts payers live in production today (not verified).</li>
+</ul></li>
+<li><strong>CAQH 2025 Index.</strong>
+<ul>
+<li>63 percent of medical plans are still developing their ePA FHIR APIs.</li>
+<li>20 percent of providers have begun implementation [27].</li>
+</ul></li>
+<li><strong>EHRs.</strong>
+<ul>
+<li>HTI-4 took effect on 1 October 2025 [13]. It added certification criteria for provider-side CRD (g)(31), DTR (g)(32) and PAS (g)(33), plus workflow triggers and subscriptions [13].</li>
+<li>It also requires NCPDP SCRIPT ePA transactions for e-prescribing [13][14].</li>
+</ul></li>
+<li><strong>Provider incentives.</strong>
+<ul>
+<li>Hospitals: the ePA measure is an optional bonus measure for CY 2027 and mandatory from CY 2028 [1][15].</li>
+<li>MIPS clinicians: the ePA measure is optional with 10 bonus points in CY 2027 [15]. It is required from CY 2028, using modules certified to (g)(31) to (g)(33) [15].</li>
+</ul></li>
+<li><strong>Testing.</strong> ONC-supported Inferno test kits exist for CRD, DTR and PAS [1].</li>
+</ul>
+<p><strong>What is hard today.</strong></p>
+<ul>
+<li>Payer readiness varies, and APIs arrive payer by payer.</li>
+<li>Drugs are excluded.</li>
+<li>CRD and DTR need EHR support at the point of ordering.</li>
+<li>The X12 path stays in place alongside the FHIR path.</li>
+<li>Decision clocks are met in the payer's operations, not by the API [3].</li>
+</ul>
+<p><strong>How it could be automated.</strong></p>
+<ul>
+<li>An EHR-integrated agent calls CRD at order-sign, runs DTR to prefill the questionnaire, and submits PAS.</li>
+<li>It subscribes to updates and tracks the decision clock.</li>
+</ul>
+<p><strong>What a provider-side agent would do.</strong></p>
+<ul>
+<li>Compare the CRD answer with the client's own rule store and flag differences.</li>
+<li>Prefill DTR from the chart and show what is missing.</li>
+<li>Assemble the PAS bundle.</li>
+<li>Subscribe to pended responses.</li>
+<li>Map denial reason codes to next steps.</li>
+<li>Draft peer-to-peer briefs and appeals.</li>
+</ul>
+<p><strong>Where a person must stay in the loop.</strong></p>
+<ul>
+<li><strong>Before submission:</strong> a clinician signs the clinical answers and the order. Staff approve the submission.</li>
+<li><strong>On denials:</strong> a person decides between resubmitting, peer-to-peer review and appeal.</li>
+<li><strong>On every clinical statement</strong> the agent drafts.</li>
+</ul>
+<p>The KANINI Context guardrail GR-AI-02 already says that no adverse decision on care or coverage is fully automated. For MA, CMS requires adverse medical necessity decisions on the payer side to be reviewed by a physician or other appropriate health care professional [20]. The February 2024 CMS FAQ says MA plans may use algorithms to assist, but not to decide on data other than the individual patient's circumstances [17].</p>
+<h3 id="case-b-payers-without-epa-commercial-and-other-private-payers">Case B: payers without ePA (commercial and other private payers)</h3>
+<p><strong>Who it applies to.</strong> Commercial and other private plans that CMS-0057-F does not cover. Examples are employer plans (self-funded plans under ERISA) and fully insured plans outside the FFE.</p>
+<p><strong>How PA is done today.</strong></p>
+<ul>
+<li><strong>Modes.</strong> The CAQH Index groups PA into three modes [26]:
+<ul>
+<li>fully electronic (X12 278);</li>
+<li>partially electronic (web portals and IVR phone menus);</li>
+<li>fully manual (phone, mail, fax, email).</li>
+</ul></li>
+<li><strong>Most common channel.</strong> Providers most often request PA through a portal [26].</li>
+<li><strong>Time per request.</strong> CAQH reports 24 minutes by phone, fax or email, and 16 minutes on a plan portal [26].</li>
+<li><strong>Channels by payer.</strong>
+<ul>
+<li>Multi-payer portals: for example Availity Essentials. Some payers use it as their only provider portal [29].</li>
+<li>Payer portals plus EDI, API, phone and fax: for example UnitedHealthcare. UnitedHealthcare accepts commercial fax only in four states [32].</li>
+<li>X12 278, phone and fax: for example Cigna [33].</li>
+<li>EDI through the provider website and Availity: for example Aetna [34].</li>
+</ul></li>
+<li><strong>Utilization management vendors</strong> run PA for some payers and specialties. For example, Cigna works with EviCore for precertification [33].</li>
+<li><strong>Clearinghouses</strong> carry the X12 278 between provider systems and payers.</li>
+</ul>
+<p><strong>How documentation requirements are published.</strong></p>
+<ul>
+<li>PA code lists, for example UnitedHealthcare's advance notification lists and Cigna's precertification list [32][33].</li>
+<li>Medical policies and clinical policy bulletins [34].</li>
+<li>Licensed criteria sets. For example, a UnitedHealthcare commercial policy uses InterQual for medical necessity and level of care [35].</li>
+</ul>
+<p>None of this is machine-readable in a standard form. This is the gap Input A describes: the same MRI order needs different evidence at four payers.</p>
+<p><strong>Responses and denials.</strong></p>
+<ul>
+<li>Answers come back in the same channel as the request: a portal message, an X12 278 response, a fax letter or a phone call.</li>
+<li>ERISA plans must decide urgent pre-service claims within 72 hours and other pre-service claims within 15 days [45].</li>
+<li>Their internal appeals must be decided within 72 hours (urgent) and 30 days (pre-service, one level) [45].</li>
+<li>External review rules under 45 CFR 147.136 could not be read in an official source (not verified).</li>
+</ul>
+<p><strong>State laws (three examples).</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Dates</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Washington (RCW 48.43.830)</td>
+<td style="text-align: left;">Carriers must run a PA API consistent with CMS final rules, for medical services and for prescription drugs. Enforced from 1 January 2027 even if the federal rules are delayed. Response limits: electronic requests within 3 calendar days (standard) and 1 calendar day (expedited); non-electronic requests within 5 and 2 calendar days</td>
+<td style="text-align: left;">API from 1 January 2027</td>
+<td style="text-align: left;">[37]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Texas (HB 3459, 2021; updated by HB 3812, 2025)</td>
+<td style="text-align: left;">Gold carding: a physician whose PA requests were approved at least 90 percent of the time is exempt. HB 3812 extended the evaluation period from six months to one year. Medicaid and CHIP plans are not included. Plans report exemption data annually from 2027</td>
+<td style="text-align: left;">HB 3812 effective 1 September 2025</td>
+<td style="text-align: left;">[38][39]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">California (SB 1120, 2024)</td>
+<td style="text-align: left;">In utilization review, AI tools may not supplant provider decision making. Medical necessity decisions are made only by a licensed physician or licensed health care professional</td>
+<td style="text-align: left;">Effective date not verified</td>
+<td style="text-align: left;">[40]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Illinois' Prior Authorization Reform Act (215 ILCS 200) could not be read: the legislature's site returned an error (not verified).</p>
+<p><strong>Pharmacy benefit and medical benefit.</strong></p>
+<ul>
+<li><strong>Pharmacy benefit.</strong> Drugs under the pharmacy benefit use NCPDP SCRIPT ePA transactions, such as PAInitiationRequest, PARequest, PAResponse and PAAppealRequest [41]. Medicare Part D must use SCRIPT version 2023011 exclusively from 1 January 2028 [41][42]. ePA networks carry these transactions; Surescripts and CoverMyMeds are well-known examples [33][43].</li>
+<li><strong>Medical benefit.</strong> Drugs given in a clinic, such as the prototype's ESAs and IV iron, go through the medical PA channels above.</li>
+</ul>
+<p><strong>Electronic adoption.</strong></p>
+<ul>
+<li><strong>Share of PA that is fully electronic</strong> (CAQH Index) [26][27]:
+<ul>
+<li>31 percent in 2023;</li>
+<li>35 percent in 2024;</li>
+<li>40 percent in 2025.</li>
+</ul></li>
+<li><strong>Cost per PA transaction</strong> (2024 report) [26]:
+<ul>
+<li>$16.29 manual;</li>
+<li>$8.98 partly electronic;</li>
+<li>$5.43 fully electronic.</li>
+</ul></li>
+<li><strong>AMA survey (May 2026)</strong> [28]:
+<ul>
+<li>physicians average 40 PAs and 13 hours of physician and staff time a week;</li>
+<li>95 percent say PA delays care.</li>
+</ul></li>
+</ul>
+<p><strong>Automation options and their risks.</strong></p>
+<ul>
+<li><strong>X12 278 through a clearinghouse.</strong> This is the standard electronic path. Payer support and attachment handling vary.</li>
+<li><strong>Payer APIs.</strong> Some payers offer them today, for example UnitedHealthcare [32]. Each one is a separate integration.</li>
+<li><strong>Portal automation (bots, screen scraping).</strong>
+<ul>
+<li>Availity's access agreement forbids bots and scraping and allows suspension and legal action [30].</li>
+<li>Availity points to its APIs as the alternative [31].</li>
+<li>Portal automation is therefore a contract risk, not only a technical one.</li>
+</ul></li>
+<li><strong>Fax with structured cover sheets and tracking.</strong> This is the fallback of last resort.</li>
+<li><strong>The voluntary industry pledge.</strong> It covers commercial coverage as well as MA and Medicaid managed care [44]. It is not law.</li>
+</ul>
+<p><strong>What a provider-side agent would do.</strong></p>
+<ul>
+<li>Check with the client's rule store.</li>
+<li>Gather evidence against the payer's documentation list.</li>
+<li>Fill the payer's form or X12 278 request.</li>
+<li>Route to a clearinghouse or API, or prepare a portal or fax package for staff.</li>
+<li>Track the clock that applies under state law or ERISA.</li>
+</ul>
+<p><strong>Where a person must stay in the loop.</strong></p>
+<ul>
+<li>Every submission, every clinical statement and every response to a denial.</li>
+<li>Any portal step that the payer's terms reserve for a person.</li>
+</ul>
+<h3 id="case-c-medicare-and-medicaid-directly">Case C: Medicare and Medicaid directly</h3>
+<p><strong>Original Medicare.</strong> Original Medicare uses PA or prior review only through named programs, each with a closed list of items or services. The CMS index lists them [46].</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Program</th>
+<th style="text-align: left;">What it covers</th>
+<th style="text-align: left;">Where</th>
+<th style="text-align: left;">Timeframe</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hospital outpatient department (OPD) PA</td>
+<td style="text-align: left;">Blepharoplasty, botulinum toxin, panniculectomy, rhinoplasty, vein ablation (from July 2020); implanted spinal neurostimulators and cervical fusion with disc removal (July 2021); facet joint interventions (July 2023)</td>
+<td style="text-align: left;">Nationwide</td>
+<td style="text-align: left;">7 calendar days standard (requests from 1 January 2025); 2 business days expedited</td>
+<td style="text-align: left;">[47]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DMEPOS Required Prior Authorization List</td>
+<td style="text-align: left;">Listed HCPCS items, for example power mobility devices and orthoses; seven codes added January 2026, eight more from 28 October 2026; phase three from 26 April 2027</td>
+<td style="text-align: left;">Nationwide</td>
+<td style="text-align: left;">7 calendar days standard (from 1 January 2025); 2 business days expedited</td>
+<td style="text-align: left;">[49]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Repetitive scheduled non-emergent ambulance (RSNAT)</td>
+<td style="text-align: left;">Independent ambulance suppliers; PA by the fourth round trip in 30 days, or prepayment review</td>
+<td style="text-align: left;">Nationwide since 2022</td>
+<td style="text-align: left;">7 calendar days standard (from 9 January 2025); expedited removed</td>
+<td style="text-align: left;">[50]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ambulatory surgical center (ASC) demonstration</td>
+<td style="text-align: left;">Same five services as OPD; five years</td>
+<td style="text-align: left;">CA, FL, TN, PA, MD, GA, NY (from 19 January 2026); TX, AZ, OH (from 16 February 2026)</td>
+<td style="text-align: left;">Not verified</td>
+<td style="text-align: left;">[51]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">WISeR model</td>
+<td style="text-align: left;">Skin and tissue substitutes, electrical nerve stimulator implants, knee arthroscopy for knee osteoarthritis; technology participants with clinician review</td>
+<td style="text-align: left;">Six states (NJ, OH, OK, TX, AZ, WA), 1 January 2026 to 31 December 2031</td>
+<td style="text-align: left;">Not verified</td>
+<td style="text-align: left;">[52]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Review Choice Demonstration, home health</td>
+<td style="text-align: left;">Pre-claim review or postpayment review</td>
+<td style="text-align: left;">IL, OH, TX, NC, FL, OK; California from 18 January 2027</td>
+<td style="text-align: left;">Not verified</td>
+<td style="text-align: left;">[53]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Review Choice Demonstration, IRF</td>
+<td style="text-align: left;">IRF services</td>
+<td style="text-align: left;">AL (2023), PA (2024), TX (March 2026), CA (May 2026); all of Jurisdiction J from 1 January 2027</td>
+<td style="text-align: left;">Not verified</td>
+<td style="text-align: left;">[54]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DMEPOS probationary PA</td>
+<td style="text-align: left;">Newly enrolled suppliers of certain DMEPOS</td>
+<td style="text-align: left;">Listed in the CMS index</td>
+<td style="text-align: left;">Not verified</td>
+<td style="text-align: left;">[46]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The prototype's manifest already holds the program statistics, WISeR, ASC, DMEPOS probationary and IRF sources (<code>kanini_context/sources/manifest.json</code>).</p>
+<p><strong>Who handles it.</strong></p>
+<ul>
+<li><strong>A/B MACs</strong> process Part A and Part B claims for 12 geographic jurisdictions [55].</li>
+<li><strong>DME MACs</strong> process DMEPOS claims in 4 jurisdictions [55].</li>
+<li><strong>WISeR:</strong> requests can go to the model participant directly or through the MAC. Denials are decided by licensed clinicians [52].</li>
+</ul>
+<p><strong>How requests are submitted and answered.</strong></p>
+<ul>
+<li><strong>Channels.</strong> Providers submit to their MAC by fax, mail, esMD or the MAC's portal [48]. esMD replaces mail and fax for PA documentation in OPD, RSNAT, home health review choice and DMEPOS [56].</li>
+<li><strong>X12 278 through esMD.</strong> esMD accepts X12 278 requests from health information handlers over CAQH CORE connectivity [57].</li>
+<li><strong>Decisions.</strong> The decision notice carries a unique tracking number (UTN). The UTN must be on the claim, and it is valid for 120 days [48].</li>
+<li><strong>FHIR for Original Medicare.</strong> CMS is building a prototype Documentation Requirement Lookup Service (DRLS) using CRD and DTR with pilot participants [58]. No production FHIR PA API for Original Medicare was found (not verified).</li>
+</ul>
+<p><strong>Appeals.</strong> Original Medicare has five levels [63]:</p>
+<ol type="1">
+<li>MAC redetermination.</li>
+<li>Qualified Independent Contractor reconsideration.</li>
+<li>Office of Medicare Hearings and Appeals.</li>
+<li>Medicare Appeals Council.</li>
+<li>Federal district court.</li>
+</ol>
+<p><strong>Medicare Advantage.</strong></p>
+<ul>
+<li>MA is a private plan and an impacted payer, so it belongs to Case A [2].</li>
+<li>Until its API is live, it uses the Case B channels: portals, X12 278, phone and fax [32].</li>
+<li>CMS-4201-F requires MA plans to [59]:
+<ul>
+<li>follow NCDs and LCDs;</li>
+<li>give a 90-day transition for an active course of treatment;</li>
+<li>keep an approval valid as long as medically necessary;</li>
+<li>run a utilization management committee.</li>
+</ul></li>
+<li>MA appeals run through:
+<ol type="1">
+<li>the plan's reconsideration;</li>
+<li>an Independent Review Entity;</li>
+<li>an ALJ;</li>
+<li>the Appeals Council;</li>
+<li>federal court [64].</li>
+</ol></li>
+</ul>
+<p><strong>Medicaid and CHIP.</strong></p>
+<ul>
+<li><strong>Fee-for-service.</strong> Each state agency runs its own PA. Examples:
+<ul>
+<li>Texas Medicaid FFS takes PA through its portal and on paper [60].</li>
+<li>California's Medi-Cal uses Treatment Authorization Requests through an electronic TAR system, reviewed by state consultants [61].</li>
+</ul></li>
+<li><strong>Managed care.</strong> Each plan runs its own PA under 42 CFR 438.210 [22].</li>
+<li><strong>What CMS-0057-F changes.</strong> Medicaid and CHIP FFS and managed care are impacted payers. The 7-day and 72-hour clocks apply from 2026, or shorter where state law says so. The API is due in 2027 [3][21][22][23].</li>
+<li><strong>Outpatient drugs.</strong> Medicaid outpatient drugs already need a response within 24 hours, under section 1927(d)(5) as cited in a state plan [62]. The statute itself could not be read (not verified).</li>
+<li><strong>Clock before 2026.</strong> The managed care maximum before CMS-0057-F was 14 days, but this was not confirmed on a page (not verified).</li>
+</ul>
+<p><strong>Where Case C overlaps Case A.</strong></p>
+<ul>
+<li>Medicaid and CHIP FFS are run by states but are Case A impacted payers.</li>
+<li>MA is Case A.</li>
+<li>Only Original Medicare sits outside CMS-0057-F, with its own programs, MACs and esMD.</li>
+</ul>
+<p><strong>What is hard today, and what an agent would do.</strong></p>
+<ul>
+<li><strong>Hard today.</strong> Program lists change often: DMEPOS added codes in 2026, and IRF and home health reach new states in 2027 [49][53][54]. Each program has its own timeframe and UTN handling.</li>
+<li><strong>What an agent would do.</strong>
+<ul>
+<li>Screen every program bound to the state and date. The prototype already does this.</li>
+<li>Gather against the LCD and the program's documentation checklist.</li>
+<li>Submit through esMD X12 278 through a health information handler.</li>
+<li>Store the UTN for the claim.</li>
+</ul></li>
+<li><strong>Where a person stays in the loop.</strong> Every submission, and every response to a non-affirmation.</li>
+</ul>
+<hr />
+<h2 id="part-2-the-journey-matrix">Part 2: the journey matrix</h2>
+<p>Legend: <strong>[P]</strong> the prototype covers this today; <strong>[p]</strong> the prototype covers part of it; no mark means not covered.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Case A: ePA under CMS-0057-F</th>
+<th style="text-align: left;">Case B: payers without ePA</th>
+<th style="text-align: left;">Case C: Medicare and Medicaid directly</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Check</strong> (is PA needed, what is required)</td>
+<td style="text-align: left;"><strong>Today:</strong> payer PA lists and portals until the payer's CRD service is live [3]. <strong>Automated:</strong> CRD at order-sign through CDS Hooks [5], compared with the client's rule store. <strong>[P]</strong> The rule store answers for UHC MA (<code>kanini_context/rules/uhc-ma-pa-list.json</code>), but a CRD call is not built</td>
+<td style="text-align: left;"><strong>Today:</strong> code lists, medical policies, licensed criteria, portal lookups [32][33][35]. <strong>Automated:</strong> the client's rule store, curated from payer documents and kept current. <strong>[p]</strong> The method is proven (<code>rules_evaluate</code>); no commercial payer is loaded</td>
+<td style="text-align: left;"><strong>Today:</strong> program code lists, LCDs and billing articles, MAC sites [46]. <strong>Automated:</strong> screen every program bound to the state and date, plus LCD criteria. <strong>[P]</strong> TN and OH LCDs, every Original Medicare program screened (<code>kanini_context/rules/cms-pa-programs.json</code>, <code>mcd-lcd-*.json</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Gather</strong> (documents and answers)</td>
+<td style="text-align: left;"><strong>Today:</strong> staff collect notes and labs; the payer's form. <strong>Automated:</strong> DTR questionnaire prefilled from the chart by CQL [6]; the clinician completes and signs. <strong>[p]</strong> <code>get_documentation_form</code> lists what to send from the rules; no DTR</td>
+<td style="text-align: left;"><strong>Today:</strong> staff read policy, collect notes and attachments [26]. <strong>Automated:</strong> extract evidence from the chart against the rule store's documentation lists; show gaps. <strong>[p]</strong> <code>get_documentation_form</code>, <code>not_checked</code> items, and the agent reading the raw chart (README, E2 tests)</td>
+<td style="text-align: left;"><strong>Today:</strong> LCD documentation, program checklists [48]. <strong>Automated:</strong> same as B, against the LCD and the program checklist. <strong>[p]</strong> LCD criteria tested; <code>missing_facts</code> asks for labs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Submit</strong></td>
+<td style="text-align: left;"><strong>Today:</strong> portal, X12 278, fax. <strong>Automated:</strong> PAS <code>Claim/$submit</code> [7]; X12 278 only where the payer keeps it [3]. Not covered (the prototype records the decision with <code>journey_record</code> but does not submit)</td>
+<td style="text-align: left;"><strong>Today:</strong> portal (most common), X12 278 by clearinghouse, phone, fax [26]. <strong>Automated:</strong> X12 278 by clearinghouse or payer API; a portal or fax package prepared for staff. <strong>[p]</strong> <code>route</code> gives the payer's live channels (<code>kanini_context/db/api.sql</code>, step 5)</td>
+<td style="text-align: left;"><strong>Today:</strong> MAC portal, esMD, fax, mail [48]. <strong>Automated:</strong> esMD X12 278 through a health information handler [57]. Not covered</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Response</strong> (approved, denied, pended, more information, partly approved)</td>
+<td style="text-align: left;"><strong>Today:</strong> portal or letter; specific denial reason required from 2026 [3]. <strong>Automated:</strong> PAS ClaimResponse with X12 review decision reason codes [7][25]; subscriptions for pended requests [7]. Not covered (<code>map_reason_code</code> exists for CARC and RARC claim codes, not X12 278 review codes)</td>
+<td style="text-align: left;"><strong>Today:</strong> portal message, X12 278 response, fax letter, call. <strong>Automated:</strong> parse X12 278 responses and portal status; route a pend or request for information to gather. Not covered</td>
+<td style="text-align: left;"><strong>Today:</strong> decision letter with UTN [48]. <strong>Automated:</strong> parse the esMD response; store the UTN for the claim. Not covered</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5. Follow-up</strong> (deadlines, status, peer-to-peer, appeals)</td>
+<td style="text-align: left;"><strong>Today:</strong> staff watch clocks; peer-to-peer by phone; appeal levels by program [63][64]. <strong>Automated:</strong> clock tracker (72 hours and 7 days [3]; MA Part B drugs 72 and 24 hours [18][19]); <code>$inquire</code> status [7]; peer-to-peer brief and appeal drafts for a person to edit. <strong>[p]</strong> <code>decision_clock</code> gives the deadline; the decision log records the outcome; no tracker, no appeal support</td>
+<td style="text-align: left;"><strong>Today:</strong> calls and portal checks. <strong>Automated:</strong> tracker under state law (for example Washington's 3 and 1 calendar days [37]) or ERISA [45]; appeal drafts. <strong>[p]</strong> <code>get_obligations</code> can return appeal windows when loaded; none loaded</td>
+<td style="text-align: left;"><strong>Today:</strong> MAC redetermination and later levels [63]. <strong>Automated:</strong> UTN validity tracking (120 days [48]); appeal drafts. Not covered</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="part-3-system-diagrams">Part 3: system diagrams</h2>
+<h3 id="diagram-1-build-time-and-run-time">Diagram 1: build time and run time</h3>
+<p>KANINI Context guides the team that builds the PA agent. At run time, the agent uses only the client's own data and does not call KANINI Context.</p>
+<div class="diagram"><pre class="mermaid">flowchart LR
+  subgraph BT["Build time: KANINI Context"]
+    direction TB
+    REG["Regulations&lt;br/&gt;CMS-0057-F, HIPAA X12 278,&lt;br/&gt;state PA laws"]
+    STD["Standards&lt;br/&gt;FHIR R4, CRD, DTR, PAS,&lt;br/&gt;X12 278, NCPDP SCRIPT"]
+    PAT["Patterns&lt;br/&gt;PAT-PA-API (payer side)&lt;br/&gt;provider-side PA agent (proposed)"]
+    GR["Guardrails and gates&lt;br/&gt;GR-AI-02 a person decides,&lt;br/&gt;PHI and audit guardrails"]
+    MCPK["KANINI Context MCP server&lt;br/&gt;resolve_project, get_stage_context,&lt;br/&gt;get_gate_card"]
+    REG --&gt; MCPK
+    STD --&gt; MCPK
+    PAT --&gt; MCPK
+    GR --&gt; MCPK
+  end
+  subgraph BUILD["Delivery team"]
+    direction TB
+    TEAM["Engineers with Propel&lt;br/&gt;or an AI coding assistant"]
+    ART["Design, code, tests,&lt;br/&gt;gate evidence"]
+    TEAM --&gt; ART
+  end
+  MCPK -- "what must be built:&lt;br/&gt;CRD, DTR, PAS, audit, human review" --&gt; TEAM
+  ART -- "signals: gate results, lessons" --&gt; MCPK
+  subgraph RT["Run time: client environment"]
+    direction TB
+    AGENT["PA agent (deployed)"]
+    STORE[("Client payer-rule store&lt;br/&gt;reviewed rules, sources,&lt;br/&gt;documentation lists, clocks")]
+    EHR["EHR&lt;br/&gt;orders, chart, CDS Hooks,&lt;br/&gt;SMART launch"]
+    PAYER["Payer systems&lt;br/&gt;FHIR PA API, X12 278 via&lt;br/&gt;clearinghouse, portal, fax"]
+    STAFF["Provider staff&lt;br/&gt;approve and sign"]
+    AGENT &lt;--&gt; STORE
+    AGENT &lt;--&gt; EHR
+    AGENT &lt;--&gt; PAYER
+    AGENT &lt;--&gt; STAFF
+  end
+  ART -- "release" --&gt; AGENT
+  RCUR["Rule curation for the store&lt;br/&gt;(sources, checks, approval)"] --&gt; STORE</pre></div>
+<p>KANINI Context has no line into the run-time box. The client's rule store is curated in its own pipeline (in the prototype: <code>curation/checks.py</code>, <code>curation/approve.py</code>, <code>release/build.py</code>). Whether KANINI supplies that curation as a service is an open question (Part 4).</p>
+<h3 id="diagram-2-the-pa-journey-as-swimlanes">Diagram 2: the PA journey as swimlanes</h3>
+<div class="diagram"><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant S as Provider staff and clinician
+  participant A as PA agent
+  participant R as Client rule store
+  participant P as Payer
+  S-&gt;&gt;A: Order signed or scheduled
+  A-&gt;&gt;R: Check: PA needed? criteria met?
+  opt Payer offers CRD
+    A-&gt;&gt;P: CRD (CDS Hooks order-sign)
+    P--&gt;&gt;A: Coverage information, documentation needed
+  end
+  A-&gt;&gt;A: Compare rule store and CRD answers
+  alt No PA, or criteria not met, or unknown
+    A--&gt;&gt;S: Decision card with source and reason
+    Note over S: HUMAN: accept, or route to review
+  else PA required
+    A-&gt;&gt;A: Gather: DTR prefill or chart extraction against the documentation list
+    A--&gt;&gt;S: Draft request, gaps flagged
+    Note over S: HUMAN: clinician completes answers and signs
+    S-&gt;&gt;A: Approve submission
+    A-&gt;&gt;P: Submit (PAS, X12 278, portal or fax package)
+    A-&gt;&gt;A: Start the decision clock (72 h or 7 days, or state or program clock)
+    P--&gt;&gt;A: Response
+    alt Approved or partly approved
+      A--&gt;&gt;S: Authorization number, units, dates
+      Note over S: HUMAN: accept the partial approval or challenge it
+    else Pended or more information
+      A-&gt;&gt;A: Gather the requested items
+      A--&gt;&gt;S: Items to supply
+      Note over S: HUMAN: approve the resubmission
+      A-&gt;&gt;P: Update the same request
+    else Denied
+      A--&gt;&gt;S: Specific reason, options, peer-to-peer brief, appeal draft
+      Note over S: HUMAN: choose resubmit, peer-to-peer or appeal
+    end
+  end
+  A-&gt;&gt;A: Audit log entry for every step</pre></div>
+<h3 id="diagram-3-the-pa-agents-components">Diagram 3: the PA agent's components</h3>
+<div class="diagram"><pre class="mermaid">flowchart TB
+  subgraph IN["Inputs"]
+    ORD["Order from the EHR"]
+    CHART["Chart: notes, labs,&lt;br/&gt;imaging, history"]
+  end
+  subgraph AGENT["Provider-side PA agent"]
+    direction TB
+    CHK["Requirement check&lt;br/&gt;client rule store first;&lt;br/&gt;CRD where the payer offers it"]
+    GATH["Documentation gathering&lt;br/&gt;DTR where available;&lt;br/&gt;otherwise chart extraction against&lt;br/&gt;the rule store's documentation lists"]
+    APPR{{"Human approval&lt;br/&gt;clinician signs, staff approve"}}
+    ROUT["Submission router"]
+    TRK["Status and deadline tracker&lt;br/&gt;clocks by payer type, state, program"]
+    FUP["Follow-up support&lt;br/&gt;peer-to-peer briefs, appeal drafts,&lt;br/&gt;resubmission packages"]
+    AUD[("Audit log&lt;br/&gt;rule refs, sources, who approved,&lt;br/&gt;what was sent, when")]
+  end
+  subgraph CH["Channels"]
+    PAS["ePA: PAS (FHIR)"]
+    X12["X12 278 via clearinghouse&lt;br/&gt;or esMD (Original Medicare)"]
+    PORT["Portal package&lt;br/&gt;(staff submit)"]
+    FAX["Fax package"]
+  end
+  STORE[("Client payer-rule store")]
+  ORD --&gt; CHK
+  STORE --&gt; CHK
+  CHK --&gt; GATH
+  CHART --&gt; GATH
+  STORE --&gt; GATH
+  GATH --&gt; APPR
+  APPR --&gt; ROUT
+  ROUT --&gt; PAS
+  ROUT --&gt; X12
+  ROUT --&gt; PORT
+  ROUT --&gt; FAX
+  PAS --&gt; TRK
+  X12 --&gt; TRK
+  PORT --&gt; TRK
+  FAX --&gt; TRK
+  TRK --&gt; FUP
+  FUP --&gt; APPR
+  CHK --&gt; AUD
+  GATH --&gt; AUD
+  APPR --&gt; AUD
+  ROUT --&gt; AUD
+  TRK --&gt; AUD
+  FUP --&gt; AUD</pre></div>
+<hr />
+<h2 id="part-4-where-the-existing-work-fits">Part 4: where the existing work fits</h2>
+<h3 id="what-the-prototype-covers-and-what-is-missing-for-each-step">What the prototype covers, and what is missing for each step</h3>
+<p>The prototype repository names its rule store "Kanini Context". In this document, that store is the client's payer-rule store: the PA agent's own run-time ground truth. It is not the build-time KANINI Context.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">What exists (files)</th>
+<th style="text-align: left;">What is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Check</td>
+<td style="text-align: left;"><code>rules_evaluate</code> and <code>context_applicable_rules</code> (<code>kanini_context/server/mcp_server.py</code>, <code>kanini_context/db/api.sql</code>) answer deterministically from 19 reviewed rules: TN and OH LCDs and billing articles, UHC MA PA list and step therapy, 42 CFR 422.568 and 422.572, every Original Medicare PA program screened (<code>kanini_context/rules/*.json</code>). Silence is never "no PA" (<code>docs/PROTOTYPE_NOTES.md</code> section 5). Results: README "Results"</td>
+<td style="text-align: left;">Other services and payers; commercial plans; Medicaid; a CRD client and the comparison of CRD answers with the store; automated source watching (<code>docs/PROTOTYPE_NOTES.md</code> section 6)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Gather</td>
+<td style="text-align: left;"><code>get_documentation_form</code> (spec 7.4), <code>evidence</code>, <code>missing_facts</code> and <code>coverage_criteria.not_checked</code> in the <code>rules_evaluate</code> packet (<code>docs/PROTOTYPE_NOTES.md</code> section 4); the agent builds facts from the raw chart (<code>propel/journey/charts.json</code>, README E2 tests)</td>
+<td style="text-align: left;">DTR client (questionnaire, CQL, SMART launch); attachment assembly; payer-specific forms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Submit</td>
+<td style="text-align: left;"><code>route</code> lists the payer's live channels and the rule's "submit via" (<code>kanini_context/db/api.sql</code>, step 5; endpoints in <code>kanini_context/rules/uhc-ma-pa-list.json</code>); <code>get_payer_capabilities</code></td>
+<td style="text-align: left;">Submission itself: PAS client, X12 278 builder, clearinghouse and esMD connections, portal and fax packages</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Response</td>
+<td style="text-align: left;"><code>kc_core.reason_code</code> table and <code>map_reason_code</code> for CARC and RARC claim codes (<code>kanini_context/db/schema.sql</code>, section 8)</td>
+<td style="text-align: left;">Parsing PAS ClaimResponse and X12 278 responses; X12 278 review decision reason codes (licence needed [25]); handling partial approvals</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Follow-up</td>
+<td style="text-align: left;"><code>decision_clock</code> (72 h and 24 h for MA Part B drugs from 42 CFR 422.568 and 422.572); <code>get_obligations</code> for decision timeframes and appeal windows; decision log with staff approval (<code>propel/journey/server.py</code> <code>journey_record</code>, <code>require_confirmation</code> in <code>propel/agent/authorization_agent/agent.py</code>)</td>
+<td style="text-align: left;">Status tracker and subscriptions; appeal windows loaded; peer-to-peer briefs; appeal drafts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Across steps</td>
+<td style="text-align: left;">Client overlay tables for a client's own policies and gold-card status (<code>kanini_context/db/schema.sql</code>, section 9); audit rows with no patient data (<code>docs/PROTOTYPE_NOTES.md</code> section 3, 7.5)</td>
+<td style="text-align: left;">Payer contracts and gold-card data loaded; a full PHI-bearing audit trail on the provider side</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-could-be-added-to-kanini-context-from-this-research">What could be added to KANINI Context from this research</h3>
+<p>Observed in the KANINI Context repository (read only):</p>
+<ul>
+<li><code>CMS-0057-F</code> in <code>packs/healthcare/regulations.yaml</code> applies only when <code>project.client_type</code> is <code>payer</code>. A provider-side PA agent project would not receive it.</li>
+<li>The Da Vinci standards in <code>packs/healthcare/standards.yaml</code> have <code>last_verified: null</code> and no pinned versions.</li>
+<li><code>PAT-PA-API</code> (<code>packs/healthcare/patterns/pat-payer-prior-auth-api.yaml</code>) is the payer-side FHIR facade.</li>
+<li><code>CA-SB1120</code> cites a law firm article, not the state source.</li>
+</ul>
+<p>Proposed additions, each for council review through the normal pull request path:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Proposed unit</th>
+<th style="text-align: left;">Content and source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Regulation (change)</td>
+<td style="text-align: left;"><code>CMS-0057-F</code> applicability</td>
+<td style="text-align: left;">Also apply when <code>client_type: provider</code> and the project submits PA; add the provider-facing facts: decision clocks, specific denial reason, API date, drugs excluded [3]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regulation (new)</td>
+<td style="text-align: left;"><code>CMS-0062-P</code> (proposed)</td>
+<td style="text-align: left;">Drugs in the PA APIs, NCPDP for pharmacy benefit, FHIR for HIPAA PA transactions, CDex attachments; proposed 1 October 2027; status proposed [11][12]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Regulation (new)</td>
+<td style="text-align: left;"><code>HIPAA-X12-278-ENF-DISCRETION</code></td>
+<td style="text-align: left;">Enforcement discretion for all-FHIR PA, 28 February 2024, no end date [9]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regulation (new)</td>
+<td style="text-align: left;"><code>ONC-HTI-4</code> and <code>CMS-PI-MIPS-EPA</code></td>
+<td style="text-align: left;">Certification criteria (g)(31) to (g)(33); ePA measure optional in 2027 and mandatory in 2028 [13][15]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Regulation (new)</td>
+<td style="text-align: left;"><code>CMS-MEDICARE-FFS-PA-PROGRAMS</code></td>
+<td style="text-align: left;">OPD, DMEPOS, RSNAT, ASC, WISeR, review choice demonstrations, with dates [46] to [54]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regulation (new, state)</td>
+<td style="text-align: left;"><code>WA-RCW-48.43.830</code>, <code>TX-GOLD-CARD</code></td>
+<td style="text-align: left;">Washington API and response times [37]; Texas gold carding [38][39]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Regulation (fix)</td>
+<td style="text-align: left;"><code>CA-SB1120</code></td>
+<td style="text-align: left;">Replace the secondary source with the CDI guidance [40]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regulation (fix)</td>
+<td style="text-align: left;"><code>CMS-MA-AI-COVERAGE</code></td>
+<td style="text-align: left;">Add the CMS FAQ as primary source [17] and 42 CFR 422.566(d) [20]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Standard (update)</td>
+<td style="text-align: left;"><code>DAVINCI-CRD</code>, <code>-DTR</code>, <code>-PAS</code></td>
+<td style="text-align: left;">Pin versions (CRD 2.2.1, DTR 2.2.0, PAS 2.2.1 current [5][6][7]; 0057-F baseline [3]); add CDS Hooks and <code>DAVINCI-CDEX</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standard (new)</td>
+<td style="text-align: left;"><code>NCPDP-SCRIPT-EPA</code></td>
+<td style="text-align: left;">ePA transactions; SCRIPT 2023011 required for Part D from 1 January 2028 [41][42]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Standard (new)</td>
+<td style="text-align: left;"><code>X12-278-REVIEW-CODES</code></td>
+<td style="text-align: left;">Licence note: X12 copyright [25]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pattern (new)</td>
+<td style="text-align: left;"><code>PAT-PA-PROVIDER-AGENT</code> next to <code>PAT-PA-API</code></td>
+<td style="text-align: left;">Provider-side PA agent: rule store check, CRD/DTR/PAS client, channel router with fallbacks, clock tracker, human approval, audit (Parts 3 and 6)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guardrail (new)</td>
+<td style="text-align: left;"><code>GR-PA-01</code></td>
+<td style="text-align: left;">Never automate payer portals against their terms of use [30]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Guardrail (new)</td>
+<td style="text-align: left;"><code>GR-PA-02</code></td>
+<td style="text-align: left;">No PA submission or appeal leaves without a named human approval; silence in the rules is never "no PA"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="open-questions-for-the-friday-meeting">Open questions for the Friday meeting</h3>
+<ol type="1">
+<li><strong>Build time and run time.</strong> Is it confirmed that the deployed PA agent never calls KANINI Context, and that the payer-rule store ships as the client's own run-time data?</li>
+<li><strong>Naming.</strong> The prototype repository calls its run-time rule store "Kanini Context". Should it be renamed, for example to "payer-rule store", so the two are not confused?</li>
+<li><strong>Who curates the rule store.</strong> Does KANINI curate payer rules as a service (shared release plus client overlay, as the prototype's schema allows), or does each client curate its own? This decides licensing, freshness and liability.</li>
+<li><strong>Is KANINI Context only for building?</strong> Can KANINI Context hold run-time-grade rules at all, or only build-time guidance? The <code>PAT-PA-API</code> example (ingest the ePA rules so the team knows to implement CRD, DTR and PAS) suggests guidance only.</li>
+<li><strong>Who the client is.</strong> Is the target client a provider, an EHR or health IT vendor, or a payer? <code>PAT-PA-API</code> serves payers; this document assumes a provider-side agent.</li>
+<li><strong>Use case for the pilot.</strong> The current use case is a drug use case, so CMS-0057-F does not cover it. Should the pilot move to a non-drug service, or wait for CMS-0062-P?</li>
+<li><strong>Licensed content.</strong> Do clients hold licences for X12 code lists, InterQual or MCG criteria, and CPT descriptors (KANINI Context guardrail <code>GR-TRM-01</code>)?</li>
+<li><strong>Delivery form.</strong> Which form comes first: CDS Hooks service, SMART app, MCP server, or REST API (Part 6)?</li>
+</ol>
+<hr />
+<h2 id="part-5-options-and-recommendation">Part 5: options and recommendation</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Option 1: Case A, ePA under CMS-0057-F</th>
+<th style="text-align: left;">Option 2: Case B, payers without ePA</th>
+<th style="text-align: left;">Option 3: Case C, Original Medicare and Medicaid FFS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Value</strong></td>
+<td style="text-align: left;">Regulated channel from 1 January 2027 [3]. Provider demand from HTI-4 certification and the ePA measure (optional 2027, mandatory 2028) [13][15]. Standard interfaces reused across payers</td>
+<td style="text-align: left;">Largest share of commercial volume and the most manual work (portals and fax [26]). Clear pain in Input A</td>
+<td style="text-align: left;">Closed program lists and clear rules. The prototype already screens every program. esMD X12 278 is one national channel [57]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Effort</strong></td>
+<td style="text-align: left;">High: CRD, DTR and PAS clients, EHR integration, payer onboarding, Inferno testing [1]</td>
+<td style="text-align: left;">High and per payer: rule curation for each payer, clearinghouse integration, state law tracking</td>
+<td style="text-align: left;">Medium: esMD through a health information handler, LCD curation per MAC</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dependencies</strong></td>
+<td style="text-align: left;">Payer APIs live; EHR support for CDS Hooks and SMART; drugs excluded until CMS-0062-P is final [11]</td>
+<td style="text-align: left;">Clearinghouse contracts; payer documents; licensed criteria</td>
+<td style="text-align: left;">Health information handler onboarding for esMD; MAC jurisdictions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Timing</strong></td>
+<td style="text-align: left;">Payer APIs due 1 January 2027; real-time approvals pledged for 2027 [16][44]</td>
+<td style="text-align: left;">No federal date; state dates (for example Washington 1 January 2027 [37])</td>
+<td style="text-align: left;">Programs keep changing (DMEPOS and IRF updates through 2027 [49][54])</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Risks</strong></td>
+<td style="text-align: left;">Uneven payer readiness; version drift (2.0 versus 2.2) [3][11]; X12 licence for reason codes [25]</td>
+<td style="text-align: left;">Portal automation breaches terms [30]; fragmented, fast-changing requirements</td>
+<td style="text-align: left;">Narrow scope of services; volume small next to MA and commercial</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recommendation: Option 1, Case A.</strong> Build a provider-side ePA agent on CRD, DTR and PAS. Keep the client's rule store as the check and as the fallback when a payer has no API. Route other payers to X12 278 through a clearinghouse or esMD, with a human approval before every submission.</p>
+<p>Reasons:</p>
+<ul>
+<li>The date and the standards are fixed.</li>
+<li>Certification and incentive measures pull providers in from 2027 and 2028.</li>
+<li>The prototype's deterministic check carries over as the cross-check and the fallback.</li>
+<li>The router makes Cases B and C additions of channels, not new products.</li>
+</ul>
+<p>Pilot it on a non-drug service at one MA or Medicaid managed care payer that has a live or sandbox API. Keep the ESA and IV iron use case in the rule store until CMS-0062-P is final.</p>
+<hr />
+<h2 id="part-6-a-pluggable-epa-agent-design-only">Part 6: a pluggable ePA agent (design only)</h2>
+<p><strong>Goal.</strong> A provider-side agent that plugs into any EHR or application and runs the five steps. It uses ePA where the payer offers it, and other channels where it does not.</p>
+<h3 id="integration-options">Integration options</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">What it exposes</th>
+<th style="text-align: left;">Best for</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CDS Hooks service</td>
+<td style="text-align: left;"><code>order-select</code>, <code>order-sign</code>, <code>appointment-book</code> responses as cards and Coverage Information system actions [5]</td>
+<td style="text-align: left;">Check at the point of ordering in any EHR that supports CDS Hooks</td>
+<td style="text-align: left;">The agent acts as a CRD intermediary: it calls the payer's CRD where live, and answers from the rule store otherwise</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SMART on FHIR app</td>
+<td style="text-align: left;">DTR questionnaire rendering, review screen, submission approval, status view [6]</td>
+<td style="text-align: left;">Gather and approve inside the EHR</td>
+<td style="text-align: left;">Launch with EHR context; reads the chart through the EHR's FHIR API</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FHIR API backend</td>
+<td style="text-align: left;">PAS-shaped <code>Claim/$submit</code> and <code>$inquire</code> passthrough; subscriptions [7]</td>
+<td style="text-align: left;">EHRs that already have certified CRD, DTR and PAS clients</td>
+<td style="text-align: left;">The agent adds routing, fallbacks, clocks and audit behind a PAS interface</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MCP server</td>
+<td style="text-align: left;">Tools: <code>pa_check</code>, <code>pa_documentation</code>, <code>pa_prepare_submission</code>, <code>pa_submit</code> (approval-gated), <code>pa_status</code>, <code>pa_followup_draft</code></td>
+<td style="text-align: left;">AI applications and assistants</td>
+<td style="text-align: left;">Same contract as the REST API; submission tools need an approval token</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plain REST API</td>
+<td style="text-align: left;">The same operations as JSON</td>
+<td style="text-align: left;">Practice management, RCM and scheduling systems</td>
+<td style="text-align: left;">OpenAPI contract; idempotency keys on submission</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="authentication-and-authorization">Authentication and authorization</h3>
+<ul>
+<li><strong>EHR launch.</strong> SMART App Launch with OAuth 2.0 and user-level scopes, so actions are taken as the signed-in user [4].</li>
+<li><strong>System to system.</strong> SMART Backend Services (client credentials with signed JWT) for system-to-system calls.</li>
+<li><strong>Payers.</strong> Payer connections use each payer's OAuth registration. Clearinghouse and esMD connections use their own credentials, held in the client's secret store.</li>
+<li><strong>Approval tokens.</strong> Each approval is bound to a user, an order and a content hash. A submission without a valid token is refused.</li>
+</ul>
+<h3 id="where-the-rule-store-and-human-approval-sit">Where the rule store and human approval sit</h3>
+<ul>
+<li><strong>Rule store.</strong> It runs inside the client's environment, next to the agent. It is read-only to the agent and updated only by the curation release. Every answer carries the rule reference, edition and source.</li>
+<li><strong>Human approval.</strong> It sits between gather and submit, and again on every response that needs a choice: partial approval, denial or request for more information. A clinician signs clinical content. Staff approve submission.</li>
+</ul>
+<h3 id="fallback-when-a-payer-has-no-epa">Fallback when a payer has no ePA</h3>
+<p>The router reads the payer's channels from the rule store's endpoint data. It tries them in order:</p>
+<ol type="1">
+<li>PAS.</li>
+<li>X12 278 through a clearinghouse.</li>
+<li>esMD for Original Medicare.</li>
+<li>A portal package for staff to submit by hand. The agent never automates the portal against its terms [30].</li>
+<li>A fax package.</li>
+</ol>
+<p>Each channel returns into the same status tracker.</p>
+<h3 id="audit">Audit</h3>
+<p>The audit record stores, for every step:</p>
+<ul>
+<li>the order reference;</li>
+<li>the rule references and editions;</li>
+<li>what was sent and to whom;</li>
+<li>who approved;</li>
+<li>the clock;</li>
+<li>the response and reason codes.</li>
+</ul>
+<p>It is held in the client's environment under the KANINI Context guardrails GR-AUD-01 and GR-PHI-02. No PHI goes to KANINI.</p>
+<h3 id="testing">Testing</h3>
+<ul>
+<li><strong>Standards conformance.</strong> Inferno test kits for CRD, DTR and PAS [1].</li>
+<li><strong>Answer key.</strong> The prototype's 23 scope tests and its A/B/C comparison, extended to new payers.</li>
+<li><strong>Adversarial cases.</strong> Contract tests per channel, with synthetic X12 278 and PAS bundles. Failure tests: payer down, clock breached, prompt injection in a note (as in the prototype's E2 tests). Every test uses synthetic data only.</li>
+</ul>
+<h3 id="component-diagram">Component diagram</h3>
+<div class="diagram"><pre class="mermaid">flowchart LR
+  subgraph EHRZ["EHR or host application"]
+    UI["Clinician and staff UI"]
+    HOOK["CDS Hooks client"]
+    FHIRS["EHR FHIR API"]
+  end
+  subgraph AG["Pluggable ePA agent (client environment)"]
+    direction TB
+    GW["Interfaces: CDS Hooks service,&lt;br/&gt;SMART app, FHIR backend,&lt;br/&gt;MCP server, REST API"]
+    AUTH["Auth: SMART, OAuth,&lt;br/&gt;approval tokens"]
+    CORE["Orchestrator: check, gather,&lt;br/&gt;approve, submit, track, follow up"]
+    STORE[("Client rule store&lt;br/&gt;(read only)")]
+    ROUTER["Channel router"]
+    TRK["Clock and status tracker"]
+    AUD[("Audit log")]
+    GW --&gt; AUTH --&gt; CORE
+    CORE --&gt; STORE
+    CORE --&gt; ROUTER
+    CORE --&gt; TRK
+    CORE --&gt; AUD
+  end
+  subgraph PY["Payers and networks"]
+    CRD["Payer CRD and DTR"]
+    PAS["Payer PAS API"]
+    CH["Clearinghouse X12 278"]
+    ES["esMD (Original Medicare)"]
+    PF["Portal or fax package&lt;br/&gt;(staff send)"]
+  end
+  UI --&gt; GW
+  HOOK --&gt; GW
+  CORE --&gt; FHIRS
+  CORE --&gt; CRD
+  ROUTER --&gt; PAS
+  ROUTER --&gt; CH
+  ROUTER --&gt; ES
+  ROUTER --&gt; PF</pre></div>
+<h3 id="sequence-diagram-for-one-order-synthetic-example-an-ma-member-a-non-drug-service-on-the-payers-pa-list">Sequence diagram for one order (synthetic example: an MA member, a non-drug service on the payer's PA list)</h3>
+<div class="diagram"><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant C as Clinician
+  participant E as EHR
+  participant G as ePA agent
+  participant R as Rule store
+  participant P as Payer (CRD, DTR, PAS)
+  participant S as Staff
+  C-&gt;&gt;E: Sign order
+  E-&gt;&gt;G: CDS Hooks order-sign
+  G-&gt;&gt;R: rules check (plan, state, code, date)
+  G-&gt;&gt;P: CRD order-sign
+  P--&gt;&gt;G: PA required, questionnaire available
+  G--&gt;&gt;E: Card: PA required (payer and rule store agree), launch DTR
+  C-&gt;&gt;E: Launch DTR app
+  E-&gt;&gt;G: SMART launch with context
+  G-&gt;&gt;P: Fetch questionnaire package
+  G-&gt;&gt;E: Read chart (FHIR)
+  G--&gt;&gt;C: Prefilled answers, two gaps
+  C-&gt;&gt;G: Complete and sign answers
+  G--&gt;&gt;S: Draft PAS request for approval
+  S-&gt;&gt;G: Approve (approval token)
+  G-&gt;&gt;P: Claim/$submit
+  P--&gt;&gt;G: Pended
+  G-&gt;&gt;P: Subscribe to updates
+  G-&gt;&gt;G: Start clock (7 calendar days standard)
+  P--&gt;&gt;G: Notification: request for more information
+  G--&gt;&gt;C: Items requested, drafted from chart
+  C-&gt;&gt;G: Confirm items
+  S-&gt;&gt;G: Approve update
+  G-&gt;&gt;P: Claim/$submit (update)
+  P--&gt;&gt;G: Approved, authorization number, dates
+  G--&gt;&gt;E: Write authorization to the order
+  G-&gt;&gt;G: Audit entries for every step</pre></div>
+<hr />
+<h2 id="corrections-to-the-inputs">Corrections to the inputs</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Input A, section 3</td>
+<td style="text-align: left;">The CMS-0057-F timeframes "may not be applicable" to MA, Medicaid, CHIP</td>
+<td style="text-align: left;">Not correct. MA, Medicaid and CHIP FFS, Medicaid managed care and CHIP managed care are impacted payers, and their timeframes are in 42 CFR 422.568, 422.572, 440.230, 438.210 and 457.495 [3][18][19][21][22][23]. Only QHP issuers on the FFEs are excluded from the timeframes [3]. Drugs are excluded for all [3]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Input A, section 3</td>
+<td style="text-align: left;">"As of November 2026" the rule sets 7 days and 72 hours</td>
+<td style="text-align: left;">Correct, from 1 January 2026 [3]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Input B</td>
+<td style="text-align: left;">42 CFR 422.566(d) review "by a physician"</td>
+<td style="text-align: left;">Partly. The text says "a physician or other appropriate health care professional" [20]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Input B</td>
+<td style="text-align: left;">MA Part B drugs 72 hours, not extendable; expedited 24 hours; missed deadline is an adverse determination</td>
+<td style="text-align: left;">Confirmed [18][19]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Input B</td>
+<td style="text-align: left;">X12 278 review decision reason codes are maintained and copyrighted by X12</td>
+<td style="text-align: left;">Confirmed [25]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Input B</td>
+<td style="text-align: left;">CMS FAQ on algorithms, February 2024</td>
+<td style="text-align: left;">Confirmed; primary source found [17]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Input B</td>
+<td style="text-align: left;">UHC Medicare Part B step therapy policy</td>
+<td style="text-align: left;">Confirmed: Policy IAP.001.32, effective 1 January 2027, for most UHC MA plans [36]. The prototype holds IAP.001.30 (<code>kanini_context/sources/manifest.json</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Input B</td>
+<td style="text-align: left;">Original Medicare programs in the manifest</td>
+<td style="text-align: left;">Confirmed against CMS pages [46] to [54]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Earlier figure</td>
+<td style="text-align: left;">OPD and DMEPOS standard review "10 business days"</td>
+<td style="text-align: left;">Out of date. 7 calendar days since 1 January 2025; expedited 2 business days [47][49]</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="not-verified">Not verified</h2>
+<ul>
+<li><strong>Step 0 link.</strong> The athenahealth blog page returned HTTP 403 and was not read (<code>link_notes.md</code>).</li>
+<li><strong>eCFR and the Federal Register.</strong> These redirected automated requests to a block page. CFR text was read from Cornell LII [18] to [23] and from the GovInfo annual edition [45]. No workaround was used.</li>
+<li><strong>Original Medicare timeframes.</strong> Decision timeframes for the ASC demonstration, WISeR, and the home health and IRF review choice demonstrations.</li>
+<li><strong>Original Medicare FHIR API.</strong> No production FHIR PA API for Original Medicare (DRLS is a prototype [58]).</li>
+<li><strong>Payer counts.</strong> The number of payers with a live Prior Authorization API today.</li>
+<li><strong>Medicaid and commercial appeals.</strong> The Medicaid managed care 14-day maximum before 2026; Medicaid fair hearing changes; the section 1927(d)(5) statute text; ACA external review under 45 CFR 147.136.</li>
+<li><strong>State laws.</strong> The Illinois Prior Authorization Reform Act (site returned an error); the California SB 1120 effective date; West Virginia, Michigan and Louisiana laws (not checked).</li>
+<li><strong>CAQH 2024 split.</strong> The partial and manual split (43 and 22 percent) was read from extracted chart labels and needs a visual check. Only the fully electronic share is used above.</li>
+<li><strong>CMS-0062-P and X12 278.</strong> Whether CMS-0062-P would replace X12 278 or sit beside it. The CMS fact sheet does not say.</li>
+<li><strong>CMS-0062-P status.</strong> Whether it has been finalized after 8 October 2026.</li>
+<li><strong>Commercial vendors and criteria.</strong> Carelon's PA role (own page returned 404); Cigna's and Aetna's use of MCG.</li>
+</ul>
+<hr />
+<h2 id="sources">Sources</h2>
+<p>All accessed on 30 November 2026. "LII" is the Legal Information Institute copy of the CFR, used because eCFR blocked automated access.</p>
+<ol type="1">
+<li>CMS, Electronic Prior Authorization overview (last modified 10 November 2026). <a href="https://www.cms.gov/priorities/electronic-prior-authorization/overview">https://www.cms.gov/priorities/electronic-prior-authorization/overview</a></li>
+<li>CMS, Fact sheet: CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F). <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f">https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f</a></li>
+<li>CMS, CMS-0057-F fact sheet (PDF, 17 January 2024). <a href="https://www.cms.gov/files/document/fact-sheet-cms-interoperability-and-prior-authorization-final-rule-cms-0057-f.pdf">https://www.cms.gov/files/document/fact-sheet-cms-interoperability-and-prior-authorization-final-rule-cms-0057-f.pdf</a></li>
+<li>CMS, Prior Authorization API workflow (PDF). <a href="https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf">https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf</a></li>
+<li>HL7, Da Vinci CRD 2.2.1, hooks; version list. <a href="https://hl7.org/fhir/us/davinci-crd/2.2.1/en/hooks.html">https://hl7.org/fhir/us/davinci-crd/2.2.1/en/hooks.html</a> and <a href="https://hl7.org/fhir/us/davinci-crd/package-list.json">https://hl7.org/fhir/us/davinci-crd/package-list.json</a></li>
+<li>HL7, Da Vinci DTR 2.2.0; version list. <a href="https://hl7.org/fhir/us/davinci-dtr/2.2.0/en/index.html">https://hl7.org/fhir/us/davinci-dtr/2.2.0/en/index.html</a> and <a href="https://hl7.org/fhir/us/davinci-dtr/package-list.json">https://hl7.org/fhir/us/davinci-dtr/package-list.json</a></li>
+<li>HL7, Da Vinci PAS 2.2.1, specification; version list. <a href="https://hl7.org/fhir/us/davinci-pas/2.2.1/en/specification.html">https://hl7.org/fhir/us/davinci-pas/2.2.1/en/specification.html</a> and <a href="https://hl7.org/fhir/us/davinci-pas/package-list.json">https://hl7.org/fhir/us/davinci-pas/package-list.json</a></li>
+<li>HL7, Da Vinci PAS 2.2.1, home page (HIPAA and X12 278). <a href="https://hl7.org/fhir/us/davinci-pas/2.2.1/en/index.html">https://hl7.org/fhir/us/davinci-pas/2.2.1/en/index.html</a></li>
+<li>CMS, Enforcement discretion guidance letter GL-2024-02, X12 278 (28 February 2024). <a href="https://www.cms.gov/files/document/discretion-x12-278-enforcement-guidance-letter-remediated-2024-02-28.pdf">https://www.cms.gov/files/document/discretion-x12-278-enforcement-guidance-letter-remediated-2024-02-28.pdf</a></li>
+<li>CMS, HIPAA transaction enforcement discretion FAQ. <a href="https://www.cms.gov/priorities/burden-reduction/overview/interoperability/frequently-asked-questions/hipaa-transaction-enforcement-discretion">https://www.cms.gov/priorities/burden-reduction/overview/interoperability/frequently-asked-questions/hipaa-transaction-enforcement-discretion</a></li>
+<li>CMS, Fact sheet: 2026 CMS Interoperability Standards and Prior Authorization for Drugs Proposed Rule (CMS-0062-P). <a href="https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule">https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule</a></li>
+<li>CMS, CMS-0062-P policy page (last modified 8 October 2026). <a href="https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-standards-prior-authorization-drugs-proposed-rule-cms-0062-p">https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-standards-prior-authorization-drugs-proposed-rule-cms-0062-p</a></li>
+<li>ASTP/ONC, HTI-4 overview and key dates. <a href="https://healthit.gov/resources/hti-4-overview-and-key-dates-for-certification-program/">https://healthit.gov/resources/hti-4-overview-and-key-dates-for-certification-program/</a></li>
+<li>ASTP/ONC, Electronic prior authorization fact sheet (October 2025). <a href="https://healthit.gov/wp-content/uploads/2025/10/ePrior-Authorization-fact-sheet_OCT2025_508.pdf">https://healthit.gov/wp-content/uploads/2025/10/ePrior-Authorization-fact-sheet_OCT2025_508.pdf</a></li>
+<li>CMS, Electronic prior authorization: industry commitments, finalized and proposed rulemaking (snapshot PDF). <a href="https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf">https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf</a></li>
+<li>CMS, Press release on the industry pledge to fix prior authorization (23 June 2025). <a href="https://www.cms.gov/newsroom/press-releases/hhs-secretary-kennedy-cms-administrator-oz-secure-industry-pledge-fix-broken-prior-authorization">https://www.cms.gov/newsroom/press-releases/hhs-secretary-kennedy-cms-administrator-oz-secure-industry-pledge-fix-broken-prior-authorization</a></li>
+<li>CMS, HPMS memo: FAQs on coverage criteria and utilization management requirements in CMS-4201-F (6 February 2024). <a href="https://www.cms.gov/files/document/hpms-memo-faq-coverage-criteria-and-utilization-management-020604pdf.pdf">https://www.cms.gov/files/document/hpms-memo-faq-coverage-criteria-and-utilization-management-020604pdf.pdf</a></li>
+<li>42 CFR 422.568 (LII). <a href="https://www.law.cornell.edu/cfr/text/42/422.568">https://www.law.cornell.edu/cfr/text/42/422.568</a></li>
+<li>42 CFR 422.572 (LII). <a href="https://www.law.cornell.edu/cfr/text/42/422.572">https://www.law.cornell.edu/cfr/text/42/422.572</a></li>
+<li>42 CFR 422.566 (LII). <a href="https://www.law.cornell.edu/cfr/text/42/422.566">https://www.law.cornell.edu/cfr/text/42/422.566</a></li>
+<li>42 CFR 440.230 (LII). <a href="https://www.law.cornell.edu/cfr/text/42/440.230">https://www.law.cornell.edu/cfr/text/42/440.230</a></li>
+<li>42 CFR 438.210 (LII). <a href="https://www.law.cornell.edu/cfr/text/42/438.210">https://www.law.cornell.edu/cfr/text/42/438.210</a></li>
+<li>42 CFR 457.495 (LII). <a href="https://www.law.cornell.edu/cfr/text/42/457.495">https://www.law.cornell.edu/cfr/text/42/457.495</a></li>
+<li>CMS, FAQ: Improving prior authorization processes. <a href="https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/prior-authorization-api/improving-prior-authorization-processes">https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/prior-authorization-api/improving-prior-authorization-processes</a></li>
+<li>HL7, Da Vinci PAS, ValueSet X12 278 Review Decision Reason Code. <a href="https://hl7.org/fhir/us/davinci-pas/en/ValueSet-X12278ReviewDecisionReasonCode.html">https://hl7.org/fhir/us/davinci-pas/en/ValueSet-X12278ReviewDecisionReasonCode.html</a></li>
+<li>CAQH, 2024 CAQH Index Report (PDF). <a href="https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf">https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf</a></li>
+<li>CAQH, 2025 CAQH Index Executive Report (PDF). <a href="https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf">https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf</a></li>
+<li>AMA, Press release: survey on the prior authorization reform pledge (13 May 2026). <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians">https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians</a></li>
+<li>Availity, Availity Essentials. <a href="https://www.availity.com/essentials">https://www.availity.com/essentials</a></li>
+<li>Availity, Essentials Organization Access Agreement (PDF, V2024.0718). <a href="https://essentials.availity.com/availity/documents/Availity_OAA.pdf">https://essentials.availity.com/availity/documents/Availity_OAA.pdf</a></li>
+<li>Availity, Why APIs are better than bots (1 April 2022). <a href="https://www.availity.com/blog/why-apis-are-better-than-bots/">https://www.availity.com/blog/why-apis-are-better-than-bots/</a></li>
+<li>UnitedHealthcare, Prior authorization and notification. <a href="https://www.uhcprovider.com/en/prior-auth-advance-notification.html">https://www.uhcprovider.com/en/prior-auth-advance-notification.html</a></li>
+<li>Cigna, Precertification. <a href="https://www.cigna.com/health-care-providers/coverage-and-claims/precertification">https://www.cigna.com/health-care-providers/coverage-and-claims/precertification</a></li>
+<li>Aetna, Precertification. <a href="https://www.aetna.com/health-care-professionals/precertification.html">https://www.aetna.com/health-care-professionals/precertification.html</a></li>
+<li>UnitedHealthcare, Hospital Services: Observation and Inpatient, commercial policy 2026T0643J. <a href="https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/hospital-services-observation-inpatient.pdf">https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/hospital-services-observation-inpatient.pdf</a></li>
+<li>UnitedHealthcare, Medicare Advantage Drug Policy IAP.001.32, Medicare Part B Step Therapy Programs (effective 1 January 2027). <a href="https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/mamp/medicare-part-b-step-therapy-programs-01012027.pdf">https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/mamp/medicare-part-b-step-therapy-programs-01012027.pdf</a></li>
+<li>Washington State Legislature, RCW 48.43.830. <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=48.43.830">https://app.leg.wa.gov/rcw/default.aspx?cite=48.43.830</a></li>
+<li>Texas Department of Insurance, Preauthorization exemptions (HB 3459). <a href="https://tdi.texas.gov/health/hb3459.html">https://tdi.texas.gov/health/hb3459.html</a></li>
+<li>Texas Legislature, HB 3812 (89R) bill analysis. <a href="https://capitol.texas.gov/tlodocs/89R/analysis/html/HB03812E.htm">https://capitol.texas.gov/tlodocs/89R/analysis/html/HB03812E.htm</a></li>
+<li>California Department of Insurance, SB 1120 guidance on AI in utilization management (5 May 2025). <a href="https://www.insurance.ca.gov/0250-insurers/0500-legal-info/0200-regulations/HealthGuidance/upload/SB-1120-1-Guidance-Use-of-Artificial-Intelligence-Algorithms-and-Other-Software-Tools-in-Utilization-Management.pdf">https://www.insurance.ca.gov/0250-insurers/0500-legal-info/0200-regulations/HealthGuidance/upload/SB-1120-1-Guidance-Use-of-Artificial-Intelligence-Algorithms-and-Other-Software-Tools-in-Utilization-Management.pdf</a></li>
+<li>Federal Register via GovInfo, 17 June 2024, Medicare Part D standards rule (NCPDP SCRIPT 2023011). <a href="https://www.govinfo.gov/content/pkg/FR-2024-06-17/html/2024-12842.htm">https://www.govinfo.gov/content/pkg/FR-2024-06-17/html/2024-12842.htm</a></li>
+<li>CMS, E-Prescribing. <a href="https://www.cms.gov/EPrescribing/">https://www.cms.gov/EPrescribing/</a></li>
+<li>Surescripts, Electronic prior authorization. <a href="https://surescripts.com/what-we-do/electronic-prior-authorization">https://surescripts.com/what-we-do/electronic-prior-authorization</a></li>
+<li>AHIP, Letter to NCOIL on the prior authorization industry initiative (14 July 2025). <a href="https://ncoil.org/wp-content/uploads/2025/07/AHIP-Letter-to-NCOIL-on-PA-Industry-Initiative-1.pdf">https://ncoil.org/wp-content/uploads/2025/07/AHIP-Letter-to-NCOIL-on-PA-Industry-Initiative-1.pdf</a></li>
+<li>29 CFR 2560.503-1, GovInfo annual edition 2024. <a href="https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol9/xml/CFR-2024-title29-vol9-sec2560-503-1.xml">https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol9/xml/CFR-2024-title29-vol9-sec2560-503-1.xml</a></li>
+<li>CMS, Prior Authorization and Pre-Claim Review Initiatives. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives</a></li>
+<li>CMS, Prior authorization for certain hospital OPD services. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/prior-authorization-certain-hospital-outpatient-department-opd-services">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/prior-authorization-certain-hospital-outpatient-department-opd-services</a></li>
+<li>CMS, OPD prior authorization FAQ (PDF, 14 November 2024). <a href="https://www.cms.gov/files/document/opd-frequently-asked-questions.pdf">https://www.cms.gov/files/document/opd-frequently-asked-questions.pdf</a></li>
+<li>CMS, Prior authorization process for certain DMEPOS items. <a href="https://cms.gov/Research-Statistics-Data-and-Systems/Monitoring-Programs/Medicare-FFS-Compliance-Programs/DMEPOS/Prior-Authorization-Process-for-Certain-Durable-Medical-Equipment-Prosthetic-Orthotics-Supplies-Items.html">https://cms.gov/Research-Statistics-Data-and-Systems/Monitoring-Programs/Medicare-FFS-Compliance-Programs/DMEPOS/Prior-Authorization-Process-for-Certain-Durable-Medical-Equipment-Prosthetic-Orthotics-Supplies-Items.html</a></li>
+<li>CMS, Prior authorization of RSNAT. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/prior-authorization-repetitive-scheduled-non-emergent-ambulance-transport-rsnat">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/prior-authorization-repetitive-scheduled-non-emergent-ambulance-transport-rsnat</a></li>
+<li>CMS, Prior authorization demonstration for certain ASC services. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-pre-claim-review-initiatives/prior-authorization-demonstration-certain-ambulatory-surgical-center-services">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-pre-claim-review-initiatives/prior-authorization-demonstration-certain-ambulatory-surgical-center-services</a></li>
+<li>CMS Innovation Center, WISeR model. <a href="https://www.cms.gov/priorities/innovation/innovation-models/wiser">https://www.cms.gov/priorities/innovation/innovation-models/wiser</a></li>
+<li>CMS, Review Choice Demonstration for home health services. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/review-choice-demonstration-home-health-services">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/review-choice-demonstration-home-health-services</a></li>
+<li>CMS, Review Choice Demonstration for IRF services. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/review-choice-demonstration-inpatient-rehabilitation-facility-services">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/review-choice-demonstration-inpatient-rehabilitation-facility-services</a></li>
+<li>CMS, Who are the MACs. <a href="https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/who-are-macs">https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/who-are-macs</a></li>
+<li>CMS, esMD. <a href="https://www.cms.gov/esMD">https://www.cms.gov/esMD</a></li>
+<li>CMS, esMD X12N 278 companion guide (AR2026.04.0, PDF). <a href="https://www.cms.gov/files/document/esmd-x12n-278-companion-guide.pdf">https://www.cms.gov/files/document/esmd-x12n-278-companion-guide.pdf</a></li>
+<li>CMS, Documentation Requirement Lookup Service initiative. <a href="https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/documentation-requirement-lookup-service-initiative">https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/documentation-requirement-lookup-service-initiative</a></li>
+<li>CMS, Fact sheet: 2024 Medicare Advantage and Part D final rule (CMS-4201-F). <a href="https://www.cms.gov/newsroom/fact-sheets/2024-medicare-advantage-and-part-d-final-rule-cms-4201-f">https://www.cms.gov/newsroom/fact-sheets/2024-medicare-advantage-and-part-d-final-rule-cms-4201-f</a></li>
+<li>Texas Medicaid and Healthcare Partnership, Prior authorization. <a href="https://www.tmhp.com/topics/prior-authorization">https://www.tmhp.com/topics/prior-authorization</a></li>
+<li>California DHCS, Medi-Cal provider manual, Treatment Authorization Request (TAR) overview (PDF). <a href="https://mcweb.apps.prd.cammis.medi-cal.ca.gov/assets/2BBFC792-1A02-466C-94B2-5CD286CE120C/tar.pdf">https://mcweb.apps.prd.cammis.medi-cal.ca.gov/assets/2BBFC792-1A02-466C-94B2-5CD286CE120C/tar.pdf</a></li>
+<li>Medicaid.gov, Alabama state plan amendment AL-19-0009 (cites section 1927(d)(5)). <a href="https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf">https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf</a></li>
+<li>CMS, Original Medicare (fee-for-service) appeals. <a href="https://www.cms.gov/medicare/appeals-grievances/fee-for-service">https://www.cms.gov/medicare/appeals-grievances/fee-for-service</a></li>
+<li>CMS, Medicare managed care appeals. <a href="https://www.cms.gov/medicare/appeals-grievances/managed-care">https://www.cms.gov/medicare/appeals-grievances/managed-care</a></li>
+</ol>
+<p>Prepared by NANDHU S K</p>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+(function(){
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+    (document.documentElement.getAttribute('data-theme') !== 'light' &&
+     window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  mermaid.initialize({startOnLoad:true, theme: dark ? 'dark' : 'default', securityLevel:'strict',
+    flowchart:{htmlLabels:true, useMaxWidth:true}, sequence:{useMaxWidth:true, wrap:true}});
+})();
+</script>
+</body>
+</html>
