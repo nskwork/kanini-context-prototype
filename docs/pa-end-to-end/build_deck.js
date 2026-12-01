@@ -111,7 +111,7 @@ function source(s, t) {
 let s = pres.addSlide({ masterName: "KANINI_COVER" });
 s.addText("Prior authorization,\nend to end", { placeholder: "title" });
 s.addText("From the PA check to the final decision, for every kind of payer", { x: MX, y: 5.9, w: 10.5, h: 0.5, fontFace: "Poppins Light", fontSize: 18, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true, objectName: "Subtitle" });
-s.addText("Prepared by NANDHU S K", { placeholder: "meta" });
+s.addText("Prepared by NANDHU S K  |  Status as of 30 November 2026", { placeholder: "meta" });
 s.addNotes([
   "Purpose: give one end-to-end picture of prior authorization, so we can decide on Friday which route to focus on.",
   "Our prototype answers the first question today: does this order need PA, and are the criteria met. This deck covers the rest of the journey, for every kind of payer.",
@@ -127,10 +127,10 @@ title(s, "Prior authorization is five steps; we cover the first");
     ["1  Check", "Is PA needed? What is required?"],
     ["2  Gather", "Evidence from the chart"],
     ["3  Submit", "The request goes to the payer"],
-    ["4  Response", "Approved, denied or more information"],
+    ["4  Response", "Approved, partly approved, denied or more information"],
     ["5  Follow-up", "Deadlines, status and appeals"],
   ];
-  const w = 2.48, step = (CW - w) / 4, y = 2.45, h = 1.2;
+  const w = 2.48, step = (CW - w) / 4, y = 2.2, h = 1.2;
   steps.forEach(([t, d], i) => {
     const x = MX + i * step;
     s.addText(t, {
@@ -141,6 +141,17 @@ title(s, "Prior authorization is five steps; we cover the first");
     text(s, d, x + 0.25, y + h + 0.3, w - 0.4, 0.8, { size: 15, valign: "top", name: `Step ${i + 1} line` });
   });
   tag(s, "Built today", MX, y - 0.5, 1.4, { name: "Built today tag" });
+  // Scope: what sits before step 1 and outside a single pass
+  const py = 4.95, ph = 1.3, half = (CW - 0.3) / 2;
+  [["Before step 1", "Eligibility check (X12 270/271), and whether a vendor or medical group handles PA for the plan"],
+   ["Also needed, outside one pass", "Concurrent review, retrospective requests, and changes or cancellations of a request"]].forEach(([hd, body], i) => {
+    const x = MX + i * (half + 0.3);
+    s.addShape(pres.shapes.RECTANGLE, { x, y: py, w: half, h: ph, fill: { color: MIST }, line: { type: "none" }, objectName: `Scope panel ${i + 1}` });
+    s.addText([
+      { text: hd.toUpperCase(), options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, charSpacing: 1, breakLine: true, paraSpaceAfter: 4 } },
+      { text: body, options: { fontFace: BODY, fontSize: 14, color: INK } },
+    ], { x: x + 0.3, y: py + 0.2, w: half - 0.6, h: ph - 0.4, valign: "top", margin: 0, isTextBox: true, objectName: `Scope text ${i + 1}` });
+  });
 }
 source(s, "Source: KANINI analysis");
 s.addNotes([
@@ -166,7 +177,7 @@ title(s, "Every payer falls into one of three routes");
     [rh("Channel today"), c("Payer websites, X12 278, fax"), c("Mostly payer websites; X12 278, fax, phone"), c("Medicare: esMD, MAC portal, fax. Medicaid: state portals")],
     [rh("Payer deadline today"), c("72 hours urgent, 7 days standard (not exchange plans)"), c("ERISA: 72 hours urgent, 15 days other; states vary"), c("Medicare: mostly 7 days. Medicaid: 72 hours, 7 days")],
     [rh("If denied"), c("Plan appeal, then independent review or fair hearing"), c("Internal appeal, then external review"), c("Medicare: resubmit. Medicaid: state fair hearing")],
-    [rh("What changes in 2027"), c("Payer FHIR APIs due 1 January 2027"), c("State rules only, such as Washington's API"), c("Medicare: more programs and states. Medicaid joins Route A")],
+    [rh("What changes in 2027"), c("Payer FHIR APIs from 1 January 2027, by plan year"), c("State rules only, such as Washington's API"), c("Medicare: more programs and states. Medicaid joins Route A")],
   ], { x: MX, y: TOP, w: CW, colW: [2.1, 3.243, 3.243, 3.244], rowH: [0.66, 0.78, 0.78, 0.78, 0.78, 0.78], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.04, 0.14, 0.04, 0.14], fontFace: BODY, objectName: "Routes table" });
 }
 source(s, "Sources: CMS-0057-F; 29 CFR 2560.503-1; RCW 48.43.830; CMS OPD and DMEPOS PA pages; 42 CFR 438 and 431");
@@ -244,7 +255,7 @@ routeSlide({
     ["STAFF · BY HAND", "Look up the payer's PA list online"],
     ["STAFF · BY HAND", "Copy notes and labs into the PA form"],
     ["STAFF · BY HAND", "Send by website, fax or X12 278"],
-    ["PAYER", "Must give a specific denial reason"],
+    ["PAYER", "Website or letter, with a reason"],
     ["STAFF · BY HAND", "Watch the 72-hour and 7-day clocks"],
   ],
   agent: ["Asks the payer's CRD at order signing", "Fills the PA form (DTR) from the chart", "Sends it through PAS", "Puts the decision into the EHR", "Tracks clocks; drafts appeals for a person"],
@@ -257,8 +268,8 @@ routeSlide({
     ["Denial reason", "since 2026, the payer must say exactly why"],
   ],
   band: [
-    ["Rule", "CMS-0057-F; not for drugs until CMS-0062-P is final"],
-    ["2027", "Payer FHIR APIs due 1 January 2027"],
+    ["Rule", "CMS-0057-F; no drugs until CMS-0062-P"],
+    ["2027", "APIs from 1 January, by plan year"],
   ],
 });
 {
@@ -274,7 +285,7 @@ s.addNotes([
   "Today: until a payer's CRD service is live, staff use payer PA lists and websites, copy chart data into the payer's form, and send by website, fax or X12 278. A specific denial reason is required from 2026, and staff watch the 72-hour and 7-day clocks that apply from 1 January 2026 [3]. The clinician leaves the EHR, and gaps often show up only after a denial [65].",
   "With the agent: when the order is signed, the agent asks the payer's CRD service whether PA is needed and what is required. It fills the payer's DTR form from the chart and flags gaps. After a person approves, it sends the request through PAS, and the decision returns into the EHR. Requests for more information are answered through CDex [3][5][6][7][106].",
   "The payer's CRD answer is the authority. The client's rule store is the backup when a payer has no CRD, and an early warning when the two disagree.",
-  "Who and when: Medicare Advantage, Medicaid and CHIP, and plans on the federal exchange, from 1 January 2027 (managed care by rating period, exchange plans by plan year) [3][66]. Not for drugs until CMS-0062-P, still a proposed rule, is final [11][12].",
+  "Who and when: Medicare Advantage, Medicaid and CHIP, and plans on the federal exchange, from 1 January 2027 (managed care by rating period, exchange plans by plan year) [3][66]. A CY 2028 MA proposed rule (20 November 2026) would also require MA providers to submit through the plan's FHIR PA API [75]. Not for drugs until CMS-0062-P, still a proposed rule, is final [11][12].",
   "Colour key, used on every slide: blue is the PA agent, June bud is a person deciding, a grey outline is work done by staff today or by another system.",
 ].join("\n"));
 
@@ -285,7 +296,7 @@ routeSlide({
   today: [
     ["STAFF · BY HAND", "Read each payer's own rules"],
     ["STAFF · BY HAND", "Collect evidence; it differs by payer"],
-    ["STAFF · BY HAND", "Type into payer websites (16 min)"],
+    ["STAFF · BY HAND", "Websites 16 min; fax, phone 24"],
     ["PAYER", "Replies by website, letter or call"],
     ["STAFF · BY HAND", "Chase status; ERISA or state clocks"],
   ],
@@ -433,14 +444,14 @@ title(s, "One agent core, plugged into any app");
     s.addText(runs, { x: x + 0.3, y: py + 0.18, w: half - 0.6, h: ph - 0.3, fontFace: BODY, color: INK, valign: "top", margin: 0, isTextBox: true, objectName: `${name} text` });
   };
   panel(MX, "The host app provides", ["Patient and order", "Chart through FHIR", "The signed-in user", "A screen to approve"], "Host panel");
-  panel(MX + half + 0.3, "Delivery", ["Runs in the client's environment", "One configuration per client", "SMART and OAuth sign-in", "Registered once per EHR vendor"], "Delivery panel");
+  panel(MX + half + 0.3, "Delivery", ["Runs in the client's environment", "One configuration per client", "SMART and OAuth sign-in", "Registered with each EHR and payer"], "Delivery panel");
 }
 source(s, "Sources: KANINI analysis; HL7 CDS Hooks 2.0; SMART App Launch; Da Vinci CRD, PAS, HRex");
 s.addNotes([
   "This is the middle lane of slides 4 to 6 seen from the side: one agent core with the same five operations, whichever app it is plugged into. A new EHR or app means a new plug-in point, not a new agent.",
   "Plug-in points. For any EHR that supports the standards, start inside the EHR: a CDS Hooks service at order signing plus a SMART on FHIR app for the form, approval and status [5][6][116]. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [113][114]. For an EHR that already has CRD, DTR and PAS clients, a PAS-shaped FHIR API, where the agent adds fallbacks, clocks and appeals [7][65]. Billing and front-desk systems use a REST API with the same operations; AI assistants use an MCP server, and sending needs an approval token bound to a user, an order and a content hash.",
   "What the host app provides: the patient and the order (the CDS Hooks context); access to the chart through the EHR's FHIR server with the token passed in the hook, or prefetched data [113][116]; the signed-in user, through SMART App Launch with user-level scopes, so actions are taken as that user [4]; and a screen where the clinician signs and staff approve. The client decides what chart data may be shared [115].",
-  "Delivery: the agent runs in the client's environment with the client's own data, the payer-rule store or a RAG index. Each client has one configuration: its payer endpoints, found through HRex discovery where offered [107], and its rule store. Sign-in uses SMART and OAuth; payer connections follow each payer's registration, and PAS servers should support server-to-server OAuth [108][118]. Registering once per EHR vendor is a design choice to confirm with each vendor.",
+  "Delivery: the agent runs in the client's environment with the client's own data, the payer-rule store or a RAG index. Each client has one configuration: its payer endpoints, found through HRex discovery where offered [107], and its rule store. Sign-in uses SMART and OAuth; payer connections follow each payer's registration, and PAS servers should support server-to-server OAuth [108][118]. Each EHR vendor and each client environment needs its own app registration and setup; the exact steps are to be confirmed with each vendor (not in the document; a design assumption).",
   "Payer side, by route: Route A uses the payer's ePA API and the payer's CRD answer decides [3]; Route B uses X12 278 through a clearinghouse, or a package staff send, never bots [30]; Route C uses esMD to the Medicare contractor [57].",
 ].join("\n"));
 
@@ -485,7 +496,7 @@ title(s, "First decision: provider side or payer side");
   s.addTable([
     [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr("Provider side: a PA agent for clinics"), hdr("Payer side: build the payer's PA API")],
     [rh("Value"), c("Where EHR-native ePA stops: payers without ePA, deadlines, appeals, chart evidence"), c("Fixed 1 January 2027 deadline; 10% of payers not started in February 2026")],
-    [rh("Effort"), c("High: CRD, DTR and PAS clients, EHR integration, a channel per payer"), c("Medium to high: FHIR services over payer systems, conformance testing")],
+    [rh("Effort"), c("High: CRD, DTR, PAS clients; EHR integration; certified modules for CMS credit"), c("Medium to high: FHIR services over payer systems, conformance testing")],
     [rh("Client"), c("Provider organisations, or EHR and health IT vendors"), c("Medicare Advantage, Medicaid and CHIP plans, state Medicaid, exchange plans")],
   ], { x: MX, y: TOP, w: CW, colW: [1.6, 5.115, 5.115], rowH: [0.65, 1.3, 1.3, 1.3], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.06, 0.22, 0.06, 0.22], fontFace: BODY, objectName: "Sides table" });
 }
@@ -493,7 +504,7 @@ source(s, "Sources: CMS-0057-F; WEDI survey (March 2026); CAQH Index 2025; ONC H
 s.addNotes([
   "Provider side: a PA agent for clinics. EHR vendors already build CRD, DTR and PAS into the EHR and connect payers through their own networks, so the agent's value is where that stops: payers without ePA, deadlines, requests for more information, appeals, and evidence from free-text notes [65]. Demand follows HTI-4 certification and the ePA measure, optional with bonus points in 2027 and mandatory from 2028 [13][15].",
   "Payer side: impacted payers must offer the Prior Authorization API by 1 January 2027 (managed care by rating period, exchange plans by plan year) [3][66]. A WEDI survey fielded in February 2026 found 10 percent of payers had not started, down from 33 percent in October 2025 [72]. The CAQH 2025 Index found 63 percent of medical plans still developing their ePA FHIR APIs [27][86]. A payer-rule store would be the source the payer's CRD and DTR services answer from. KANINI Context already has a payer-side pattern, PAT-PA-API (document Part 4).",
-  "Effort and later demand: conformance testing uses the Inferno test kits [1]. If CMS-0062-P is finalized, the guides become required and FHIR replaces X12 278 for HIPAA PA transactions, which brings more payer work [67].",
+  "Certification: the MIPS ePA measure from CY 2028 requires modules certified to (g)(31) to (g)(33), so a standalone provider-side agent must either be certified or sit behind a certified EHR to earn that credit [15]. Effort and later demand: conformance testing uses the Inferno test kits [1]. If CMS-0062-P is finalized, the guides become required and FHIR replaces X12 278 for HIPAA PA transactions, which brings more payer work [67].",
   "This is the first decision for Friday, together with who the target client is.",
 ].join("\n"));
 
@@ -544,7 +555,7 @@ title(s, "Five additions to KANINI Context");
   const items = [
     "CMS-0057-F, applied to provider-side projects",
     "CMS-0062-P, recorded as a proposed rule",
-    "Pinned Da Vinci versions: CRD 2.2.1, DTR 2.2.0, PAS 2.2.1",
+    "Pinned Da Vinci versions: 2.0.1 (HTI-4) and 2.2.x (current)",
     "A provider-side PA pattern, next to PAT-PA-API",
     "PA guardrails: no bots, named approval, sharing rules",
   ];
@@ -630,7 +641,7 @@ title(s, "Inside the PA agent: six parts, one audit log");
     ["Check", "CRD, then rule store", "agent"],
     ["Gather", "DTR or chart evidence", "agent"],
     ["Approve", "Clinician and staff", "person"],
-    ["Route", "PAS, X12 278, esMD", "agent"],
+    ["Route", "PAS, X12 278, esMD, packages", "agent"],
     ["Track", "Clocks by payer", "agent"],
     ["Follow-up", "Briefs and appeals", "agent"],
   ];
@@ -658,7 +669,7 @@ title(s, "Plug-in options: start where the users already work");
   const cards = [
     ["CDS Hooks + SMART", "EHR, any vendor", "Check at order signing; approve in the EHR"],
     ["FHIR API", "EHR with its own ePA", "Agent adds fallbacks, clocks and appeals"],
-    ["REST API", "Billing or front desk", "Same operations, for work ahead of visits"],
+    ["REST API", "Billing or front desk", "Same operations; nightly batch screening"],
     ["MCP server", "AI assistant", "Same operations, with approval"],
   ];
   const w = 2.75, gap = (CW - 4 * w) / 3, y = TOP + 0.6, h = 2.95;

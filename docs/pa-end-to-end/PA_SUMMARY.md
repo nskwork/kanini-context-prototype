@@ -20,7 +20,7 @@ A person approves before anything is sent, and a person decides on every denial.
 
 **Route B: private payers.** Who: employer and other commercial plans outside the federal rule. Today staff read each payer's own lists and policies and submit mostly on payer websites, otherwise by X12 278, phone or fax [26][32][33]. With the agent: the client's rule store answers the check, the agent matches chart evidence to the payer's list, and after a person approves it sends X12 278 through a clearinghouse, or prepares a website or fax package that staff send; it never runs bots on payer websites [30]. Key date: none federal; states set their own, for example Washington from 1 January 2027 [37][77].
 
-**Route C: Medicare and Medicaid directly.** Who: Original Medicare, through its contractors (MACs), and Medicaid run by each state [55][60][61]. Today Original Medicare uses PA only for listed programs, sent by portal, esMD or fax, and the decision carries a tracking number for the claim [46][48][56]; each state runs its own Medicaid process. With the agent: the rule store screens every program by state and date (built today), and after a person approves the agent sends X12 278 through esMD and tracks the number [57]. Key dates: 7-day decisions since 1 January 2025 [47][49]; Medicaid and CHIP move to Route A from 2027 [3][66].
+**Route C: Medicare and Medicaid directly.** Who: Original Medicare, through its contractors (MACs), and Medicaid run by each state [55][60][61]. Today Original Medicare uses PA only for listed programs, sent by portal, esMD or fax, and the decision carries a tracking number for the claim [46][48][56]; each state runs its own Medicaid process. With the agent: the rule store screens every program by state and date (built today), and after a person approves the agent sends X12 278 through esMD and tracks the number [57]. Key dates: 7 calendar days for OPD and DMEPOS since 1 January 2025, other programs vary [47][49]; Medicaid and CHIP move to Route A from 2027 [3][66].
 
 ## First choice: provider side or payer side
 
@@ -40,11 +40,10 @@ Pilot one service across two or three payers, at least one with a live Medicare 
 
 ## Decisions needed on Friday
 
-1. Provider side or payer side.
+1. Provider side or payer side, and who the target client is: a provider, an EHR vendor or a payer.
 2. Which route first.
 3. Which service to pilot.
 4. Whether the build-time and run-time split is confirmed: KANINI Context guides the team that builds the agent, and the deployed agent uses only the client's own data and never calls KANINI Context.
-5. Who the target client is: a provider, an EHR vendor or a payer.
-6. Whether KANINI curates payer rules as a service, or each client curates its own.
+5. Whether KANINI curates payer rules as a service, or each client curates its own.
 
 Prepared by NANDHU S K

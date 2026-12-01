@@ -103,7 +103,7 @@ The CMS workflow [4] shows these steps from inside the EHR:
 
 USCDI, FHIR, US Core and SMART App Launch are required. CRD, DTR and PAS are recommended [4].
 
-**Provider Access API.** From 1 January 2027 it also lets in-network providers with a treatment relationship see a patient's PA status and decision dates for items and services (not drugs), unless the patient opts out. This is the MA rule [109][110].
+**Provider Access API.** From 1 January 2027 it also lets in-network providers with a treatment relationship see a patient's PA status and decision dates for items and services (not drugs), unless the patient opts out. The requirement applies to all impacted payers; the MA regulation is cited here [109][110].
 
 **The Da Vinci guides and how they reach the EHR.**
 
