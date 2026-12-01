@@ -195,32 +195,38 @@ s.addNotes([
   "Exchange plans on healthcare.gov (QHP issuers on the federally facilitated exchanges) are impacted payers for the API from the plan year beginning on or after 1 January 2027; they are excluded from the decision-deadline provision [3][66]. Employer and commercial plans are outside the rule (Route B).",
 ].join("\n"));
 
-// ---------- 4. Three routes compared ----------
+// ---------- 4. Three routes compared, step by step ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "The three routes differ in channel, deadline and appeal");
+title(s, "Step by step, the three routes work differently");
 {
-  const rh = (t) => ({ text: t, options: { bold: true, color: BLUE, fill: { color: MIST }, fontFace: HEAD, fontSize: 13 } });
-  const c = (t) => ({ text: t, options: { color: INK, fontSize: 13 } });
+  const rh = (t, d) => ({ text: [
+    { text: t, options: { bold: true, fontFace: HEAD, fontSize: 13, color: BLUE, breakLine: true } },
+    { text: d, options: { fontFace: BODY, fontSize: 12, color: INK } },
+  ], options: { fill: { color: MIST } } });
+  const c = (t) => ({ text: t, options: { color: INK, fontSize: 12 } });
+  const k = (t) => ({ text: t, options: { color: INK, fontSize: 12, bold: true } });
   const hdr2 = (t, sub) => ({ text: [
     { text: t, options: { bold: true, fontFace: HEAD, fontSize: 13, breakLine: true } },
     { text: sub, options: { fontFace: BODY, fontSize: 12 } },
   ], options: { color: "FFFFFF", fill: { color: BLUE } } });
   s.addTable([
-    [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr2("Route A: plans under the federal ePA rule", "Must offer electronic PA from 2027"), hdr2("Route B: employer and commercial plans", "Each insurer sets its own process"), hdr2("Route C: government programs run directly", "Original Medicare; Medicaid until 2027")],
-    [rh("How it works, in one line"), c("Fully electronic from 2027: the EHR talks to the payer's system"), c("Mostly manual: staff use payer websites, fax and phone"), c("Electronic upload to Medicare, but outside the EHR")],
-    [rh("How requests are sent today"), c("Payer websites, fax, or the electronic X12 278 request"), c("Mostly payer websites; also X12 278, fax and phone"), c("Medicare: upload (esMD) or fax. Medicaid: state portals")],
-    [rh("How fast the payer must decide"), c("72 hours if urgent, 7 days otherwise (not exchange plans)"), c("Employer plans: 72 hours if urgent, 15 days otherwise"), c("Medicare: mostly 7 days. Medicaid: 72 hours or 7 days")],
-    [rh("If the answer is no"), c("Plan appeal, then independent review or state hearing"), c("Internal appeal, then an outside review"), c("Medicare: send it again. Medicaid: state fair hearing")],
-    [rh("What changes in 2027"), c("Electronic PA required from 1 January 2027"), c("Only state rules, such as Washington's law"), c("Medicare adds programs. Medicaid moves to Route A")],
-  ], { x: MX, y: TOP, w: CW, colW: [2.1, 3.243, 3.243, 3.244], rowH: [0.78, 0.72, 0.72, 0.68, 0.72, 0.66], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.04, 0.14, 0.04, 0.14], fontFace: BODY, objectName: "Routes table" });
+    [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr2("Route A: plans under the federal ePA rule", "Must offer ePA from 2027"), hdr2("Route B: employer and commercial plans", "Each insurer sets its own process"), hdr2("Route C: government programs run directly", "Original Medicare; Medicaid until 2027")],
+    [rh("In one line", "How requests travel"), k("Fully electronic from 2027: the EHR talks to the payer's system"), k("Mostly manual: payer websites, fax and phone"), k("Electronic upload to Medicare, but outside the EHR")],
+    [rh("1  Check", "Where rules come from"), c("The payer's check service (CRD) answers at order signing; until 2027, its PA list"), c("Each payer's own lists, policies and criteria (such as InterQual)"), c("Medicare's fixed program lists and regional coverage rules (LCDs)")],
+    [rh("2  Gather", "Evidence needed"), c("The payer's own form (DTR), filled from the chart"), c("Whatever each payer's policy asks for; it differs from payer to payer"), c("The records the coverage rule and program checklist ask for")],
+    [rh("3  Submit", "How it is sent"), c("Electronic request (PAS); until 2027, website, fax or X12 278"), c("Mostly payer websites (about 16 minutes each); X12 278, fax or phone"), c("Upload through esMD or a contractor portal, or fax; Medicaid: state portal")],
+    [rh("4  Response", "What comes back"), c("The decision, straight into the EHR, with a specific reason for any denial"), c("A reply in the same channel: website message, letter, X12 278 or call"), c("A decision letter with a tracking number that must go on the claim")],
+    [rh("5  Follow-up", "Deadlines and appeals"), c("72 hours or 7 days; plan appeal, then independent review"), c("72 hours or 15 days (employer plans); internal appeal, then outside review"), c("Mostly 7 days; resend; appeal only after a claim denial")],
+  ], { x: MX, y: TOP - 0.05, w: CW, colW: [2.35, 3.16, 3.16, 3.16], rowH: [0.62, 0.58, 0.62, 0.58, 0.62, 0.62, 0.62], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.03, 0.12, 0.03, 0.12], fontFace: BODY, objectName: "Routes by step" });
 }
-source(s, "Sources: CMS-0057-F; 29 CFR 2560.503-1; RCW 48.43.830; CMS OPD and DMEPOS PA pages; 42 CFR 438 and 431");
+source(s, "Sources: CMS-0057-F; HL7 Da Vinci CRD, DTR, PAS; CAQH Index 2024; 29 CFR 2560.503-1; CMS PA program pages and OPD FAQ; esMD guide");
 s.addNotes([
-  "Route A is the payers that CMS-0057-F covers: Medicare Advantage, Medicaid and CHIP fee-for-service and managed care, and QHP issuers on the federally facilitated exchanges. Their FHIR Prior Authorization API is due 1 January 2027; Medicaid and CHIP managed care follow their rating period and exchange plans their plan year [2][3][66]. Until then requests go by website, X12 278 or fax. Decisions within 72 hours (expedited) and 7 calendar days (standard) apply from 1 January 2026, or shorter under state law for Medicaid [3][21].",
-  "Route B is commercial and employer plans outside the rule. Providers most often use payer websites; X12 278 through clearinghouses, phone and fax are the others [26][32][33]. No CMS rule sets the clock: ERISA plans decide urgent pre-service claims within 72 hours and others within 15 days [45]; Washington requires 3 calendar days standard and 1 expedited for electronic requests, and a PA API from 1 January 2027 [37].",
-  "Route C is Original Medicare, through the Medicare Administrative Contractors, and Medicaid run by each state [55][60][61]. OPD and DMEPOS decide within 7 calendar days standard and 2 business days expedited since 1 January 2025; other programs differ, for example home health 10 business days [47][49][53]. esMD accepts X12 278 [56][57]. Program lists and states keep changing through 2027: DMEPOS phase three, IRF in all of Jurisdiction J, home health in California [49][53][54].",
-  "Why Medicaid appears twice: today each state runs its own Medicaid PA process (Route C). Medicaid and CHIP are CMS-0057-F payers, already under the same 72-hour and 7-day clocks since 2026, and must offer the same API as Route A from 2027 (managed care by rating period) [3][21][23][66]. Medicare also appears in two routes: Medicare Advantage is a private plan (Route A); Original Medicare is run by CMS (Route C) [2].",
-  "If denied. Medicare Advantage: plan reconsideration, Independent Review Entity, then ALJ, Appeals Council, federal court [64]. Medicaid managed care: one internal appeal, then a state fair hearing [102][103]. Route B: ERISA internal appeal, then binding external review [45][76]. Original Medicare: a non-affirmation cannot be appealed but can be resubmitted; appeal rights start after a claim is denied [48][63]. Medicaid fee-for-service: a state fair hearing for a PA decision [119][120].",
+  "This is the same five steps, side by side, for the three routes, so the differences are visible at every stage.",
+  "Check. Route A: the payer's CRD service answers at order time once it is live; until then, payer PA lists and websites [3][5]. Route B: each payer's own code lists, medical policies and licensed criteria such as InterQual or MCG; nothing is machine-readable in a standard form [32][33][35][88]. Route C: Original Medicare uses closed CMS program lists and LCDs [46][47][49].",
+  "Gather. Route A: DTR gives the payer's questionnaire, prefilled from the chart and completed by the clinician [6][112]. Route B: the evidence each payer's documentation list asks for; the same MRI order needs different evidence at different payers (Part 1). Route C: LCD documentation and program checklists [48].",
+  "Submit. Route A: PAS from 1 January 2027 (by plan year); until then, websites, X12 278 or fax [3][7][66]. Route B: payer websites most often, about 16 minutes per request online and 24 by phone, fax or email; X12 278 through a clearinghouse [26]. Route C: MAC portal, esMD (which accepts X12 278) or fax; state Medicaid portals and TAR systems [48][56][57][60][61].",
+  "Response. Route A: the ClaimResponse returns into the EHR; a specific denial reason is required from 2026 [3][7]. Route B: answers come back in the same channel as the request. Route C: the decision carries a unique tracking number that must be on the claim [48].",
+  "Follow-up. Route A: 72 hours expedited and 7 calendar days standard from 2026, exchange plans excepted; MA appeals go to plan reconsideration and then an Independent Review Entity; Medicaid managed care to a state fair hearing [3][64][102][103]. Route B: ERISA 72 hours urgent and 15 days other pre-service; internal appeal then external review; states such as Washington set shorter limits [37][45][76]. Route C: OPD and DMEPOS 7 calendar days, other programs vary; a non-affirmation is resubmitted, and appeals start after a claim denial [47][48][49][63].",
 ].join("\n"));
 
 // ---------- 4 to 6. Route slides: today (detailed) and with the agent, plus a contrast band ----------
