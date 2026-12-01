@@ -192,9 +192,9 @@ function routeSlide(cfg) {
   ["Check", "Gather", "Submit", "Response", "Follow-up"].forEach((t, i) => {
     s.addText(t, { shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x: cx0 + i * colW, y: 2.12, w: colW + 0.06, h: 0.38, fill: { color: MIST }, line: { type: "none" }, fontFace: HEAD, fontSize: 13, bold: true, color: INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
   });
-  const r1 = 2.6, r1h = 1.2, r2 = 3.92, r2h = 1.05;
+  const r1 = 2.6, r1h = 1.15, r2 = 3.87, r2h = 1.3;
   text(s, [{ text: "Today", options: { breakLine: true } }, { text: "people do the work", options: { fontFace: BODY, bold: false, fontSize: 12, color: MUTED } }], MX, r1, lab - 0.05, r1h, { size: 14, head: true, bold: true, name: "Today label" });
-  text(s, "With the agent", MX, r2, lab - 0.1, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
+  text(s, [{ text: "With the agent", options: { breakLine: true } }, { text: "automated", options: { fontFace: BODY, bold: false, fontSize: 12, color: MUTED } }], MX, r2, lab - 0.05, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
   // Who does each step today: staff by hand (white, grey outline) or the payer (grey fill).
   cfg.today.forEach(([who, d], i) => {
     const payer = who.startsWith("PAYER");
@@ -203,19 +203,22 @@ function routeSlide(cfg) {
       { text: d, options: { fontFace: BODY, fontSize: 13, color: INK } },
     ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, x: cx0 + i * colW, y: r1, w: bw, h: r1h, fill: { color: payer ? MIST : "FFFFFF" }, line: payer ? { type: "none" } : { color: GREY, width: 1.25 }, align: "left", valign: "top", margin: [8, 10, 8, 10], objectName: `Today ${i + 1}` });
   });
+  // How the agent does each step: automatic, or a draft for a person (follow-up).
+  const agentBox = (name, x, y, h, who, d) => s.addText([
+    { text: who, options: { fontFace: HEAD, bold: true, fontSize: 12, color: "FFFFFF", charSpacing: 1, breakLine: true, paraSpaceAfter: 6 } },
+    { text: d, options: { fontFace: BODY, fontSize: 13, color: "FFFFFF" } },
+  ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, x, y, w: bw, h, fill: { color: BLUE }, line: { color: BLUE }, align: "left", valign: "top", margin: [8, 10, 8, 10], objectName: name });
   cfg.agent.forEach((t, i) => {
-    const x = cx0 + i * colW;
+    const x = cx0 + i * colW, who = i === 4 ? "AGENT DRAFTS" : "AUTOMATED";
     if (i === 2) {
-      box(s, "Person approves", x, r2, bw, 0.38, "Person approves", null, "person", { size: 12 });
-      box(s, "Agent 3", x, r2 + 0.43, bw, r2h - 0.43, t, null, "agent", { size: 12, plain: true });
+      box(s, "Person approves", x, r2, bw, 0.32, "Person approves", null, "person", { size: 12 });
+      agentBox("Agent 3", x, r2 + 0.36, r2h - 0.36, who, t);
     } else {
-      box(s, `Agent ${i + 1}`, x, r2, bw, r2h, t, null, "agent", { size: 12, plain: true });
+      agentBox(`Agent ${i + 1}`, x, r2, r2h, who, t);
     }
   });
-  const tw = cfg.tagW || 3.2;
-  tag(s, cfg.channel, cx0 + 2 * colW + bw / 2 - tw / 2, r2 + r2h + 0.1, tw, { line: GREY, color: INK, name: "Payer channel tag" });
   // Contrast band: the same headings on every route slide
-  const by = 5.5, bh = 0.92, cw3 = CW / cfg.band.length;
+  const by = 5.6, bh = 0.9, cw3 = CW / cfg.band.length;
   s.addShape(pres.shapes.RECTANGLE, { x: MX, y: by, w: CW, h: bh, fill: { color: MIST }, line: { type: "none" }, objectName: "Contrast band" });
   cfg.band.forEach(([hd, body], i) => {
     s.addText([
@@ -236,9 +239,7 @@ routeSlide({
     ["PAYER", "Must give a specific denial reason"],
     ["STAFF · BY HAND", "Watch the 72-hour and 7-day clocks"],
   ],
-  agent: ["Asks the payer's CRD", "Fills the DTR form", "Sends the request", "Decision into the EHR", "Tracks clocks and appeals"],
-  channel: "Via the payer's PAS API",
-  tagW: 2.5,
+  agent: ["Asks the payer's CRD at order signing", "Fills the payer's DTR form from the chart", "Sends through the payer's PAS API", "Puts the decision into the EHR", "Tracks clocks; drafts appeals for a person"],
   band: [
     ["Rule", "CMS-0057-F; not for drugs until CMS-0062-P is final"],
     ["2027", "Payer FHIR APIs due 1 January 2027"],
@@ -246,7 +247,7 @@ routeSlide({
 });
 {
   // Colour key, shown once in the deck.
-  const ky = 5.06, items = [["agent", "Agent", MX], ["person", "Person decides", MX + 0.95], ["staff", "Staff by hand", MX + 2.6], ["payer", "Payer", MX + 4.15]];
+  const ky = 5.22, items = [["agent", "Agent", MX], ["person", "Person decides", MX + 0.95], ["staff", "Staff by hand", MX + 2.6], ["payer", "Payer", MX + 4.15]];
   items.forEach(([k, t, kx]) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: kx, y: ky + 0.06, w: 0.3, h: 0.2, rectRadius: 0.04, fill: { color: STYLE[k].fill }, line: { color: k === "payer" ? RULE : STYLE[k].line, width: 1 }, objectName: `Key ${t}` });
     text(s, t, kx + 0.38, ky, 1.2, 0.32, { size: 12, color: MUTED, name: `Key label ${t}` });
@@ -272,8 +273,7 @@ routeSlide({
     ["PAYER", "Replies by website, letter or call"],
     ["STAFF · BY HAND", "Chase status; ERISA or state clocks"],
   ],
-  agent: ["Checks the rule store", "Matches chart to list", "Sends or packages", "Reads the reply", "Tracks clocks and appeals"],
-  channel: "X12 278, or a package staff send",
+  agent: ["Client rule store says if PA is needed", "Matches the chart to the payer's list", "Sends X12 278, or a package staff send", "Reads the reply; routes any request", "Tracks clocks; drafts appeals for a person"],
   band: [
     ["Rule", "ERISA and state law; payer terms forbid website bots"],
     ["2027", "State rules only, such as Washington's API"],
@@ -298,8 +298,7 @@ routeSlide({
     ["PAYER (MAC)", "Letter with a tracking number"],
     ["STAFF · BY HAND", "Resubmit; appeal after a claim denial"],
   ],
-  agent: ["Screens CMS programs", "Matches chart to LCD", "Sends through esMD", "Logs tracking number", "Resubmits if needed"],
-  channel: "esMD to the Medicare contractor",
+  agent: ["Rule store screens every CMS program", "Matches the chart to the LCD checklist", "Sends X12 278 through esMD", "Logs the claim's tracking number", "Drafts the resubmission"],
   band: [
     ["Rule", "CMS PA programs; mostly 7 days, 2 business days expedited"],
     ["Medicaid", "Each state's own process; joins Route A in 2027"],
