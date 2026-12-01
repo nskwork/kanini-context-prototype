@@ -24,28 +24,27 @@ A person approves before anything is sent, and a person decides on every denial.
 
 **Medicare and Medicaid in two routes.** Medicare Advantage is Route A; Original Medicare is Route C. State Medicaid runs its own process today (Route C) and joins Route A in 2027 [3][66].
 
-## First choice: provider side or payer side
+## First choice: provider or payer first (two options)
 
-**Provider side: a PA agent for clinics.** Its value is where EHR-native ePA stops: payers without ePA, deadline tracking, requests for more information, appeals, and evidence from free-text notes [65]. Effort is high. The client is a provider organisation, or an EHR or health IT vendor.
+**Option A, provider first and payer-ready (recommended).** The same agents serve a provider or a payer, through a persona setting. For a provider, the value is where EHR-native ePA stops: payers without ePA, deadlines, requests for more information, appeals, and evidence from free-text notes [65]. For a payer, the same agents answer CRD and DTR from its rules, receive requests through its PAS API, and ask for more documents through CDex.
 
-**Payer side: helping payers build the CMS-0057-F Prior Authorization API** (CRD, DTR, PAS) by 1 January 2027, with a payer-rule store as the source of their coverage and documentation requirements [3][66]. In a WEDI survey fielded in February 2026, 10 percent of payers had not started [72]. KANINI Context's PA pattern, `PAT-PA-API`, is already payer-side. Effort is medium to high. The client is a Medicare Advantage, Medicaid, CHIP or exchange plan, or a state Medicaid agency.
+**Option B, payer-side API build.** Help payers build the CMS-0057-F Prior Authorization API (CRD, DTR, PAS) from 1 January 2027, by plan year [3][66]. In a WEDI survey fielded in February 2026, 10 percent of payers had not started [72]. KANINI Context's `PAT-PA-API` is already payer-side.
 
-## Recommendation (if we choose the provider side)
+## Recommendation
 
-- **Start with Route A (ePA).** The date and standards are fixed, and EHR certification and the ePA measure (optional 2027, mandatory 2028) pull providers in [13][15].
-- **Use the payer's CRD answer when it is offered; it is the authority.** The rule store is the backup for payers without CRD, and an early warning when the two disagree (for example, after a payer's policy changed).
-- **Give fallback routes for payers without ePA**, with a person approving every submission. The router turns Routes B and C into extra channels, not new products.
+- **Start with Route A (ePA).** The Submit agent's PAS adapter comes first; the other channels follow. The date and standards are fixed, and EHR certification and the ePA measure (optional 2027, mandatory 2028) pull providers in [13][15].
+- **Provider flow first, built as separate agents with a persona setting**, so the payer flow can follow on the same platform.
+- **Use the payer's CRD answer when it is offered; it is the authority.** The rule store is the backup, and an early warning when the two disagree. A person approves every submission.
 
-**How it plugs in.** One agent core serves every app. In a provider's EHR it plugs in at order time (CDS Hooks) with an app inside the EHR (SMART on FHIR); other apps use an API or an MCP server. It uses ePA first and falls back to X12 278, esMD or a package staff send. At run time it uses only the client's own data.
-
-Pilot one service across two or three payers, at least one with a live Medicare Advantage API and one reached through X12 278 or a website package. Choose the service on volume, payer readiness and the client's needs. Whether it is a drug is one factor: drug PA is outside CMS-0057-F until CMS-0062-P is final. The prototype's drug example was demo scope only.
+**How it is built (a design option).** A set of agents on one platform, each usable alone: Check and Gather; Submit (ePA when the payer offers it; otherwise X12 278, a portal package, fax, or esMD for Original Medicare); Response and Follow-up; and, for payers only, Review, which may approve but never denies on medical necessity [20][17]. An orchestrator runs them, and a person approves every send. They share the payer configuration, the audit log and plug-ins such as document AI. They plug in through CDS Hooks with a SMART app, a FHIR API, a REST API or an MCP server. The single-agent design meets the same brief. Pilot one service across two or three payers; whether it is a drug is one factor, since drug PA is outside CMS-0057-F until CMS-0062-P is final.
 
 ## Decisions needed on Friday
 
-1. Provider side or payer side, and who the target client is: a provider, an EHR vendor or a payer.
-2. Which route first.
-3. Which service to pilot.
-4. Whether the build-time and run-time split is confirmed: KANINI Context guides the team that builds the agent, and the deployed agent uses only the client's own data and never calls KANINI Context.
-5. Whether KANINI curates payer rules as a service, or each client curates its own.
+1. Provider or payer first, and who the target client is.
+2. One agent or a set of agents (suggested: a set).
+3. Which route first, and which agent first.
+4. Which service to pilot.
+5. Whether the build-time and run-time split is confirmed: KANINI Context guides the build, and the deployed agents use only the client's own data.
+6. Whether KANINI curates payer rules as a service.
 
 Prepared by NANDHU S K

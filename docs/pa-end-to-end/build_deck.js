@@ -110,13 +110,15 @@ function source(s, t) {
 // ---------- 1. Cover ----------
 let s = pres.addSlide({ masterName: "KANINI_COVER" });
 s.addText("Prior authorization,\nend to end", { placeholder: "title" });
-s.addText("From the PA check to the final decision, for every kind of payer", { x: MX, y: 5.9, w: 10.5, h: 0.5, fontFace: "Poppins Light", fontSize: 18, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true, objectName: "Subtitle" });
+s.addText("From the PA check to the final decision, for every kind of payer", { x: MX, y: 5.82, w: 10.5, h: 0.4, fontFace: "Poppins Light", fontSize: 18, color: "FFFFFF", margin: 0, valign: "top", isTextBox: true, objectName: "Subtitle" });
+s.addText("Provider view first; designed to serve payers too", { x: MX, y: 6.22, w: 10.5, h: 0.3, fontFace: BODY, fontSize: 14, color: BRAND.skyBlue, margin: 0, valign: "top", isTextBox: true, objectName: "Persona" });
 s.addText("Prepared by NANDHU S K  |  Status as of 30 November 2026", { placeholder: "meta" });
 s.addNotes([
   "Purpose: give one end-to-end picture of prior authorization, so we can decide on Friday which route to focus on.",
   "Our prototype answers the first question today: does this order need PA, and are the criteria met. This deck covers the rest of the journey, for every kind of payer.",
   "Status of all facts: 30 November 2026. Source numbers in these notes refer to the source list in PA_END_TO_END.md.",
   "The prototype's current drug use case was demo scope only. It is not a decision about what to build next.",
+  "Persona: the deck takes the provider's view first, and the agents are designed so the same set can serve payers too (a design review suggestion).",
 ].join("\n"));
 
 // ---------- 2. Five steps ----------
@@ -141,6 +143,7 @@ title(s, "Prior authorization is five steps; we cover the first");
     text(s, d, x + 0.25, y + h + 0.3, w - 0.4, 0.8, { size: 15, valign: "top", name: `Step ${i + 1} line` });
   });
   tag(s, "Built today", MX, y - 0.5, 1.4, { name: "Built today tag" });
+  tag(s, "Provider view first; designed to serve payers too", R - 4.6, y - 0.5, 4.6, { line: GREY, color: INK, name: "Persona tag" });
   // Scope: what sits before step 1 and outside a single pass
   const py = 4.95, ph = 1.3, half = (CW - 0.3) / 2;
   [["Before step 1", "Eligibility check (X12 270/271), and whether a vendor or medical group handles PA for the plan"],
@@ -193,6 +196,7 @@ s.addNotes([
 // The same five columns on every route slide, so the three routes can be compared step by step.
 function routeSlide(cfg) {
   const lab = 1.05, cx0 = MX + lab, colW = (CW - lab) / 5, bw = colW - 0.14;
+  tag(s, cfg.config, MX, 1.04, 4.4, { line: GREY, color: INK, h: 0.3, name: "Submit agent configuration" });
   // Definition bar: which payers this route is
   const [rname, rdef] = cfg.def;
   const nw = 3.35, dy = 1.45, dh = 0.68;
@@ -260,6 +264,7 @@ function routeSlide(cfg) {
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route A, ePA payers: from 2027, PA runs inside the EHR");
 routeSlide({
+  config: "Route A = a payer configuration of the Submit agent",
   def: ["ROUTE A  ·  ePA PAYERS", "Must offer an ePA API from 2027: Medicare Advantage, exchange plans, Medicaid, CHIP"],
   today: [
     ["STAFF · BY HAND", "Look up the payer's PA list online"],
@@ -302,6 +307,7 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route B, private payers: manual today; the agent prepares requests");
 routeSlide({
+  config: "Route B = a payer configuration of the Submit agent",
   def: ["ROUTE B  ·  PRIVATE PAYERS", "Commercial and employer insurers; no ePA rule, each sets its own process"],
   today: [
     ["STAFF · BY HAND", "Read each payer's own rules"],
@@ -335,6 +341,7 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route C: Original Medicare and state Medicaid, run directly");
 routeSlide({
+  config: "Route C = a payer configuration of the Submit agent",
   def: ["ROUTE C  ·  MEDICARE, MEDICAID", "Two government-run processes: Original Medicare (via MACs) and state Medicaid"],
   todayLabel: "Original Medicare today",
   medicaid: { label: "State Medicaid today", text: "State portal or paper (California: TAR); 72 hours or 7 days; denials: state fair hearing; Route A from 2027" },
@@ -371,7 +378,7 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "A person decides at every point that matters");
 {
-  const lanes = ["Clinic staff", "PA agent", "Payer"];
+  const lanes = ["Clinic staff", "Agents", "Payer"];
   const ly0 = TOP, lh = 1.5, labW = 1.5;
   s.addShape(pres.shapes.LINE, { x: MX, y: ly0, w: CW, h: 0, line: { color: RULE, width: 0.75 }, objectName: "Top rule" });
   lanes.forEach((n, i) => {
@@ -396,6 +403,11 @@ title(s, "A person decides at every point that matters");
   elbow(s, [[col(1) + bw + 0.04, cy(1)], [col(2) - 0.17, cy(1)], [col(2) - 0.17, cy(0)], [col(2) - 0.04, cy(0)]]);
   elbow(s, [[col(2) + bw + 0.04, cy(0)], [col(3) - 0.17, cy(0)], [col(3) - 0.17, cy(1)], [col(3) - 0.04, cy(1)]]);
   elbow(s, [[col(3) + bw + 0.04, cy(1)], [col(4) - 0.17, cy(1)], [col(4) - 0.17, cy(2)], [col(4) - 0.04, cy(2)]]);
+  // Which agent does each step
+  const agentTag = (t, x, w, l) => s.addText(t, { x, y: ly(l) - 0.32, w, h: 0.26, fontFace: BODY, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: `Agent tag ${t}` });
+  agentTag("Check and Gather agent", col(0), col(1) + bw - col(0), 1);
+  agentTag("Submit agent", col(3) - 0.1, bw + 0.2, 1);
+  agentTag("Response and Follow-up agent", R - 2.75, 2.75, 1);
   // One spine from Response to the three outcomes
   const sx = ox - 0.3;
   arrow(s, col(4) + bw + 0.04, cy(2), sx, cy(2), { noHead: true, name: "Branch stem" });
@@ -409,62 +421,60 @@ source(s, "Sources: CMS-0057-F; HL7 Da Vinci PAS and CDex; KANINI Context guardr
 s.addNotes([
   "One order in one sequence. The agent checks whether PA is needed and gathers the evidence. A person approves before anything is sent: the clinician signs the clinical answers and staff approve the submission.",
   "The payer answers in one of three ways. Approved: the authorization number goes back to the EHR. More information: the agent gathers the requested items (dashed line) and a person approves them again before they are sent. Denied: the payer gives a specific reason, and a person chooses between resubmitting, peer-to-peer review and appeal.",
+  "Each step is labelled with the agent that does it: the Check and Gather agent, the Submit agent, and the Response and Follow-up agent (a design review suggestion to split the work into agents). A person still approves every send.",
   "This follows GR-AI-02: no adverse decision on care or coverage is fully automated. Partial approvals also need a person's choice.",
   "Payers under CMS-0057-F must give a specific denial reason from 2026, and decide within 72 hours (expedited) or 7 calendar days (standard) [3]. In ePA, more information is answered through CDex [105][106].",
 ].join("\n"));
 
-// ---------- 8. One agent core, plugged into any app ----------
+// ---------- 8. A set of agents on one shared platform ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "One agent core, plugged into any app");
+title(s, "A set of agents on one platform, each usable alone");
 {
-  const hosts = [
-    ["EHR, any vendor", "CDS Hooks + SMART app"],
-    ["EHR with its own ePA", "FHIR API"],
-    ["Billing or front desk", "REST API"],
-    ["AI assistant", "MCP server"],
+  const top = TOP + 0.05, P = { x: MX, w: 2.55 }, O = { x: 3.75, w: 2.15 }, A = { x: 6.35, w: R - 6.35 };
+  const ah = 0.76, ap = 0.86, total = 3 * ap + ah;
+  text(s, "PLUG-IN POINTS", P.x, top - 0.02, P.w, 0.26, { size: 11, head: true, bold: true, color: MUTED, spacing: 1, name: "Plug heading" });
+  text(s, "ORCHESTRATOR", O.x, top - 0.02, O.w, 0.26, { size: 11, head: true, bold: true, color: MUTED, spacing: 1, name: "Orch heading" });
+  text(s, "AGENTS", A.x, top - 0.02, A.w, 0.26, { size: 11, head: true, bold: true, color: MUTED, spacing: 1, name: "Agents heading" });
+  const y0 = top + 0.32;
+  const plugs = [["CDS Hooks + SMART", "EHR, any vendor"], ["FHIR API", "EHR with its own ePA"], ["REST API", "Billing or front desk"], ["MCP server", "AI assistant"]];
+  plugs.forEach(([t, d], i) => {
+    const y = y0 + i * ap;
+    box(s, `Plug ${i + 1}`, P.x, y, P.w, ah, t, d, "staff", { size: 13 });
+    arrow(s, P.x + P.w + 0.05, y + ah / 2, O.x - 0.05, y + ah / 2, { name: `Plug arrow ${i + 1}` });
+  });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: O.x, y: y0, w: O.w, h: total, rectRadius: 0.08, fill: { color: BLUE }, line: { color: BLUE }, objectName: "Orchestrator" });
+  s.addText([{ text: "Orchestrator", options: { fontFace: HEAD, bold: true, fontSize: 15, breakLine: true, paraSpaceAfter: 6 } }, { text: "Runs the steps in order on one case record", options: { fontFace: BODY, fontSize: 12 } }], { x: O.x + 0.15, y: y0 + 0.2, w: O.w - 0.3, h: 1.2, color: "FFFFFF", align: "center", valign: "top", margin: 0, isTextBox: true, objectName: "Orchestrator text" });
+  box(s, "Person approves", O.x + 0.15, y0 + total - 0.75, O.w - 0.3, 0.55, "Person approves", "every send", "person", { size: 12 });
+  const agents = [
+    ["Check and Gather", "Is PA needed; this payer's evidence, by configuration"],
+    ["Submit", "ePA (PAS) when offered; else X12 278, portal package, fax, or esMD"],
+    ["Response and Follow-up", "Clocks, requests for more information, appeals"],
+    ["Review (payer persona only)", "Auto-approves, or routes to a clinician; never auto-denies"],
   ];
-  const H = { x: MX, w: 3.2 }, A = { x: 4.85, w: 3.3 }, Y = { x: 9.5, w: R - 9.5 };
-  const top = TOP + 0.4, hh = 0.6, hp = 0.7;
-  hosts.forEach(([h, p], i) => {
-    const y = top + i * hp;
-    box(s, `Host ${i + 1}`, H.x, y, H.w, hh, h, p, "staff", { size: 13 });
-    arrow(s, H.x + H.w + 0.05, y + hh / 2, A.x - 0.05, y + hh / 2, { name: `Host link ${i + 1}` });
+  agents.forEach(([t, d], i) => {
+    const y = y0 + i * ap;
+    s.addText([
+      { text: t, options: { fontFace: HEAD, bold: true, fontSize: 13, breakLine: true } },
+      { text: d, options: { fontFace: BODY, fontSize: 12 } },
+    ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x: A.x, y, w: A.w, h: ah, fill: { color: i === 3 ? "FFFFFF" : BLUE }, line: { color: BLUE, width: 1.5, dashType: i === 3 ? "dash" : "solid" }, color: i === 3 ? BLUE : "FFFFFF", align: "left", valign: "middle", margin: [4, 14, 4, 14], objectName: `Agent ${t}` });
+    arrow(s, O.x + O.w + 0.05, y + ah / 2, A.x - 0.05, y + ah / 2, { name: `Orch arrow ${i + 1}` });
   });
-  tag(s, "Start here for providers", H.x, top - 0.4, 2.3, { h: 0.3, name: "Start here tag" });
-  const ah = 3 * hp + hh;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: A.x, y: top, w: A.w, h: ah, rectRadius: 0.08, fill: { color: BLUE }, line: { color: BLUE }, objectName: "PA agent" });
-  text(s, "PA agent", A.x, top + 0.08, A.w, 0.36, { size: 15, head: true, bold: true, color: "FFFFFF", align: "center", name: "Agent title" });
-  const ow = (A.w - 0.5 - 0.16) / 2;
-  ["Check", "Gather", "Submit", "Response", "Follow-up"].forEach((t, i) => {
-    const x = i === 4 ? A.x + (A.w - ow) / 2 : A.x + 0.25 + (i % 2) * (ow + 0.16);
-    const y = top + 0.52 + Math.floor(i / 2) * 0.46;
-    s.addText(t, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.05, x, y, w: ow, h: 0.36, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, fontFace: HEAD, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", margin: 0, objectName: `Operation ${i + 1}` });
-  });
-  box(s, "Approval", A.x + 0.25, top + ah - 0.52, A.w - 0.5, 0.38, "Person approves every send", null, "person", { size: 12 });
-  const routes = [["Route A: ePA payers", "Payer API; CRD decides"], ["Route B: private payers", "X12 278 or staff package"], ["Route C: Medicare, Medicaid", "esMD; state portal package"]];
-  const rh = 0.78, rp = (ah - rh) / 2;
-  routes.forEach(([t, d], i) => {
-    const y = top + i * rp;
-    box(s, `Route ${i + 1}`, Y.x, y, Y.w, rh, t, d, "staff", { size: 13 });
-    arrow(s, A.x + A.w + 0.05, y + rh / 2, Y.x - 0.05, y + rh / 2, { name: `Route link ${i + 1}` });
-  });
-  const py = 4.9, ph = 1.55, half = (CW - 0.3) / 2;
-  const panel = (x, head, items, name) => {
-    s.addShape(pres.shapes.RECTANGLE, { x, y: py, w: half, h: ph, fill: { color: MIST }, line: { type: "none" }, objectName: name });
-    const runs = [{ text: head.toUpperCase(), options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, charSpacing: 1, breakLine: true, paraSpaceAfter: 6 } }];
-    items.forEach((t, i) => runs.push({ text: t, options: { bullet: { indent: 14 }, fontSize: 14, breakLine: i < items.length - 1, paraSpaceAfter: 2 } }));
-    s.addText(runs, { x: x + 0.3, y: py + 0.18, w: half - 0.6, h: ph - 0.3, fontFace: BODY, color: INK, valign: "top", margin: 0, isTextBox: true, objectName: `${name} text` });
-  };
-  panel(MX, "The host app provides", ["Patient and order", "Chart through FHIR", "The signed-in user", "A screen to approve"], "Host panel");
-  panel(MX + half + 0.3, "Delivery", ["Runs in the client's environment", "One configuration per client", "SMART and OAuth sign-in", "Registered with each EHR and payer"], "Delivery panel");
+  // Shared base under the orchestrator and the agents
+  const by = y0 + total + 0.18, bh = 0.98, bx = O.x, bw2 = R - O.x;
+  s.addShape(pres.shapes.RECTANGLE, { x: bx, y: by, w: bw2, h: bh, fill: { color: MIST }, line: { type: "none" }, objectName: "Shared base" });
+  text(s, "SHARED BASE", bx + 0.25, by + 0.08, 3, 0.24, { size: 11, head: true, bold: true, color: MUTED, spacing: 1, name: "Base heading" });
+  const cells = [["Payer configuration", "Routes, rule store, endpoints"], ["Audit log", "Every step and approval"], ["Capabilities", "Plug-ins such as document AI"]];
+  const cw = (bw2 - 0.5) / 3;
+  cells.forEach(([t, d], i) => text(s, [{ text: t, options: { bold: true, color: INK, breakLine: true } }, { text: d, options: { color: INK } }], bx + 0.25 + i * cw, by + 0.34, cw - 0.15, 0.56, { size: 12, valign: "top", name: `Base ${t}` }));
 }
-source(s, "Sources: KANINI analysis; HL7 CDS Hooks 2.0; SMART App Launch; Da Vinci CRD, PAS, HRex");
+source(s, "Each agent can be offered on its own. Sources: KANINI analysis; HL7 Da Vinci CRD, DTR, PAS, CDex; 42 CFR 422.566(d)");
 s.addNotes([
-  "This is the middle lane of slides 4 to 6 seen from the side: one agent core with the same five operations, whichever app it is plugged into. A new EHR or app means a new plug-in point, not a new agent.",
-  "Plug-in points. For any EHR that supports the standards, start inside the EHR: a CDS Hooks service at order signing plus a SMART on FHIR app for the form, approval and status [5][6][116]. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [113][114]. For an EHR that already has CRD, DTR and PAS clients, a PAS-shaped FHIR API, where the agent adds fallbacks, clocks and appeals [7][65]. Billing and front-desk systems use a REST API with the same operations; AI assistants use an MCP server, and sending needs an approval token bound to a user, an order and a content hash.",
-  "What the host app provides: the patient and the order (the CDS Hooks context); access to the chart through the EHR's FHIR server with the token passed in the hook, or prefetched data [113][116]; the signed-in user, through SMART App Launch with user-level scopes, so actions are taken as that user [4]; and a screen where the clinician signs and staff approve. The client decides what chart data may be shared [115].",
-  "Delivery: the agent runs in the client's environment with the client's own data, the payer-rule store or a RAG index. Each client has one configuration: its payer endpoints, found through HRex discovery where offered [107], and its rule store. Sign-in uses SMART and OAuth; payer connections follow each payer's registration, and PAS servers should support server-to-server OAuth [108][118]. Each EHR vendor and each client environment needs its own app registration and setup; the exact steps are to be confirmed with each vendor (not in the document; a design assumption).",
-  "Payer side, by route: Route A uses the payer's ePA API and the payer's CRD answer decides [3]; Route B uses X12 278 through a clearinghouse, or a package staff send, never bots [30]; Route C uses esMD to the Medicare contractor for Original Medicare [57], and a state portal package that staff submit for state Medicaid until its API is due in 2027 [60][61][66].",
+  "Presented as a design option for discussion; the single-agent design meets the same brief.",
+  "A design review suggestion: build the PA work as a set of agents on one shared platform, rather than one agent. Each agent has one job, can be tested and sold on its own, and the same set can serve a provider or a payer through a persona setting (document Part 7).",
+  "Left to right: the plug-in points are unchanged (CDS Hooks with a SMART app, a FHIR API, a REST API, an MCP server) [5][6][7][116]. The orchestrator runs the steps in order on one case record, and a person approves every send.",
+  "The agents. Check and Gather decides whether PA is needed (the payer's CRD answer decides when offered; the rule store is the backup) and builds this payer's evidence, including DTR answers saved as a QuestionnaireResponse [5][112]. Submit has one adapter per payer channel and one routing rule: ePA (PAS, a FHIR Claim bundle) when the payer offers it; otherwise X12 278 through a clearinghouse, a portal package or fax that staff send, or esMD for Original Medicare. The three routes become payer configuration, and the PAS adapter is built first [7][57][30]. Response and Follow-up reads the ClaimResponse or reply, tracks clocks, answers requests for more information (PAS Task, CDex $submit-attachment) and drafts appeals [7][105][106].",
+  "Review is for the payer persona only. It may approve clear cases automatically; anything else goes to a clinician. It never denies on medical necessity: for Medicare Advantage, such adverse decisions must be reviewed by a physician or other appropriate health care professional (42 CFR 422.566(d)) [20], and CMS says algorithms may assist but decisions must rest on the individual's circumstances [17]. California SB 1120 says AI tools may not supplant provider decision making [40].",
+  "The shared base holds the payer configuration (routes, rule store, endpoints), the audit log, and plug-in capabilities such as document AI for faxed or scanned records, whose output a person checks (Part 7).",
 ].join("\n"));
 
 // ---------- 9. Build time and run time ----------
@@ -498,26 +508,44 @@ s.addNotes([
   "This split is to be confirmed on Friday: does the deployed agent never call KANINI Context, and does the rule store ship as the client's own run-time data?",
 ].join("\n"));
 
-// ---------- 10. Provider side or payer side ----------
+// ---------- 10. Provider or payer first: two options ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "First decision: provider side or payer side");
+title(s, "Provider or payer first: two options on the table");
 {
-  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 15 } });
-  const rh = (t) => ({ text: t, options: { bold: true, color: BLUE, fill: { color: MIST }, fontFace: HEAD, fontSize: 14 } });
-  const c = (t) => ({ text: t, options: { color: INK, fontSize: 16 } });
+  const y = TOP + 0.05, h = 4.75, lw = 7.15, rx = MX + lw + 0.35, rw = R - rx;
+  // Option A, recommended
+  s.addShape(pres.shapes.RECTANGLE, { x: MX, y, w: lw, h, fill: { color: "FFFFFF" }, line: { color: BLUE, width: 1.5 }, objectName: "Option A" });
+  text(s, "OPTION A  ·  PROVIDER FIRST, PAYER-READY", MX + 0.25, y + 0.15, 5.2, 0.3, { size: 12, head: true, bold: true, color: BLUE, spacing: 1, name: "Option A heading" });
+  tag(s, "Recommended", MX + lw - 1.65, y + 0.15, 1.4, { name: "Recommended tag" });
+  text(s, "Same agents, with a persona setting", MX + 0.25, y + 0.48, lw - 0.5, 0.3, { size: 14, name: "Option A line" });
+  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 12 } });
+  const rh = (t) => ({ text: t, options: { bold: true, color: BLUE, fill: { color: MIST }, fontFace: HEAD, fontSize: 12 } });
+  const c = (t) => ({ text: t, options: { color: INK, fontSize: 12 } });
   s.addTable([
-    [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr("Provider side: a PA agent for clinics"), hdr("Payer side: build the payer's PA API")],
-    [rh("Value"), c("Where EHR-native ePA stops: payers without ePA, deadlines, appeals, chart evidence"), c("Fixed 1 January 2027 deadline; 10% of payers not started in February 2026")],
-    [rh("Effort"), c("High: CRD, DTR, PAS clients; EHR integration; certified modules for CMS credit"), c("Medium to high: FHIR services over payer systems, conformance testing")],
-    [rh("Client"), c("Provider organisations, or EHR and health IT vendors"), c("Medicare Advantage, Medicaid and CHIP plans, state Medicaid, exchange plans")],
-  ], { x: MX, y: TOP, w: CW, colW: [1.6, 5.115, 5.115], rowH: [0.65, 1.3, 1.3, 1.3], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.06, 0.22, 0.06, 0.22], fontFace: BODY, objectName: "Sides table" });
+    [{ text: "Agent", options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 12 } }, hdr("Provider persona"), hdr("Payer persona")],
+    [rh("Check and Gather"), c("Finds if PA is needed; builds evidence"), c("Answers CRD and DTR from its rules")],
+    [rh("Submit"), c("Sends by the payer's channel"), c("Receives through its PAS API")],
+    [rh("Response, Follow-up"), c("Clocks, more information, appeals"), c("Requests documents (CDex); own clocks")],
+    [rh("Review"), c("Not used"), c("Approves; routes the rest to a clinician")],
+  ], { x: MX + 0.25, y: y + 0.95, w: lw - 0.5, colW: [1.85, 2.4, 2.4], rowH: [0.4, 0.74, 0.74, 0.74, 0.74], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.03, 0.1, 0.03, 0.1], fontFace: BODY, objectName: "Persona table" });
+  // Option B
+  s.addShape(pres.shapes.RECTANGLE, { x: rx, y, w: rw, h, fill: { color: MIST }, line: { type: "none" }, objectName: "Option B" });
+  s.addText([
+    { text: "OPTION B  ·  PAYER-SIDE API BUILD", options: { fontFace: HEAD, bold: true, fontSize: 12, color: INK, charSpacing: 1, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Help payers build CRD, DTR and PAS for CMS-0057-F", options: { fontSize: 14, breakLine: true, paraSpaceAfter: 14 } },
+    { text: "DEADLINE", options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, breakLine: true, paraSpaceAfter: 2 } },
+    { text: "1 January 2027, by plan year", options: { fontSize: 14, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "READINESS", options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, breakLine: true, paraSpaceAfter: 2 } },
+    { text: "10% not started in February 2026", options: { fontSize: 14, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "FIT", options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, breakLine: true, paraSpaceAfter: 2 } },
+    { text: "PAT-PA-API is a payer-side pattern", options: { fontSize: 14 } },
+  ], { x: rx + 0.3, y: y + 0.2, w: rw - 0.6, h: h - 0.4, fontFace: BODY, color: INK, valign: "top", margin: 0, isTextBox: true, objectName: "Option B text" });
 }
-source(s, "Sources: CMS-0057-F; WEDI survey (March 2026); CAQH Index 2025; ONC HTI-4; KANINI Context pattern PAT-PA-API");
+source(s, "Sources: CMS-0057-F; WEDI survey (March 2026); HL7 Da Vinci CRD, DTR, PAS, CDex; 42 CFR 422.566(d); KANINI Context PAT-PA-API");
 s.addNotes([
-  "Provider side: a PA agent for clinics. EHR vendors already build CRD, DTR and PAS into the EHR and connect payers through their own networks, so the agent's value is where that stops: payers without ePA, deadlines, requests for more information, appeals, and evidence from free-text notes [65]. Demand follows HTI-4 certification and the ePA measure, optional with bonus points in 2027 and mandatory from 2028 [13][15].",
-  "Payer side: impacted payers must offer the Prior Authorization API by 1 January 2027 (managed care by rating period, exchange plans by plan year) [3][66]. A WEDI survey fielded in February 2026 found 10 percent of payers had not started, down from 33 percent in October 2025 [72]. The CAQH 2025 Index found 63 percent of medical plans still developing their ePA FHIR APIs [27][86]. A payer-rule store would be the source the payer's CRD and DTR services answer from. KANINI Context already has a payer-side pattern, PAT-PA-API (document Part 4).",
-  "Certification: the MIPS ePA measure from CY 2028 requires modules certified to (g)(31) to (g)(33), so a standalone provider-side agent must either be certified or sit behind a certified EHR to earn that credit [15]. Effort and later demand: conformance testing uses the Inferno test kits [1]. If CMS-0062-P is finalized, the guides become required and FHIR replaces X12 278 for HIPAA PA transactions, which brings more payer work [67].",
-  "This is the first decision for Friday, together with who the target client is.",
+  "This is decision 1 for Friday: provider or payer first. Both options stay open; option A is recommended.",
+  "Option A, provider first and payer-ready (a design review suggestion): the same agents serve both, with a persona setting. Provider persona: the value is where EHR-native ePA stops: payers without ePA, deadlines, requests for more information, appeals, and evidence from free-text notes [65]. Demand follows HTI-4 certification and the ePA measure, optional with bonus points in 2027 and mandatory from 2028; from 2028 the MIPS measure needs modules certified to (g)(31) to (g)(33) [13][15]. Payer persona: answers CRD and DTR from its rules, receives through its PAS API, asks for more documents through CDex [105][106]. Its Review agent may approve, but adverse medical-necessity decisions need a physician or other appropriate professional for Medicare Advantage (42 CFR 422.566(d)) [20], and decisions must rest on the individual case [17].",
+  "Option B, payer-side API build: impacted payers must offer the Prior Authorization API from 1 January 2027 (managed care by rating period, exchange plans by plan year) [3][66]. A WEDI survey fielded in February 2026 found 10 percent of payers had not started, down from 33 percent in October 2025 [72]; the CAQH 2025 Index found 63 percent of medical plans still developing their ePA FHIR APIs [27][86]. KANINI Context already has a payer-side pattern, PAT-PA-API (document Part 4). If CMS-0062-P is finalized, FHIR replaces X12 278 for HIPAA PA transactions, which brings more payer work [67]. Effort: FHIR services over payer systems and conformance testing with the Inferno kits [1].",
 ].join("\n"));
 
 // ---------- 11. Recommendation and decisions ----------
@@ -527,34 +555,36 @@ title(s, "Recommendation and decisions for Friday");
   const y = TOP, h = 4.7, lw = 5.4;
   s.addShape(pres.shapes.RECTANGLE, { x: MX, y, w: lw, h, fill: { color: BLUE }, line: { type: "none" }, objectName: "Recommendation panel" });
   const rec = [
-    "Start with Route A (ePA)",
-    "Use the payer's CRD answer; the rule store is the backup",
-    "Fallback routes for other payers; a person approves every send",
+    "Start with Route A (ePA): the Submit agent's PAS adapter first",
+    "Provider flow first, as separate agents with a persona setting",
+    "Payer's CRD answer decides; a person approves every send",
   ];
-  const runs = [{ text: "IF WE CHOOSE THE PROVIDER SIDE", options: { fontFace: HEAD, bold: true, fontSize: 12, charSpacing: 1, breakLine: true, paraSpaceAfter: 18 } }];
+  const runs = [{ text: "RECOMMENDATION", options: { fontFace: HEAD, bold: true, fontSize: 12, charSpacing: 1, breakLine: true, paraSpaceAfter: 18 } }];
   rec.forEach((t, i) => runs.push({ text: t, options: { bullet: { indent: 20 }, fontSize: 19, breakLine: i < rec.length - 1, paraSpaceAfter: 26 } }));
   s.addText(runs, { x: MX + 0.4, y: y + 0.4, w: lw - 0.8, h: h - 0.8, fontFace: BODY, color: "FFFFFF", valign: "top", margin: 0, isTextBox: true, objectName: "Recommendation text" });
   const dx = MX + lw + 0.6, dw = R - dx;
   text(s, "DECISIONS FOR FRIDAY", dx, y + 0.05, dw, 0.3, { size: 12, head: true, bold: true, color: BLUE, spacing: 1, name: "Decisions heading" });
   const dec = [
-    "Provider side or payer side, and which client",
-    "Which route first",
+    "Provider or payer first, and which client",
+    "One agent or a set of agents (suggested: a set)",
+    "Which route first, and which agent first",
     "Which service to pilot",
     "Build-time and run-time split confirmed",
-    "Whether KANINI curates payer rules as a service",
+    "Whether KANINI curates payer rules",
   ];
   dec.forEach((t, i) => {
-    const ry = y + 0.5 + i * 0.84;
+    const ry = y + 0.5 + i * 0.7;
     s.addShape(pres.shapes.LINE, { x: dx, y: ry, w: dw, h: 0, line: { color: RULE, width: 0.75 }, objectName: `Decision rule ${i + 1}` });
-    text(s, String(i + 1), dx, ry + 0.11, 0.45, 0.62, { size: 20, head: true, bold: true, color: BLUE, name: `Decision number ${i + 1}` });
-    text(s, t, dx + 0.55, ry + 0.11, dw - 0.55, 0.62, { size: 16, name: `Decision ${i + 1}` });
+    text(s, String(i + 1), dx, ry + 0.06, 0.45, 0.58, { size: 20, head: true, bold: true, color: BLUE, name: `Decision number ${i + 1}` });
+    text(s, t, dx + 0.55, ry + 0.06, dw - 0.55, 0.58, { size: 16, name: `Decision ${i + 1}` });
   });
-  s.addShape(pres.shapes.LINE, { x: dx, y: y + 0.5 + 5 * 0.84, w: dw, h: 0, line: { color: RULE, width: 0.75 }, objectName: "Decision rule end" });
+  s.addShape(pres.shapes.LINE, { x: dx, y: y + 0.5 + dec.length * 0.7, w: dw, h: 0, line: { color: RULE, width: 0.75 }, objectName: "Decision rule end" });
 }
 source(s, "Sources: KANINI analysis; CMS-0057-F; ONC HTI-4; Availity access agreement");
 s.addNotes([
-  "The first decision is provider side or payer side, and with it who the target client is: a provider organisation, an EHR or health IT vendor, or a payer (slide 10).",
-  "If we choose the provider side: a provider-side ePA agent on CRD, DTR and PAS, because the date and the standards are fixed and provider demand follows HTI-4 certification and the ePA measure, optional in 2027 and mandatory in 2028 [3][13][15].",
+  "Recommendation: start with Route A (ePA), so the Submit agent's PAS adapter comes first and the other channels follow; build the provider flow first, as separate agents with a persona setting, so the payer flow can follow on the same platform (slides 8 and 10).",
+  "Decision 1 is provider or payer first (slide 10, both options open). Decision 2 is a design review suggestion: build a set of agents rather than one agent, so each can be built, tested and offered on its own; views are welcome, and the single-agent design meets the same brief. Decision 3: which route first, and which agent first (Check and Gather already exists in part in the prototype).",
+  "Why the provider flow first: a provider-side ePA flow on CRD, DTR and PAS, because the date and the standards are fixed and provider demand follows HTI-4 certification and the ePA measure, optional in 2027 and mandatory in 2028 [3][13][15].",
   "When the payer offers CRD, its answer is the authority. The rule store is the backup for payers without CRD, and an early warning when the two disagree, for example after a payer's policy changes. Other payers go to X12 278 through a clearinghouse or esMD, then website or fax packages, always with a person's approval [30][57]. The agent's lasting value is where EHR-native ePA stops [65].",
   "Pilot service: choose one service across two or three payers, at least one with a live Medicare Advantage FHIR API and one reached through X12 278 or a website package. Drugs are one factor in the choice: CMS-0057-F excludes them until CMS-0062-P is final [3][11][12]. Volume, payer readiness and the client's needs are others.",
   "What would change the provider-side view: if the target client is mostly commercial and its EHR already runs native ePA for its main Medicare Advantage plans, Route B would pay back sooner (document Part 5).",
@@ -600,7 +630,7 @@ s.addNotes("Close by restating the decisions for Friday: provider side or payer 
 s = pres.addSlide({ masterName: "KANINI_SECTION" });
 s.addText("A", { placeholder: "number" });
 s.addText("Appendix", { placeholder: "title" });
-s.addText("Detail behind the agent and its plug-in points", { placeholder: "subtitle" });
+s.addText("Detail behind the agents and their plug-in points", { placeholder: "subtitle" });
 s.addNotes("Appendix: the inside of the PA agent, and the four plug-in options in detail.");
 
 // ---------- A0. Glossary ----------
@@ -620,6 +650,8 @@ title(s, "Terms used in this deck");
     ["ERISA", "Federal law for employer health plans"],
     ["Medicare Advantage", "Private plans that deliver Medicare"],
     ["Original Medicare", "Medicare run by CMS through MACs"],
+    ["CDex", "Da Vinci standard for sending records"],
+    ["X12 275", "Standard for sending an attachment"],
   ];
   const right = [
     ["EHR", "The clinic's electronic health record"],
@@ -634,44 +666,42 @@ title(s, "Terms used in this deck");
     ["PAT-PA-API", "KANINI Context's payer-side PA pattern"],
     ["HTI-4", "ONC rule certifying EHR support for ePA"],
     ["UTN", "Medicare tracking number for the claim"],
+    ["Orchestrator", "Runs the agents' steps in order"],
+    ["Document AI", "Reads faxed or scanned pages into data"],
   ];
   const tw = (CW - 0.4) / 2;
   const rows = (list) => list.map(([t, d], i) => [
     { text: t, options: { bold: true, color: BLUE, fontFace: HEAD, fontSize: 12, fill: { color: i % 2 ? "FFFFFF" : MIST } } },
     { text: d, options: { color: INK, fontSize: 12, fill: { color: i % 2 ? "FFFFFF" : MIST } } },
   ]);
-  [left, right].forEach((list, c) => s.addTable(rows(list), { x: MX + c * (tw + 0.4), y: TOP, w: tw, colW: [2.15, tw - 2.15], rowH: 0.37, border: { type: "none" }, valign: "middle", margin: [0.02, 0.12, 0.02, 0.12], fontFace: BODY, objectName: `Glossary ${c + 1}` }));
+  [left, right].forEach((list, c) => s.addTable(rows(list), { x: MX + c * (tw + 0.4), y: TOP, w: tw, colW: [2.15, tw - 2.15], rowH: 0.34, border: { type: "none" }, valign: "middle", margin: [0.02, 0.12, 0.02, 0.12], fontFace: BODY, objectName: `Glossary ${c + 1}` }));
 }
 source(s, "Sources: KANINI analysis; CMS-0057-F; CMS-0062-P; HL7 Da Vinci; ONC HTI-4; CMS esMD");
 s.addNotes("Plain definitions of the terms on the slides, so a reader who is new to prior authorization can follow every slide. All definitions follow PA_END_TO_END.md (Parts 1, 3, 4 and 6).");
 
-// ---------- A1. Inside the PA agent ----------
+// ---------- A1. Inside each agent ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Inside the PA agent: six parts, one audit log");
+title(s, "Inside each agent: what it takes, gives and needs");
 {
-  const parts = [
-    ["Check", "CRD, then rule store", "agent"],
-    ["Gather", "DTR or chart evidence", "agent"],
-    ["Approve", "Clinician and staff", "person"],
-    ["Route", "PAS, X12 278, esMD, packages", "agent"],
-    ["Track", "Clocks by payer", "agent"],
-    ["Follow-up", "Briefs and appeals", "agent"],
-  ];
-  const w = 1.7, gap = (CW - 6 * w) / 5, y = TOP + 0.45, h = 1.3;
-  parts.forEach(([t, d, k], i) => {
-    const x = MX + i * (w + gap);
-    box(s, t, x, y, w, h, t, d, k, { size: 15, detailSize: 12 });
-    if (i < 5) arrow(s, x + w + 0.04, y + h / 2, x + w + gap - 0.04, y + h / 2);
-    s.addShape(pres.shapes.LINE, { x: x + w / 2, y: y + h, w: 0, h: 0.55, line: { color: GREY, width: 1, dashType: "dash" }, objectName: `Audit link ${t}` });
-  });
-  box(s, "Audit log", MX, y + h + 0.55, CW, 0.75, "Audit log", "Every step, kept six years", "staff", { size: 15, detailSize: 13 });
-  factPanel(s, MX, 5.0, CW, 1.1, [["What the audit log records", "Rule references, what was sent and to whom, who approved, the clock, the response"]]);
+  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 12 } });
+  const rh = (t) => ({ text: t, options: { bold: true, color: BLUE, fill: { color: MIST }, fontFace: HEAD, fontSize: 12 } });
+  const c = (t) => ({ text: t, options: { color: INK, fontSize: 12 } });
+  const ph = (t) => ({ text: t, options: { color: INK, fontSize: 12, fill: { color: "EEF5DA" } } });
+  s.addTable([
+    [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr("Purpose"), hdr("Inputs"), hdr("Outputs"), hdr("Tools"), hdr("Person decides")],
+    [rh("Check and Gather"), c("Is PA needed; build the evidence"), c("Order, chart (FHIR), payer configuration"), c("CRD answer; DTR QuestionnaireResponse"), c("CRD, DTR, rule store, document AI"), ph("Clinician signs the answers")],
+    [rh("Submit"), c("Send by the payer's channel"), c("Approved request"), c("PAS Claim bundle, X12 278, esMD, package"), c("One adapter per channel"), ph("Staff approve before sending")],
+    [rh("Response and Follow-up"), c("Track the request to the end"), c("ClaimResponse, X12 278 reply, letters"), c("Status, CDex answers, appeal drafts"), c("Clock tracker, CDex"), ph("Person decides on denials")],
+    [rh("Review (payer only)"), c("Triage incoming requests"), c("Claim bundle and attachments"), c("Approval, or a case for a clinician"), c("Payer rules, document AI"), ph("Clinician makes every adverse decision")],
+  ], { x: MX, y: TOP, w: CW, colW: [1.95, 1.9, 2.0, 2.1, 1.9, 1.98], rowH: [0.42, 0.72, 0.72, 0.72, 0.72], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], fontFace: BODY, objectName: "Agents table" });
+  factPanel(s, MX, 5.05, CW, 1.38, [["Review agent limits", "Approves only; never denies on medical necessity. Medicare Advantage: a physician or other appropriate professional reviews adverse medical-necessity decisions. Algorithms may assist; each decision rests on the individual case. California SB 1120: AI may not supplant provider decision making."]]);
 }
-source(s, "Sources: KANINI analysis; 45 CFR 164.316 (six-year retention of required documentation)");
+source(s, "Sources: HL7 Da Vinci CRD, DTR, PAS, CDex; 42 CFR 422.566(d); CMS UM FAQ (6 February 2024); California CDI SB 1120 guidance");
 s.addNotes([
-  "The agent has six parts in order. Check uses the payer's CRD answer when the payer offers it; that answer is the authority. The client's rule store answers when a payer has no CRD, and gives an early warning when the two disagree, for example after a payer changes its policy. Gather uses DTR where the payer offers it, or extracts chart evidence against the store's documentation lists.",
-  "A person approves before routing: the clinician signs clinical content and staff approve the submission. The router picks the channel: PAS, X12 278 through a clearinghouse or esMD, or a website or fax package that staff send [30]. The tracker runs the clock that applies by payer type, state and program. Follow-up drafts peer-to-peer briefs, appeals and resubmissions, and those go back through a person's approval.",
-  "The audit log records rule references and editions, what was sent and to whom, who approved, the clock and the response. Where a model drafted content, it also records the model version and the clinician's edits. It is append-only and hash-chained, kept at least six years, and no PHI goes to KANINI [117].",
+  "One row per agent: its purpose, what it takes in, what it gives out, the tools it uses, and where a person decides (a design review suggestion to split the work this way; document Part 7).",
+  "Hand-offs use standard data. Check and Gather passes the CRD answer and the DTR QuestionnaireResponse [5][112]. Submit sends a PAS Claim bundle through $submit, or an X12 278 [7][8]. Response and Follow-up reads the ClaimResponse; when a payer pends a request, PAS creates a Task for each item requested, and the answer goes back through CDex $submit-attachment [105][106].",
+  "Review agent limits. For Medicare Advantage, an adverse decision based on medical necessity must be reviewed by a physician or other appropriate health care professional (42 CFR 422.566(d)) [20]. CMS's February 2024 FAQ says MA plans may use algorithms to assist, but decisions must rest on the individual patient's circumstances [17]. California SB 1120 says AI tools may not supplant provider decision making, and medical necessity decisions are made only by a licensed physician or health care professional [40][79]. So the Review agent approves clear cases or prepares the case; a clinician decides every denial.",
+  "Every agent writes to the shared audit log: rule references, what was sent and to whom, who approved, the clock and the response; kept at least six years [117].",
 ].join("\n"));
 
 // ---------- A2. Plug-in options in detail ----------
