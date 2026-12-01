@@ -174,51 +174,67 @@ s.addNotes([
   "If denied. Medicare Advantage: plan reconsideration, Independent Review Entity, then ALJ, Appeals Council, federal court [64]. Medicaid managed care: one internal appeal, then a state fair hearing [102][103]. Route B: ERISA internal appeal, then binding external review [45][76]. Original Medicare: a non-affirmation cannot be appealed but can be resubmitted; appeal rights start after a claim is denied [48][63]. Medicaid fee-for-service: a state fair hearing for a PA decision [119][120].",
 ].join("\n"));
 
-// ---------- 4 to 6. Route slides: today and with the agent, plus a fact panel ----------
-const L = { x: MX, w: 8.15 }; // left two-thirds
-const P = { x: 9.2, w: R - 9.2 }; // right third
+// ---------- 4 to 6. Route slides: today (detailed) and with the agent, plus a contrast band ----------
+// The same five columns on every route slide, so the three routes can be compared step by step.
 function routeSlide(cfg) {
-  const lab = 1.05, cx0 = L.x + lab, colW = (L.w - lab) / 5, bw = colW - 0.1;
+  const lab = 1.05, cx0 = MX + lab, colW = (CW - lab) / 5, bw = colW - 0.14;
   ["Check", "Gather", "Submit", "Response", "Follow-up"].forEach((t, i) => {
-    s.addText(t, { shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x: cx0 + i * colW, y: TOP, w: colW + 0.06, h: 0.42, fill: { color: MIST }, line: { type: "none" }, fontFace: HEAD, fontSize: 12, bold: true, color: INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
+    s.addText(t, { shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x: cx0 + i * colW, y: TOP, w: colW + 0.06, h: 0.4, fill: { color: MIST }, line: { type: "none" }, fontFace: HEAD, fontSize: 13, bold: true, color: INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
   });
-  const r1 = 2.3, r1h = 1.0, r2 = 3.6, r2h = 1.4;
-  text(s, "Today", L.x, r1, lab - 0.1, r1h, { size: 14, head: true, bold: true, name: "Today label" });
-  text(s, "With the agent", L.x, r2, lab - 0.1, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
-  cfg.today.forEach((t, i) => box(s, `Today ${i + 1}`, cx0 + i * colW, r1, bw, r1h, t, null, "staff", { size: 12, plain: true }));
+  const r1 = 2.07, r1h = 1.3, r2 = 3.55, r2h = 1.12;
+  text(s, "Today", MX, r1, lab - 0.1, r1h, { size: 14, head: true, bold: true, name: "Today label" });
+  text(s, "With the agent", MX, r2, lab - 0.1, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
+  cfg.today.forEach(([t, d], i) => {
+    s.addText([
+      { text: t, options: { fontFace: HEAD, bold: true, fontSize: 13, color: INK, breakLine: true, paraSpaceAfter: 4 } },
+      { text: d, options: { fontFace: BODY, fontSize: 12, color: INK } },
+    ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, x: cx0 + i * colW, y: r1, w: bw, h: r1h, fill: { color: "FFFFFF" }, line: { color: GREY, width: 1.25 }, align: "left", valign: "top", margin: [7, 9, 7, 9], objectName: `Today ${i + 1}` });
+  });
   cfg.agent.forEach((t, i) => {
     const x = cx0 + i * colW;
     if (i === 2) {
-      box(s, "Person approves", x, r2, bw, 0.5, "Person approves", null, "person", { size: 12 });
-      box(s, "Agent 3", x, r2 + 0.56, bw, r2h - 0.56, t, null, "agent", { size: 12, plain: true });
+      box(s, "Person approves", x, r2, bw, 0.4, "Person approves", null, "person", { size: 12 });
+      box(s, "Agent 3", x, r2 + 0.46, bw, r2h - 0.46, t, null, "agent", { size: 12, plain: true });
     } else {
       box(s, `Agent ${i + 1}`, x, r2, bw, r2h, t, null, "agent", { size: 12, plain: true });
     }
   });
-  tag(s, cfg.channel, cx0 + 2 * colW + bw / 2 - 1.5, r2 + r2h + 0.18, 3.0, { line: GREY, color: INK, name: "Payer channel tag" });
-  factPanel(s, P.x, TOP, P.w, 4.0, cfg.facts);
+  tag(s, cfg.channel, cx0 + 2 * colW + bw / 2 - 1.6, r2 + r2h + 0.14, 3.2, { line: GREY, color: INK, name: "Payer channel tag" });
+  // Contrast band: the same three headings on every route slide
+  const by = 5.3, bh = 1.08, cw3 = CW / 3;
+  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: by, w: CW, h: bh, fill: { color: MIST }, line: { type: "none" }, objectName: "Contrast band" });
+  cfg.band.forEach(([hd, body], i) => {
+    s.addText([
+      { text: hd.toUpperCase(), options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, charSpacing: 1, breakLine: true, paraSpaceAfter: 3 } },
+      { text: body, options: { fontFace: BODY, fontSize: 14, color: INK } },
+    ], { x: MX + i * cw3 + 0.3, y: by + 0.14, w: cw3 - 0.5, h: bh - 0.28, valign: "top", margin: 0, isTextBox: true, objectName: `Band ${hd}` });
+  });
 }
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route A: from 2027, the whole request runs inside the EHR");
 routeSlide({
-  today: ["Payer lists and websites", "Copy chart into form", "Website, fax or X12 278", "Denial reason required", "Staff watch clocks"],
+  today: [
+    ["Payer PA lists", "Lists and websites until CRD is live"],
+    ["The payer's form", "Staff copy notes and labs into it"],
+    ["Website, fax, X12 278", "No API until 1 January 2027"],
+    ["Specific denial reason", "Required by CMS since 2026"],
+    ["Federal clocks", "72 hours urgent, 7 days standard"],
+  ],
   agent: ["Asks the payer's CRD", "Fills the DTR form", "Sends the request", "Decision into the EHR", "Tracks clocks and appeals"],
   channel: "Via the payer's PAS API",
-  facts: [
-    ["Who", "MA, Medicaid, CHIP and federal exchange plans"],
-    ["Deadline", "72 hours urgent, 7 days standard, since 2026"],
-    ["Channel", "Payer FHIR API (CRD, DTR, PAS), due 1 January 2027"],
+  band: [
+    ["Who", "Medicare Advantage, Medicaid, CHIP, federal exchange plans"],
+    ["Rule", "CMS-0057-F; not for drugs until CMS-0062-P is final"],
+    ["2027", "Payer FHIR APIs due 1 January 2027"],
   ],
 });
 {
   // Colour key, shown once in the deck.
-  const ky = 5.75, items = [["agent", "PA agent"], ["person", "A person decides"], ["staff", "Done by staff today"]];
-  let kx = L.x;
-  items.forEach(([k, t]) => {
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: kx, y: ky + 0.06, w: 0.32, h: 0.2, rectRadius: 0.04, fill: { color: STYLE[k].fill }, line: { color: STYLE[k].line, width: 1 }, objectName: `Key ${t}` });
-    text(s, t, kx + 0.42, ky, 1.9, 0.32, { size: 12, color: MUTED, name: `Key label ${t}` });
-    kx += 2.45;
+  const ky = 4.81, items = [["agent", "PA agent", MX], ["person", "Person decides", MX + 1.2], ["staff", "Staff today", MX + 3.0]];
+  items.forEach(([k, t, kx]) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: kx, y: ky + 0.06, w: 0.3, h: 0.2, rectRadius: 0.04, fill: { color: STYLE[k].fill }, line: { color: STYLE[k].line, width: 1 }, objectName: `Key ${t}` });
+    text(s, t, kx + 0.38, ky, 1.2, 0.32, { size: 12, color: MUTED, name: `Key label ${t}` });
   });
 }
 source(s, "Sources: CMS-0057-F fact sheet and final rule; CMS Prior Authorization API workflow; HL7 Da Vinci CRD, DTR, PAS");
@@ -233,32 +249,44 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route B: private payers stay manual; the agent prepares each request");
 routeSlide({
-  today: ["Read each payer's policy", "Evidence by hand", "Mostly payer websites", "Website, letter or call", "Chase status by phone"],
+  today: [
+    ["Each payer's own rules", "Code lists, policies, InterQual or MCG"],
+    ["Evidence by hand", "MRI evidence differs by payer"],
+    ["Mostly payer websites", "16 min online; 24 by phone or fax"],
+    ["Same channel back", "Website message, X12 278, letter or call"],
+    ["No CMS clock", "ERISA: 72 hours urgent, 15 days other"],
+  ],
   agent: ["Checks the rule store", "Matches chart to list", "Sends or packages", "Reads the reply", "Tracks clocks and appeals"],
   channel: "X12 278, or a package staff send",
-  facts: [
+  band: [
     ["Who", "Employer and other commercial plans"],
-    ["Deadline", "ERISA: 72 hours urgent, 15 days other"],
-    ["Channel", "Mostly payer websites; about 16 minutes per request online"],
+    ["Rule", "ERISA and state law; payer terms forbid website bots"],
+    ["2027", "State rules only, such as Washington's API"],
   ],
 });
 source(s, "Sources: CAQH Index 2024; 29 CFR 2560.503-1; RCW 48.43.830; payer PA pages; Availity access agreement");
 s.addNotes([
   "Today: each payer publishes its own code lists, medical policies and licensed criteria such as InterQual or MCG [32][33][35][88]. Staff gather evidence by hand and submit most often on payer websites, otherwise by X12 278, phone or fax [26]. CAQH reports about 16 minutes per request on a plan portal and 24 minutes by phone, fax or email [26].",
   "With the agent: these payers have no CRD, so the client's rule store answers whether PA is needed and what to send. The agent matches chart evidence against the payer's list and flags gaps. After a person approves, it sends X12 278 through a clearinghouse; where a payer accepts only its website or fax, the agent prepares a package and staff send it. It never automates a payer website, because terms such as Availity's forbid bots [30].",
+  "Gather and response today: none of the payer requirements are machine-readable in a standard form, so the same MRI order needs different evidence at different payers. Answers come back in the same channel as the request: a website message, an X12 278 response, a fax letter or a phone call (document Part 1, Route B).",
   "Clocks: no CMS rule applies. ERISA plans decide urgent pre-service claims within 72 hours and others within 15 days [45]; Washington requires 3 calendar days for electronic requests, 1 if expedited [37]. Denials go to internal appeal, then external review [45][76]. A person decides on every denial.",
 ].join("\n"));
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route C: Original Medicare is already electronic, for listed services");
 routeSlide({
-  today: ["CMS lists and LCDs", "Records by checklist", "Portal, esMD or fax", "Decision letter", "Resubmit if not approved"],
+  today: [
+    ["Closed CMS lists", "Only listed services, checked against LCDs"],
+    ["LCD checklist", "Records against program checklists"],
+    ["Already electronic", "esMD, MAC portal, fax or mail"],
+    ["Tracking number", "Must be on the claim; 120 days for OPD"],
+    ["No appeal yet", "Resubmit; appeal only after a claim denial"],
+  ],
   agent: ["Screens CMS programs", "Matches chart to LCD", "Sends through esMD", "Logs tracking number", "Resubmits if needed"],
   channel: "esMD to the Medicare contractor",
-  facts: [
+  band: [
     ["Who", "Original Medicare, listed services only"],
-    ["Deadline", "Mostly 7 days; 2 business days expedited"],
-    ["Channel", "esMD, MAC portal or fax"],
+    ["Rule", "CMS PA programs; mostly 7 days, 2 business days expedited"],
     ["Medicaid", "Each state's own process; joins Route A in 2027"],
   ],
 });
