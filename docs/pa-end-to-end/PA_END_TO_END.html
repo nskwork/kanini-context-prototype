@@ -42,6 +42,7 @@ ol li{overflow-wrap:anywhere}
 <li><a href="#part-4-where-the-existing-work-fits">Part 4: where the existing work fits</a></li>
 <li><a href="#part-5-options-and-recommendation">Part 5: options and recommendation</a></li>
 <li><a href="#part-6-a-pluggable-epa-agent-design-only">Part 6: a pluggable ePA agent (design only)</a></li>
+<li><a href="#part-7-multi-agent-design">Part 7: multi-agent design</a></li>
 <li><a href="#corrections-to-the-inputs">Corrections to the inputs</a></li>
 <li><a href="#not-verified">Not verified</a></li>
 <li><a href="#sources">Sources</a></li>
@@ -1293,6 +1294,145 @@ ol li{overflow-wrap:anywhere}
   G--&gt;&gt;E: Write authorization to the order
   G-&gt;&gt;G: Audit entries for every step</pre></div>
 <hr />
+<h2 id="part-7-multi-agent-design">Part 7: multi-agent design</h2>
+<p>This part records a design review suggestion: split the PA work into a set of agents on one shared platform, instead of one agent. It is presented as a design option for discussion; the single-agent design in Part 6 meets the same brief. Facts here come from official sources, checked on 1 December 2026. Market categories (section 7.6) are KANINI analysis.</p>
+<h3 id="71-how-the-work-splits-across-agents">7.1 How the work splits across agents</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Agent</th>
+<th style="text-align: left;">Persona</th>
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Takes in</th>
+<th style="text-align: left;">Hands on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Check and Gather</td>
+<td style="text-align: left;">Provider (payer: answers CRD and DTR)</td>
+<td style="text-align: left;">Is PA needed; build this payer's evidence</td>
+<td style="text-align: left;">Order, chart through FHIR, payer configuration</td>
+<td style="text-align: left;">CRD coverage information [5][111]; the completed DTR QuestionnaireResponse, which the DTR client must save to the EHR [112]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Submit</td>
+<td style="text-align: left;">Provider (payer: receives)</td>
+<td style="text-align: left;">Send by the payer's channel</td>
+<td style="text-align: left;">Approved request</td>
+<td style="text-align: left;">PAS request: a Bundle containing a FHIR Claim [7]; or X12 278, esMD, or a package that staff send</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Response and Follow-up</td>
+<td style="text-align: left;">Both</td>
+<td style="text-align: left;">Track the request to the end</td>
+<td style="text-align: left;">PAS response: a Bundle containing a ClaimResponse [7]; X12 278 reply; letters</td>
+<td style="text-align: left;">Status, answers to requests for more information, appeal drafts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Review</td>
+<td style="text-align: left;">Payer only</td>
+<td style="text-align: left;">Triage incoming requests</td>
+<td style="text-align: left;">Claim bundle and attachments</td>
+<td style="text-align: left;">Approval, or a case for a clinician (7.3)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Routing rule in the Submit agent.</strong> ePA (PAS) when the payer offers it; otherwise X12 278 through a clearinghouse, a portal package or fax that staff send, or esMD for Original Medicare (Part 6 fallback order). The three routes become payer configuration of one agent. The PAS adapter is built first, in line with the recommendation to start with Route A.</p>
+<p><strong>Hand-offs use standard data.</strong></p>
+<ul>
+<li>A pended PAS response must be followed through a subscription [7].</li>
+<li>When a payer needs more information, PAS uses a Task with the code <code>attachment-request-code</code> (return the documents named by LOINC or PWK01 codes) or <code>attachment-request-questionnaire</code> (complete a questionnaire through DTR). In both cases the provider system returns the material with the <code>$submit-attachment</code> operation [106].</li>
+<li>A DTR QuestionnaireResponse can also travel as a PA attachment, through PAS, CDex or traditional attachment channels [112].</li>
+</ul>
+<p><strong>Shared and per-agent context.</strong></p>
+<ul>
+<li>Shared, in the client's environment: the case record (order, payer, clocks, status), the payer configuration (routes, rule store, endpoints), and the audit log (Part 6).</li>
+<li>Per agent: only the data its step needs. For example, Submit sees the approved request, not the full chart.</li>
+<li>KANINI Context stays build-time only (Part 3).</li>
+</ul>
+<p><strong>Orchestration.</strong> An orchestrator runs the agents in order on one case record. It stops for a person:</p>
+<ul>
+<li>before any submission;</li>
+<li>on every request for more information;</li>
+<li>on every denial or partial approval.</li>
+</ul>
+<p>This follows GR-AI-02 and GR-PA-02 (Part 4).</p>
+<h3 id="72-how-payers-ask-for-more-documents">7.2 How payers ask for more documents</h3>
+<ul>
+<li><strong>HL7 Da Vinci CDex 2.1.0</strong> (STU2, 11 February 2025) supports requesting and sending attachments for claims and prior authorization [127][128].
+<ul>
+<li>A payer uses a Task-based attachment request, and the provider answers with <code>$submit-attachment</code> [127].</li>
+<li>The guide states it is compatible with the X12 277 request for additional information and the X12 278 response [127].</li>
+</ul></li>
+<li><strong>X12 275</strong> carries patient information, solicited or unsolicited, between health care entities. <strong>X12 277</strong> lets a payer request additional information about a claim or a health care services review [126].</li>
+<li><strong>HIPAA attachments standard.</strong>
+<ul>
+<li>CMS proposed attachments standards for both claims and prior authorization in December 2022 (CMS-0053-P) [124]. For prior authorization this was X12 275 06020X316, with X12 278 6020 for the payer's request.</li>
+<li>The final rule (CMS-0053-F, 24 March 2026) adopts standards for <strong>claims attachments only</strong>: HL7 CDA attachments, X12 275 06020X314 and X12 277 006020X313, with compliance from 26 May 2028 [125].</li>
+<li>It states: "we are not adopting an attachments standard for prior authorization at this time" [125].</li>
+<li>So no HIPAA attachments standard applies to PA today. In ePA, PA attachments travel through PAS and CDex.</li>
+</ul></li>
+</ul>
+<h3 id="73-what-payers-may-automate">7.3 What payers may automate</h3>
+<ul>
+<li><strong>Approval.</strong> CMS-0057-F did not require real-time processing. CMS said "incorporating a level of automation" could improve processing times, and that some decisions may be made in real time while others "will continue to necessitate review and evaluation by clinical staff" [129]. The June 2025 industry pledge includes "real-time approvals for more requests by 2027" and "ensure medical professionals review all clinical denials" [15].</li>
+<li><strong>Denials on medical necessity need a clinician (Medicare Advantage).</strong> If a plan expects a partly or fully adverse medical-necessity decision, the determination "must be reviewed by a physician or other appropriate health care professional" before it is issued (42 CFR 422.566(d)) [20].</li>
+<li><strong>Algorithms may assist, not decide (Medicare Advantage).</strong> CMS's FAQ of 6 February 2024 says an algorithm or AI may "assist MA plans in making coverage determinations", but the decision must rest on "the individual patient's circumstances". An algorithm deciding on a larger data set is not compliant [17].</li>
+<li><strong>State laws on AI in utilization review</strong> (official sources):
+<ul>
+<li><strong>California, SB 1120</strong> (insurers regulated by CDI): a tool must not supplant provider decision making, and "shall not deny, delay, or modify health care services based on medical necessity". A determination of medical necessity is made only by a licensed physician or licensed health care professional [40].</li>
+<li><strong>Maryland, HB 820</strong> (Chapter 747, effective 1 October 2025): an AI, algorithm or other software tool "may not deny, delay or modify health care services", and must be reviewed at least quarterly [130].</li>
+<li><strong>Nebraska, LB 77</strong> (operative 1 January 2026): an AI-based algorithm "shall not be the sole basis" of a decision to deny, delay or modify services on medical necessity; AI use must be disclosed [131].</li>
+<li><strong>Arizona</strong> (A.R.S. 20-3407): before a medical-necessity denial of a PA request, the medical director must review it individually and "may not rely solely on recommendations from any other source". The enacted text does not name AI [132].</li>
+</ul></li>
+<li><strong>Design rule for the Review agent.</strong> It may approve clear cases automatically. It never denies on medical necessity. Anything that is not a clear approval goes to a clinician with the case prepared. The agent prepares; a clinician decides.</li>
+</ul>
+<h3 id="74-document-ai-for-faxed-or-scanned-records">7.4 Document AI for faxed or scanned records</h3>
+<ul>
+<li><strong>What it does.</strong> A pluggable capability in the gather step. It reads faxed or scanned pages (outside records, letters, payer forms) into data the Check and Gather agent can match against the payer's evidence list, and links each extracted fact to the page it came from.</li>
+<li><strong>Where it fits in the standards.</strong> HL7 CDA allows the body of an attachment to be an image, such as a scanned page, with a machine-readable header for routing and indexing [125]. Turning that image into data is outside the standards.</li>
+<li><strong>Accuracy.</strong> No official CMS or ONC source on the accuracy of OCR or AI extraction for PA attachments was found (not verified). Known risks are KANINI analysis: misread values, missed pages, wrong patient, and handwriting.</li>
+<li><strong>Control.</strong> A person checks every extracted fact before it goes into a submission. The audit log records the source page, the extracted value and the person's correction (Part 6).</li>
+</ul>
+<h3 id="75-what-each-agent-needs-from-a-person">7.5 What each agent needs from a person</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Agent</th>
+<th style="text-align: left;">Person decides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Check and Gather</td>
+<td style="text-align: left;">The clinician signs the clinical answers; any fact from document AI is checked</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Submit</td>
+<td style="text-align: left;">Staff approve before sending</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Response and Follow-up</td>
+<td style="text-align: left;">A person chooses the next step on every denial or partial approval, and approves what is sent for more information</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Review (payer)</td>
+<td style="text-align: left;">A clinician makes every adverse decision [20][40]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="76-market-categories-kanini-analysis-not-verified">7.6 Market categories (KANINI analysis, not verified)</h3>
+<p>Each agent lines up with a kind of product that is already bought separately. This list names categories only and is not a recommendation:</p>
+<ul>
+<li><strong>Check and Gather:</strong> PA requirement lookup and documentation tools, often inside EHRs (EHR-native ePA [65]).</li>
+<li><strong>Submit:</strong> clearinghouses and multi-payer portals (for example Availity [29]); ePA networks for pharmacy-benefit drugs (for example Surescripts and CoverMyMeds [43]).</li>
+<li><strong>Response and Follow-up:</strong> revenue cycle and denial management tools.</li>
+<li><strong>Review (payer):</strong> utilization management platforms and vendors (for example EviCore and Carelon [33][87]).</li>
+<li><strong>Document AI:</strong> intelligent document processing.</li>
+</ul>
+<p>So each agent can be offered on its own, or the set as one product.</p>
+<hr />
 <h2 id="corrections-to-the-inputs">Corrections to the inputs</h2>
 <div class="tw"><table>
 <thead>
@@ -1338,6 +1478,10 @@ ol li{overflow-wrap:anywhere}
 </ul>
 <p><strong>Still not verified:</strong></p>
 <ul>
+<li><strong>Document AI accuracy.</strong> No official CMS or ONC source on OCR or AI-extraction accuracy for PA attachments was found (Part 7.4).</li>
+<li><strong>Market categories.</strong> The categories in Part 7.6 are KANINI analysis, not checked against an official source.</li>
+<li><strong>California SB 1120 for health plans.</strong> The DMHC rules for health care service plans were not checked; the CDI guidance covers insurers.</li>
+<li><strong>Payer auto-approval.</strong> No CMS source says in so many words that payers may approve automatically; CMS describes automation and real-time decisions [129][15].</li>
 <li><strong>Step 0 link.</strong> The athenahealth blog page still returns HTTP 403 to automated access. It was read from a printed copy supplied on 30 November 2026 [65]. That copy has two gaps at page breaks (<code>link_notes.md</code>). Its figures (survey share, network size) are the vendor's and were not checked.</li>
 <li><strong>eCFR and the Federal Register website.</strong> Both still redirect automated requests to an access request page. CFR text was read from Cornell LII and from GovInfo editions; Federal Register documents were read from GovInfo.</li>
 <li><strong>Payer counts.</strong> No official count of payers with a live Prior Authorization API. The CMS Health Tech Ecosystem page lists payers that pledged, not live APIs; CMS-0062-P only proposes endpoint reporting [67].</li>
@@ -1472,6 +1616,15 @@ ol li{overflow-wrap:anywhere}
 <li>Wyoming Legislature, Wyoming Statutes Title 26 (W.S. 26-55-112). <a href="https://wyoleg.gov/statutes/compress/title26.pdf">https://wyoleg.gov/statutes/compress/title26.pdf</a></li>
 <li>Federal Register via GovInfo, FY 2027 IPPS and LTCH final rule and adoption of updated health IT standards (CMS-1849-F and CMS-0062-F), 91 FR 50367 (4 August 2026). <a href="https://www.govinfo.gov/content/pkg/FR-2026-08-04/pdf/2026-15833.pdf">https://www.govinfo.gov/content/pkg/FR-2026-08-04/pdf/2026-15833.pdf</a></li>
 <li>CMS, Provider Compliance Group FHIR (PCG-FHIR) server for esMD. <a href="https://www.cms.gov/data-research/computer-data-systems/electronic-submission-medical-documentation-esmd/provider-compliance-group-fast-healthcare-interoperability-resources-pcg-fhir">https://www.cms.gov/data-research/computer-data-systems/electronic-submission-medical-documentation-esmd/provider-compliance-group-fast-healthcare-interoperability-resources-pcg-fhir</a></li>
+<li>Federal Register via GovInfo, CMS-0053-P, Adoption of Standards for Health Care Attachments Transactions and Electronic Signatures (proposed), 87 FR 78438 (21 December 2022). <a href="https://www.govinfo.gov/content/pkg/FR-2022-12-21/pdf/2022-27437.pdf">https://www.govinfo.gov/content/pkg/FR-2022-12-21/pdf/2022-27437.pdf</a></li>
+<li>Federal Register via GovInfo, CMS-0053-F, Adoption of Standards for Health Care Claims Attachments Transactions and Electronic Signatures (final), 91 FR 14350 (24 March 2026). <a href="https://www.govinfo.gov/content/pkg/FR-2026-03-24/pdf/2026-05676.pdf">https://www.govinfo.gov/content/pkg/FR-2026-03-24/pdf/2026-05676.pdf</a></li>
+<li>X12, Transaction sets (275 Patient Information; 277). <a href="https://x12.org/products/transaction-sets">https://x12.org/products/transaction-sets</a></li>
+<li>HL7, Da Vinci CDex 2.1.0, requesting attachments using attachment codes. <a href="https://hl7.org/fhir/us/davinci-cdex/STU2.1/requesting-attachments-code.html">https://hl7.org/fhir/us/davinci-cdex/STU2.1/requesting-attachments-code.html</a></li>
+<li>HL7, Da Vinci CDex home page and version list. <a href="https://hl7.org/fhir/us/davinci-cdex/">https://hl7.org/fhir/us/davinci-cdex/</a> and <a href="https://hl7.org/fhir/us/davinci-cdex/package-list.json">https://hl7.org/fhir/us/davinci-cdex/package-list.json</a></li>
+<li>Federal Register via GovInfo, CMS-0057-F final rule, 89 FR 8758 (8 February 2024). <a href="https://www.govinfo.gov/content/pkg/FR-2024-02-08/pdf/2024-00895.pdf">https://www.govinfo.gov/content/pkg/FR-2024-02-08/pdf/2024-00895.pdf</a></li>
+<li>Maryland General Assembly, HB 820, Chapter 747 (2025). <a href="https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_747_hb0820t.pdf">https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_747_hb0820t.pdf</a></li>
+<li>Nebraska Legislature, LB 77 (2025), slip law. <a href="https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB77.pdf">https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB77.pdf</a></li>
+<li>Arizona Legislature, A.R.S. 20-3407. <a href="https://www.azleg.gov/ars/20/03407.htm">https://www.azleg.gov/ars/20/03407.htm</a></li>
 </ol>
 <p>Prepared by NANDHU S K</p>
 
