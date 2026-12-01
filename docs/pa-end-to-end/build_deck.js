@@ -184,17 +184,22 @@ function routeSlide(cfg) {
   const lab = 1.05, cx0 = MX + lab, colW = (CW - lab) / 5, bw = colW - 0.14;
   // Definition bar: which payers this route is
   const [rname, rdef] = cfg.def;
-  const nw = 3.35;
-  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: 1.5, w: CW, h: 0.48, fill: { color: MIST }, line: { type: "none" }, objectName: "Route definition band" });
-  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: 1.5, w: nw, h: 0.48, fill: { color: INK }, line: { type: "none" }, objectName: "Route name band" });
-  text(s, rname, MX, 1.5, nw, 0.48, { size: 12, head: true, bold: true, color: "FFFFFF", align: "center", spacing: 1, name: "Route name" });
-  text(s, rdef, MX + nw + 0.25, 1.5, CW - nw - 0.4, 0.48, { size: 14, name: "Route definition" });
-  ["Check", "Gather", "Submit", "Response", "Follow-up"].forEach((t, i) => {
-    s.addText(t, { shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x: cx0 + i * colW, y: 2.12, w: colW + 0.06, h: 0.38, fill: { color: MIST }, line: { type: "none" }, fontFace: HEAD, fontSize: 13, bold: true, color: INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
+  const nw = 3.35, dy = 1.45, dh = 0.68;
+  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: dy, w: CW, h: dh, fill: { color: MIST }, line: { type: "none" }, objectName: "Route definition band" });
+  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: dy, w: nw, h: dh, fill: { color: INK }, line: { type: "none" }, objectName: "Route name band" });
+  text(s, rname, MX, dy, nw, dh, { size: 12, head: true, bold: true, color: "FFFFFF", align: "center", spacing: 1, name: "Route name" });
+  const facts = [{ text: rdef, options: { fontSize: 14, color: INK, breakLine: true } }];
+  cfg.band.forEach(([hd, body], i) => {
+    facts.push({ text: hd + ": ", options: { fontSize: 12, bold: true, color: BLUE } });
+    facts.push({ text: body + (i < cfg.band.length - 1 ? "     " : ""), options: { fontSize: 12, color: INK } });
   });
-  const r1 = 2.6, r1h = 1.15, r2 = 3.87, r2h = 1.3;
-  text(s, [{ text: "Today", options: { breakLine: true } }, { text: "people do the work", options: { fontFace: BODY, bold: false, fontSize: 12, color: MUTED } }], MX, r1, lab - 0.05, r1h, { size: 14, head: true, bold: true, name: "Today label" });
-  text(s, [{ text: "With the agent", options: { breakLine: true } }, { text: "automated", options: { fontFace: BODY, bold: false, fontSize: 12, color: MUTED } }], MX, r2, lab - 0.05, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
+  s.addText(facts, { x: MX + nw + 0.25, y: dy, w: CW - nw - 0.4, h: dh, fontFace: BODY, valign: "middle", margin: 0, isTextBox: true, objectName: "Route definition" });
+  ["Check", "Gather", "Submit", "Response", "Follow-up"].forEach((t, i) => {
+    s.addText(t, { shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x: cx0 + i * colW, y: 2.22, w: colW + 0.06, h: 0.34, fill: { color: MIST }, line: { type: "none" }, fontFace: HEAD, fontSize: 13, bold: true, color: INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
+  });
+  const r1 = 2.63, r1h = 1.0, r2 = 3.72, r2h = 1.33;
+  text(s, "Today", MX, r1, lab - 0.05, r1h, { size: 14, head: true, bold: true, name: "Today label" });
+  text(s, "With the agent", MX, r2, lab - 0.05, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
   // Who does each step today: staff by hand (white, grey outline) or the payer (grey fill).
   cfg.today.forEach(([who, d], i) => {
     const payer = who.startsWith("PAYER");
@@ -212,19 +217,22 @@ function routeSlide(cfg) {
     const x = cx0 + i * colW, who = i === 4 ? "AGENT DRAFTS" : "AUTOMATED";
     if (i === 2) {
       box(s, "Person approves", x, r2, bw, 0.32, "Person approves", null, "person", { size: 12 });
-      agentBox("Agent 3", x, r2 + 0.36, r2h - 0.36, who, t);
+      agentBox("Agent 3", x, r2 + 0.35, r2h - 0.35, who, t);
     } else {
       agentBox(`Agent ${i + 1}`, x, r2, r2h, who, t);
     }
   });
-  // Contrast band: the same headings on every route slide
-  const by = 5.6, bh = 0.9, cw3 = CW / cfg.band.length;
-  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: by, w: CW, h: bh, fill: { color: MIST }, line: { type: "none" }, objectName: "Contrast band" });
-  cfg.band.forEach(([hd, body], i) => {
-    s.addText([
-      { text: hd.toUpperCase(), options: { fontFace: HEAD, bold: true, fontSize: 12, color: BLUE, charSpacing: 1, breakLine: true, paraSpaceAfter: 3 } },
-      { text: body, options: { fontFace: BODY, fontSize: 14, color: INK } },
-    ], { x: MX + i * cw3 + 0.3, y: by + 0.12, w: cw3 - 0.5, h: bh - 0.2, valign: "top", margin: 0, isTextBox: true, objectName: `Band ${hd}` });
+  // What the terms on this slide mean: what each thing is, and who provides it.
+  const gy = 5.15, gh = 1.3, half = (CW - 0.3) / 2;
+  s.addShape(pres.shapes.RECTANGLE, { x: MX, y: gy, w: CW, h: gh, fill: { color: MIST }, line: { type: "none" }, objectName: "Terms panel" });
+  text(s, "WHAT THE TERMS MEAN", MX + 0.25, gy + 0.08, 4, 0.24, { size: 11, head: true, bold: true, color: MUTED, spacing: 1, name: "Terms heading" });
+  [cfg.terms.slice(0, 3), cfg.terms.slice(3)].forEach((col, c) => {
+    const runs = [];
+    col.forEach(([t, d], i) => {
+      runs.push({ text: t + "  ", options: { bold: true, color: BLUE } });
+      runs.push({ text: d, options: { color: INK, breakLine: i < col.length - 1, paraSpaceAfter: 5 } });
+    });
+    s.addText(runs, { x: MX + 0.25 + c * (half + 0.3), y: gy + 0.34, w: half - 0.35, h: gh - 0.42, fontFace: BODY, fontSize: 12, valign: "top", margin: 0, isTextBox: true, objectName: `Terms column ${c + 1}` });
   });
 }
 
@@ -234,12 +242,20 @@ routeSlide({
   def: ["ROUTE A  ·  ePA PAYERS", "Must accept electronic PA from 2027: Medicare Advantage, Medicaid, CHIP, exchanges"],
   today: [
     ["STAFF · BY HAND", "Look up the payer's PA list online"],
-    ["STAFF · BY HAND", "Copy notes and labs into its form"],
+    ["STAFF · BY HAND", "Copy notes and labs into the PA form"],
     ["STAFF · BY HAND", "Send by website, fax or X12 278"],
     ["PAYER", "Must give a specific denial reason"],
     ["STAFF · BY HAND", "Watch the 72-hour and 7-day clocks"],
   ],
-  agent: ["Asks the payer's CRD at order signing", "Fills the payer's DTR form from the chart", "Sends through the payer's PAS API", "Puts the decision into the EHR", "Tracks clocks; drafts appeals for a person"],
+  agent: ["Asks the payer's CRD at order signing", "Fills the PA form (DTR) from the chart", "Sends it through PAS", "Puts the decision into the EHR", "Tracks clocks; drafts appeals for a person"],
+  terms: [
+    ["CRD", "payer service: is PA needed, and what to send?"],
+    ["PA form (DTR)", "the payer's questions; payer supplies it, chart fills it"],
+    ["PAS", "payer service: takes the request, returns the decision"],
+    ["X12 278", "the standard electronic request, via a clearinghouse"],
+    ["Clocks", "decide in 72 hours if urgent, 7 days if standard"],
+    ["Denial reason", "since 2026, the payer must say exactly why"],
+  ],
   band: [
     ["Rule", "CMS-0057-F; not for drugs until CMS-0062-P is final"],
     ["2027", "Payer FHIR APIs due 1 January 2027"],
@@ -247,7 +263,7 @@ routeSlide({
 });
 {
   // Colour key, shown once in the deck.
-  const ky = 5.22, items = [["agent", "Agent", MX], ["person", "Person decides", MX + 0.95], ["staff", "Staff by hand", MX + 2.6], ["payer", "Payer", MX + 4.15]];
+  const ky = 1.05, items = [["agent", "Agent", 7.15], ["person", "Person decides", 8.1], ["staff", "Staff by hand", 9.75], ["payer", "Payer", 11.3]];
   items.forEach(([k, t, kx]) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: kx, y: ky + 0.06, w: 0.3, h: 0.2, rectRadius: 0.04, fill: { color: STYLE[k].fill }, line: { color: k === "payer" ? RULE : STYLE[k].line, width: 1 }, objectName: `Key ${t}` });
     text(s, t, kx + 0.38, ky, 1.2, 0.32, { size: 12, color: MUTED, name: `Key label ${t}` });
@@ -273,10 +289,18 @@ routeSlide({
     ["PAYER", "Replies by website, letter or call"],
     ["STAFF · BY HAND", "Chase status; ERISA or state clocks"],
   ],
-  agent: ["Client rule store says if PA is needed", "Matches the chart to the payer's list", "Sends X12 278, or a package staff send", "Reads the reply; routes any request", "Tracks clocks; drafts appeals for a person"],
+  agent: ["Client rule store says if PA is needed", "Matches chart to the document list", "Sends X12 278, or a package", "Reads the reply; routes any request", "Tracks clocks; drafts appeals for a person"],
+  terms: [
+    ["Payer's rules", "PA list, medical policies, InterQual or MCG"],
+    ["Rule store", "the client's reviewed payer rules, with sources"],
+    ["Document list", "the evidence the payer's policy asks for"],
+    ["X12 278", "the standard electronic request, via a clearinghouse"],
+    ["Package", "finished request that staff upload or fax; no bots"],
+    ["ERISA", "employer plans: 72 hours urgent, 15 days other"],
+  ],
   band: [
-    ["Rule", "ERISA and state law; payer terms forbid website bots"],
-    ["2027", "State rules only, such as Washington's API"],
+    ["Rule", "ERISA and state law; no website bots"],
+    ["2027", "state rules only, such as Washington"],
   ],
 });
 source(s, "Sources: CAQH Index 2024; 29 CFR 2560.503-1; RCW 48.43.830; payer PA pages; Availity access agreement");
@@ -298,10 +322,18 @@ routeSlide({
     ["PAYER (MAC)", "Letter with a tracking number"],
     ["STAFF · BY HAND", "Resubmit; appeal after a claim denial"],
   ],
-  agent: ["Rule store screens every CMS program", "Matches the chart to the LCD checklist", "Sends X12 278 through esMD", "Logs the claim's tracking number", "Drafts the resubmission"],
+  agent: ["Rule store screens every CMS program", "Matches the chart to the LCD checklist", "Sends X12 278 via esMD", "Logs the claim's tracking number", "Drafts the resubmission"],
+  terms: [
+    ["CMS programs", "Medicare's fixed lists of services needing PA"],
+    ["LCD", "regional Medicare coverage rule and records to send"],
+    ["MAC", "the Medicare contractor that reviews a region"],
+    ["esMD", "CMS system that sends records and X12 278 to the MAC"],
+    ["Tracking number", "issued with the decision; must go on the claim"],
+    ["Resubmit", "'not affirmed' cannot be appealed, only resent"],
+  ],
   band: [
-    ["Rule", "CMS PA programs; mostly 7 days, 2 business days expedited"],
-    ["Medicaid", "Each state's own process; joins Route A in 2027"],
+    ["Rule", "CMS programs; mostly 7 days"],
+    ["Medicaid", "state-run; joins Route A in 2027"],
   ],
 });
 source(s, "Sources: CMS PA and pre-claim review pages; OPD PA FAQ; esMD X12N 278 companion guide; 42 CFR 431");
@@ -547,6 +579,48 @@ s.addText("A", { placeholder: "number" });
 s.addText("Appendix", { placeholder: "title" });
 s.addText("Detail behind the agent and its plug-in points", { placeholder: "subtitle" });
 s.addNotes("Appendix: the inside of the PA agent, and the four plug-in options in detail.");
+
+// ---------- A0. Glossary ----------
+s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
+title(s, "Terms used in this deck");
+{
+  const left = [
+    ["ePA", "Electronic PA: request and answer by API"],
+    ["CMS-0057-F", "Rule: Route A payers offer ePA by 2027"],
+    ["CMS-0062-P", "Proposed: adds drugs; FHIR for X12 278"],
+    ["CRD, DTR, PAS", "Da Vinci standards: check, form, send"],
+    ["X12 278", "HIPAA standard electronic PA request"],
+    ["Clearinghouse", "Relays X12 278 between clinics and payers"],
+    ["esMD", "CMS system for sending to Medicare"],
+    ["MAC", "Medicare contractor that reviews a region"],
+    ["LCD", "Regional Medicare coverage rule"],
+    ["ERISA", "Federal law for employer health plans"],
+    ["Medicare Advantage", "Private plans that deliver Medicare"],
+    ["Original Medicare", "Medicare run by CMS through MACs"],
+  ];
+  const right = [
+    ["EHR", "The clinic's electronic health record"],
+    ["FHIR", "HL7 standard for health data by API"],
+    ["CDS Hooks", "Lets the EHR call a service at order time"],
+    ["SMART on FHIR", "Standard for apps launched inside the EHR"],
+    ["REST API", "Plain web API for other systems"],
+    ["MCP server", "Interface that AI assistants can call"],
+    ["Rule store", "Client's reviewed payer rules"],
+    ["RAG", "A retrieval index the agent can search"],
+    ["KANINI Context", "Build-time rules, standards and patterns"],
+    ["PAT-PA-API", "KANINI Context's payer-side PA pattern"],
+    ["HTI-4", "ONC rule certifying EHR support for ePA"],
+    ["UTN", "Medicare tracking number for the claim"],
+  ];
+  const tw = (CW - 0.4) / 2;
+  const rows = (list) => list.map(([t, d], i) => [
+    { text: t, options: { bold: true, color: BLUE, fontFace: HEAD, fontSize: 12, fill: { color: i % 2 ? "FFFFFF" : MIST } } },
+    { text: d, options: { color: INK, fontSize: 12, fill: { color: i % 2 ? "FFFFFF" : MIST } } },
+  ]);
+  [left, right].forEach((list, c) => s.addTable(rows(list), { x: MX + c * (tw + 0.4), y: TOP, w: tw, colW: [2.15, tw - 2.15], rowH: 0.37, border: { type: "none" }, valign: "middle", margin: [0.02, 0.12, 0.02, 0.12], fontFace: BODY, objectName: `Glossary ${c + 1}` }));
+}
+source(s, "Sources: KANINI analysis; CMS-0057-F; CMS-0062-P; HL7 Da Vinci; ONC HTI-4; CMS esMD");
+s.addNotes("Plain definitions of the terms on the slides, so a reader who is new to prior authorization can follow every slide. All definitions follow PA_END_TO_END.md (Parts 1, 3, 4 and 6).");
 
 // ---------- A1. Inside the PA agent ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
