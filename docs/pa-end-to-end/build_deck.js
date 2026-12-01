@@ -173,7 +173,7 @@ title(s, "Every payer falls into one of three routes");
   ], options: { color: "FFFFFF", fill: { color: BLUE } } });
   s.addTable([
     [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr2("Route A: ePA payers", "Must accept electronic PA from 2027"), hdr2("Route B: private payers", "Each insurer sets its own process"), hdr2("Route C: Medicare, Medicaid", "Run by the government directly")],
-    [rh("Who it covers"), c("Medicare Advantage, Medicaid, CHIP, federal exchange plans"), c("Employer and other commercial plans"), c("Original Medicare; state-run Medicaid")],
+    [rh("Who it covers"), c("Medicare Advantage; exchange plans; Medicaid, CHIP (2027)"), c("Employer and other commercial plans"), c("Original Medicare; state Medicaid until 2027")],
     [rh("Channel today"), c("Payer websites, X12 278, fax"), c("Mostly payer websites; X12 278, fax, phone"), c("Medicare: esMD, MAC portal, fax. Medicaid: state portals")],
     [rh("Payer deadline today"), c("72 hours urgent, 7 days standard (not exchange plans)"), c("ERISA: 72 hours urgent, 15 days other; states vary"), c("Medicare: mostly 7 days. Medicaid: 72 hours, 7 days")],
     [rh("If denied"), c("Plan appeal, then independent review or fair hearing"), c("Internal appeal, then external review"), c("Medicare: resubmit. Medicaid: state fair hearing")],
@@ -185,7 +185,7 @@ s.addNotes([
   "Route A is the payers that CMS-0057-F covers: Medicare Advantage, Medicaid and CHIP fee-for-service and managed care, and QHP issuers on the federally facilitated exchanges. Their FHIR Prior Authorization API is due 1 January 2027; Medicaid and CHIP managed care follow their rating period and exchange plans their plan year [2][3][66]. Until then requests go by website, X12 278 or fax. Decisions within 72 hours (expedited) and 7 calendar days (standard) apply from 1 January 2026, or shorter under state law for Medicaid [3][21].",
   "Route B is commercial and employer plans outside the rule. Providers most often use payer websites; X12 278 through clearinghouses, phone and fax are the others [26][32][33]. No CMS rule sets the clock: ERISA plans decide urgent pre-service claims within 72 hours and others within 15 days [45]; Washington requires 3 calendar days standard and 1 expedited for electronic requests, and a PA API from 1 January 2027 [37].",
   "Route C is Original Medicare, through the Medicare Administrative Contractors, and Medicaid run by each state [55][60][61]. OPD and DMEPOS decide within 7 calendar days standard and 2 business days expedited since 1 January 2025; other programs differ, for example home health 10 business days [47][49][53]. esMD accepts X12 278 [56][57]. Program lists and states keep changing through 2027: DMEPOS phase three, IRF in all of Jurisdiction J, home health in California [49][53][54].",
-  "Medicaid is run by states but is a CMS-0057-F payer, under the same 72-hour and 7-day clocks, so it joins Route A's API from 2027 [3][21][23].",
+  "Why Medicaid appears twice: today each state runs its own Medicaid PA process (Route C). Medicaid and CHIP are CMS-0057-F payers, already under the same 72-hour and 7-day clocks since 2026, and must offer the same API as Route A from 2027 (managed care by rating period) [3][21][23][66]. Medicare also appears in two routes: Medicare Advantage is a private plan (Route A); Original Medicare is run by CMS (Route C) [2].",
   "If denied. Medicare Advantage: plan reconsideration, Independent Review Entity, then ALJ, Appeals Council, federal court [64]. Medicaid managed care: one internal appeal, then a state fair hearing [102][103]. Route B: ERISA internal appeal, then binding external review [45][76]. Original Medicare: a non-affirmation cannot be appealed but can be resubmitted; appeal rights start after a claim is denied [48][63]. Medicaid fee-for-service: a state fair hearing for a PA decision [119][120].",
 ].join("\n"));
 
@@ -208,8 +208,9 @@ function routeSlide(cfg) {
   ["Check", "Gather", "Submit", "Response", "Follow-up"].forEach((t, i) => {
     s.addText(t, { shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x: cx0 + i * colW, y: 2.22, w: colW + 0.06, h: 0.34, fill: { color: MIST }, line: { type: "none" }, fontFace: HEAD, fontSize: 13, bold: true, color: INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
   });
-  const r1 = 2.63, r1h = 1.0, r2 = 3.72, r2h = 1.33;
-  text(s, "Today", MX, r1, lab - 0.05, r1h, { size: 14, head: true, bold: true, name: "Today label" });
+  const mc = !!cfg.medicaid;
+  const r1 = 2.63, r1h = mc ? 0.95 : 1.0, r2 = mc ? 3.64 : 3.72, r2h = mc ? 1.2 : 1.33;
+  text(s, cfg.todayLabel || "Today", MX, r1, lab - 0.05, r1h, { size: 14, head: true, bold: true, name: "Today label" });
   text(s, "With the agent", MX, r2, lab - 0.05, r2h, { size: 14, head: true, bold: true, color: BLUE, name: "Agent label" });
   // Who does each step today: staff by hand (white, grey outline) or the payer (grey fill).
   cfg.today.forEach(([who, d], i) => {
@@ -233,24 +234,33 @@ function routeSlide(cfg) {
       agentBox(`Agent ${i + 1}`, x, r2, r2h, who, t);
     }
   });
+  // Optional second payer on the slide: state Medicaid today (one row, staff by hand).
+  if (mc) {
+    const my = r2 + r2h + 0.12, mh = 0.48;
+    text(s, cfg.medicaid.label, MX, my - 0.08, lab - 0.05, mh + 0.16, { size: 12, head: true, bold: true, name: "Medicaid label" });
+    s.addText([
+      { text: "STAFF · BY HAND   ", options: { fontFace: HEAD, bold: true, fontSize: 12, color: INK, charSpacing: 1 } },
+      { text: cfg.medicaid.text, options: { fontFace: BODY, fontSize: 13, color: INK } },
+    ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, x: cx0, y: my, w: CW - lab - 0.14, h: mh, fill: { color: "FFFFFF" }, line: { color: GREY, width: 1.25 }, align: "left", valign: "middle", margin: [4, 10, 4, 10], objectName: "Medicaid row" });
+  }
   // What the terms on this slide mean: what each thing is, and who provides it.
-  const gy = 5.15, gh = 1.3, half = (CW - 0.3) / 2;
+  const gy = mc ? 5.56 : 5.15, gh = mc ? 0.86 : 1.3, ncol = mc ? 3 : 2, half = (CW - 0.3 * (ncol - 1)) / ncol, per = Math.ceil(cfg.terms.length / ncol);
   s.addShape(pres.shapes.RECTANGLE, { x: MX, y: gy, w: CW, h: gh, fill: { color: MIST }, line: { type: "none" }, objectName: "Terms panel" });
   text(s, "WHAT THE TERMS MEAN", MX + 0.25, gy + 0.08, 4, 0.24, { size: 11, head: true, bold: true, color: MUTED, spacing: 1, name: "Terms heading" });
-  [cfg.terms.slice(0, 3), cfg.terms.slice(3)].forEach((col, c) => {
+  [...Array(ncol)].map((_, c) => cfg.terms.slice(c * per, (c + 1) * per)).forEach((col, c) => {
     const runs = [];
     col.forEach(([t, d], i) => {
       runs.push({ text: t + "  ", options: { bold: true, color: BLUE } });
       runs.push({ text: d, options: { color: INK, breakLine: i < col.length - 1, paraSpaceAfter: 5 } });
     });
-    s.addText(runs, { x: MX + 0.25 + c * (half + 0.3), y: gy + 0.34, w: half - 0.35, h: gh - 0.42, fontFace: BODY, fontSize: 12, valign: "top", margin: 0, isTextBox: true, objectName: `Terms column ${c + 1}` });
+    s.addText(runs, { x: MX + 0.25 + c * (half + 0.3), y: gy + 0.32, w: half - 0.3, h: gh - 0.42, fontFace: BODY, fontSize: 12, valign: "top", margin: 0, isTextBox: true, objectName: `Terms column ${c + 1}` });
   });
 }
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route A, ePA payers: from 2027, PA runs inside the EHR");
 routeSlide({
-  def: ["ROUTE A  ·  ePA PAYERS", "Must accept electronic PA from 2027: Medicare Advantage, Medicaid, CHIP, exchanges"],
+  def: ["ROUTE A  ·  ePA PAYERS", "Must offer an ePA API from 2027: Medicare Advantage, exchange plans, Medicaid, CHIP"],
   today: [
     ["STAFF · BY HAND", "Look up the payer's PA list online"],
     ["STAFF · BY HAND", "Copy notes and labs into the PA form"],
@@ -323,9 +333,11 @@ s.addNotes([
 ].join("\n"));
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Route C, Original Medicare: already electronic, for listed services");
+title(s, "Route C: Original Medicare and state Medicaid, run directly");
 routeSlide({
-  def: ["ROUTE C  ·  MEDICARE, MEDICAID", "Government-run: Original Medicare through its contractors, and state Medicaid"],
+  def: ["ROUTE C  ·  MEDICARE, MEDICAID", "Two government-run processes: Original Medicare (via MACs) and state Medicaid"],
+  todayLabel: "Original Medicare today",
+  medicaid: { label: "State Medicaid today", text: "State portal or paper (California: TAR); 72 hours or 7 days; denials: state fair hearing; Route A from 2027" },
   today: [
     ["STAFF · BY HAND", "Check CMS program lists and LCDs"],
     ["STAFF · BY HAND", "Collect records for the checklist"],
@@ -333,26 +345,26 @@ routeSlide({
     ["PAYER (MAC)", "Letter with a tracking number"],
     ["STAFF · BY HAND", "Resubmit; appeal after a claim denial"],
   ],
-  agent: ["Rule store screens every CMS program", "Matches the chart to the LCD checklist", "Sends X12 278 via esMD", "Logs the claim's tracking number", "Drafts the resubmission"],
+  agent: ["Rule store screens every CMS program", "Matches the chart to the LCD checklist", "Sends via esMD", "Logs the claim's tracking number", "Drafts the resubmission"],
   terms: [
-    ["CMS programs", "Medicare's fixed lists of services needing PA"],
-    ["LCD", "regional Medicare coverage rule and records to send"],
-    ["MAC", "the Medicare contractor that reviews a region"],
-    ["esMD", "CMS system that sends records and X12 278 to the MAC"],
-    ["Tracking number", "issued with the decision; must go on the claim"],
-    ["Resubmit", "'not affirmed' cannot be appealed, only resent"],
+    ["CMS programs", "Medicare's lists needing PA"],
+    ["LCD", "regional Medicare coverage rule"],
+    ["MAC", "Medicare contractor for a region"],
+    ["esMD", "CMS system for sending to MACs"],
+    ["Tracking number", "must be on the claim"],
+    ["TAR", "California Medicaid's PA request"],
   ],
   band: [
-    ["Rule", "CMS programs; mostly 7 days"],
-    ["Medicaid", "state-run; joins Route A in 2027"],
+    ["Medicare", "CMS programs; mostly 7 days"],
+    ["Medicaid", "state process now; Route A from 2027"],
   ],
 });
-source(s, "Sources: CMS PA and pre-claim review pages; OPD PA FAQ; esMD X12N 278 companion guide; 42 CFR 431");
+source(s, "Sources: CMS PA and pre-claim review pages; OPD PA FAQ; esMD X12N 278 guide; Texas and California Medicaid PA pages; 42 CFR 431, 440.230");
 s.addNotes([
   "Today: Original Medicare uses PA only for named programs with closed lists, checked against LCDs: hospital outpatient services, DMEPOS items, ambulance, the ASC demonstration, WISeR and the review choice demonstrations [46] to [54]. Staff send to the Medicare Administrative Contractor by portal, esMD, fax or mail; esMD is already electronic and accepts X12 278 [48][56][57].",
   "The decision carries a unique tracking number that must be on the claim; it is valid for 120 days for OPD, ASC and WISeR. A non-affirmation cannot be appealed but can be resubmitted; appeals start after a claim denial [48][63][90][93]. OPD and DMEPOS decide within 7 calendar days, 2 business days if expedited; home health review choice takes 10 business days [47][49][53].",
   "With the agent: the prototype already screens every program by state and date. The agent adds evidence matching against the local coverage determination, X12 278 through esMD via a health information handler, and tracking of the number's validity [57].",
-  "Medicaid fee-for-service is run by each state today, through portals and paper [60][61]. Medicaid and CHIP are CMS-0057-F payers, so they move to Route A from 2027 [3][66]. A PA decision gets a state fair hearing [119][120].",
+  "Second row, state Medicaid today: each state runs its own process, for example Texas through its portal and on paper, and California through Treatment Authorization Requests (TARs) in its electronic TAR system [60][61]. Decisions within 72 hours (expedited) or 7 calendar days (standard) from 2026, or shorter under state law [21]; a PA decision gets a state fair hearing [119][120]. Today the agent can only prepare a state portal package for staff to submit. Medicaid fee-for-service is run by each state today, through portals and paper [60][61]. Medicaid and CHIP are CMS-0057-F payers, so they move to Route A from 2027 [3][66]. A PA decision gets a state fair hearing [119][120].",
 ].join("\n"));
 
 // ---------- 7. A person decides ----------
@@ -429,7 +441,7 @@ title(s, "One agent core, plugged into any app");
     s.addText(t, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.05, x, y, w: ow, h: 0.36, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, fontFace: HEAD, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", margin: 0, objectName: `Operation ${i + 1}` });
   });
   box(s, "Approval", A.x + 0.25, top + ah - 0.52, A.w - 0.5, 0.38, "Person approves every send", null, "person", { size: 12 });
-  const routes = [["Route A: ePA payers", "Payer API; CRD decides"], ["Route B: private payers", "X12 278 or staff package"], ["Route C: Medicare direct", "esMD to the MAC"]];
+  const routes = [["Route A: ePA payers", "Payer API; CRD decides"], ["Route B: private payers", "X12 278 or staff package"], ["Route C: Medicare, Medicaid", "esMD; state portal package"]];
   const rh = 0.78, rp = (ah - rh) / 2;
   routes.forEach(([t, d], i) => {
     const y = top + i * rp;
@@ -452,7 +464,7 @@ s.addNotes([
   "Plug-in points. For any EHR that supports the standards, start inside the EHR: a CDS Hooks service at order signing plus a SMART on FHIR app for the form, approval and status [5][6][116]. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [113][114]. For an EHR that already has CRD, DTR and PAS clients, a PAS-shaped FHIR API, where the agent adds fallbacks, clocks and appeals [7][65]. Billing and front-desk systems use a REST API with the same operations; AI assistants use an MCP server, and sending needs an approval token bound to a user, an order and a content hash.",
   "What the host app provides: the patient and the order (the CDS Hooks context); access to the chart through the EHR's FHIR server with the token passed in the hook, or prefetched data [113][116]; the signed-in user, through SMART App Launch with user-level scopes, so actions are taken as that user [4]; and a screen where the clinician signs and staff approve. The client decides what chart data may be shared [115].",
   "Delivery: the agent runs in the client's environment with the client's own data, the payer-rule store or a RAG index. Each client has one configuration: its payer endpoints, found through HRex discovery where offered [107], and its rule store. Sign-in uses SMART and OAuth; payer connections follow each payer's registration, and PAS servers should support server-to-server OAuth [108][118]. Each EHR vendor and each client environment needs its own app registration and setup; the exact steps are to be confirmed with each vendor (not in the document; a design assumption).",
-  "Payer side, by route: Route A uses the payer's ePA API and the payer's CRD answer decides [3]; Route B uses X12 278 through a clearinghouse, or a package staff send, never bots [30]; Route C uses esMD to the Medicare contractor [57].",
+  "Payer side, by route: Route A uses the payer's ePA API and the payer's CRD answer decides [3]; Route B uses X12 278 through a clearinghouse, or a package staff send, never bots [30]; Route C uses esMD to the Medicare contractor for Original Medicare [57], and a state portal package that staff submit for state Medicaid until its API is due in 2027 [60][61][66].",
 ].join("\n"));
 
 // ---------- 9. Build time and run time ----------

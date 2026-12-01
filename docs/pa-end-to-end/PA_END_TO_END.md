@@ -30,6 +30,8 @@ Research and design only. No application code was written or changed. Status as 
 | Required dates | 72 hours expedited and 7 calendar days standard from 1 January 2026; specific denial reason from 2026; API by 1 January 2027 (Medicaid and CHIP managed care: rating period from that date; FFE QHP issuers: plan year from that date) [3][66] | Set by state law and ERISA, for example Washington's 2027 API mandate and response times [37][45] | Original Medicare programs: 7 calendar days standard for OPD and DMEPOS since 1 January 2025 [47][49]; Medicaid and CHIP FFS are Route A payers [21][23] |
 | Drugs | Excluded from CMS-0057-F [3]; CMS-0062-P proposes to add them from 1 October 2027 [11] | Pharmacy benefit uses NCPDP SCRIPT ePA [41] | Medicaid outpatient drugs: 24-hour response (from a state plan) [62] |
 
+**Why Medicare and Medicaid appear in two routes.** Medicare Advantage is a private plan and an impacted payer, so it is Route A; Original Medicare is run by CMS through MACs and is not an impacted payer, so it is Route C [2][66]. State Medicaid and CHIP fee-for-service run their own PA process today (Route C), but they are impacted payers: the 72-hour and 7-day clocks apply from 2026, and the API is due in 2027, when they join Route A [3][21][23][66].
+
 **The journey.** Five steps: check, gather, submit, response, follow-up. The payer can answer approved, denied, pended, more information needed, or partly approved. Follow-up covers deadlines, status, peer-to-peer review and appeals.
 
 **Where KANINI's work sits.**
