@@ -207,7 +207,7 @@ title(s, "The three routes differ in channel, deadline and appeal");
   ], options: { color: "FFFFFF", fill: { color: BLUE } } });
   s.addTable([
     [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr2("Route A: plans under the federal ePA rule", "Must offer electronic PA from 2027"), hdr2("Route B: employer and commercial plans", "Each insurer sets its own process"), hdr2("Route C: government programs run directly", "Original Medicare; Medicaid until 2027")],
-    [rh("Who it covers"), c("Medicare Advantage, exchange plans, Medicaid managed care; all Medicaid from 2027"), c("Employer and other commercial plans"), c("Original Medicare, and state-run Medicaid until 2027")],
+    [rh("How it works, in one line"), c("Fully electronic from 2027: the EHR talks to the payer's system"), c("Mostly manual: staff use payer websites, fax and phone"), c("Electronic upload to Medicare, but outside the EHR")],
     [rh("How requests are sent today"), c("Payer websites, fax, or the electronic X12 278 request"), c("Mostly payer websites; also X12 278, fax and phone"), c("Medicare: upload (esMD) or fax. Medicaid: state portals")],
     [rh("How fast the payer must decide"), c("72 hours if urgent, 7 days otherwise (not exchange plans)"), c("Employer plans: 72 hours if urgent, 15 days otherwise"), c("Medicare: mostly 7 days. Medicaid: 72 hours or 7 days")],
     [rh("If the answer is no"), c("Plan appeal, then independent review or state hearing"), c("Internal appeal, then an outside review"), c("Medicare: send it again. Medicaid: state fair hearing")],
@@ -288,10 +288,10 @@ function routeSlide(cfg) {
 }
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Route A: from 2027, the request runs inside the EHR");
+title(s, "Route A, ePA plans: from 2027, EHR and payer connect directly");
 routeSlide({
   config: "This route is a payer setting of the Submit agent",
-  def: ["Route A: plans under the federal ePA rule", "Medicare Advantage, exchange and Medicaid managed care plans, and all Medicaid from 2027: a federal rule (CMS-0057-F) requires electronic PA. Drugs are not included yet."],
+  def: ["Route A: plans under the federal ePA rule", "Fully electronic from 2027: the clinic's EHR and the payer's system talk directly, with no website or fax. Covers Medicare Advantage, exchange and Medicaid managed care plans (CMS-0057-F); drugs not yet."],
   today: [
     ["Staff, by hand", "Look up the payer's PA list online"],
     ["Staff, by hand", "Copy chart notes into the payer's form"],
@@ -327,10 +327,10 @@ s.addNotes([
 ].join("\n"));
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Route B: manual today; the agent prepares each request");
+title(s, "Route B, employer plans: staff type, fax and phone by hand");
 routeSlide({
   config: "This route is a payer setting of the Submit agent",
-  def: ["Route B: employer and commercial plans", "Employer and commercial plans: no federal ePA rule covers them, so each insurer sets its own process. Deadlines come from federal law for employer plans (ERISA) and state law."],
+  def: ["Route B: employer and commercial plans", "Mostly manual: no federal ePA rule covers employer and commercial plans, so each insurer sets its own process and staff work through payer websites, fax and phone."],
   today: [
     ["Staff, by hand", "Read each payer's own rules"],
     ["Staff, by hand", "Collect the evidence each payer wants"],
@@ -357,10 +357,10 @@ s.addNotes([
 ].join("\n"));
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Route C: the government handles PA itself, mostly electronically");
+title(s, "Route C, government programs: electronic upload, but outside the EHR");
 routeSlide({
   config: "This route is a payer setting of the Submit agent",
-  def: ["Route C: government programs run directly (Original Medicare; Medicaid until 2027)", "Original Medicare and, until 2027, state Medicaid: the government handles prior authorization itself rather than through an insurer."],
+  def: ["Route C: government programs run directly (Original Medicare; Medicaid until 2027)", "Electronic, but not inside the EHR: staff upload to Medicare's system (esMD) for listed services only. State Medicaid uses its own portals until it moves to Route A in 2027."],
   todayLabel: "Original Medicare today",
   medicaid: { label: "State Medicaid today", text: "Staff use the state's portal or a paper form (California: a TAR). Decisions in 72 hours or 7 days." },
   today: [
@@ -490,7 +490,7 @@ s.addNotes([
 
 // ---------- 9. Build time and run time ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "KANINI Context guides the build; the agent runs on client data");
+title(s, "KANINI Context guides the build; the agents run on client data");
 {
   const y = TOP + 0.15, h = 4.1, lw = 4.6, rx = MX + lw + 1.5, rw = R - rx;
   s.addShape(pres.shapes.RECTANGLE, { x: MX, y, w: lw, h, fill: { color: MIST }, line: { type: "none" }, objectName: "Build time panel" });
@@ -499,10 +499,14 @@ title(s, "KANINI Context guides the build; the agent runs on client data");
   text(s, "Run time, in the client's environment", rx + 0.3, y + 0.25, rw - 0.6, 0.3, { size: 14, head: true, bold: true, color: BLUE, name: "Run heading" });
   box(s, "KANINI Context", MX + 0.3, y + 0.85, lw - 0.6, 1.1, "KANINI Context", "Rules, standards, patterns and quality gates", "staff", { size: 15, detailSize: 13 });
   arrow(s, MX + lw / 2, y + 2.0, MX + lw / 2, y + 2.6, { name: "Guides" });
-  box(s, "Delivery team", MX + 0.3, y + 2.65, lw - 0.6, 1.1, "Team that builds the agent", "Design, code, tests", "staff", { size: 15, detailSize: 13 });
-  const ax = rx + 0.3, aw = 1.9, acy = y + 2.35;
-  box(s, "PA agent", ax, acy - 0.85, aw, 1.7, "PA agent", "Deployed", "agent", { size: 15, detailSize: 13 });
-  const ox = ax + aw + 0.5, ow = R - 0.3 - ox;
+  box(s, "Delivery team", MX + 0.3, y + 2.65, lw - 0.6, 1.1, "Team that builds the agents", "Design, code, tests", "staff", { size: 15, detailSize: 13 });
+  const ax = rx + 0.3, aw = 2.15, acy = y + 2.35;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ax, y: y + 0.7, w: aw, h: 3.25, rectRadius: 0.08, fill: { color: BLUE }, line: { color: BLUE }, objectName: "PA agents" });
+  text(s, "PA agents, deployed", ax, y + 0.78, aw, 0.32, { size: 13, head: true, bold: true, color: "FFFFFF", align: "center", name: "Agents title" });
+  ["Check and Gather", "Submit", "Response and Follow-up", "Review (health plans)"].forEach((t, i) => {
+    s.addText(t, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.05, x: ax + 0.15, y: y + 1.2 + i * 0.66, w: aw - 0.3, h: 0.54, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, fontFace: HEAD, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", margin: 2, objectName: `Agent ${t}` });
+  });
+  const ox = ax + aw + 0.4, ow = R - 0.3 - ox;
   [["Client data", "Rule store or search index (RAG)"], ["EHR", "Orders and chart"], ["Payer systems", "ePA, X12 278 and esMD"]].forEach(([t, d], i) => {
     const by = y + 0.85 + i * 1.1;
     box(s, t, ox, by, ow, 0.85, t, d, "staff", { size: 13 });
@@ -514,7 +518,7 @@ title(s, "KANINI Context guides the build; the agent runs on client data");
 source(s, "Source: KANINI analysis");
 s.addNotes([
   "Build time: KANINI Context holds the regulations, standards, patterns and gates that tell the delivery team what a PA agent must implement, for example CMS-0057-F, CRD, DTR and PAS, the guardrails and the human review gates.",
-  "Run time: the deployed agent works inside the client's environment, with the client's own data (the payer-rule store, or a RAG index), the EHR and the payer systems. The only link from build time to run time is the release. The deployed agent does not call KANINI Context.",
+  "Run time: the deployed agents (Check and Gather, Submit, Response and Follow-up, and Review for health plans) work inside the client's environment, with the client's own data (the payer-rule store, or a RAG index), the EHR and the payer systems. The only link from build time to run time is the release. The deployed agent does not call KANINI Context.",
   "The rule store is curated in its own pipeline and updated by release. The agent can send de-identified signals back to curation, such as where CRD and the store disagree, without sending patient data anywhere.",
   "This split is to be confirmed on Friday: does the deployed agent never call KANINI Context, and does the rule store ship as the client's own run-time data?",
 ].join("\n"));
@@ -597,29 +601,28 @@ s.addNotes([
   "What would change the provider-side view: if the target client is mostly commercial and its EHR already runs native ePA for its main Medicare Advantage plans, Route B would pay back sooner (document Part 5).",
 ].join("\n"));
 
-// ---------- 12. Five additions ----------
+// ---------- 13. Five additions ----------
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
-title(s, "Five additions to KANINI Context");
+title(s, "Five additions to KANINI Context, and where each goes");
 {
-  const items = [
-    "Apply the federal PA rule (CMS-0057-F) to clinic-side projects, not only payer projects.",
-    "Record the proposed rule on drugs and standards (CMS-0062-P), marked as not yet final.",
-    "Pin both versions of the ePA standards in use: 2.0.1 (EHR certification) and 2.2 (current).",
-    "Add a clinic-side PA pattern next to the payer-side one (PAT-PA-API).",
-    "Add PA safeguards: no website bots, a named person approves, and only allowed chart data is shared.",
-  ];
-  const y0 = TOP + 0.1, pitch = 0.9;
-  items.forEach((t, i) => {
-    const y = y0 + i * pitch;
-    s.addShape(pres.shapes.LINE, { x: MX, y, w: CW, h: 0, line: { color: RULE, width: 0.75 }, objectName: `Addition rule ${i + 1}` });
-    text(s, String(i + 1).padStart(2, "0"), MX, y + 0.12, 0.8, 0.66, { size: 22, head: true, bold: true, color: BLUE, name: `Addition number ${i + 1}` });
-    text(s, t, MX + 1.0, y + 0.12, CW - 1.0, 0.66, { size: 17, name: `Addition ${i + 1}` });
-  });
-  s.addShape(pres.shapes.LINE, { x: MX, y: y0 + 5 * pitch, w: CW, h: 0, line: { color: RULE, width: 0.75 }, objectName: "Addition rule end" });
+  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 13 } });
+  const sec = (t, f) => ({ text: [
+    { text: t, options: { bold: true, fontFace: HEAD, fontSize: 13, color: BLUE, breakLine: true } },
+    { text: f, options: { fontFace: BODY, fontSize: 12, color: MUTED } },
+  ], options: { fill: { color: MIST } } });
+  const c = (t) => ({ text: t, options: { color: INK, fontSize: 13 } });
+  s.addTable([
+    [hdr("Where in KANINI Context"), hdr("What to add"), hdr("Why it matters")],
+    [sec("Regulations", "regulations.yaml"), c("Apply the federal PA rule (CMS-0057-F) to clinic-side projects too"), c("Today it reaches only payer projects, so a clinic-side team misses the deadlines and the 2027 rule")],
+    [sec("Regulations", "regulations.yaml"), c("Add the proposed rule on drugs and standards (CMS-0062-P), marked as not final"), c("If it becomes final, drugs join ePA and FHIR replaces X12 278")],
+    [sec("Standards", "standards.yaml"), c("Pin both versions of the ePA standards: 2.0.1 and 2.2"), c("Certified EHRs use 2.0.1 and payers move to 2.2, so agents must handle both")],
+    [sec("Patterns", "patterns folder"), c("Add a clinic-side PA pattern next to the payer-side one (PAT-PA-API)"), c("The only PA pattern today is for health plans")],
+    [sec("Guardrails", "next to GR-AI-02"), c("No website bots; a named person approves; share only allowed chart data"), c("Builds these limits into every PA project's quality gates")],
+  ], { x: MX, y: TOP, w: CW, colW: [2.6, 4.6, 4.63], rowH: [0.45, 0.82, 0.78, 0.78, 0.78, 0.78], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.05, 0.15, 0.05, 0.15], fontFace: BODY, objectName: "Additions table" });
 }
-source(s, "Sources: KANINI analysis; HL7 Da Vinci package lists; 45 CFR 170.215; CMS-0062-P");
+source(s, "Sources: KANINI analysis (KANINI Context files under packs/healthcare); HL7 Da Vinci package lists; 45 CFR 170.215; CMS-0062-P");
 s.addNotes([
-  "These are the top proposed additions from Part 4 of the document, each for council review through the normal pull request path.",
+  "These are the top proposed additions from Part 4 of the document, shown by the KANINI Context section they belong to: regulations, standards, patterns and guardrails (the sections a building team draws on). Files are under packs/healthcare in the KANINI Context repository. Each goes to council review through the normal pull request path.",
   "1. Today CMS-0057-F in KANINI Context applies only when the client is a payer, so a provider-side team would not be told about the decision clocks, denial reasons or the 2027 API [3].",
   "2. CMS-0062-P would add drugs to the PA APIs and make FHIR (CRD, DTR, PAS) the HIPAA standard in place of X12 278, 24 months after a final rule. It is still proposed [11][12][67].",
   "3. The Da Vinci standards have no pinned versions. Current versions are CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1; HTI-4 certified 2.0.1; CMS-0057-F named 2.0.1, 2.0.0 and 2.0.1. An agent must handle both while payers and EHRs move at different speeds [3][5][6][7][68][69][122].",
