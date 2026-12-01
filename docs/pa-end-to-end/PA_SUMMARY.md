@@ -22,7 +22,7 @@ A person approves before anything is sent, and a person decides on every denial.
 
 **Route C: government programs run directly (Original Medicare; Medicaid until 2027).** Who: Original Medicare, through its contractors (MACs), and Medicaid run by each state [55][60][61]. Today Original Medicare uses PA only for listed programs, sent by portal, esMD or fax; the decision carries a tracking number for the claim [46][48][56]. With the agent: the rule store screens every program by state and date (built today), and after a person approves the agent sends X12 278 through esMD and tracks the number [57]. Key dates: 7 calendar days for OPD and DMEPOS since 1 January 2025, other programs vary [47][49]; Medicaid and CHIP move to Route A from 2027 [3][66].
 
-**Medicare and Medicaid in two routes.** Medicare Advantage is Route A; Original Medicare is Route C. State-run Medicaid runs its own process today (Route C) and joins Route A in 2027. Medicaid managed care plans already fall under the federal deadlines, so they are Route A today [3][66]. Routes describe how a request travels, not the program name.
+**Medicare and Medicaid in two routes.** Medicare Advantage is Route A; Original Medicare is Route C. State-run Medicaid is Route C today and joins Route A in 2027; Medicaid managed care plans are Route A already [3][66].
 
 ## First choice: provider or payer first (two options)
 
@@ -36,7 +36,7 @@ A person approves before anything is sent, and a person decides on every denial.
 - **Provider flow first, built as separate agents with a persona setting**, so the payer flow can follow on the same platform.
 - **Use the payer's CRD answer when it is offered; it is the authority.** The rule store is the backup, and an early warning when the two disagree. A person approves every submission.
 
-**How it is built (a design option).** A set of agents on one platform, each usable alone: Check and Gather; Submit (ePA when the payer offers it; otherwise X12 278, a portal package, fax, or esMD for Original Medicare); Response and Follow-up; and, for payers only, Review, which may approve but never denies on medical necessity [20][17]. An orchestrator runs them, and a person approves every send. They share the payer configuration, the audit log and plug-ins such as document AI. They plug in through CDS Hooks with a SMART app, a FHIR API, a REST API or an MCP server. The single-agent design meets the same brief. Pilot one service across two or three payers; whether it is a drug is one factor, since drug PA is outside CMS-0057-F until CMS-0062-P is final.
+**How it is built (a design option).** A set of agents on one platform, each usable alone: Check and Gather; Submit (ePA when the payer offers it; otherwise X12 278, a portal package, fax, or esMD for Original Medicare); Response and Follow-up; and, for payers only, Review, which may approve but never denies on medical necessity [20][17]. An orchestrator runs them, and a person approves every send. They share the payer configuration, the audit log and plug-ins such as document AI. The single-agent design meets the same brief. Pilot one service across two or three payers; whether it is a drug is one factor, since drug PA is outside CMS-0057-F until CMS-0062-P is final.
 
 ## Decisions needed on Friday
 
