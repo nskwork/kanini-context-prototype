@@ -79,11 +79,11 @@ function label(s, text, x, y, w, h, o = {}) {
 }
 
 // One-line caption that says what to notice.
-function caption(s, text) {
+function caption(s, text, y = 6.4) {
   s.addText([
     { text: "What to notice: ", options: { bold: true, color: BLUE } },
     { text, options: { color: INK } },
-  ], { x: MX, y: 6.4, w: CW, h: 0.45, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Caption" });
+  ], { x: MX, y, w: CW, h: 6.85 - y, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Caption" });
 }
 
 // Small colour key, so the June bud meaning is explicit on every diagram slide.
@@ -111,22 +111,24 @@ function beforeAfter(s, cfg) {
   const steps = ["1  Check", "2  Gather", "3  Submit", "4  Response", "5  Follow-up"];
   steps.forEach((t, i) => label(s, t, x0 + i * colW, 1.5, bw, 0.32, { size: 14, head: true, bold: true, color: BLUE, align: "center", name: `Step header ${i + 1}` }));
   // Today
-  const r1 = 1.86, r1h = 1.1;
+  const r1 = 1.86, r1h = 0.95;
   s.addShape(pres.shapes.RECTANGLE, { x: MX, y: r1, w: CW, h: r1h, fill: { color: MIST }, line: { type: "none" }, objectName: "Today band" });
   label(s, [{ text: "Today", options: { breakLine: true } }, { text: "staff do every step", options: { fontSize: 12, bold: false, color: INK } }], MX + 0.12, r1, labW - 0.1, r1h, { size: 15, head: true, bold: true, color: BLUE, name: "Today label" });
   cfg.today.forEach((d, i) => {
     const x = x0 + i * colW;
-    box(s, `Today ${i + 1}`, x, r1 + 0.11, bw, r1h - 0.22, d, null, "system", { titleSize: 13, plain: true });
+    box(s, `Today ${i + 1}`, x, r1 + 0.07, bw, r1h - 0.14, d, null, "system", { titleSize: 12, plain: true });
     if (i < 4) arrow(s, x + bw + 0.03, r1 + r1h / 2, x + colW - 0.03, r1 + r1h / 2);
   });
+  s.addText([{ text: "Different from the other routes: ", options: { bold: true, color: BLUE } }, { text: cfg.diff, options: { color: INK } }],
+    { x: MX, y: r1 + r1h + 0.04, w: CW, h: 0.3, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Different strip" });
   s.addText([{ text: "The pain: ", options: { bold: true, color: BLUE } }, { text: cfg.pain, options: { color: INK } }],
-    { x: MX, y: r1 + r1h + 0.04, w: CW, h: 0.32, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Pain line" });
+    { x: MX, y: r1 + r1h + 0.34, w: CW, h: 0.3, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Pain line" });
   // With the agent: three lanes
-  label(s, "With the PA agent", MX, 3.36, 3.0, 0.3, { size: 14, head: true, bold: true, color: BLUE, name: "With agent heading" });
+  label(s, "With the PA agent", MX, 3.47, 3.0, 0.26, { size: 14, head: true, bold: true, color: BLUE, name: "With agent heading" });
   const lanes = [
-    { key: "clinic", name: "Clinic EHR and staff", y: 3.68, h: 0.66, fill: MIST },
-    { key: "agent", name: "PA agent", sub: "between clinic and payer", y: 4.38, h: 0.86, fill: "DCEBF5" },
-    { key: "payer", name: "Payer", y: 5.28, h: 0.66, fill: MIST },
+    { key: "clinic", name: "Clinic EHR and staff", y: 3.75, h: 0.6, fill: MIST },
+    { key: "agent", name: "PA agent", sub: "between clinic and payer", y: 4.39, h: 0.8, fill: "DCEBF5" },
+    { key: "payer", name: "Payer", y: 5.23, h: 0.6, fill: MIST },
   ];
   lanes.forEach((l) => {
     s.addShape(pres.shapes.RECTANGLE, { x: MX, y: l.y, w: CW, h: l.h, fill: { color: l.fill }, line: { type: "none" }, objectName: `${l.name} lane` });
@@ -148,7 +150,7 @@ function beforeAfter(s, cfg) {
     if (i < 4) arrow(s, x + bw + 0.03, ag.y + ag.h / 2, x + colW - 0.03, ag.y + ag.h / 2, { color: BLUE });
   }
   s.addText([{ text: "How it plugs in: ", options: { bold: true, color: BLUE } }, { text: cfg.plug, options: { color: INK } }],
-    { x: MX, y: 5.99, w: CW, h: 0.34, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Plug line" });
+    { x: MX, y: 5.9, w: CW, h: 0.32, fontFace: BODY, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "Plug line" });
 }
 const title = (s, t) => s.addText(t, { placeholder: "title" });
 
@@ -202,15 +204,18 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Every payer falls into one of three routes");
 {
-  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 16 } });
-  const rh = (t) => ({ text: t, options: { bold: true, color: BLUE, fill: { color: MIST }, fontFace: HEAD, fontSize: 14 } });
-  const c = (t) => ({ text: t, options: { color: INK, fontSize: 14 } });
+  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: BLUE }, fontFace: HEAD, fontSize: 14 } });
+  const rh = (t) => ({ text: t, options: { bold: true, color: BLUE, fill: { color: MIST }, fontFace: HEAD, fontSize: 13 } });
+  const c = (t) => ({ text: t, options: { color: INK, fontSize: 12 } });
   s.addTable([
     [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr("Route A: ePA"), hdr("Route B: private payers"), hdr("Route C: Medicare and Medicaid directly")],
-    [rh("Who it covers"), c("Medicare Advantage, Medicaid and CHIP, plans on the federal exchange"), c("Employer and other commercial plans"), c("Original Medicare; each state's own Medicaid program")],
-    [rh("How requests travel"), c("Payer's FHIR PA API: CRD, DTR, PAS"), c("X12 278, payer websites, fax, phone"), c("Medicare contractor portal, esMD, fax; state portals")],
-    [rh("Key date"), c("Payer APIs due 1 January 2027"), c("No federal date; state laws, for example Washington from 1 January 2027"), c("Medicare: 7-day decisions since 2025. Medicaid: ePA from 2027")],
-  ], { x: MX, y: 1.75, w: CW, colW: [2.2, 3.21, 3.21, 3.21], rowH: [0.65, 1.15, 1.05, 1.15], border: { type: "solid", pt: 0.75, color: "D9DEE2" }, valign: "middle", margin: [0.06, 0.14, 0.06, 0.14], fontFace: BODY, objectName: "Routes table" });
+    [rh("Who it covers"), c("Medicare Advantage, Medicaid and CHIP, federal exchange plans"), c("Employer and other commercial plans"), c("Original Medicare; each state's own Medicaid")],
+    [rh("How requests travel"), c("Payer's FHIR PA API: CRD, DTR, PAS"), c("X12 278, payer websites, fax, phone"), c("MAC portal, esMD, fax; state portals")],
+    [rh("Key date"), c("Payer APIs due 1 January 2027"), c("No federal date; states set their own, such as Washington, 1 January 2027"), c("Medicare: 7-day decisions since 2025. Medicaid: ePA from 2027")],
+    [rh("Payer's deadline today"), c("72 hours urgent, 7 days standard, since 2026"), c("No CMS rule. ERISA: 72 hours urgent, 15 days other; some states shorter (Washington electronic: 3 days, 1 expedited)"), c("Medicare: mostly 7 days, 2 business days expedited; varies by program. Medicaid: 72 hours, 7 days")],
+    [rh("Electronic today"), c("ePA API not yet (due 2027); X12 278 or websites"), c("Partly; payer websites most common"), c("Medicare: yes, through esMD. Medicaid: state portals")],
+    [rh("If the answer is no"), c("Plan appeal, then independent review (MA) or state fair hearing (Medicaid)"), c("Internal appeal, then external review"), c("Medicare: resubmit; appeal only after a claim denial. Medicaid: state fair hearing")],
+  ], { x: MX, y: 1.6, w: CW, colW: [1.9, 3.31, 3.31, 3.31], rowH: [0.45, 0.55, 0.5, 0.55, 0.85, 0.55, 0.75], border: { type: "solid", pt: 0.75, color: "D9DEE2" }, valign: "middle", margin: [0.03, 0.1, 0.03, 0.1], fontFace: BODY, objectName: "Routes table" });
 }
 caption(s, "Medicaid appears twice. States run it (Route C), but the ePA rule covers it (Route A).");
 s.addNotes([
@@ -218,6 +223,9 @@ s.addNotes([
   "Route B is commercial and employer plans outside the rule. Requests go by X12 278 through clearinghouses, payer websites, phone and fax [26][32][33]. Timing comes from state law and ERISA, for example Washington's PA API from 1 January 2027 [37][45].",
   "Route C is Original Medicare, through the Medicare Administrative Contractors (MACs), and Medicaid run by each state [55][60][61]. Original Medicare decides most PA programs within 7 calendar days since 1 January 2025 [47][49].",
   "Medicaid and CHIP are run by states but are Route A payers, so they get the same API from 2027 [3][21][23].",
+  "Payer's deadline today. Route A: 72 hours expedited and 7 calendar days standard from 1 January 2026, or shorter under state law for Medicaid [3][21]. Route B: no CMS rule; ERISA plans decide urgent pre-service claims within 72 hours and others within 15 days [45]; Washington requires 3 calendar days standard and 1 expedited for electronic requests [37]. Route C: OPD and DMEPOS 7 calendar days standard and 2 business days expedited since 1 January 2025; other programs differ, for example home health 10 business days [47][49][53]. Medicaid is under the same 72-hour and 7-day clocks as Route A [3][21].",
+  "Electronic today. Route A payers' ePA APIs are due 1 January 2027; until then requests go by website, X12 278 or fax [3][66]. Route B: providers most often use payer websites; 40 percent of medical plan PA was fully electronic in the 2025 CAQH Index [26][27]. Route C: esMD replaces mail and fax for PA documentation in several programs and accepts X12 278 [56][57]; Medicaid FFS uses state portals and paper [60][61].",
+  "If the answer is no. Medicare Advantage: plan reconsideration, Independent Review Entity, then ALJ, Appeals Council, federal court [64]. Medicaid managed care: one internal appeal, then a state fair hearing [102][103]. Route B: ERISA internal appeal, then binding external review [45][76]. Original Medicare: a non-affirmation cannot be appealed but can be resubmitted; appeal rights start after a claim is denied [48][63]. Medicaid FFS: a state fair hearing for a PA decision [119][120].",
 ].join("\n"));
 
 // ---------- 4. Two ways KANINI could play ----------
@@ -274,15 +282,17 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route A, ePA: before and after");
 beforeAfter(s, {
-  today: ["Look up the payer's PA list or website", "Copy notes and labs into the payer's form", "Send by website, fax or X12 278", "Check the website or wait for a letter", "Watch deadlines; call the payer"],
+  today: ["Payer PA lists and websites until CRD is live", "Copy notes and labs into the payer's form", "Send by website, fax or X12 278", "A specific denial reason, required since 2026", "Staff watch 72-hour and 7-day clocks (since 2026)"],
+  diff: "federal clocks and denial reasons already apply; the API is due 1 January 2027.",
   pain: "the clinician leaves the EHR, and missing documents are often found only after a denial.",
   clinic: ["Order signed in the EHR", ["Clinician signs the answers", 1], ["Staff approve sending", 1], "Decision shown in the EHR", ["A person decides on a denial", 1]],
   agent: ["Asks the payer's CRD; rule store as backup", "Fills the payer's form from the chart", "Sends the request", "Writes the decision back", "Tracks clocks; drafts appeals"],
   payer: ["CRD: answers what is needed", "DTR: the payer's form", "PAS: receives the request", "PAS: approves, denies or asks", "Asks for more, or hears the appeal"],
   plug: "the agent lane above plugs in as shown on slide 9.",
 })
-caption(s, "the agent sits between the EHR and the payer; the payer's CRD answer decides, and a person approves.");
+caption(s, "today the work looks alike in every route; what differs is the rules each payer must follow and the channel it offers.", 6.26);
 s.addNotes([
+  "Today row and the strip, Route A: until a payer's CRD service is live, staff use payer PA lists and websites; a specific denial reason is required from 2026; staff watch the 72-hour and 7-day clocks that apply from 1 January 2026; the API is due 1 January 2027 [3][66].",
   "Top row: how Route A payers are worked today, before their APIs are live. Staff look up the payer's list, copy chart data into the payer's form, send by website, fax or X12 278, and watch for the answer. The clinician leaves the EHR, and gaps often show up only after a denial [65].",
   "Bottom row: with the agent. When the order is signed, the agent asks the payer's CRD service whether PA is needed and what is required. It fills the payer's DTR form from the chart and flags gaps. After a person approves, it sends the request through PAS, and the decision returns into the EHR. Requests for more information are answered through CDex [3][5][6][7][106].",
   "The payer's CRD answer is the authority. The client's rule store is the backup when a payer has no CRD, and an early warning when the two disagree.",
@@ -293,7 +303,8 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route B, private payers: before and after");
 beforeAfter(s, {
-  today: ["Read each payer's lists and policies", "Gather evidence by hand", "Use the payer website, fax or phone", "Wait for a website message, letter or call", "Chase status; write appeals"],
+  today: ["Each payer's own code lists, policies and licensed criteria", "Gather evidence by hand", "Mostly websites: 16 min; phone or fax: 24 min", "Website message, letter or call", "No CMS clock; ERISA or state rules"],
+  diff: "no CMS rule; ERISA or state law sets the clock; every payer differs; mostly payer websites.",
   pain: "every payer wants different documents, and each request takes staff about 16 to 24 minutes.",
   clinic: ["Order signed in the EHR", ["Clinician confirms the evidence", 1], ["Staff approve; send packages", 1], "Answer shown in the EHR", ["A person decides on a denial", 1]],
   agent: ["Client rule store: PA needed? What to send?", "Matches the chart to the payer's list", "Sends X12 278, or builds a package", "Reads the reply; routes requests", "Tracks state or ERISA clocks; drafts appeals"],
@@ -302,6 +313,7 @@ beforeAfter(s, {
 })
 caption(s, "the agent does the reading and matching; staff approve and, where needed, press send.");
 s.addNotes([
+  "Today row and the strip, Route B: each payer publishes its own code lists, medical policies and licensed criteria such as InterQual or MCG [32][33][35][88]. Payer websites are the most common channel; CAQH reports about 16 minutes per request on a plan portal and 24 by phone, fax or email [26]. No CMS rule sets the clock: ERISA sets 72 hours urgent and 15 days other for employer plans, and states such as Washington set shorter limits [37][45].",
   "Top row: commercial and employer plans today. Staff read each payer's lists, policies and criteria, gather evidence by hand, and submit most often on payer websites, otherwise by fax or phone [26][32][33][35]. CAQH reports about 16 minutes per request on a portal and 24 minutes by phone, fax or email [26].",
   "Bottom row: with the agent. These payers have no CRD, so the client's rule store answers whether PA is needed and what to send. The agent matches chart evidence against the payer's list and flags gaps.",
   "After a person approves, it sends X12 278 through a clearinghouse. Where a payer accepts only its website or fax, the agent prepares a package and staff send it. The agent never automates a payer website, because terms such as Availity's forbid bots [30].",
@@ -312,7 +324,8 @@ s.addNotes([
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route C, Medicare and Medicaid: before and after");
 beforeAfter(s, {
-  today: ["Check CMS program lists and coverage rules", "Collect records against the checklist", "Send by portal, esMD or fax", "Wait for a letter with a tracking number", "Resubmit, or appeal after a claim denial"],
+  today: ["Closed CMS program lists and LCDs", "Collect records against the checklist", "MAC portal, esMD (already electronic), fax", "Decision with a tracking number for the claim", "Resubmit; appeal only after a claim denial"],
+  diff: "only listed services; already electronic through esMD; resubmit instead of appeal.",
   pain: "program lists change often, and each program has its own clock and tracking number rules.",
   clinic: ["Order signed in the EHR", ["Clinician confirms the evidence", 1], ["Staff approve sending", 1], "Tracking number on the order", ["A person decides the next step", 1]],
   agent: ["Rule store screens every CMS program", "Matches the chart to the checklist", "Sends X12 278 through esMD", "Stores the tracking number", "Tracks validity; prepares resubmission"],
@@ -321,6 +334,7 @@ beforeAfter(s, {
 })
 caption(s, "the rows show Original Medicare; the prototype does step 1 today. Medicaid joins Route A from 2027.");
 s.addNotes([
+  "Today row and the strip, Route C: Original Medicare uses PA only for named programs with closed lists, checked with LCDs [46]. Requests go by MAC portal, esMD or fax, so the channel is already electronic [48][56][57]. The decision carries a tracking number for the claim; a non-affirmation is resubmitted, and appeals start only after a claim denial [48][63].",
   "Top row: Original Medicare uses PA only for named programs, such as hospital outpatient services, DMEPOS items, ambulance, the ASC demonstration, WISeR and the review choice demonstrations [46] to [54]. Staff send to the Medicare Administrative Contractor by portal, esMD, fax or mail [48][56].",
   "The decision carries a unique tracking number that must be on the claim; it is valid for 120 days for OPD, ASC and WISeR. A non-affirmation is resubmitted, and appeals start after a claim denial [48][63][90][93].",
   "Bottom row: the prototype already screens every program by state and date. The agent adds evidence matching against the local coverage determination, X12 278 through esMD via a health information handler, and tracking of the number's validity [57].",
