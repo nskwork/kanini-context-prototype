@@ -129,19 +129,19 @@ title(s, "Prior authorization is five steps; we cover the first");
     ["4  Response", "Approved, denied or more information"],
     ["5  Follow-up", "Deadlines, status and appeals"],
   ];
-  const w = 2.48, step = (CW - w) / 4, y = 3.0, h = 1.05;
+  const w = 2.48, step = (CW - w) / 4, y = 2.45, h = 1.2;
   steps.forEach(([t, d], i) => {
     const x = MX + i * step;
     s.addText(t, {
       shape: i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, x, y, w, h,
       fill: { color: i === 0 ? BLUE : MIST }, line: { type: "none" },
-      fontFace: HEAD, fontSize: 15, bold: true, color: i === 0 ? "FFFFFF" : INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}`,
+      fontFace: HEAD, fontSize: 14, bold: true, color: i === 0 ? "FFFFFF" : INK, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}`,
     });
-    text(s, d, x + 0.25, y + h + 0.3, w - 0.45, 0.7, { size: 14, valign: "top", name: `Step ${i + 1} line` });
+    text(s, d, x + 0.25, y + h + 0.3, w - 0.4, 0.8, { size: 15, valign: "top", name: `Step ${i + 1} line` });
   });
   tag(s, "Built today", MX, y - 0.5, 1.4, { name: "Built today tag" });
 }
-source(s, "Source: PA_END_TO_END.md, Part 2 (journey matrix); AMA prior authorization survey, May 2026");
+source(s, "Source: KANINI analysis");
 s.addNotes([
   "PA is the payer's approval, before care, that a service meets its coverage rules. Every request goes through the same five steps: check, gather, submit, response and follow-up.",
   "Our prototype does step 1 today. Its payer-rule store answers 'is PA needed and are the criteria met' deterministically from reviewed rules, with sources.",
@@ -160,7 +160,7 @@ title(s, "Every payer falls into one of three routes");
     [{ text: "", options: { fill: { color: "FFFFFF" } } }, hdr("Route A: ePA payers"), hdr("Route B: private payers"), hdr("Route C: Medicare, Medicaid")],
     [rh("Who it covers"), c("Medicare Advantage, Medicaid, CHIP, federal exchange plans"), c("Employer and other commercial plans"), c("Original Medicare; state-run Medicaid")],
     [rh("Channel today"), c("Payer websites, X12 278, fax"), c("Mostly payer websites; X12 278, fax, phone"), c("Medicare: esMD, MAC portal, fax. Medicaid: state portals")],
-    [rh("Payer deadline today"), c("72 hours urgent, 7 days standard"), c("ERISA: 72 hours urgent, 15 days other; states vary"), c("Medicare: mostly 7 days. Medicaid: 72 hours, 7 days")],
+    [rh("Payer deadline today"), c("72 hours urgent, 7 days standard (not exchange plans)"), c("ERISA: 72 hours urgent, 15 days other; states vary"), c("Medicare: mostly 7 days. Medicaid: 72 hours, 7 days")],
     [rh("If denied"), c("Plan appeal, then independent review or fair hearing"), c("Internal appeal, then external review"), c("Medicare: resubmit. Medicaid: state fair hearing")],
     [rh("What changes in 2027"), c("Payer FHIR APIs due 1 January 2027"), c("State rules only, such as Washington's API"), c("Medicare: more programs and states. Medicaid joins Route A")],
   ], { x: MX, y: TOP, w: CW, colW: [2.1, 3.243, 3.243, 3.244], rowH: [0.5, 0.8, 0.8, 0.8, 0.8, 0.8], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.04, 0.14, 0.04, 0.14], fontFace: BODY, objectName: "Routes table" });
@@ -361,7 +361,7 @@ title(s, "One agent core, plugged into any app");
   panel(MX, "The host app provides", ["Patient and order", "Chart through FHIR", "The signed-in user", "A screen to approve"], "Host panel");
   panel(MX + half + 0.3, "Delivery", ["Runs in the client's environment", "One configuration per client", "SMART and OAuth sign-in", "Registered once per EHR vendor"], "Delivery panel");
 }
-source(s, "Sources: PA_END_TO_END.md, Part 6; HL7 CDS Hooks 2.0; SMART App Launch; Da Vinci CRD, PAS, HRex");
+source(s, "Sources: KANINI analysis; HL7 CDS Hooks 2.0; SMART App Launch; Da Vinci CRD, PAS, HRex");
 s.addNotes([
   "This is the middle lane of slides 4 to 6 seen from the side: one agent core with the same five operations, whichever app it is plugged into. A new EHR or app means a new plug-in point, not a new agent.",
   "Plug-in points. For any EHR that supports the standards, start inside the EHR: a CDS Hooks service at order signing plus a SMART on FHIR app for the form, approval and status [5][6][116]. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [113][114]. For an EHR that already has CRD, DTR and PAS clients, a PAS-shaped FHIR API, where the agent adds fallbacks, clocks and appeals [7][65]. Billing and front-desk systems use a REST API with the same operations; AI assistants use an MCP server, and sending needs an approval token bound to a user, an order and a content hash.",
@@ -393,7 +393,7 @@ title(s, "KANINI Context guides the build; the agent runs on client data");
   arrow(s, MX + lw - 0.25, y + 3.2, ax - 0.05, acy, { color: BLUE, width: 2.25, name: "Release arrow" });
   text(s, "Release", MX + lw + 0.25, y + 3.05, 1.0, 0.3, { size: 13, bold: true, color: BLUE, align: "center", name: "Release label" });
 }
-source(s, "Source: PA_END_TO_END.md, Part 3 (Diagram 1) and Part 4 (open questions 1 to 4)");
+source(s, "Source: KANINI analysis");
 s.addNotes([
   "Build time: KANINI Context holds the regulations, standards, patterns and gates that tell the delivery team what a PA agent must implement, for example CMS-0057-F, CRD, DTR and PAS, the guardrails and the human review gates.",
   "Run time: the deployed agent works inside the client's environment, with the client's own data (the payer-rule store, or a RAG index), the EHR and the payer systems. The only link from build time to run time is the release. The deployed agent does not call KANINI Context.",
@@ -454,7 +454,7 @@ title(s, "Recommendation and decisions for Friday");
   });
   s.addShape(pres.shapes.LINE, { x: dx, y: y + 0.5 + 5 * 0.84, w: dw, h: 0, line: { color: RULE, width: 0.75 }, objectName: "Decision rule end" });
 }
-source(s, "Sources: PA_END_TO_END.md, Part 5; CMS-0057-F; ONC HTI-4; Availity access agreement");
+source(s, "Sources: KANINI analysis; CMS-0057-F; ONC HTI-4; Availity access agreement");
 s.addNotes([
   "The first decision is provider side or payer side, and with it who the target client is: a provider organisation, an EHR or health IT vendor, or a payer (slide 10).",
   "If we choose the provider side: a provider-side ePA agent on CRD, DTR and PAS, because the date and the standards are fixed and provider demand follows HTI-4 certification and the ePA measure, optional in 2027 and mandatory in 2028 [3][13][15].",
@@ -483,7 +483,7 @@ title(s, "Five additions to KANINI Context");
   });
   s.addShape(pres.shapes.LINE, { x: MX, y: y0 + 5 * pitch, w: CW, h: 0, line: { color: RULE, width: 0.75 }, objectName: "Addition rule end" });
 }
-source(s, "Sources: PA_END_TO_END.md, Part 4; HL7 Da Vinci package lists; 45 CFR 170.215; CMS-0062-P");
+source(s, "Sources: KANINI analysis; HL7 Da Vinci package lists; 45 CFR 170.215; CMS-0062-P");
 s.addNotes([
   "These are the top proposed additions from Part 4 of the document, each for council review through the normal pull request path.",
   "1. Today CMS-0057-F in KANINI Context applies only when the client is a payer, so a provider-side team would not be told about the decision clocks, denial reasons or the 2027 API [3].",
@@ -528,7 +528,7 @@ title(s, "Inside the PA agent: six parts, one audit log");
   box(s, "Audit log", MX, y + h + 0.55, CW, 0.75, "Audit log", "Every step, kept six years", "staff", { size: 15, detailSize: 13 });
   factPanel(s, MX, 5.0, CW, 1.1, [["What the audit log records", "Rule references, what was sent and to whom, who approved, the clock, the response"]]);
 }
-source(s, "Source: PA_END_TO_END.md, Part 3 (Diagram 3) and Part 6 (audit, fallback order); 45 CFR 164.316");
+source(s, "Sources: KANINI analysis; 45 CFR 164.316 (six-year retention of required documentation)");
 s.addNotes([
   "The agent has six parts in order. Check uses the payer's CRD answer when the payer offers it; that answer is the authority. The client's rule store answers when a payer has no CRD, and gives an early warning when the two disagree, for example after a payer changes its policy. Gather uses DTR where the payer offers it, or extracts chart evidence against the store's documentation lists.",
   "A person approves before routing: the clinician signs clinical content and staff approve the submission. The router picks the channel: PAS, X12 278 through a clearinghouse or esMD, or a website or fax package that staff send [30]. The tracker runs the clock that applies by payer type, state and program. Follow-up drafts peer-to-peer briefs, appeals and resubmissions, and those go back through a person's approval.",
@@ -558,7 +558,7 @@ title(s, "Plug-in options: start where the users already work");
     text(s, d, x + 0.3, y + 2.05, w - 0.6, 0.75, { size: 14, valign: "top", name: `Card ${i + 1} text` });
   });
 }
-source(s, "Source: PA_END_TO_END.md, Part 6 (integration options); HL7 CDS Hooks 2.0; Da Vinci CRD and PAS");
+source(s, "Sources: KANINI analysis; HL7 CDS Hooks 2.0; Da Vinci CRD and PAS");
 s.addNotes([
   "These are the same four plug-in points as slide 8, with the recommended starting point.",
   "For a provider organisation, start inside the EHR: a CDS Hooks service at order signing with a SMART on FHIR app for the form, approval and status. Clinicians and staff then never leave the EHR. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [5][6][113][114].",
