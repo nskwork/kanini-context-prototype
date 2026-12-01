@@ -38,13 +38,11 @@ A person approves before anything is sent, and a person decides on every denial.
 
 **How it is built (a design option).** A set of agents on one platform, each usable alone: Check and Gather; Submit (ePA when the payer offers it; otherwise X12 278, a portal package, fax, or esMD for Original Medicare); Response and Follow-up; and, for payers only, Review, which may approve but never denies on medical necessity [20][17]. An orchestrator runs them, and a person approves every send. They share the payer configuration, the audit log and plug-ins such as document AI. The single-agent design meets the same brief. Pilot one service across two or three payers; whether it is a drug is one factor, since drug PA is outside CMS-0057-F until CMS-0062-P is final.
 
-## Decisions needed on Friday
+## Decisions needed
 
 1. Provider or payer first, and who the target client is.
-2. One agent or a set of agents (suggested: a set).
-3. Which route first, and which agent first.
+2. One agent or a set of agents (a set is suggested).
+3. Which route and which agent to build first.
 4. Which service to pilot.
-5. Whether the build-time and run-time split is confirmed: KANINI Context guides the build, and the deployed agents use only the client's own data.
-6. Whether KANINI curates payer rules as a service.
 
 Prepared by NANDHU S K
