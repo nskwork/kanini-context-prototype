@@ -397,7 +397,7 @@ def d4_route_a():
              "arrows": [("clinic", "agent", "approval"), ("agent", "payer", "request")]},
             {"clinic": ("staff", "Decision shown", "in the EHR, or a work list"),
              "agent": ("agent", "Records the decision", "and any reason"),
-             "payer": ("payer", "Decides", "within 72 hours or 7 days"),
+             "payer": ("payer", "Decides", "within 72 hours or 7 days; not required for exchange plans"),
              "arrows": [("payer", "agent", "decision"), ("agent", "clinic", "result")]},
             {"clinic": ("person", "A person decides", "on any denial or request"),
              "agent": ("agent", "Tracks deadlines", "answers requests; drafts appeals"),
@@ -715,7 +715,7 @@ def d11_personas():
         d.box(330, y, 600, rh, "payer" if c != "Not used" else "plain", c, tsize=16)
         d.box(970, y, 590, rh, "payer", p, tsize=16)
     y = top + 20 + 4 * (rh + gap) + 10
-    d.box(40, y, 1520, 150, "person", "Limits on the Review agent", "It may approve, but it never denies on medical necessity. For Medicare Advantage, a physician or other qualified professional must review such a denial (42 CFR 422.566(d)), and each decision must rest on the patient's own case. California, Maryland and Nebraska also limit the use of AI in these decisions.", tsize=18, bsize=16, align="left")
+    d.box(40, y, 1520, 150, "person", "Limits on the Review agent", "It may approve, but it never denies on medical necessity. For Medicare Advantage, a physician or other qualified professional must review such a denial (42 CFR 422.566(d)), and each decision must rest on the patient's own case. California, Maryland and Nebraska also limit the use of AI in these decisions, and Arizona requires a medical director to review each such denial personally.", tsize=18, bsize=16, align="left")
     th = d.terms(40, y + 180, 1520, [
         ("Provider", "the clinic or hospital that gives the care"),
         ("Payer", "the health plan that pays for it"),
