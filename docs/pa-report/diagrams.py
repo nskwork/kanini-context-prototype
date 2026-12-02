@@ -1,7 +1,7 @@
 """Builds the report's diagrams as SVG files in ./diagrams.
 
 Run:  python3 diagrams.py
-Needs the Poppins and Open Sans fonts installed (used to measure and wrap text).
+Needs the Open Sans font installed (used to measure and wrap text).
 
 Every diagram uses the same visual language as the deck:
   blue fill       = an agent (what KANINI would build)
@@ -36,7 +36,7 @@ _fonts = {}
 def font(bold, size, head=False):
     k = (bold, size, head)
     if k not in _fonts:
-        name = ("Poppins-Bold.ttf" if bold else "Poppins-Regular.ttf") if head else ("OpenSans-Bold.ttf" if bold else "OpenSans-Regular.ttf")
+        name = ("OpenSans-Bold.ttf" if bold else "OpenSans-Regular.ttf")
         _fonts[k] = ImageFont.truetype(os.path.join(FONT_DIR, name), size)
     return _fonts[k]
 
@@ -65,7 +65,7 @@ class Diagram:
 
     def text(self, x, y, t, size=18, bold=False, head=False, color=INK, anchor="start", width=None):
         lines = wrap(t, width, size, bold, head) if width else [t]
-        fam = "Poppins" if head else "Open Sans"
+        fam = "Open Sans"
         lh = size * 1.3
         for i, ln in enumerate(lines):
             self.add(f'<text x="{x}" y="{y + i * lh}" font-family="{fam}" font-size="{size}" font-weight="{700 if bold else 400}" fill="{color}" text-anchor="{anchor}">{escape(ln)}</text>')
@@ -87,7 +87,7 @@ class Diagram:
         ax = x + w / 2 if align == "center" else x + pad
         anc = "middle" if align == "center" else "start"
         for ln in tl:
-            self.add(f'<text x="{ax}" y="{cy}" font-family="Poppins" font-size="{tsize}" font-weight="700" fill="{color}" text-anchor="{anc}">{escape(ln)}</text>')
+            self.add(f'<text x="{ax}" y="{cy}" font-family="Open Sans" font-size="{tsize}" font-weight="700" fill="{color}" text-anchor="{anc}">{escape(ln)}</text>')
             cy += tsize * 1.25
         cy += 8 - tsize * 0.25 + bsize * 0.95 if bl else 0
         for ln in bl:
@@ -112,7 +112,7 @@ class Diagram:
 
     def badge(self, cx, cy, n, color=BLUE):
         self.add(f'<circle cx="{cx}" cy="{cy}" r="16" fill="{color}"/>')
-        self.add(f'<text x="{cx}" y="{cy + 6}" font-family="Poppins" font-size="17" font-weight="700" fill="{WHITE if color == BLUE else INK}" text-anchor="middle">{n}</text>')
+        self.add(f'<text x="{cx}" y="{cy + 6}" font-family="Open Sans" font-size="17" font-weight="700" fill="{WHITE if color == BLUE else INK}" text-anchor="middle">{n}</text>')
 
     def key(self, x, y, kinds=("agent", "person", "staff", "payer")):
         for k in kinds:
@@ -142,7 +142,7 @@ class Diagram:
                 for i, ln in enumerate(lines):
                     if i == 0 and ln.startswith(t + ":"):
                         rest = ln[len(t) + 1:]
-                        self.add(f'<text x="{tx}" y="{cy}" font-family="Open Sans" font-size="16" fill="{INK}"><tspan font-weight="700" fill="{BLUE}">{escape(t)}:</tspan>{escape(rest)}</text>')
+                        self.add(f'<text x="{tx}" y="{cy}" font-family="Open Sans" font-size="16" fill="{INK}"><tspan font-weight="700" fill="{INK}">{escape(t)}:</tspan>{escape(rest)}</text>')
                     else:
                         self.add(f'<text x="{tx}" y="{cy}" font-family="Open Sans" font-size="16" fill="{INK}">{escape(ln)}</text>')
                     cy += 16 * 1.35

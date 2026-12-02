@@ -13,7 +13,7 @@ This report is the full written account of the prior authorization work. The sli
 
 **How to read it.**
 
-- Each section starts with a short "Terms used here" line that explains the jargon in that section.
+- Each section starts with a short "Key terms" list that explains the jargon in that section.
 - Each figure has a colour key at the top and a "Terms in this diagram" box at the bottom. The colours mean the same thing in every figure:
   - **dark blue:** an agent does the work;
   - **green:** a person decides;
@@ -50,7 +50,7 @@ The request was to look beyond the first step and show prior authorization from 
 
 ---
 
-## 2. Summary
+## 2. Executive summary
 
 *Terms used here: PA, prior authorization; ePA, electronic prior authorization; EHR, the clinic's electronic health record system; payer, the health plan that pays for care.*
 
