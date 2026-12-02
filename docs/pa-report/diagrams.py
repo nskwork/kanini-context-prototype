@@ -219,58 +219,55 @@ def d1_journey():
     d.save("d01_journey")
 
 
-CH = {"A": "Federal ePA plans", "B": "Commercial plans", "C": "Direct government"}
-
-
 def d2_which_route():
-    d = Diagram(W, 0, "Which channel the patient's plan uses")
-    d.key(40, 24, ("payer", "note"))
-    d.intro("Start from the patient's plan. The route depends on who runs the plan, not on the program's name.")
-    cols = [(40, 300, "The patient's plan"), (380, 400, "Who runs it"), (820, 330, "Channel today"), (1190, 370, "From 2027")]
-    hy = 130
-    for x, w, t in cols:
-        d.text(x, hy, t, size=17, bold=True, head=True, color=MUTED)
+    d = Diagram(W, 0, "The three routes")
+    d.key(40, 24, ())
+    cols = ["ePA payers", "Private payers", "Medicare and Medicaid"]
+    sub = ["plans under the federal ePA rule", "employer and commercial plans", "programs the government runs itself"]
+    plans = [
+        ["Medicare Advantage", "Medicaid and CHIP managed care", "Exchange plans (healthcare.gov)", "State-run Medicaid and CHIP, from 2027"],
+        ["Employer plans", "Commercial insurance"],
+        ["Original Medicare", "State-run Medicaid and CHIP, until 2027"],
+    ]
     rows = [
-        ("Medicare Advantage", "A private insurer, providing Medicare benefits", "A", "Federal deadlines already apply", "A", "Electronic PA required"),
-        ("Exchange plan (healthcare.gov)", "A private insurer", "A", "Federal deadlines do not apply", "A", "Electronic PA required"),
-        ("Medicaid or CHIP managed care", "A health plan, under contract to the state", "A", "Federal deadlines already apply", "A", "Electronic PA, by contract year"),
-        ("Employer or commercial plan", "A private insurer, or the employer", "B", "Each insurer's own process", "B", "Only state rules change"),
-        ("Original Medicare", "The federal government, through regional contractors (MACs)", "C", "Medicare's own process", "C", "No change"),
-        ("State-run Medicaid or CHIP", "The state itself", "C", "State portal or paper form", "A", "Electronic PA required"),
+        ("How requests are sent today", [
+            "Payer website, fax or X12 278, until the payer's ePA system is live",
+            "Mostly the payer's website; also X12 278 through a clearinghouse, fax or phone",
+            "Original Medicare: esMD, the MAC's website, fax or mail. State Medicaid: the state's website or form"]),
+        ("Decision deadline", [
+            "72 hours if urgent, 7 days otherwise (not exchange plans)",
+            "Employer plans: 72 hours if urgent, 15 days otherwise; some states are stricter",
+            "Original Medicare: mostly 7 days. State Medicaid: 72 hours or 7 days"]),
+        ("What changes in 2027", [
+            "Each payer must offer an ePA system that the EHR can reach directly",
+            "No federal change",
+            "State-run Medicaid and CHIP move to the ePA route. Original Medicare does not change"]),
     ]
-    y0, rh, gap = 150, 100, 18
-    for i, (plan, who, rt, rtn, r27, r27n) in enumerate(rows):
-        y = y0 + i * (rh + gap)
-        d.box(40, y, 300, rh, "payer", plan, tsize=18)
-        d.box(380, y, 400, rh, "plain", who, tsize=16)
-        d.box(820, y, 330, rh, "note", CH[rt], rtn, tsize=18, bsize=15)
-        d.box(1190, y, 370, rh, "note", CH[r27], r27n, tsize=18, bsize=15)
-        d.arrow([(340, y + rh / 2), (378, y + rh / 2)])
-        d.arrow([(780, y + rh / 2), (818, y + rh / 2)])
-        d.arrow([(1150, y + rh / 2), (1188, y + rh / 2)])
-    cy = y0 + 6 * (rh + gap) + 20
-    d.text(40, cy, "How a request travels in each channel", size=19, bold=True, head=True)
-    cards = [
-        ("Federal ePA plans", "From 2027: the payer's own electronic system (CRD, DTR, PAS), reached from the EHR. Until a payer is ready: its website, fax, or an X12 278 request."),
-        ("Commercial and employer plans", "No single format. Mostly the payer's own website form; also an X12 278 request through a clearinghouse, fax or phone. Each payer asks for its own documents."),
-        ("Direct government programs", "Original Medicare: upload to esMD through an approved handler, a contractor portal, fax or mail. State Medicaid: the state's portal or a paper form."),
-    ]
-    cw = (1520 - 40) / 3
-    for i, (t, b) in enumerate(cards):
-        d.box(40 + i * (cw + 20), cy + 20, cw, 190, "note", t, b, tsize=18, bsize=16, align="left")
-    th = d.terms(40, cy + 240, 1520, [
-        ("Payer channel", "how a request travels to the payer"),
-        ("Medicare Advantage", "private plans that provide Medicare benefits"),
-        ("Original Medicare", "Medicare run directly by the federal government"),
-        ("MAC", "Medicare Administrative Contractor, Medicare's regional reviewer"),
-        ("Managed care", "a private health plan that runs Medicaid or CHIP for a state"),
-        ("CHIP", "the Children's Health Insurance Program"),
-        ("ePA", "electronic prior authorization, sent from system to system"),
-        ("Federal deadlines", "decide within 72 hours if urgent, 7 days otherwise (CMS-0057-F)"),
-        ("X12 278", "the standard electronic PA request, sent through a clearinghouse"),
-        ("esMD", "Medicare's system for receiving requests and records"),
-    ])
-    d.h = cy + 240 + th + 30
+    lx, lw, x0, gap = 40, 250, 320, 20
+    cw = (1560 - x0 - 2 * gap) / 3
+    xs = [x0 + i * (cw + gap) for i in range(3)]
+    y = 60
+    for x, c, sb in zip(xs, cols, sub):
+        d.rect(x, y, cw, 84, BLUE, BLUE, rx=8)
+        d.text(x + cw / 2, y + 38, c, size=22, bold=True, color=WHITE, anchor="middle")
+        d.text(x + cw / 2, y + 66, sb, size=16, color=WHITE, anchor="middle")
+    y += 104
+    ph, pg = 54, 10
+    rh = 4 * ph + 3 * pg
+    d.text(lx, y + 30, "Plans on this route", size=18, bold=True)
+    for x, pl in zip(xs, plans):
+        for k, t in enumerate(pl):
+            yy = y + k * (ph + pg)
+            d.rect(x, yy, cw, ph, MIST, "#C9D0D6", rx=6)
+            d.text(x + 16, yy + ph / 2 + 6, t, size=17)
+    y += rh + 24
+    for label, cells in rows:
+        h = 112
+        d.add(f'<line x1="{lx}" y1="{y - 12}" x2="1560" y2="{y - 12}" stroke="#D5DADE" stroke-width="1.5"/>')
+        d.text(lx, y + 26, label, size=18, bold=True, width=lw - 10)
+        for x, t in zip(xs, cells):
+            d.text(x + 4, y + 26, t, size=17, width=cw - 16)
+        y += h
     d.save("d02_which_route")
 
 
@@ -280,7 +277,7 @@ def d3_requirements():
     d.intro("Each payer asks for different documents. Where that information comes from depends on the route.")
     cw, gap = 480, 40
     xs = [40 + i * (cw + gap) for i in range(3)]
-    heads = ["Federal ePA plans: the payer answers", "Commercial plans: each payer publishes", "Original Medicare: CMS publishes lists"]
+    heads = ["ePA payers: the payer answers", "Private payers: each one publishes", "Medicare: CMS publishes lists"]
     for x, t in zip(xs, heads):
         d.text(x, 140, t, size=19, bold=True, head=True, color=BLUE)
     y1, y2, y3, h = 170, 380, 590, 150
@@ -378,7 +375,7 @@ def route_diagram(name, title, intro, today, cols, terms, extra=None):
 
 
 def d4_route_a():
-    route_diagram("d04_route_a", "Federal ePA plans",
+    route_diagram("d04_route_a", "The ePA route",
         "Medicare Advantage, exchange plans and Medicaid managed care plans, and from 2027 state-run Medicaid and CHIP. From 1 January 2027 the EHR and the payer's system talk directly, though not every payer will be ready on day one. Drugs are not covered yet.",
         [("staff", "Manual", "Look up the payer's PA list online"),
          ("staff", "Manual", "Copy chart notes into the payer's form"),
@@ -416,7 +413,7 @@ def d4_route_a():
 
 
 def d5_route_b():
-    route_diagram("d05_route_b", "Commercial and employer plans",
+    route_diagram("d05_route_b", "The private payer route",
         "No federal ePA rule covers these plans, so each insurer sets its own process. Most requests go through payer websites, fax and phone. Federal law for employer plans (ERISA) and state laws set the deadlines.",
         [("staff", "Manual", "Read each payer's own rules"),
          ("staff", "Manual", "Collect the evidence each payer wants"),
@@ -454,12 +451,12 @@ def d5_route_b():
 
 def d6_route_c():
     def medicaid(d, y, x0, cw, bw):
-        d.text(40, y + 30, "State-run Medicaid, until it joins federal ePA in 2027", size=19, bold=True, head=True)
+        d.text(40, y + 30, "State-run Medicaid, until it joins the ePA route in 2027", size=19, bold=True, head=True)
         d.box(x0, y + 50, 2 * cw - 24, 100, "staff", "Manual", "Use the state's portal or a paper form (California calls it a TAR)", tsize=16, bsize=15, align="left")
         d.box(x0 + 2 * cw, y + 50, cw - 24, 100, "agent", "Agent", "Prepares the package for staff", tsize=16, bsize=15)
         d.box(x0 + 3 * cw, y + 50, 2 * cw - 24, 100, "payer", "The state", "Decides within 72 hours or 7 days; a denial can go to a state fair hearing", tsize=16, bsize=15, align="left")
         return y + 160
-    route_diagram("d06_route_c", "Direct government programs",
+    route_diagram("d06_route_c", "The Medicare and Medicaid route",
         "Original Medicare uses PA only for listed services. Requests go to Medicare's upload system (esMD) through an approved handler, outside the EHR. State-run Medicaid follows its own process until 2027.",
         [("staff", "Manual", "Check Medicare's PA lists and rules"),
          ("staff", "Manual", "Collect the records the checklist needs"),

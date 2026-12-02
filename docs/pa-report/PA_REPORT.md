@@ -19,17 +19,17 @@ Prior authorization (PA) is still largely manual. Clinic staff look up payer-spe
 
 KANINI's PA prototype automates the first step. Given an order, it determines whether PA is required and whether the payer's criteria are met, using a reviewed set of payer rules. Gathering evidence, submitting, tracking the response and following up are still done by hand.
 
-How the remaining steps work depends on the type of plan, and US plans fall into three channels:
+How the remaining steps work depends on the type of plan. US plans fall into three routes:
 
-- **Federal ePA plans.** Medicare Advantage, Medicaid and CHIP managed care, and plans sold on healthcare.gov. Under CMS-0057-F they must offer an electronic PA API from 1 January 2027, and most must already decide within 72 hours (urgent) or 7 calendar days (standard) [3]. State-run Medicaid joins this group in 2027.
-- **Commercial and employer plans.** No federal ePA mandate applies. Each insurer sets its own rules and channels, and most requests still go through payer websites, fax and phone [26].
-- **Direct government programs.** Original Medicare requires PA only for listed services, submitted through its esMD system, and state-run Medicaid uses its own portals and forms until 2027 [46][56].
+- **ePA payers.** Medicare Advantage, Medicaid and CHIP managed care, and plans sold on healthcare.gov. Under CMS-0057-F they must offer an electronic PA API from 1 January 2027, and most must already decide within 72 hours (urgent) or 7 calendar days (standard) [3]. State-run Medicaid joins this group in 2027.
+- **Private payers.** Employer and commercial plans. No federal ePA mandate applies. Each insurer sets its own rules and channels, and most requests still go through payer websites, fax and phone [26].
+- **Medicare and Medicaid.** The programs the government runs itself. Original Medicare requires PA only for listed services, submitted through its esMD system, and state-run Medicaid uses its own portals and forms until 2027 [46][56].
 
 The proposed design is a set of agents on a shared platform: one checks whether PA is needed and assembles the evidence, one submits through whichever channel the payer accepts, one tracks the response and handles follow-up, and, for health plans only, one reviews incoming requests. A clinician or staff member approves every submission, and no denial is issued or accepted without a human decision.
 
-The recommendation is to start on the provider side with federal ePA plans. The deadline and the standards are fixed, EHR certification and a CMS measure push clinics toward ePA in 2027 and 2028, and the same agents can reach the other two channels by adding submission paths rather than new products. The main risk is that some EHRs already run ePA natively; on those sites the agents have to earn their place on what the EHR does not cover: payers without an API, deadlines, requests for more information, and appeals.
+The recommendation is to start on the provider side with the ePA route. The deadline and the standards are fixed, EHR certification and a CMS measure push clinics toward ePA in 2027 and 2028, and the same agents can reach the other two routes by adding submission paths rather than new products. The main risk is that some EHRs already run ePA natively; on those sites the agents have to earn their place on what the EHR does not cover: payers without an API, deadlines, requests for more information, and appeals.
 
-Four decisions are needed: whether to start with providers or payers (and with which client), whether to build one agent or a set, which channel and agent to build first, and which service to pilot.
+Four decisions are needed: whether to start with providers or payers (and with which client), whether to build one agent or a set, which route and agent to build first, and which service to pilot.
 
 ## 2. The prior authorization workflow
 
@@ -53,13 +53,13 @@ The KANINI PA prototype covers step 1. It answers two questions deterministicall
 
 The prototype's repository calls its rule store "KANINI Context". In this report that store is called the client's rule store, to keep it distinct from KANINI Context, the build-time library described in section 11.
 
-## 3. Three payer channels
+## 3. Three routes
 
 ![](diagrams/d02_which_route.svg)
 
-*Figure 2. Which channel each type of plan uses today and from 2027.*
+*Figure 2. The three routes: which plans belong to each, how requests are sent, and what changes in 2027.*
 
-The channels describe how a request travels, not which program pays for the care. That is why Medicare and Medicaid each appear in two places. Medicare Advantage plans are private insurers that provide Medicare benefits and fall under the federal rule, while Original Medicare is run by CMS through regional Medicare Administrative Contractors (MACs) and is explicitly outside it [2][66]. State-run Medicaid and CHIP fee-for-service programs are covered by the rule's decision deadlines from 2026 but keep their own portals and forms until their API is due in 2027 [3][21][23].
+The routes describe how a request travels, not which program pays for the care. The Medicare and Medicaid route covers only the programs the government runs itself. Medicare Advantage plans are private insurers that provide Medicare benefits and fall under the federal rule, while Original Medicare is run by CMS through regional Medicare Administrative Contractors (MACs) and is explicitly outside it [2][66]. Medicaid and CHIP managed care plans are likewise run by private insurers and are on the ePA route. State-run Medicaid and CHIP fee-for-service programs are covered by the rule's decision deadlines from 2026 but keep their own portals and forms until their API is due in 2027 [3][21][23].
 
 ### What CMS-0057-F requires, and of whom
 
@@ -75,11 +75,11 @@ Clinics are not obliged to use the API, but the pressure on them is growing. EHR
 
 ### When ePA applies
 
-A request can use ePA when three conditions hold: the patient's plan is a federal ePA plan, the service is not a drug, and that payer's API is live. In every other case, which includes commercial plans, Original Medicare, state-run Medicaid before 2027, drugs, and any federal ePA plan whose API is not ready, the request goes through the payer's other channels: an X12 278 transaction through a clearinghouse, the payer's website, fax or phone, or esMD for Original Medicare.
+A request can use ePA when three conditions hold: the patient's plan is on the ePA route, the service is not a drug, and that payer's API is live. In every other case, which includes private payers, Original Medicare, state-run Medicaid before 2027, drugs, and any ePA payer whose API is not ready, the request goes through the payer's other channels: an X12 278 transaction through a clearinghouse, the payer's website, fax or phone, or esMD for Original Medicare.
 
-### How the channels differ at each step
+### How the routes differ at each step
 
-| Step | Federal ePA plans | Commercial and employer plans | Direct government programs |
+| Step | ePA payers | Private payers | Medicare and Medicaid |
 | :-- | :-- | :-- | :-- |
 | Check | CRD returns the answer when the order is signed (from 2027) | Staff read each payer's PA lists, policies and criteria | Medicare program lists and local coverage determinations |
 | Gather | DTR questionnaire, prefilled from the chart | Whatever each payer's policy asks for | The program's documentation checklist |
@@ -93,25 +93,25 @@ A request can use ePA when three conditions hold: the patient's plan is a federa
 
 ![](diagrams/d03_requirements.svg)
 
-*Figure 3. Where documentation requirements come from in each channel.*
+*Figure 3. Where documentation requirements come from on each route.*
 
-The same service can need different evidence at different payers; subject-matter experts consulted for this work described one MRI order that required different documentation at four payers. Where those requirements come from depends on the channel.
+The same service can need different evidence at different payers; subject-matter experts consulted for this work described one MRI order that required different documentation at four payers. Where those requirements come from depends on the route.
 
-For federal ePA plans the payer supplies them directly. When the order is signed, the EHR calls the payer's CRD service, which states whether PA is required and what documentation is needed. The payer's DTR questionnaire then supplies the specific questions for that service, and the EHR prefills what the chart already contains [5][6].
+For ePA payers, the payer supplies them directly. When the order is signed, the EHR calls the payer's CRD service, which states whether PA is required and what documentation is needed. The payer's DTR questionnaire then supplies the specific questions for that service, and the EHR prefills what the chart already contains [5][6].
 
-Commercial payers publish their requirements as PA lists, medical policies, and often licensed criteria such as InterQual or MCG [32][33][35]. None of this is in a standard machine-readable form, so it has to be read, reviewed and loaded into the client's rule store with its source, and kept current as payers revise their policies.
+Private payers publish their requirements as PA lists, medical policies, and often licensed criteria such as InterQual or MCG [32][33][35]. None of this is in a standard machine-readable form, so it has to be read, reviewed and loaded into the client's rule store with its source, and kept current as payers revise their policies.
 
 Original Medicare publishes a fixed list of services for each PA program, and the local coverage determinations (LCDs) issued by each MAC specify the records required [46][47]. The prototype's rule store already covers every Original Medicare PA program.
 
 The Check and Gather agent uses whichever source applies, compares the chart against the requirements, and flags missing items before a clinician reviews the request. Where a payer offers CRD, its answer takes precedence. If it disagrees with the client's rule store, the discrepancy goes to staff and to whoever maintains the rules, since it usually means the payer has changed its policy.
 
-## 5. Federal ePA plans
+## 5. The ePA route
 
 ![](diagrams/d04_route_a.svg)
 
-*Figure 4. Federal ePA plans: the manual process today and the agent-assisted process.*
+*Figure 4. The ePA route: the manual process today and the agent-assisted process.*
 
-This channel covers Medicare Advantage, Medicaid and CHIP managed care, exchange plans on healthcare.gov, and, from 2027, state-run Medicaid and CHIP [2][66]. It is the only channel with a mandated end-to-end electronic standard. CRD answers at order signing, DTR supplies and prefills the payer's questions, and PAS carries the request and returns the decision [5][6][7]. When the payer needs more, it requests documents through the CDex guide and receives them the same way [106].
+This route covers Medicare Advantage, Medicaid and CHIP managed care, exchange plans on healthcare.gov, and, from 2027, state-run Medicaid and CHIP [2][66]. It is the only route with a mandated end-to-end electronic standard. CRD answers at order signing, DTR supplies and prefills the payer's questions, and PAS carries the request and returns the decision [5][6][7]. When the payer needs more, it requests documents through the CDex guide and receives them the same way [106].
 
 Until a payer's API is live, staff look up its PA list, transcribe chart notes into its form, submit by website, fax or X12 278, and track the 72-hour and 7-day deadlines manually.
 
@@ -119,37 +119,37 @@ With the agents, the Check and Gather agent calls CRD as the order is signed and
 
 Payer readiness is uneven. Aetna, Elevance and Kaiser Permanente publish 1 January 2027 for their APIs, UnitedHealthcare and Optum list them as "coming soon", and others publish nothing yet [C13][C14][C15][C23]. Until a payer is live, the Submit agent falls back to X12 278 through a clearinghouse.
 
-## 6. Commercial and employer plans
+## 6. The private payer route
 
 ![](diagrams/d05_route_b.svg)
 
-*Figure 5. Commercial and employer plans: the manual process today and the agent-assisted process.*
+*Figure 5. The private payer route: the manual process today and the agent-assisted process.*
 
-No federal ePA rule covers commercial and employer plans, so each insurer sets its own process. For employer plans, ERISA requires a decision within 72 hours for urgent requests and 15 days for other pre-service requests [45]. Some states set tighter limits; Washington, for example, requires 3 calendar days for electronic requests and 1 for urgent ones [37].
+No federal ePA rule covers employer and commercial plans, so each insurer sets its own process. For employer plans, ERISA requires a decision within 72 hours for urgent requests and 15 days for other pre-service requests [45]. Some states set tighter limits; Washington, for example, requires 3 calendar days for electronic requests and 1 for urgent ones [37].
 
 There is no single submission format. Payers accept some combination of their own website, a shared multi-payer portal such as Availity, X12 278 through a clearinghouse, phone and fax [26][30][32][33]. HIPAA names X12 278 as the standard electronic transaction for PA, but payer support for it, and especially for attachments, varies [8][26]. Portals remain the most common channel, at about 16 minutes per request, against 24 minutes by phone or fax [26].
 
 This is where most manual work sits. Staff read each payer's lists and policies, assemble the evidence each one expects, and type requests into portals one at a time. The agents replace the reading with the client's rule store, match the chart against the payer's documentation list, and, after staff approval, submit X12 278 through a clearinghouse. Where a payer accepts only its website or fax, the agent prepares a complete package for staff to send. The agents never automate payer portals: access agreements such as Availity's prohibit bots and allow suspension and legal action [30].
 
-If CMS-0062-P is finalized as proposed, the Da Vinci standards would replace X12 278 as the HIPAA standard for PA transactions across all covered entities, bringing commercial plans onto the same channel as federal ePA plans [67].
+If CMS-0062-P is finalized as proposed, the Da Vinci standards would replace X12 278 as the HIPAA standard for PA transactions across all covered entities, bringing private payers onto the same standards as the ePA route [67].
 
-## 7. Direct government programs
+## 7. The Medicare and Medicaid route
 
 ![](diagrams/d06_route_c.svg)
 
-*Figure 6. Direct government programs: the manual process today and the agent-assisted process.*
+*Figure 6. The Medicare and Medicaid route: the manual process today and the agent-assisted process.*
 
 Original Medicare uses PA only within named programs, each with a fixed list of services, such as certain hospital outpatient procedures and some durable medical equipment [46][47][49]. MACs review the requests [55], mostly within 7 calendar days, or 2 business days when expedited [47][49]. An approval carries a unique tracking number that must appear on the claim; for hospital outpatient services it is valid for 120 days [48]. A non-affirmation cannot be appealed. The provider can resubmit, and appeal rights start only after a claim is denied [48][63].
 
 Providers send requests to their MAC through its portal, esMD, fax or mail [48]. esMD, Medicare's electronic submission system, has replaced mail and fax for PA documentation in several programs and accepts X12 278 requests [56][57]. Providers cannot connect to esMD directly; they go through one of the 18 health information handlers that CMS lists, or become one. CMS stopped operating its own handler service in September 2025 [C30][C31]. CMS is piloting FHIR services for Original Medicare, but no production FHIR PA interface was found [58][123].
 
-State-run Medicaid programs use their own portals and forms today; California's Medi-Cal, for example, uses Treatment Authorization Requests. The federal 72-hour and 7-day deadlines already apply, and a denial can go to a state fair hearing [21][60][61][119]. In 2027 these programs move to the federal ePA channel.
+State-run Medicaid programs use their own portals and forms today; California's Medi-Cal, for example, uses Treatment Authorization Requests. The federal 72-hour and 7-day deadlines already apply, and a denial can go to a state fair hearing [21][60][61][119]. In 2027 these programs move to the ePA route.
 
 For Original Medicare, the Check and Gather agent screens every PA program for the service, state and date of service, which the prototype already does, and matches the chart against the program's checklist. After approval, the Submit agent sends the request through esMD by way of a handler and stores the tracking number for the claim. After a non-affirmation it drafts a resubmission for staff to review. For state-run Medicaid before 2027, it prepares the package for staff to submit through the state portal.
 
 ## 8. A worked example: one MRI order, two patients
 
-The following example is synthetic. It follows the same order for two patients through the agents to show where the channels diverge. Assume a clinician orders an outpatient lumbar spine MRI for low back pain, and that both patients' plans require PA for it and ask for evidence of prior conservative treatment.
+The following example is synthetic. It follows the same order for two patients through the agents to show where the routes diverge. Assume a clinician orders an outpatient lumbar spine MRI for low back pain, and that both patients' plans require PA for it and ask for evidence of prior conservative treatment.
 
 Patient 1 is enrolled in a Medicare Advantage plan whose PA API is live. Patient 2 has an employer plan, governed by ERISA, whose insurer accepts its own website or X12 278.
 
@@ -216,7 +216,7 @@ For a pilot, this points to a SMART app first, CDS Hooks where the EHR supports 
 
 *Figure 10. KANINI Context is used at build time; the deployed agents run on the client's data.*
 
-KANINI Context is a build-time library. It holds the regulations, standards, design patterns and quality gates that tell a delivery team what a PA agent must do. For example, because CMS-0057-F applies to federal ePA plans, KANINI Context tells a team building a PA agent that it must implement CRD, DTR and PAS, keep an audit trail and require human approval before submission. The team builds and tests against those requirements.
+KANINI Context is a build-time library. It holds the regulations, standards, design patterns and quality gates that tell a delivery team what a PA agent must do. For example, because CMS-0057-F applies to ePA payers, KANINI Context tells a team building a PA agent that it must implement CRD, DTR and PAS, keep an audit trail and require human approval before submission. The team builds and tests against those requirements.
 
 At run time the deployed agents live in the client's environment and work only with the client's data: the client's rule store or a retrieval index, the EHR, and the payer systems. The rule store is the agents' source of truth and belongs to the client. The deployed agents never call KANINI Context, and no patient data flows back to KANINI.
 
@@ -236,13 +236,13 @@ Automated review on the payer side is tightly limited. For Medicare Advantage, a
 
 ## 13. Recommendation
 
-**Start on the provider side, with federal ePA plans.** This is the one channel with a fixed date and fixed standards, and demand is being created by HTI-4 certification and the CMS ePA measure in 2027 and 2028 [13][15]. Building against CRD, DTR and PAS produces interfaces that work across every federal ePA payer, and CMS-0062-P would extend the same standards to commercial plans [67]. The prototype's deterministic rule check carries over as the fallback and early warning.
+**Start on the provider side, with the ePA route.** This is the one route with a fixed date and fixed standards, and demand is being created by HTI-4 certification and the CMS ePA measure in 2027 and 2028 [13][15]. Building against CRD, DTR and PAS produces interfaces that work across every federal ePA payer, and CMS-0062-P would extend the same standards to private payers [67]. The prototype's deterministic rule check carries over as the fallback and early warning.
 
 **Treat the payer's answer as authoritative.** Where a payer offers CRD, its answer decides. The client's rule store covers payers without CRD, and a disagreement between the two goes to staff and to rule maintenance rather than being resolved automatically.
 
 **Position the product where EHR-native ePA stops.** A plain CRD, DTR and PAS client competes directly with EHR vendors. The lasting value is in turning free-text notes into DTR answers for review, covering payers without APIs, tracking deadlines, handling requests for information and drafting appeals.
 
-**Add the other channels as submission paths.** Commercial plans carry the most manual work, but each payer needs its own rule curation and no portal automation is allowed [26][30]. Original Medicare is narrower in scope, but the prototype already screens every program and esMD is a single national channel [57]. Both become additional configurations of the Submit agent rather than separate builds.
+**Add the other routes as submission paths.** Private payers carry the most manual work, but each payer needs its own rule curation and no portal automation is allowed [26][30]. Original Medicare is narrower in scope, but the prototype already screens every program and esMD is a single national channel [57]. Both become additional configurations of the Submit agent rather than separate builds.
 
 **Pilot one service with two or three payers:** at least one with a live API and one reached through X12 278 or a portal package. Choose the service on volume, payer readiness and the client's priorities. Drugs remain outside the federal rule until CMS-0062-P is final.
 
@@ -250,7 +250,7 @@ Automated review on the payer side is tightly limited. For Medicare Advantage, a
 
 1. Provider side or payer side first, and with which client.
 2. One agent or a set of agents (a set is proposed).
-3. Which channel and which agent to build first.
+3. Which route and which agent to build first.
 4. Which service to pilot.
 
 ### Proposed additions to KANINI Context
