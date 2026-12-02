@@ -348,8 +348,21 @@ def route_diagram(name, title, intro, today, cols, terms, extra=None):
             ax = x + bw / 2 + (-30 if ja < jb else 30)
             y1 = lane_y(ja) + (bh if ja < jb else 0)
             y2 = lane_y(jb) + (0 if ja < jb else bh)
-            d.arrow([(ax, y1 + (2 if ja < jb else -2)), (ax, y2 + (-3 if ja < jb else 3))], color=BLUE)
-            mid = (y1 + y2) / 2 + 5
+            if abs(ja - jb) == 2:
+                if ja < jb:
+                    d.add(f'<line x1="{ax}" y1="{y1 + 2}" x2="{ax}" y2="{lane_y(1)}" stroke="{BLUE}" stroke-width="2.4"/>')
+                    d.arrow([(ax, lane_y(1) + bh), (ax, y2 - 3)], color=BLUE)
+                else:
+                    d.add(f'<line x1="{ax}" y1="{y1 - 2}" x2="{ax}" y2="{lane_y(1) + bh}" stroke="{BLUE}" stroke-width="2.4"/>')
+                    d.arrow([(ax, lane_y(1)), (ax, y2 + 3)], color=BLUE)
+            else:
+                d.arrow([(ax, y1 + (2 if ja < jb else -2)), (ax, y2 + (-3 if ja < jb else 3))], color=BLUE)
+            if abs(ja - jb) == 2:
+                gy1 = lane_y(1) + bh if ja < jb else lane_y(0) + bh
+                gy2 = lane_y(2) if ja < jb else lane_y(1)
+                mid = (gy1 + gy2) / 2 + 5
+            else:
+                mid = (y1 + y2) / 2 + 5
             d.add(f'<text x="{ax + (-8 if ja < jb else 8)}" y="{mid}" font-family="Open Sans" font-size="14" font-style="italic" fill="{BLUE}" text-anchor="{"end" if ja < jb else "start"}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">{escape(label)}</text>')
         if i < 4:
             d.arrow([(x + bw + 2, lane_y(1) + bh / 2), (x + cw - 3, lane_y(1) + bh / 2)], color=BLUE)
@@ -508,7 +521,7 @@ def d7_full_flow():
     d.arrow([(xs[1] + bw / 2, ly(1)), (xs[1] + bw / 2, ly(0) + 60), (xs[2] - 3, ly(0) + 60)], "evidence and draft answers", color=BLUE, lpos=(xs[1] + bw / 2 + 8, ly(1) - 30, "start"), lcolor=BLUE)
     d.arrow([(xs[2] + bw + 2, ly(0) + 60), (xs[3] + bw / 2, ly(0) + 60), (xs[3] + bw / 2, ly(1) - 3)], "approval", color=BLUE, lpos=(xs[3] + bw / 2 + 8, ly(0) + 150, "start"), lcolor=BLUE)
     d.arrow([(xs[3] + bw / 2, ly(1) + bh), (xs[3] + bw / 2, ly(2) + 60), (xs[4] - 3, ly(2) + 60)], "request", color=BLUE, lpos=(xs[3] + bw / 2 + 8, ly(2) + 40, "start"), lcolor=BLUE)
-    d.arrow([(xs[4] + bw + 2, ly(2) + 60), (xs[5] + 112, ly(2) + 60), (xs[5] + 112, ly(1) + bh + 3)], "decision or request for more", color=BLUE, lpos=(xs[5] + 120, ly(2) + 40, "start"), lcolor=BLUE)
+    d.arrow([(xs[4] + bw + 2, ly(2) + 60), (xs[5] + 112, ly(2) + 60), (xs[5] + 112, ly(1) + bh + 3)], "the answer", color=BLUE, lpos=(xs[4] + bw + 66, ly(2) + 46, "middle"), lcolor=BLUE)
     # outcomes
     oy = ly0 + 3 * lh + 40
     d.text(40, oy, "What happens next, by the payer's answer", size=19, bold=True, head=True)
@@ -667,11 +680,9 @@ def d10_build_run():
         y = top + 80 + i * 150
         d.box(rx + 400, y, 310, 120, k, t, b, tsize=17, bsize=15)
         d.arrow([(rx + 332, y + 60), (rx + 398, y + 60)], color=BLUE)
-    d.arrow([(632, top + 410), (rx + 28, top + 410)], "release", color=BLUE, lpos=(740, top + 395, "middle"), lcolor=BLUE, lsize=18)
-    d.text(700, top + 470, "Nothing flows back:", size=16, bold=True, anchor="middle", color=INK)
-    d.text(700, top + 492, "the deployed agents never", size=15, anchor="middle", color=INK)
-    d.text(700, top + 512, "call KANINI Context, and no", size=15, anchor="middle", color=INK)
-    d.text(700, top + 532, "patient data goes to KANINI", size=15, anchor="middle", color=INK)
+    d.arrow([(632, top + 380), (rx + 28, top + 380)], "release", color=BLUE, lpos=(740, top + 365, "middle"), lcolor=BLUE, lsize=18)
+    for k, t in enumerate(["Nothing flows back.", "The agents never", "call KANINI Context,", "and no patient data", "goes to KANINI."]):
+        d.text(740, top + 420 + k * 22, t, size=14, bold=(k == 0), anchor="middle", color=INK)
     th = d.terms(40, top + 590, 1520, [
         ("KANINI Context", "KANINI's build-time library of rules, standards, patterns and quality gates"),
         ("Build time", "when the agents are designed, built and tested"),
