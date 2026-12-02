@@ -611,7 +611,7 @@ def d8_agents():
 def d9_connections():
     d = Diagram(W, 0, "How the agents connect today")
     d.key(40, 24, ("agent", "payer", "data"))
-    d.intro("What exists today on each side, from the separate connectors research (status 2 December 2026).")
+    d.intro("What exists today on each side. Status as of 2 December 2026.")
     lx, lw, mx, mw, rx, rw = 40, 560, 650, 300, 1000, 560
     top = 140
     d.text(lx, top, "EHR side", size=20, bold=True, head=True, color=BLUE)

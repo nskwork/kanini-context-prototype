@@ -37,51 +37,53 @@ body = body.replace(/<p><img src="(diagrams\/([^"]+)\.svg)"[^>]*\/?><\/p>\s*<p><
 body.replace(/<h2 id="([^"]+)">([^<]+)<\/h2>/g, (_, id, text) => headings.push({ id, text }));
 
 const css = `
-@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+@page { size: A4; margin: 18mm 15mm 16mm 15mm; }
 @page front { margin: 0; }
 html, body { background: #fff; }
-body { font-family: 'Noto Sans', Arial, sans-serif; color: #1a1a1a; font-size: 10pt; line-height: 1.55; margin: 0; }
-h2 { font-size: 15pt; font-weight: 600; color: #111; margin: 24pt 0 8pt; break-after: avoid; }
+body { font-family: 'Noto Sans', Arial, sans-serif; color: #000; font-size: 10.8pt; font-weight: 420; line-height: 1.55; margin: 0; }
+p, li, dd, figcaption { text-align: justify; hyphens: auto; }
+h2 { font-size: 15.5pt; font-weight: 650; color: #000; margin: 24pt 0 8pt; break-after: avoid; }
 h2:first-child { margin-top: 0; }
-h3 { font-size: 11pt; font-weight: 600; color: #111; margin: 14pt 0 4pt; break-after: avoid; }
+h3 { font-size: 11.8pt; font-weight: 650; color: #000; margin: 14pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 7pt; }
 ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
 li { margin-bottom: 2.5pt; }
-strong, b { font-weight: 600; }
+strong, b { font-weight: 650; }
 code { font-family: 'Noto Sans', sans-serif; font-size: 9pt; }
-.terms { border-top: 0.75pt solid #1a1a1a; border-bottom: 0.5pt solid #9a9a9a; padding: 5pt 0 4pt; margin: 0 0 11pt; font-size: 8.5pt; line-height: 1.4; break-inside: avoid; }
-.terms-h { font-weight: 600; margin: 0 0 3pt; color: #111; }
+.terms { break-after: avoid; border: 0.6pt solid #000; padding: 5pt 7pt 5pt; margin: 0 0 11pt; font-size: 9.2pt; line-height: 1.4; break-inside: avoid; }
+.terms-h { font-weight: 650; margin: 0 0 3pt; color: #000; }
 .terms dl, .figterms { display: grid; grid-template-columns: max-content 1fr; column-gap: 10pt; row-gap: 2pt; margin: 0; }
-.terms dt, .figterms dt { font-weight: 600; color: #111; }
-.terms dd, .figterms dd { margin: 0; color: #333; }
-table { border-collapse: collapse; width: 100%; font-size: 8.8pt; line-height: 1.4; margin: 6pt 0 12pt; border-top: 0.75pt solid #1a1a1a; border-bottom: 0.75pt solid #1a1a1a; }
-th { font-weight: 600; text-align: left; padding: 5pt 6pt 4pt; border-bottom: 0.5pt solid #1a1a1a; color: #111; }
-td { padding: 4pt 6pt; border-bottom: 0.25pt solid #c8c8c8; vertical-align: top; }
-tr:last-child td { border-bottom: none; }
+.terms dt, .figterms dt { font-weight: 650; color: #000; }
+.terms dd, .figterms dd { margin: 0; color: #000; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; line-height: 1.42; margin: 6pt 0 12pt; border: 0.75pt solid #000; }
+th { font-weight: 650; text-align: left; vertical-align: top; padding: 5pt 6pt; border: 0.75pt solid #000; background: #E8EBEE; color: #000; }
+td { padding: 4.5pt 6pt; border: 0.5pt solid #000; vertical-align: top; text-align: left; }
 tr { break-inside: avoid; }
-td:first-child { font-weight: 600; }
-.source { font-size: 8pt; color: #444; }
+td:first-child { font-weight: 650; }
+.source { font-size: 9pt; color: #000; }
+#sources ~ ol { font-size: 9pt; line-height: 1.45; padding-left: 20pt; }
+#sources ~ ol li { text-align: left; overflow-wrap: anywhere; }
 figure { margin: 10pt 0 14pt; }
 .figmain { break-inside: avoid; }
 .figbox svg { display: block; width: 100%; height: auto; }
-figcaption { font-size: 8.8pt; line-height: 1.45; color: #1a1a1a; margin-top: 5pt; padding-top: 4pt; border-top: 0.5pt solid #9a9a9a; break-after: avoid; }
-.figkey { font-size: 8pt; color: #444; margin: 4pt 0 3pt; }
+figcaption { font-size: 9.5pt; line-height: 1.45; color: #000; margin-top: 5pt; padding-top: 4pt; border-top: 0.5pt solid #9a9a9a; break-after: avoid; }
+.figkey { font-size: 9pt; color: #000; margin: 4pt 0 3pt; }
 .sw { display: inline-block; width: 9pt; height: 6.5pt; border: 0.75pt solid; border-radius: 1.5pt; vertical-align: -0.5pt; margin: 0 3pt 0 0; }
 .sw:not(:first-child) { margin-left: 10pt; }
-.figterms { font-size: 8pt; line-height: 1.4; row-gap: 1pt; }
+.figterms { font-size: 9pt; line-height: 1.4; row-gap: 1pt; }
 .front { page: front; }
 .cover { height: 297mm; box-sizing: border-box; padding: 26mm 24mm 24mm; display: flex; flex-direction: column; break-after: page; }
 .cover img { width: 40mm; }
 .cover .title { margin-top: 78mm; border-top: 2pt solid #0072B4; padding-top: 8mm; }
-.cover h1 { font-size: 26pt; font-weight: 600; color: #111; margin: 0 0 5mm; line-height: 1.2; }
-.cover .sub { font-size: 12.5pt; color: #333; line-height: 1.5; max-width: 140mm; margin: 0; }
-.cover .meta { margin-top: auto; font-size: 9.5pt; color: #333; line-height: 1.6; }
+.cover h1 { font-size: 26pt; font-weight: 650; color: #000; margin: 0 0 5mm; line-height: 1.2; }
+.cover .sub { font-size: 13pt; color: #000; line-height: 1.5; max-width: 140mm; margin: 0; }
+.cover .meta { margin-top: auto; font-size: 10pt; color: #000; line-height: 1.6; }
 .toc { height: 297mm; box-sizing: border-box; padding: 26mm 24mm; }
 .toc h2 { margin-top: 0; }
-.toc ol { list-style: none; padding: 0; margin: 10pt 0 0; font-size: 10pt; }
+.toc ol { list-style: none; padding: 0; margin: 10pt 0 0; font-size: 10.8pt; }
 .toc li { display: flex; align-items: baseline; margin: 0; padding: 5pt 0; border-bottom: 0.25pt solid #d0d0d0; }
 .toc li span:first-child { flex: 1; }
-.toc li span:last-child { min-width: 14mm; text-align: right; color: #333; }
+.toc li span:last-child { min-width: 14mm; text-align: right; color: #000; }
 `;
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(HERE, 'assets', 'kanini_logo_dark.png')).toString('base64');
 const page = inner => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta.title}</title><style>${css}</style></head><body>${inner}</body></html>`;
@@ -96,7 +98,7 @@ const toc = pages => `<section class="front toc"><h2>Contents</h2><ol>${headings
     fs.writeFileSync(f, html);
     await p.goto('file://' + f);
     await p.evaluate(() => document.fonts.ready);
-    const style = `font-family:'Noto Sans',sans-serif;font-size:7.5pt;color:#555;width:100%;padding:0 14mm;display:flex;justify-content:space-between`;
+    const style = `font-family:'Noto Sans',sans-serif;font-size:7.5pt;color:#222;width:100%;padding:0 15mm;display:flex;justify-content:space-between`;
     await p.pdf({ path: path.join(TMP, file), preferCSSPageSize: true, printBackground: true, displayHeaderFooter: numbered,
       headerTemplate: `<div style="${style}"><span>${meta.title}</span><span>KANINI Software Solutions</span></div>`,
       footerTemplate: `<div style="${style};justify-content:flex-end"><span class="pageNumber"></span></div>` });
