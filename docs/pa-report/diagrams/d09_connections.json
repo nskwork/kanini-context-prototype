@@ -6,11 +6,11 @@
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ],
   [
    "data",
-   "The client's own data"
+   "Client data"
   ]
  ],
  "intro": "What exists today on each side. Status as of 2 December 2026.",

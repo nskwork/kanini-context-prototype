@@ -6,15 +6,15 @@
   ],
   [
    "person",
-   "A person decides"
+   "Human decision"
   ],
   [
    "staff",
-   "Staff, by hand"
+   "Manual work"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ]
  ],
  "intro": "Original Medicare uses PA only for listed services. Requests go to Medicare's upload system (esMD) through an approved handler, outside the EHR. State-run Medicaid follows its own process until 2027.",

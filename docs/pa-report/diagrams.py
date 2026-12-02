@@ -31,7 +31,7 @@ STYLE = {
     "plain": (WHITE, "#D9DEE2", INK),
     "data": ("#E3EEF6", BLUE, INK),
 }
-KEY_TEXT = {"agent": "Agent", "person": "A person decides", "staff": "Staff, by hand", "payer": "Payer or outside system", "note": "Route", "data": "The client's own data"}
+KEY_TEXT = {"agent": "Agent", "person": "Human decision", "staff": "Manual work", "payer": "Payer or external system", "note": "Payer channel", "data": "Client data"}
 
 _fonts = {}
 BS, TS = 1.25, 1.1  # box text and other text are drawn larger than their nominal sizes, for reading at page width
@@ -177,7 +177,7 @@ def d1_journey():
         d.box(x, y, 250, 150, "agent", t, b, bsize=15)
     d.arrow([(340, y + 75), (398, y + 75)])
     d.arrow([(650, y + 75), (698, y + 75)])
-    d.box(1000, y, 220, 150, "person", "A person approves", "The clinician signs the answers; staff approve sending", bsize=15)
+    d.box(1000, y, 220, 150, "person", "Human approval", "The clinician signs the answers; staff approve sending", bsize=15)
     d.arrow([(950, y + 75), (998, y + 75)])
     d.box(1280, y, 280, 150, "agent", "3  Submit", "Send the request by the channel this payer accepts", bsize=15)
     d.arrow([(1220, y + 75), (1278, y + 75)])
@@ -219,11 +219,14 @@ def d1_journey():
     d.save("d01_journey")
 
 
+CH = {"A": "Federal ePA plans", "B": "Commercial plans", "C": "Direct government"}
+
+
 def d2_which_route():
-    d = Diagram(W, 0, "Which route is the patient's plan?")
+    d = Diagram(W, 0, "Which channel the patient's plan uses")
     d.key(40, 24, ("payer", "note"))
     d.intro("Start from the patient's plan. The route depends on who runs the plan, not on the program's name.")
-    cols = [(40, 300, "The patient's plan"), (380, 400, "Who runs it"), (820, 330, "Route today"), (1190, 370, "From 2027")]
+    cols = [(40, 300, "The patient's plan"), (380, 400, "Who runs it"), (820, 330, "Channel today"), (1190, 370, "From 2027")]
     hy = 130
     for x, w, t in cols:
         d.text(x, hy, t, size=17, bold=True, head=True, color=MUTED)
@@ -231,32 +234,32 @@ def d2_which_route():
         ("Medicare Advantage", "A private insurer, providing Medicare benefits", "A", "Federal deadlines already apply", "A", "Electronic PA required"),
         ("Exchange plan (healthcare.gov)", "A private insurer", "A", "Federal deadlines do not apply", "A", "Electronic PA required"),
         ("Medicaid or CHIP managed care", "A health plan, under contract to the state", "A", "Federal deadlines already apply", "A", "Electronic PA, by contract year"),
-        ("State-run Medicaid or CHIP", "The state itself", "C", "State portal or paper form", "A", "Electronic PA required"),
-        ("Original Medicare", "The federal government, through regional contractors (MACs)", "C", "Medicare's own process", "C", "No change"),
         ("Employer or commercial plan", "A private insurer, or the employer", "B", "Each insurer's own process", "B", "Only state rules change"),
+        ("Original Medicare", "The federal government, through regional contractors (MACs)", "C", "Medicare's own process", "C", "No change"),
+        ("State-run Medicaid or CHIP", "The state itself", "C", "State portal or paper form", "A", "Electronic PA required"),
     ]
     y0, rh, gap = 150, 100, 18
     for i, (plan, who, rt, rtn, r27, r27n) in enumerate(rows):
         y = y0 + i * (rh + gap)
         d.box(40, y, 300, rh, "payer", plan, tsize=18)
         d.box(380, y, 400, rh, "plain", who, tsize=16)
-        d.box(820, y, 330, rh, "note", f"Route {rt}", rtn, tsize=19, bsize=15)
-        d.box(1190, y, 370, rh, "note", f"Route {r27}", r27n, tsize=19, bsize=15)
+        d.box(820, y, 330, rh, "note", CH[rt], rtn, tsize=18, bsize=15)
+        d.box(1190, y, 370, rh, "note", CH[r27], r27n, tsize=18, bsize=15)
         d.arrow([(340, y + rh / 2), (378, y + rh / 2)])
         d.arrow([(780, y + rh / 2), (818, y + rh / 2)])
         d.arrow([(1150, y + rh / 2), (1188, y + rh / 2)])
     cy = y0 + 6 * (rh + gap) + 20
-    d.text(40, cy, "How a request travels on each route (the format each payer accepts)", size=19, bold=True, head=True)
+    d.text(40, cy, "How a request travels in each channel", size=19, bold=True, head=True)
     cards = [
-        ("Route A: plans under the federal ePA rule", "From 2027: the payer's own electronic system (CRD, DTR, PAS), reached from the EHR. Until a payer is ready: its website, fax, or an X12 278 request."),
-        ("Route B: employer and commercial plans", "No single format. Mostly the payer's own website form; also an X12 278 request through a clearinghouse, fax or phone. Each payer asks for its own documents."),
-        ("Route C: government programs run directly", "Original Medicare: upload to esMD through an approved handler, a contractor portal, fax or mail. State Medicaid: the state's portal or a paper form."),
+        ("Federal ePA plans", "From 2027: the payer's own electronic system (CRD, DTR, PAS), reached from the EHR. Until a payer is ready: its website, fax, or an X12 278 request."),
+        ("Commercial and employer plans", "No single format. Mostly the payer's own website form; also an X12 278 request through a clearinghouse, fax or phone. Each payer asks for its own documents."),
+        ("Direct government programs", "Original Medicare: upload to esMD through an approved handler, a contractor portal, fax or mail. State Medicaid: the state's portal or a paper form."),
     ]
     cw = (1520 - 40) / 3
     for i, (t, b) in enumerate(cards):
         d.box(40 + i * (cw + 20), cy + 20, cw, 190, "note", t, b, tsize=18, bsize=16, align="left")
     th = d.terms(40, cy + 240, 1520, [
-        ("Route", "how a request travels to the payer"),
+        ("Payer channel", "how a request travels to the payer"),
         ("Medicare Advantage", "private plans that provide Medicare benefits"),
         ("Original Medicare", "Medicare run directly by the federal government"),
         ("MAC", "Medicare Administrative Contractor, Medicare's regional reviewer"),
@@ -277,12 +280,12 @@ def d3_requirements():
     d.intro("Each payer asks for different documents. Where that information comes from depends on the route.")
     cw, gap = 480, 40
     xs = [40 + i * (cw + gap) for i in range(3)]
-    heads = ["Route A: the payer says so itself", "Route B: each payer publishes its own rules", "Route C: Medicare publishes fixed lists"]
+    heads = ["Federal ePA plans: the payer answers", "Commercial plans: each payer publishes", "Original Medicare: CMS publishes lists"]
     for x, t in zip(xs, heads):
         d.text(x, 140, t, size=19, bold=True, head=True, color=BLUE)
     y1, y2, y3, h = 170, 380, 590, 150
-    d.box(xs[0], y1, cw, h, "payer", "The payer's check service (CRD)", "When the order is signed, it answers: is PA needed, and which documents are required")
-    d.box(xs[0], y2, cw, h, "payer", "The payer's form (DTR)", "The payer's own questions for this service, sent to the EHR")
+    d.box(xs[0], y1, cw, h, "payer", "CRD service", "When the order is signed, it answers: is PA needed, and which documents are required")
+    d.box(xs[0], y2, cw, h, "payer", "DTR questionnaire", "The payer's own questions for this service, sent to the EHR")
     d.box(xs[1], y1, cw, h, "payer", "Payer documents", "Lists of services that need PA, medical policies, and licensed criteria such as InterQual or MCG")
     d.box(xs[1], y2, cw, h, "data", "The client's rule store", "A reviewed copy of each payer's rules, with sources, kept up to date")
     d.box(xs[2], y1, cw, h, "payer", "Medicare's published rules", "Program lists of services that need PA, and regional coverage rules (LCDs)")
@@ -375,31 +378,31 @@ def route_diagram(name, title, intro, today, cols, terms, extra=None):
 
 
 def d4_route_a():
-    route_diagram("d04_route_a", "Route A: plans under the federal ePA rule",
+    route_diagram("d04_route_a", "Federal ePA plans",
         "Medicare Advantage, exchange plans and Medicaid managed care plans, and from 2027 state-run Medicaid and CHIP. From 1 January 2027 the EHR and the payer's system talk directly, though not every payer will be ready on day one. Drugs are not covered yet.",
-        [("staff", "Staff, by hand", "Look up the payer's PA list online"),
-         ("staff", "Staff, by hand", "Copy chart notes into the payer's form"),
-         ("staff", "Staff, by hand", "Send by website, fax or X12 278"),
+        [("staff", "Manual", "Look up the payer's PA list online"),
+         ("staff", "Manual", "Copy chart notes into the payer's form"),
+         ("staff", "Manual", "Send by website, fax or X12 278"),
          ("payer", "The payer", "Replies by letter or website, with a reason"),
-         ("staff", "Staff, by hand", "Watch the 72-hour and 7-day deadlines")],
+         ("staff", "Manual", "Watch the 72-hour and 7-day deadlines")],
         [
             {"clinic": ("staff", "Order signed", "in the EHR"),
              "agent": ("agent", "Asks the payer", "whether PA is needed"),
-             "payer": ("payer", "Check service (CRD)", "Answers: PA needed? Which documents?"),
+             "payer": ("payer", "CRD service", "Answers: PA needed? Which documents?"),
              "arrows": [("clinic", "agent", "order"), ("agent", "payer", "question"), ("payer", "agent", "answer")]},
             {"clinic": ("person", "Clinician", "checks and signs the answers"),
              "agent": ("agent", "Fills the form", "from the chart; flags gaps"),
-             "payer": ("payer", "Payer's form (DTR)", "The questions for this service"),
+             "payer": ("payer", "DTR questionnaire", "The questions for this service"),
              "arrows": [("payer", "agent", "form"), ("agent", "clinic", "draft answers")]},
             {"clinic": ("person", "Staff approve", "sending the request"),
              "agent": ("agent", "Sends the request", "to the payer's system"),
-             "payer": ("payer", "Request system (PAS)", "Receives the request"),
+             "payer": ("payer", "PAS endpoint", "Receives the request"),
              "arrows": [("clinic", "agent", "approval"), ("agent", "payer", "request")]},
             {"clinic": ("staff", "Decision shown", "in the EHR, or a work list"),
              "agent": ("agent", "Records the decision", "and any reason"),
              "payer": ("payer", "Decides", "within 72 hours or 7 days; not required for exchange plans"),
              "arrows": [("payer", "agent", "decision"), ("agent", "clinic", "result")]},
-            {"clinic": ("person", "A person decides", "on any denial or request"),
+            {"clinic": ("person", "Staff decide", "on any denial or request"),
              "agent": ("agent", "Tracks deadlines", "answers requests; drafts appeals"),
              "payer": ("payer", "May ask for more", "documents (CDex)"),
              "arrows": [("payer", "agent", "request"), ("agent", "clinic", "draft")]},
@@ -413,13 +416,13 @@ def d4_route_a():
 
 
 def d5_route_b():
-    route_diagram("d05_route_b", "Route B: employer and commercial plans",
+    route_diagram("d05_route_b", "Commercial and employer plans",
         "No federal ePA rule covers these plans, so each insurer sets its own process. Most requests go through payer websites, fax and phone. Federal law for employer plans (ERISA) and state laws set the deadlines.",
-        [("staff", "Staff, by hand", "Read each payer's own rules"),
-         ("staff", "Staff, by hand", "Collect the evidence each payer wants"),
-         ("staff", "Staff, by hand", "Type into payer websites (16 min each)"),
+        [("staff", "Manual", "Read each payer's own rules"),
+         ("staff", "Manual", "Collect the evidence each payer wants"),
+         ("staff", "Manual", "Type into payer websites (16 min each)"),
          ("payer", "The payer", "Replies by website, letter or call"),
-         ("staff", "Staff, by hand", "Chase status and watch deadlines")],
+         ("staff", "Manual", "Chase status and watch deadlines")],
         [
             {"clinic": ("staff", "Order signed", "in the EHR"),
              "agent": ("agent", "Checks the rule store", "is PA needed for this payer?"),
@@ -436,7 +439,7 @@ def d5_route_b():
              "agent": ("agent", "Reads the reply", "routes requests for more"),
              "payer": ("payer", "Replies", "by the same channel"),
              "arrows": [("payer", "agent", "reply"), ("agent", "clinic", "result")]},
-            {"clinic": ("person", "A person decides", "on any denial"),
+            {"clinic": ("person", "Staff decide", "on any denial"),
              "agent": ("agent", "Tracks deadlines", "ERISA or state; drafts appeals"),
              "payer": ("payer", "Appeals", "internal, then outside review"),
              "arrows": [("agent", "clinic", "draft"), ("clinic", "payer", "appeal")]},
@@ -451,18 +454,18 @@ def d5_route_b():
 
 def d6_route_c():
     def medicaid(d, y, x0, cw, bw):
-        d.text(40, y + 30, "State-run Medicaid, until it moves to Route A in 2027", size=19, bold=True, head=True)
-        d.box(x0, y + 50, 2 * cw - 24, 100, "staff", "Staff, by hand", "Use the state's portal or a paper form (California calls it a TAR)", tsize=16, bsize=15, align="left")
+        d.text(40, y + 30, "State-run Medicaid, until it joins federal ePA in 2027", size=19, bold=True, head=True)
+        d.box(x0, y + 50, 2 * cw - 24, 100, "staff", "Manual", "Use the state's portal or a paper form (California calls it a TAR)", tsize=16, bsize=15, align="left")
         d.box(x0 + 2 * cw, y + 50, cw - 24, 100, "agent", "Agent", "Prepares the package for staff", tsize=16, bsize=15)
         d.box(x0 + 3 * cw, y + 50, 2 * cw - 24, 100, "payer", "The state", "Decides within 72 hours or 7 days; a denial can go to a state fair hearing", tsize=16, bsize=15, align="left")
         return y + 160
-    route_diagram("d06_route_c", "Route C: government programs run directly",
+    route_diagram("d06_route_c", "Direct government programs",
         "Original Medicare uses PA only for listed services. Requests go to Medicare's upload system (esMD) through an approved handler, outside the EHR. State-run Medicaid follows its own process until 2027.",
-        [("staff", "Staff, by hand", "Check Medicare's PA lists and rules"),
-         ("staff", "Staff, by hand", "Collect the records the checklist needs"),
+        [("staff", "Manual", "Check Medicare's PA lists and rules"),
+         ("staff", "Manual", "Collect the records the checklist needs"),
          ("staff", "Staff, online", "Upload through an esMD handler or portal"),
          ("payer", "Contractor (MAC)", "Sends a decision and tracking number"),
-         ("staff", "Staff, by hand", "Resend if not approved")],
+         ("staff", "Manual", "Resend if not approved")],
         [
             {"clinic": ("staff", "Order signed", "in the EHR"),
              "agent": ("agent", "Checks every program", "for this service, state and date"),
@@ -479,7 +482,7 @@ def d6_route_c():
              "agent": ("agent", "Saves the number", "the tracking number"),
              "payer": ("payer", "Decides", "mostly within 7 days"),
              "arrows": [("payer", "agent", "decision"), ("agent", "clinic", "number")]},
-            {"clinic": ("person", "A person decides", "whether to send again"),
+            {"clinic": ("person", "Staff decide", "whether to send again"),
              "agent": ("agent", "Drafts a resubmission", "and tracks validity"),
              "payer": ("payer", "No appeal yet", "only after a claim is denied"),
              "arrows": [("agent", "clinic", "draft"), ("clinic", "payer", "resend")]},
@@ -512,7 +515,7 @@ def d7_full_flow():
     xs = [210, 435, 660, 885, 1110, 1335]
     d.box(xs[0], ly(1), bw, bh, "agent", "1  Check", "Check and Gather agent", tsize=17, bsize=14)
     d.box(xs[1], ly(1), bw, bh, "agent", "2  Gather", "Check and Gather agent", tsize=17, bsize=14)
-    d.box(xs[2], ly(0), bw, bh, "person", "A person approves", "Clinician signs; staff approve sending", tsize=16, bsize=14)
+    d.box(xs[2], ly(0), bw, bh, "person", "Human approval", "Clinician signs; staff approve sending", tsize=16, bsize=14)
     d.box(xs[3], ly(1), bw, bh, "agent", "3  Submit", "Submit agent", tsize=17, bsize=14)
     d.box(xs[4], ly(2), bw, bh, "payer", "4  Response", "The payer decides", tsize=17, bsize=14)
     d.box(xs[5], ly(1), 225, bh, "agent", "5  Follow-up", "Response and Follow-up agent", tsize=17, bsize=14)
@@ -569,7 +572,7 @@ def d8_agents():
     d.text(525, ys[0] + 80, "Runs the agents in order", size=16, color=WHITE, anchor="middle")
     d.text(525, ys[0] + 102, "for each request, on one", size=16, color=WHITE, anchor="middle")
     d.text(525, ys[0] + 124, "case record", size=16, color=WHITE, anchor="middle")
-    d.box(400, ys[0] + oh - 150, 250, 130, "person", "A person approves", "before anything is sent, and on every denial", tsize=17, bsize=15)
+    d.box(400, ys[0] + oh - 150, 250, 130, "person", "Human approval", "before anything is sent, and on every denial", tsize=17, bsize=15)
     agents = [
         ("agent", "Check and Gather", "Takes in: the order, the chart, the payer's rules. Gives back: is PA needed, the evidence, the payer's form filled in"),
         ("agent", "Submit", "ePA when the payer offers it; otherwise X12 278, a portal package, fax, or esMD for Original Medicare"),

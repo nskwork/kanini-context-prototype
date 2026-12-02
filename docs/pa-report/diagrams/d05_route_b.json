@@ -6,15 +6,15 @@
   ],
   [
    "person",
-   "A person decides"
+   "Human decision"
   ],
   [
    "staff",
-   "Staff, by hand"
+   "Manual work"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ]
  ],
  "intro": "No federal ePA rule covers these plans, so each insurer sets its own process. Most requests go through payer websites, fax and phone. Federal law for employer plans (ERISA) and state laws set the deadlines.",

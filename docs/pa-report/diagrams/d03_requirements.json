@@ -6,15 +6,15 @@
   ],
   [
    "person",
-   "A person decides"
+   "Human decision"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ],
   [
    "data",
-   "The client's own data"
+   "Client data"
   ]
  ],
  "intro": "Each payer asks for different documents. Where that information comes from depends on the route.",

@@ -12,7 +12,35 @@ const md = fs.readFileSync(path.join(HERE, 'PA_REPORT.md'), 'utf8');
 const fm = md.match(/^---\n([\s\S]*?)\n---\n/);
 const meta = {};
 fm[1].split('\n').forEach(l => { const m = l.match(/^(\w+):\s*"(.*)"$/); if (m) meta[m[1]] = m[2]; });
-let body = execFileSync('pandoc', ['-f', 'markdown-smart', '-t', 'html5', '--wrap=none'], { input: md.slice(fm[0].length) }).toString();
+// Citations in PA_REPORT.md use the research files' own numbers: [12] for PA_END_TO_END.md and [C3] for
+// CONNECTORS_RESEARCH.md. Here they are renumbered in order of first use, duplicates merged, and a source list added.
+const srcList = f => {
+  const t = fs.readFileSync(path.join(HERE, f), 'utf8'); const out = {};
+  t.slice(t.indexOf('## Sources')).replace(/^(\d+)\. (.+)$/gm, (_, n, v) => { out[n] = v.replace(/\*\*|`/g, '').trim(); });
+  return out;
+};
+const SRC = { M: srcList('../pa-end-to-end/PA_END_TO_END.md'), C: srcList('../pa-integration/CONNECTORS_RESEARCH.md') };
+const urlKey = v => { const u = (v.match(/https?:\/\/\S+/) || [v])[0].replace(/[.,)]+$/, ''); return u.replace(/\/+$/, '').split('/').pop().toLowerCase(); };
+const refs = [], refNum = {}, byUrl = {};
+const numFor = k => {
+  if (refNum[k]) return refNum[k];
+  const v = k[0] === 'C' ? SRC.C[k.slice(1)] : SRC.M[k];
+  if (!v) throw new Error('Unknown source ' + k);
+  const u = urlKey(v);
+  if (byUrl[u]) return (refNum[k] = byUrl[u]);
+  refs.push(v); return (refNum[k] = byUrl[u] = refs.length);
+};
+let mdBody = md.slice(fm[0].length).replace(/((?:\[C?\d+(?: to C?\d+)?\])+)/g, grp => {
+  const ns = [];
+  grp.replace(/\[(C?)(\d+)(?: to C?(\d+))?\]/g, (_, c, a, b) => { for (let i = +a; i <= +(b || a); i++) ns.push(numFor(c + i)); });
+  const u = [...new Set(ns)].sort((x, y) => x - y), parts = [];
+  for (let i = 0; i < u.length; i++) { let j = i; while (j + 1 < u.length && u[j + 1] === u[j] + 1) j++; parts.push(j - i >= 2 ? `${u[i]} to ${u[j]}` : u.slice(i, j + 1).join(', ')); i = j; }
+  return '[' + parts.join(', ') + ']';
+});
+const refHtml = refs.map(v => { const m = v.match(/^(.*?)\s*(https?:\/\/\S+?)[.,]?$/); const title = m ? m[1] : v, url = m ? m[2] : '';
+  const shown = url.replace(/&/g, '&amp;').replace(/([\/?=&-])/g, '$1<wbr>');
+  return `<li>${title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}${url ? `<br><a href="${url.replace(/&/g, '&amp;')}">${shown}</a>` : ''}</li>`; }).join('');
+let body = execFileSync('pandoc', ['-f', 'markdown-smart', '-t', 'html5', '--wrap=none'], { input: mdBody }).toString();
 body = body.replace(/<hr \/>/g, '').replace(/<p>Sources: /g, '<p class="source">Sources: ');
 
 // "Terms used here" lines become a small key-terms list.
@@ -31,9 +59,9 @@ body = body.replace(/<p><img src="(diagrams\/([^"]+)\.svg)"[^>]*\/?><\/p>\s*<p><
   const svg = fs.readFileSync(path.join(HERE, src), 'utf8').replace(/<\?xml[^>]*>/, '');
   const info = JSON.parse(fs.readFileSync(path.join(HERE, 'diagrams', name + '.json'), 'utf8'));
   const key = info.key.map(([k, t]) => `<span class="sw" style="background:${SW[k][0]};border-color:${SW[k][1]}"></span>${t}`).join('');
-  const terms = info.terms.length ? `<dl class="figterms">${info.terms.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>` : '';
-  return `<figure><div class="figmain"><div class="figbox">${svg}</div><figcaption><b>Figure ${n}.</b> ${cap}${info.intro ? ' ' + info.intro : ''}</figcaption></div>${key ? `<p class="figkey">${key}</p>` : ''}${terms}</figure>`;
+  return `<figure><div class="figmain"><div class="figbox">${svg}</div><figcaption><b>Figure ${n}.</b> ${cap}</figcaption></div>${key ? `<p class="figkey">${key}</p>` : ''}</figure>`;
 });
+body += `<h2 id="sources">Sources</h2><p class="refnote">All sources were accessed between 30 November and 2 December 2026.</p><ol class="refs">${refHtml}</ol>`;
 body.replace(/<h2 id="([^"]+)">([^<]+)<\/h2>/g, (_, id, text) => headings.push({ id, text }));
 
 const css = `
@@ -61,8 +89,11 @@ td { padding: 4.5pt 6pt; border: 0.5pt solid #000; vertical-align: top; text-ali
 tr { break-inside: avoid; }
 td:first-child { font-weight: 650; }
 .source { font-size: 9pt; color: #000; }
-#sources ~ ol { font-size: 9pt; line-height: 1.45; padding-left: 20pt; }
-#sources ~ ol li { text-align: left; overflow-wrap: anywhere; }
+.refs { font-size: 9pt; line-height: 1.45; padding-left: 22pt; }
+.refs li { text-align: left; margin-bottom: 4pt; break-inside: avoid; }
+.refs a { color: #000; text-decoration: none; font-size: 8.5pt; }
+.refnote { font-size: 9pt; }
+a { color: #000; }
 figure { margin: 10pt 0 14pt; }
 .figmain { break-inside: avoid; }
 .figbox svg { display: block; width: 100%; height: auto; }
@@ -107,7 +138,7 @@ const toc = pages => `<section class="front toc"><h2>Contents</h2><ol>${headings
   // Find the page each section starts on, for the contents page.
   const text = execFileSync('pdftotext', ['-layout', path.join(TMP, 'body.pdf'), '-']).toString().split('\f');
   const norm = s => s.replace(/\s+/g, ' ').trim();
-  const pages = headings.map(h => { const k = text.findIndex(t => norm(t).includes(norm(h.text))); return k >= 0 ? k + 1 : ''; });
+  const pages = headings.map(h => { const k = text.findIndex(t => t.split('\n').some(l => norm(l) === norm(h.text))); return k >= 0 ? k + 1 : ''; });
   await print(page(cover + toc(pages)), 'front.pdf', false);
   await b.close();
   execFileSync('pdfunite', [path.join(TMP, 'front.pdf'), path.join(TMP, 'body.pdf'), path.join(HERE, 'PA_REPORT.pdf')]);

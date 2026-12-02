@@ -2,17 +2,17 @@
  "key": [
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ],
   [
    "note",
-   "Route"
+   "Payer channel"
   ]
  ],
  "intro": "Start from the patient's plan. The route depends on who runs the plan, not on the program's name.",
  "terms": [
   [
-   "Route",
+   "Payer channel",
    "how a request travels to the payer"
   ],
   [

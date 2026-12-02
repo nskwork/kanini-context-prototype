@@ -6,19 +6,19 @@
   ],
   [
    "person",
-   "A person decides"
+   "Human decision"
   ],
   [
    "staff",
-   "Staff, by hand"
+   "Manual work"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ],
   [
    "data",
-   "The client's own data"
+   "Client data"
   ]
  ],
  "intro": "Each agent has one job and can be offered on its own. An orchestrator runs them in order; a person approves before anything is sent.",

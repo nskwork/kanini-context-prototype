@@ -6,11 +6,11 @@
   ],
   [
    "person",
-   "A person decides"
+   "Human decision"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ]
  ],
  "intro": "A setting chooses whose side the agents work for. The clinic side comes first; the health-plan side can follow on the same platform.",

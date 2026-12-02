@@ -6,15 +6,15 @@
   ],
   [
    "staff",
-   "Staff, by hand"
+   "Manual work"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ],
   [
    "data",
-   "The client's own data"
+   "Client data"
   ]
  ],
  "intro": "KANINI Context tells the team what a PA agent must do. Once released, the agents run only on the client's own data.",

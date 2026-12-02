@@ -6,15 +6,15 @@
   ],
   [
    "person",
-   "A person decides"
+   "Human decision"
   ],
   [
    "staff",
-   "Staff, by hand"
+   "Manual work"
   ],
   [
    "payer",
-   "Payer or outside system"
+   "Payer or external system"
   ]
  ],
  "intro": "Medicare Advantage, exchange plans and Medicaid managed care plans, and from 2027 state-run Medicaid and CHIP. From 1 January 2027 the EHR and the payer's system talk directly, though not every payer will be ready on day one. Drugs are not covered yet.",
