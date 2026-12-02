@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ]
+ ],
+ "intro": "Which agent does each step, what passes between them, and the three points where a person decides.",
+ "terms": [
+  [
+   "Check and Gather agent",
+   "finds out if PA is needed and collects the evidence"
+  ],
+  [
+   "Submit agent",
+   "sends the request by the channel this payer accepts"
+  ],
+  [
+   "Response and Follow-up agent",
+   "reads the answer, tracks deadlines, drafts appeals"
+  ],
+  [
+   "Peer-to-peer",
+   "a call between the ordering clinician and the payer's reviewer"
+  ],
+  [
+   "Authorization number",
+   "the payer's reference for an approval"
+  ],
+  [
+   "Claim",
+   "the bill the clinic sends the payer after care"
+  ]
+ ]
+}

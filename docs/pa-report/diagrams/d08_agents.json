@@ -1,0 +1,59 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ],
+  [
+   "data",
+   "The client's own data"
+  ]
+ ],
+ "intro": "Each agent has one job and can be offered on its own. An orchestrator runs them in order; a person approves before anything is sent.",
+ "terms": [
+  [
+   "Orchestrator",
+   "the part that runs the agents in order for each request"
+  ],
+  [
+   "SMART app",
+   "an app that opens inside the EHR, with the patient already selected"
+  ],
+  [
+   "CDS Hooks",
+   "lets the EHR call the agent at the moment an order is signed"
+  ],
+  [
+   "FHIR API, REST API",
+   "ways for other systems to call the agents"
+  ],
+  [
+   "MCP server",
+   "an interface that AI assistants can call"
+  ],
+  [
+   "Rule store",
+   "the client's reviewed copy of payer rules, with sources"
+  ],
+  [
+   "Audit log",
+   "a permanent record of what each agent did and who approved it"
+  ],
+  [
+   "Portal package",
+   "a finished request that staff upload to a payer's website"
+  ]
+ ]
+}

@@ -14,7 +14,7 @@ This report is the full written account of the prior authorization work. The sli
 **How to read it.**
 
 - Each section starts with a short "Key terms" list that explains the jargon in that section.
-- Each figure has a colour key at the top and a "Terms in this diagram" box at the bottom. The colours mean the same thing in every figure:
+- Under each figure are its caption, a colour key and the terms it uses. The colours mean the same thing in every figure:
   - **dark blue:** an agent does the work;
   - **green:** a person decides;
   - **white with a grey line:** staff do the work by hand;

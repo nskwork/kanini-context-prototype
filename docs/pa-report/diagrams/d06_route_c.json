@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ]
+ ],
+ "intro": "Original Medicare uses PA only for listed services. Requests go to Medicare's upload system (esMD) through an approved handler, outside the EHR. State-run Medicaid follows its own process until 2027.",
+ "terms": [
+  [
+   "esMD",
+   "Medicare's system for receiving requests and records"
+  ],
+  [
+   "Handler",
+   "an approved company that connects a provider to esMD (CMS lists 18)"
+  ],
+  [
+   "MAC",
+   "Medicare Administrative Contractor, Medicare's regional reviewer"
+  ],
+  [
+   "LCD",
+   "Local Coverage Determination, a regional Medicare coverage rule"
+  ],
+  [
+   "Tracking number",
+   "the number on Medicare's decision; it must go on the claim"
+  ],
+  [
+   "TAR",
+   "Treatment Authorization Request, California Medicaid's PA form"
+  ]
+ ]
+}

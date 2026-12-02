@@ -1,0 +1,43 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ]
+ ],
+ "intro": "A setting chooses whose side the agents work for. The clinic side comes first; the health-plan side can follow on the same platform.",
+ "terms": [
+  [
+   "Provider",
+   "the clinic or hospital that gives the care"
+  ],
+  [
+   "Payer",
+   "the health plan that pays for it"
+  ],
+  [
+   "Medical necessity",
+   "whether a service is needed for the patient's condition"
+  ],
+  [
+   "CRD, DTR, PAS",
+   "the payer's check service, form, and request system"
+  ],
+  [
+   "CDex",
+   "the standard a payer uses to ask for more documents"
+  ],
+  [
+   "42 CFR 422.566(d)",
+   "the federal rule on who must review Medicare Advantage denials"
+  ]
+ ]
+}

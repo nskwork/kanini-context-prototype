@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ],
+  [
+   "data",
+   "The client's own data"
+  ]
+ ],
+ "intro": "Each payer asks for different documents. Where that information comes from depends on the route.",
+ "terms": [
+  [
+   "CRD",
+   "Coverage Requirements Discovery: the payer's service that says whether PA is needed"
+  ],
+  [
+   "DTR",
+   "Documentation Templates and Rules: the payer's questions, filled in from the chart"
+  ],
+  [
+   "Rule store",
+   "the client's own reviewed copy of payer rules, with the source of each rule"
+  ],
+  [
+   "InterQual, MCG",
+   "licensed sets of clinical criteria that many payers use"
+  ],
+  [
+   "LCD",
+   "Local Coverage Determination: a regional Medicare coverage rule"
+  ],
+  [
+   "Chart",
+   "the patient's record in the EHR: notes, results, earlier treatments"
+  ]
+ ]
+}

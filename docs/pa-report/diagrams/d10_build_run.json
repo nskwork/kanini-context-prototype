@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ],
+  [
+   "data",
+   "The client's own data"
+  ]
+ ],
+ "intro": "KANINI Context tells the team what a PA agent must do. Once released, the agents run only on the client's own data.",
+ "terms": [
+  [
+   "KANINI Context",
+   "KANINI's build-time library of rules, standards, patterns and quality gates"
+  ],
+  [
+   "Build time",
+   "when the agents are designed, built and tested"
+  ],
+  [
+   "Run time",
+   "when the deployed agents handle real requests"
+  ],
+  [
+   "Rule store",
+   "the client's reviewed copy of payer rules, with sources"
+  ],
+  [
+   "RAG",
+   "a search index the agents can look things up in"
+  ],
+  [
+   "Release",
+   "the tested agents, handed to the client to run"
+  ]
+ ]
+}

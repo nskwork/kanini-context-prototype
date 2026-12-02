@@ -1,0 +1,55 @@
+{
+ "key": [
+  [
+   "payer",
+   "Payer or outside system"
+  ],
+  [
+   "note",
+   "Route"
+  ]
+ ],
+ "intro": "Start from the patient's plan. The route depends on who runs the plan, not on the program's name.",
+ "terms": [
+  [
+   "Route",
+   "how a request travels to the payer"
+  ],
+  [
+   "Medicare Advantage",
+   "private plans that provide Medicare benefits"
+  ],
+  [
+   "Original Medicare",
+   "Medicare run directly by the federal government"
+  ],
+  [
+   "MAC",
+   "Medicare Administrative Contractor, Medicare's regional reviewer"
+  ],
+  [
+   "Managed care",
+   "a private health plan that runs Medicaid or CHIP for a state"
+  ],
+  [
+   "CHIP",
+   "the Children's Health Insurance Program"
+  ],
+  [
+   "ePA",
+   "electronic prior authorization, sent from system to system"
+  ],
+  [
+   "Federal deadlines",
+   "decide within 72 hours if urgent, 7 days otherwise (CMS-0057-F)"
+  ],
+  [
+   "X12 278",
+   "the standard electronic PA request, sent through a clearinghouse"
+  ],
+  [
+   "esMD",
+   "Medicare's system for receiving requests and records"
+  ]
+ ]
+}

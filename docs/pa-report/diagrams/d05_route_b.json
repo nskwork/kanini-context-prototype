@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ]
+ ],
+ "intro": "No federal ePA rule covers these plans, so each insurer sets its own process. Most requests go through payer websites, fax and phone. Federal law for employer plans (ERISA) and state laws set the deadlines.",
+ "terms": [
+  [
+   "ERISA",
+   "federal law for employer plans: 72 hours if urgent, 15 days otherwise"
+  ],
+  [
+   "Clearinghouse",
+   "a company that relays electronic requests between clinics and payers"
+  ],
+  [
+   "Package",
+   "a finished request that staff upload to a website or fax; no bots are used"
+  ],
+  [
+   "Rule store",
+   "the client's reviewed copy of each payer's rules, with sources"
+  ],
+  [
+   "Document list",
+   "the evidence a payer's policy asks for, for this service"
+  ],
+  [
+   "Outside review",
+   "an independent review after the plan's own appeal"
+  ]
+ ]
+}

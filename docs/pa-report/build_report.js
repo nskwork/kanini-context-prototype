@@ -1,7 +1,7 @@
 // Builds PA_REPORT.html and PA_REPORT.pdf from PA_REPORT.md and the SVG diagrams.
 // Usage (from this folder): node build_report.js
 // Needs pandoc, pdftotext and pdfunite (poppler), and Playwright with Chromium.
-// Fonts: Bitstream Charter (body) and Open Sans (headings, diagrams), installed locally.
+// Font: Noto Sans (NotoSans.ttf in ~/.fonts), for the text and the diagrams.
 const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
@@ -24,56 +24,57 @@ body = body.replace(/<p><em>Terms used here: ([\s\S]*?)\.?<\/em><\/p>/g, (_, lis
   return `<div class="terms"><p class="terms-h">Key terms</p><dl>${rows}</dl></div>`;
 });
 
-// Each figure moves to the end of its section, on its own landscape page, with its caption below.
+// Each figure sits where it is referenced, at full text width, with its caption, colour key and terms below it.
+const SW = { agent: ['#0072B4', '#0072B4'], person: ['#C5DD6F', '#C5DD6F'], staff: ['#FFFFFF', '#8A96A0'], payer: ['#F0F1F2', '#C9D0D6'], note: ['#FFFFFF', '#0072B4'], data: ['#E3EEF6', '#0072B4'] };
 const headings = [];
-body = body.split(/(?=<h2)/).map(sec => {
-  const figs = [];
-  sec = sec.replace(/<p><img src="(diagrams\/[^"]+\.svg)"[^>]*\/?><\/p>\s*<p><em>(Figure (\d+)\.\s*)([^<]*)<\/em><\/p>/g, (_, src, lab, n, cap) => {
-    const svg = fs.readFileSync(path.join(HERE, src), 'utf8').replace(/<\?xml[^>]*>/, '');
-    figs.push(`<figure><div class="figbox">${svg}</div><figcaption><b>Figure ${n}.</b> ${cap}</figcaption></figure>`);
-    return '';
-  });
-  const h = sec.match(/^<h2 id="([^"]+)">([^<]+)<\/h2>/);
-  if (h) headings.push({ id: h[1], text: h[2] });
-  return sec + figs.join('');
-}).join('');
+body = body.replace(/<p><img src="(diagrams\/([^"]+)\.svg)"[^>]*\/?><\/p>\s*<p><em>Figure (\d+)\.\s*([^<]*)<\/em><\/p>/g, (_, src, name, n, cap) => {
+  const svg = fs.readFileSync(path.join(HERE, src), 'utf8').replace(/<\?xml[^>]*>/, '');
+  const info = JSON.parse(fs.readFileSync(path.join(HERE, 'diagrams', name + '.json'), 'utf8'));
+  const key = info.key.map(([k, t]) => `<span class="sw" style="background:${SW[k][0]};border-color:${SW[k][1]}"></span>${t}`).join('');
+  const terms = info.terms.length ? `<dl class="figterms">${info.terms.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>` : '';
+  return `<figure><div class="figmain"><div class="figbox">${svg}</div><figcaption><b>Figure ${n}.</b> ${cap}${info.intro ? ' ' + info.intro : ''}</figcaption></div>${key ? `<p class="figkey">${key}</p>` : ''}${terms}</figure>`;
+});
+body.replace(/<h2 id="([^"]+)">([^<]+)<\/h2>/g, (_, id, text) => headings.push({ id, text }));
 
 const css = `
-@page { size: A4 portrait; margin: 24mm 22mm 22mm 22mm; }
-@page land { size: A4 landscape; margin: 16mm 14mm 16mm 14mm; }
+@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
 @page front { margin: 0; }
 html, body { background: #fff; }
-body { font-family: 'Bitstream Charter', 'Charter', Georgia, serif; color: #1a1a1a; font-size: 10.5pt; line-height: 1.5; margin: 0; }
-h1, h2, h3, th, figcaption, .terms, .toc, .cover, dt { font-family: 'Open Sans', Arial, sans-serif; }
-h2 { font-size: 15pt; font-weight: 600; color: #111; margin: 22pt 0 8pt; break-after: avoid; }
+body { font-family: 'Noto Sans', Arial, sans-serif; color: #1a1a1a; font-size: 10pt; line-height: 1.55; margin: 0; }
+h2 { font-size: 15pt; font-weight: 600; color: #111; margin: 24pt 0 8pt; break-after: avoid; }
 h2:first-child { margin-top: 0; }
 h3 { font-size: 11pt; font-weight: 600; color: #111; margin: 14pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 7pt; }
 ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
 li { margin-bottom: 2.5pt; }
-code { font-family: 'Open Sans', sans-serif; font-size: 9pt; }
-.terms { border-top: 0.75pt solid #1a1a1a; border-bottom: 0.5pt solid #9a9a9a; padding: 5pt 0 4pt; margin: 0 0 11pt; font-size: 8.5pt; line-height: 1.35; break-inside: avoid; }
+strong, b { font-weight: 600; }
+code { font-family: 'Noto Sans', sans-serif; font-size: 9pt; }
+.terms { border-top: 0.75pt solid #1a1a1a; border-bottom: 0.5pt solid #9a9a9a; padding: 5pt 0 4pt; margin: 0 0 11pt; font-size: 8.5pt; line-height: 1.4; break-inside: avoid; }
 .terms-h { font-weight: 600; margin: 0 0 3pt; color: #111; }
-.terms dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 10pt; row-gap: 2pt; margin: 0; }
-.terms dt { font-weight: 600; color: #111; }
-.terms dd { margin: 0; color: #333; }
-table { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.38; margin: 6pt 0 12pt; border-top: 0.75pt solid #1a1a1a; border-bottom: 0.75pt solid #1a1a1a; }
-th { font-weight: 600; font-size: 8.5pt; text-align: left; padding: 5pt 6pt 4pt; border-bottom: 0.5pt solid #1a1a1a; color: #111; }
+.terms dl, .figterms { display: grid; grid-template-columns: max-content 1fr; column-gap: 10pt; row-gap: 2pt; margin: 0; }
+.terms dt, .figterms dt { font-weight: 600; color: #111; }
+.terms dd, .figterms dd { margin: 0; color: #333; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; line-height: 1.4; margin: 6pt 0 12pt; border-top: 0.75pt solid #1a1a1a; border-bottom: 0.75pt solid #1a1a1a; }
+th { font-weight: 600; text-align: left; padding: 5pt 6pt 4pt; border-bottom: 0.5pt solid #1a1a1a; color: #111; }
 td { padding: 4pt 6pt; border-bottom: 0.25pt solid #c8c8c8; vertical-align: top; }
 tr:last-child td { border-bottom: none; }
 tr { break-inside: avoid; }
-td:first-child { font-weight: 700; }
-.source { font-family: 'Open Sans', sans-serif; font-size: 8pt; color: #444; }
-figure { page: land; break-before: page; break-after: page; margin: 0; height: 176mm; display: flex; flex-direction: column; }
-.figbox { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
-.figbox svg { max-width: 100%; max-height: 100%; width: auto; height: auto; }
-figcaption { font-size: 9pt; color: #1a1a1a; margin-top: 4mm; padding-top: 2mm; border-top: 0.5pt solid #9a9a9a; }
+td:first-child { font-weight: 600; }
+.source { font-size: 8pt; color: #444; }
+figure { margin: 10pt 0 14pt; }
+.figmain { break-inside: avoid; }
+.figbox svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 8.8pt; line-height: 1.45; color: #1a1a1a; margin-top: 5pt; padding-top: 4pt; border-top: 0.5pt solid #9a9a9a; break-after: avoid; }
+.figkey { font-size: 8pt; color: #444; margin: 4pt 0 3pt; }
+.sw { display: inline-block; width: 9pt; height: 6.5pt; border: 0.75pt solid; border-radius: 1.5pt; vertical-align: -0.5pt; margin: 0 3pt 0 0; }
+.sw:not(:first-child) { margin-left: 10pt; }
+.figterms { font-size: 8pt; line-height: 1.4; row-gap: 1pt; }
 .front { page: front; }
 .cover { height: 297mm; box-sizing: border-box; padding: 26mm 24mm 24mm; display: flex; flex-direction: column; break-after: page; }
 .cover img { width: 40mm; }
 .cover .title { margin-top: 78mm; border-top: 2pt solid #0072B4; padding-top: 8mm; }
 .cover h1 { font-size: 26pt; font-weight: 600; color: #111; margin: 0 0 5mm; line-height: 1.2; }
-.cover .sub { font-family: 'Bitstream Charter', Georgia, serif; font-size: 13pt; color: #333; line-height: 1.45; max-width: 140mm; margin: 0; }
+.cover .sub { font-size: 12.5pt; color: #333; line-height: 1.5; max-width: 140mm; margin: 0; }
 .cover .meta { margin-top: auto; font-size: 9.5pt; color: #333; line-height: 1.6; }
 .toc { height: 297mm; box-sizing: border-box; padding: 26mm 24mm; }
 .toc h2 { margin-top: 0; }
@@ -95,7 +96,7 @@ const toc = pages => `<section class="front toc"><h2>Contents</h2><ol>${headings
     fs.writeFileSync(f, html);
     await p.goto('file://' + f);
     await p.evaluate(() => document.fonts.ready);
-    const style = `font-family:'Open Sans',sans-serif;font-size:7.5pt;color:#555;width:100%;padding:0 14mm;display:flex;justify-content:space-between`;
+    const style = `font-family:'Noto Sans',sans-serif;font-size:7.5pt;color:#555;width:100%;padding:0 14mm;display:flex;justify-content:space-between`;
     await p.pdf({ path: path.join(TMP, file), preferCSSPageSize: true, printBackground: true, displayHeaderFooter: numbered,
       headerTemplate: `<div style="${style}"><span>${meta.title}</span><span>KANINI Software Solutions</span></div>`,
       footerTemplate: `<div style="${style};justify-content:flex-end"><span class="pageNumber"></span></div>` });

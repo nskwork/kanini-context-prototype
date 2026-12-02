@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ]
+ ],
+ "intro": "",
+ "terms": [
+  [
+   "PA",
+   "prior authorization: the payer's approval, before care, that it will pay"
+  ],
+  [
+   "Payer",
+   "the health plan or insurer that pays for care"
+  ],
+  [
+   "Clinician",
+   "the doctor or other professional who ordered the care"
+  ],
+  [
+   "Peer-to-peer",
+   "a call between the ordering clinician and the payer's reviewer"
+  ],
+  [
+   "Authorization number",
+   "the payer's reference for an approval; it goes on the bill (claim)"
+  ],
+  [
+   "Claim",
+   "the bill the clinic sends the payer after care"
+  ]
+ ]
+}

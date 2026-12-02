@@ -1,7 +1,7 @@
 """Builds the report's diagrams as SVG files in ./diagrams.
 
 Run:  python3 diagrams.py
-Needs the Open Sans font installed (used to measure and wrap text).
+Needs the Noto Sans font (NotoSans.ttf in ~/.fonts) installed (used to measure and wrap text).
 
 Every diagram uses the same visual language as the deck:
   blue fill       = an agent (what KANINI would build)
@@ -12,6 +12,7 @@ and carries its own colour key and a "Terms in this diagram" box.
 All facts come from docs/pa-end-to-end/PA_END_TO_END.md and
 docs/pa-integration/CONNECTORS_RESEARCH.md.
 """
+import json
 import os
 from html import escape
 from PIL import ImageFont
@@ -33,11 +34,13 @@ STYLE = {
 KEY_TEXT = {"agent": "Agent", "person": "A person decides", "staff": "Staff, by hand", "payer": "Payer or outside system", "note": "Route", "data": "The client's own data"}
 
 _fonts = {}
+BS, TS = 1.25, 1.1  # box text and other text are drawn larger than their nominal sizes, for reading at page width
 def font(bold, size, head=False):
     k = (bold, size, head)
     if k not in _fonts:
-        name = ("OpenSans-Bold.ttf" if bold else "OpenSans-Regular.ttf")
-        _fonts[k] = ImageFont.truetype(os.path.join(FONT_DIR, name), size)
+        f = ImageFont.truetype(os.path.join(FONT_DIR, "NotoSans.ttf"), size)
+        f.set_variation_by_name("Bold" if bold else "Regular")
+        _fonts[k] = f
     return _fonts[k]
 
 def wrap(text, width, size, bold=False, head=False):
@@ -59,19 +62,31 @@ def wrap(text, width, size, bold=False, head=False):
 class Diagram:
     def __init__(self, w, h, title):
         self.w, self.h, self.title, self.parts = w, h, title, []
+        self.kinds, self.intro_text, self.term_items = [], "", []
+        self.y0, self.y1 = 1e9, 0
 
     def add(self, s):
         self.parts.append(s)
 
+    def _span(self, a, b):
+        self.y0, self.y1 = min(self.y0, a), max(self.y1, b)
+
+    def intro(self, t):
+        """The figure's lead sentence. It is printed under the figure in the report, not drawn."""
+        self.intro_text = t
+
     def text(self, x, y, t, size=18, bold=False, head=False, color=INK, anchor="start", width=None):
+        size = round(size * TS, 1)
         lines = wrap(t, width, size, bold, head) if width else [t]
-        fam = "Open Sans"
+        self._span(y - size, y + (len(lines) - 1) * size * 1.3 + size * 0.3)
+        fam = "Noto Sans"
         lh = size * 1.3
         for i, ln in enumerate(lines):
             self.add(f'<text x="{x}" y="{y + i * lh}" font-family="{fam}" font-size="{size}" font-weight="{700 if bold else 400}" fill="{color}" text-anchor="{anchor}">{escape(ln)}</text>')
         return len(lines) * lh
 
     def rect(self, x, y, w, h, fill, stroke=None, rx=10, dash=False, sw=2):
+        self._span(y, y + h)
         st = f'stroke="{stroke}" stroke-width="{sw}"' if stroke else 'stroke="none"'
         d = ' stroke-dasharray="8 6"' if dash else ""
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" {st}{d}/>')
@@ -80,21 +95,30 @@ class Diagram:
         fill, stroke, color = STYLE[kind]
         self.rect(x, y, w, h, fill, stroke, dash=dash)
         pad = 14
-        tl = wrap(title, w - 2 * pad, tsize, True, True)
-        bl = wrap(body, w - 2 * pad, bsize) if body else []
-        total = len(tl) * tsize * 1.25 + (8 + len(bl) * bsize * 1.3 if bl else 0)
+        tsize, bsize = tsize * BS, bsize * BS
+        while True:
+            tl = wrap(title, w - 2 * pad, tsize, True, True)
+            bl = wrap(body, w - 2 * pad, bsize) if body else []
+            total = len(tl) * tsize * 1.25 + (8 + len(bl) * bsize * 1.3 if bl else 0)
+            if total + tsize * 0.35 <= h - 26 or tsize < 12:
+                break
+            tsize, bsize = tsize * 0.95, bsize * 0.95
+        tsize, bsize = round(tsize, 1), round(bsize, 1)
         cy = y + (h - total) / 2 + tsize * 0.95
         ax = x + w / 2 if align == "center" else x + pad
         anc = "middle" if align == "center" else "start"
         for ln in tl:
-            self.add(f'<text x="{ax}" y="{cy}" font-family="Open Sans" font-size="{tsize}" font-weight="700" fill="{color}" text-anchor="{anc}">{escape(ln)}</text>')
+            self.add(f'<text x="{ax}" y="{cy}" font-family="Noto Sans" font-size="{tsize}" font-weight="700" fill="{color}" text-anchor="{anc}">{escape(ln)}</text>')
             cy += tsize * 1.25
         cy += 8 - tsize * 0.25 + bsize * 0.95 if bl else 0
         for ln in bl:
-            self.add(f'<text x="{ax}" y="{cy}" font-family="Open Sans" font-size="{bsize}" fill="{color}" text-anchor="{anc}">{escape(ln)}</text>')
+            self.add(f'<text x="{ax}" y="{cy}" font-family="Noto Sans" font-size="{bsize}" fill="{color}" text-anchor="{anc}">{escape(ln)}</text>')
             cy += bsize * 1.3
 
     def arrow(self, pts, label=None, color=LINE, dash=False, lpos=None, lsize=15, lcolor=None, lwidth=None, head=True):
+        lsize = round(lsize * TS, 1)
+        for _, yy in pts:
+            self._span(yy, yy)
         d = "M " + " L ".join(f"{x} {y}" for x, y in pts)
         mk = f' marker-end="url(#ah-{color[1:]})"' if head else ""
         da = ' stroke-dasharray="9 7"' if dash else ""
@@ -108,55 +132,31 @@ class Diagram:
             fam_color = lcolor or MUTED
             lines = wrap(label, lwidth, lsize) if lwidth else [label]
             for i, ln in enumerate(lines):
-                self.add(f'<text x="{lx}" y="{ly + i * lsize * 1.25}" font-family="Open Sans" font-size="{lsize}" font-style="italic" fill="{fam_color}" text-anchor="{anc}" paint-order="stroke" stroke="{WHITE}" stroke-width="5">{escape(ln)}</text>')
+                self.add(f'<text x="{lx}" y="{ly + i * lsize * 1.25}" font-family="Noto Sans" font-size="{lsize}" font-style="italic" fill="{fam_color}" text-anchor="{anc}" paint-order="stroke" stroke="{WHITE}" stroke-width="5">{escape(ln)}</text>')
 
     def badge(self, cx, cy, n, color=BLUE):
         self.add(f'<circle cx="{cx}" cy="{cy}" r="16" fill="{color}"/>')
-        self.add(f'<text x="{cx}" y="{cy + 6}" font-family="Open Sans" font-size="17" font-weight="700" fill="{WHITE if color == BLUE else INK}" text-anchor="middle">{n}</text>')
+        self.add(f'<text x="{cx}" y="{cy + 6}" font-family="Noto Sans" font-size="17" font-weight="700" fill="{WHITE if color == BLUE else INK}" text-anchor="middle">{n}</text>')
 
     def key(self, x, y, kinds=("agent", "person", "staff", "payer")):
-        for k in kinds:
-            fill, stroke, _ = STYLE[k]
-            self.rect(x, y, 30, 20, fill, stroke, rx=4)
-            self.text(x + 40, y + 16, KEY_TEXT[k], size=16, color=MUTED)
-            x += 40 + font(False, 16).getlength(KEY_TEXT[k]) + 34
+        """The colour key. It is printed under the figure in the report, not drawn."""
+        self.kinds = list(kinds)
 
     def terms(self, x, y, w, items, cols=2):
-        """'Terms in this diagram' box. Returns its height."""
-        colw = (w - 40 - (cols - 1) * 30) / cols
-        per = -(-len(items) // cols)
-        heights = []
-        for c in range(cols):
-            hh = 0
-            for t, d in items[c * per:(c + 1) * per]:
-                hh += len(wrap(f"{t}: {d}", colw, 16)) * 16 * 1.35 + 8
-            heights.append(hh)
-        h = max(heights) + 58
-        self.rect(x, y, w, h, MIST, None, rx=8)
-        self.text(x + 20, y + 30, "Terms in this diagram", size=16, bold=True, head=True, color=MUTED)
-        for c in range(cols):
-            cy = y + 58
-            for t, d in items[c * per:(c + 1) * per]:
-                lines = wrap(f"{t}: {d}", colw, 16)
-                tx = x + 20 + c * (colw + 30)
-                for i, ln in enumerate(lines):
-                    if i == 0 and ln.startswith(t + ":"):
-                        rest = ln[len(t) + 1:]
-                        self.add(f'<text x="{tx}" y="{cy}" font-family="Open Sans" font-size="16" fill="{INK}"><tspan font-weight="700" fill="{INK}">{escape(t)}:</tspan>{escape(rest)}</text>')
-                    else:
-                        self.add(f'<text x="{tx}" y="{cy}" font-family="Open Sans" font-size="16" fill="{INK}">{escape(ln)}</text>')
-                    cy += 16 * 1.35
-                cy += 8
-        return h
+        """The figure's terms. They are printed under the figure in the report, not drawn. Returns 0."""
+        self.term_items = list(items)
+        return 0
 
     def save(self, name, h=None):
-        h = h or self.h
+        top = round(max(0, self.y0 - 24)); h = round(self.y1 + 24) - top
         colors = {LINE, BLUE, INK, MUTED}
         defs = "".join(f'<marker id="ah-{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c}"/></marker>' for c in colors)
-        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {h}" width="{self.w}" height="{h}"><title>{escape(self.title)}</title><defs>{defs}</defs><rect width="{self.w}" height="{h}" fill="{WHITE}"/>' + "".join(self.parts) + "</svg>"
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {top} {self.w} {h}" width="{self.w}" height="{h}"><title>{escape(self.title)}</title><defs>{defs}</defs><rect y="{top}" width="{self.w}" height="{h}" fill="{WHITE}"/>' + "".join(self.parts) + "</svg>"
         os.makedirs(OUT, exist_ok=True)
         with open(os.path.join(OUT, name + ".svg"), "w") as f:
             f.write(svg)
+        with open(os.path.join(OUT, name + ".json"), "w") as f:
+            json.dump({"key": [[k, KEY_TEXT[k]] for k in self.kinds], "intro": self.intro_text, "terms": self.term_items}, f, indent=1)
 
 
 W = 1600
@@ -222,7 +222,7 @@ def d1_journey():
 def d2_which_route():
     d = Diagram(W, 0, "Which route is the patient's plan?")
     d.key(40, 24, ("payer", "note"))
-    d.text(40, 84, "Start from the patient's plan. The route depends on who runs the plan, not on the program's name.", size=19, color=INK)
+    d.intro("Start from the patient's plan. The route depends on who runs the plan, not on the program's name.")
     cols = [(40, 300, "The patient's plan"), (380, 400, "Who runs it"), (820, 330, "Route today"), (1190, 370, "From 2027")]
     hy = 130
     for x, w, t in cols:
@@ -274,7 +274,7 @@ def d2_which_route():
 def d3_requirements():
     d = Diagram(W, 0, "How the clinic knows what each payer needs")
     d.key(40, 24, ("agent", "person", "payer", "data"))
-    d.text(40, 84, "Each payer asks for different documents. Where that information comes from depends on the route.", size=19)
+    d.intro("Each payer asks for different documents. Where that information comes from depends on the route.")
     cw, gap = 480, 40
     xs = [40 + i * (cw + gap) for i in range(3)]
     heads = ["Route A: the payer says so itself", "Route B: each payer publishes its own rules", "Route C: Medicare publishes fixed lists"]
@@ -310,7 +310,7 @@ def route_diagram(name, title, intro, today, cols, terms, extra=None):
     """Today row, then three lanes (clinic, agents, payer) across the five steps."""
     d = Diagram(W, 0, title)
     d.key(40, 24)
-    d.text(40, 84, intro, size=19, width=1520)
+    d.intro(intro)
     lab, x0 = 200, 240
     cw = (1560 - x0) / 5
     bw = cw - 24
@@ -363,7 +363,7 @@ def route_diagram(name, title, intro, today, cols, terms, extra=None):
                 mid = (gy1 + gy2) / 2 + 5
             else:
                 mid = (y1 + y2) / 2 + 5
-            d.add(f'<text x="{ax + (-8 if ja < jb else 8)}" y="{mid}" font-family="Open Sans" font-size="14" font-style="italic" fill="{BLUE}" text-anchor="{"end" if ja < jb else "start"}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">{escape(label)}</text>')
+            d.add(f'<text x="{ax + (-8 if ja < jb else 8)}" y="{mid}" font-family="Noto Sans" font-size="14" font-style="italic" fill="{BLUE}" text-anchor="{"end" if ja < jb else "start"}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">{escape(label)}</text>')
         if i < 4:
             d.arrow([(x + bw + 2, lane_y(1) + bh / 2), (x + cw - 3, lane_y(1) + bh / 2)], color=BLUE)
     yend = ly0 + 3 * lh
@@ -497,7 +497,7 @@ def d6_route_c():
 def d7_full_flow():
     d = Diagram(W, 0, "One request from start to finish")
     d.key(40, 24)
-    d.text(40, 84, "Which agent does each step, what passes between them, and the three points where a person decides.", size=19)
+    d.intro("Which agent does each step, what passes between them, and the three points where a person decides.")
     lanes = [("Clinic", "clinician and staff"), ("Agents", ""), ("Payer", "")]
     ly0, lh = 120, 200
     for j, (n, sub) in enumerate(lanes):
@@ -552,7 +552,7 @@ def d7_full_flow():
 def d8_agents():
     d = Diagram(W, 0, "A set of agents on one platform")
     d.key(40, 24, ("agent", "person", "staff", "payer", "data"))
-    d.text(40, 84, "Each agent has one job and can be offered on its own. An orchestrator runs them in order; a person approves before anything is sent.", size=19, width=1520)
+    d.intro("Each agent has one job and can be offered on its own. An orchestrator runs them in order; a person approves before anything is sent.")
     y0 = 150
     d.text(40, y0, "Ways in", size=18, bold=True, head=True, color=MUTED)
     d.text(380, y0, "What runs the steps", size=18, bold=True, head=True, color=MUTED)
@@ -611,7 +611,7 @@ def d8_agents():
 def d9_connections():
     d = Diagram(W, 0, "How the agents connect today")
     d.key(40, 24, ("agent", "payer", "data"))
-    d.text(40, 84, "What exists today on each side, from the separate connectors research (status 2 December 2026).", size=19)
+    d.intro("What exists today on each side, from the separate connectors research (status 2 December 2026).")
     lx, lw, mx, mw, rx, rw = 40, 560, 650, 300, 1000, 560
     top = 140
     d.text(lx, top, "EHR side", size=20, bold=True, head=True, color=BLUE)
@@ -661,7 +661,7 @@ def d9_connections():
 def d10_build_run():
     d = Diagram(W, 0, "Build time and run time")
     d.key(40, 24, ("agent", "staff", "payer", "data"))
-    d.text(40, 84, "KANINI Context tells the team what a PA agent must do. Once released, the agents run only on the client's own data.", size=19)
+    d.intro("KANINI Context tells the team what a PA agent must do. Once released, the agents run only on the client's own data.")
     top = 140
     d.rect(40, top, 620, 560, MIST, None)
     d.text(70, top + 40, "Build time", size=21, bold=True, head=True, color=BLUE)
@@ -698,7 +698,7 @@ def d10_build_run():
 def d11_personas():
     d = Diagram(W, 0, "The same agents for a clinic or a health plan")
     d.key(40, 24, ("agent", "person", "payer"))
-    d.text(40, 84, "A setting chooses whose side the agents work for. The clinic side comes first; the health-plan side can follow on the same platform.", size=19, width=1520)
+    d.intro("A setting chooses whose side the agents work for. The clinic side comes first; the health-plan side can follow on the same platform.")
     top = 150
     d.text(330, top, "For a clinic (provider)", size=19, bold=True, head=True, color=BLUE)
     d.text(970, top, "For a health plan (payer)", size=19, bold=True, head=True, color=BLUE)

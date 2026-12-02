@@ -1,0 +1,47 @@
+{
+ "key": [
+  [
+   "agent",
+   "Agent"
+  ],
+  [
+   "person",
+   "A person decides"
+  ],
+  [
+   "staff",
+   "Staff, by hand"
+  ],
+  [
+   "payer",
+   "Payer or outside system"
+  ]
+ ],
+ "intro": "Medicare Advantage, exchange plans and Medicaid managed care plans, and from 2027 state-run Medicaid and CHIP. From 1 January 2027 the EHR and the payer's system talk directly, though not every payer will be ready on day one. Drugs are not covered yet.",
+ "terms": [
+  [
+   "CRD",
+   "the payer's check service: is PA needed, and what must be sent"
+  ],
+  [
+   "DTR",
+   "the payer's form, filled in from the chart"
+  ],
+  [
+   "PAS",
+   "the payer's system that receives the request and returns the decision"
+  ],
+  [
+   "CDex",
+   "the standard a payer uses to ask for, and receive, more documents"
+  ],
+  [
+   "X12 278",
+   "the standard electronic PA request, used until a payer's ePA is live"
+  ],
+  [
+   "Work list",
+   "the agent's own list, used where the EHR does not accept the decision"
+  ]
+ ]
+}
