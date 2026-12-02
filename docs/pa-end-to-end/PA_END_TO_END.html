@@ -1153,6 +1153,7 @@ ol li{overflow-wrap:anywhere}
 </tr>
 </tbody>
 </table></div>
+<p><strong>Connection checks (from the separate connectors research, <code>docs/pa-integration/CONNECTORS_RESEARCH.md</code>).</strong> All seven major EHRs checked offer FHIR R4 and a SMART app launch, but order-time CDS Hooks was confirmed only for Epic. Each EHR vendor registers an app, and then each hospital or practice must switch it on; some charge fees or need a contract for write access. Writing the decision back into the EHR is possible through FHIR on some EHRs and not on others, so the agent also keeps its own work list. For Original Medicare, esMD is reached through a CMS-listed Health Information Handler.</p>
 <p><strong>Recommended starting point.</strong> For a provider organisation, start inside the EHR: a CDS Hooks service at order time with a SMART app for the form, approval and status, because clinicians and staff then never leave the EHR. For a client that is another application (billing, scheduling, an EHR that already has its own ePA, or an AI assistant), start with the FHIR or REST API or the MCP server, because that application already has its own screens and needs only the operations. The agent core, the rules and the approvals are the same behind every plug-in point.</p>
 <h3 id="authentication-and-authorization">Authentication and authorization</h3>
 <ul>

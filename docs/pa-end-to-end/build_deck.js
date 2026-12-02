@@ -214,8 +214,8 @@ title(s, "Step by step, the three routes work differently");
     [rh("In one line", "How requests travel"), k("Fully electronic from 2027: the EHR talks to the payer's system"), k("Mostly manual: payer websites, fax and phone"), k("Electronic upload to Medicare, but outside the EHR")],
     [rh("1  Check", "Where rules come from"), c("The payer's check service (CRD) answers at order signing; until 2027, its PA list"), c("Each payer's own lists, policies and criteria (such as InterQual)"), c("Medicare's fixed program lists and regional coverage rules (LCDs)")],
     [rh("2  Gather", "Evidence needed"), c("The payer's own form (DTR), filled from the chart"), c("Whatever each payer's policy asks for; it differs from payer to payer"), c("The records the coverage rule and program checklist ask for")],
-    [rh("3  Submit", "How it is sent"), c("Electronic request (PAS); until 2027, website, fax or X12 278"), c("Mostly payer websites (about 16 minutes each); X12 278, fax or phone"), c("Upload through esMD or a contractor portal, or fax; Medicaid: state portal")],
-    [rh("4  Response", "What comes back"), c("The decision, straight into the EHR, with a specific reason for any denial"), c("A reply in the same channel: website message, letter, X12 278 or call"), c("A decision letter with a tracking number that must go on the claim")],
+    [rh("3  Submit", "How it is sent"), c("Electronic request (PAS); until 2027, website, fax or X12 278"), c("Mostly payer websites (about 16 minutes each); X12 278, fax or phone"), c("Upload to esMD through an approved service, a portal, or fax; Medicaid: state portal")],
+    [rh("4  Response", "What comes back"), c("The decision comes back electronically, with a specific reason for any denial"), c("A reply in the same channel: website message, letter, X12 278 or call"), c("A decision letter with a tracking number that must go on the claim")],
     [rh("5  Follow-up", "Deadlines and appeals"), c("72 hours or 7 days; plan appeal, then independent review"), c("72 hours or 15 days (employer plans); internal appeal, then outside review"), c("Mostly 7 days; resend; appeal only after a claim denial")],
   ], { x: MX, y: TOP - 0.05, w: CW, colW: [2.35, 3.16, 3.16, 3.16], rowH: [0.62, 0.58, 0.62, 0.58, 0.62, 0.62, 0.62], border: { type: "solid", pt: 0.75, color: RULE }, valign: "middle", margin: [0.03, 0.12, 0.03, 0.12], fontFace: BODY, objectName: "Routes by step" });
 }
@@ -297,7 +297,7 @@ s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route A, ePA plans: from 2027, EHR and payer connect directly");
 routeSlide({
   config: "This route is a payer setting of the Submit agent",
-  def: ["Route A: plans under the federal ePA rule", "Fully electronic from 2027: the clinic's EHR and the payer's system talk directly. Covers Medicare Advantage, exchange plans and Medicaid managed care plans, and, from 2027, state-run Medicaid and CHIP (CMS-0057-F). Drugs are not included yet."],
+  def: ["Route A: plans under the federal ePA rule", "From 2027 the EHR and the payer's system talk directly, but not every payer will be ready on day one. Covers Medicare Advantage, exchange plans and Medicaid managed care plans, and, from 2027, state-run Medicaid and CHIP (CMS-0057-F). Drugs are not included yet."],
   today: [
     ["Staff, by hand", "Look up the payer's PA list online"],
     ["Staff, by hand", "Copy chart notes into the payer's form"],
@@ -305,7 +305,7 @@ routeSlide({
     ["The payer", "Replies by letter, with a reason"],
     ["Staff, by hand", "Watch the 72-hour and 7-day deadlines"],
   ],
-  agent: ["Asks the payer's check service (CRD) at order signing", "Fills the payer's form (DTR) from the chart", "Sends it to the payer's system (PAS)", "Puts the decision into the EHR", "Tracks deadlines and drafts appeals"],
+  agent: ["Asks the payer's check service (CRD) at order signing", "Fills the payer's form (DTR) from the chart", "Sends it to the payer's system (PAS)", "Records the decision in the EHR, or in a work list", "Tracks deadlines and drafts appeals"],
   terms: [
     ["CRD", "The payer's check: is PA needed, and what to send?"],
     ["PA form (DTR)", "The payer's questions; the chart fills most of it."],
@@ -330,6 +330,7 @@ s.addNotes([
   "The payer's CRD answer is the authority. The client's rule store is the backup when a payer has no CRD, and an early warning when the two disagree.",
   "Who and when: Medicare Advantage, Medicaid and CHIP, and plans on the federal exchange, from 1 January 2027 (managed care by rating period, exchange plans by plan year) [3][66]. A CY 2028 MA proposed rule (20 November 2026) would also require MA providers to submit through the plan's FHIR PA API [75]. Not for drugs until CMS-0062-P, still a proposed rule, is final [11][12].",
   "Colour key, used on every slide: blue is the PA agent, June bud is a person deciding, a grey outline is work done by staff today or by another system.",
+  "Connectors research (separate pack): payer readiness varies. Aetna, Elevance and Kaiser say 1 January 2027; UnitedHealthcare and Optum list their APIs as coming soon; some plans list none yet. X12 278 through a clearinghouse stays the working fallback. Whether the decision can be written back into the EHR depends on the EHR: some allow it through FHIR, others are read-only, so the agent keeps a work list as well.",
 ].join("\n"));
 
 s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
@@ -366,17 +367,17 @@ s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Route C, government programs: electronic upload, but outside the EHR");
 routeSlide({
   config: "This route is a payer setting of the Submit agent",
-  def: ["Route C: government programs run directly (Original Medicare; state-run Medicaid until 2027)", "Electronic, but not inside the EHR: staff upload to Medicare's system (esMD) for listed services only. State Medicaid uses its own portals until it moves to Route A in 2027."],
+  def: ["Route C: government programs run directly (Original Medicare; state-run Medicaid until 2027)", "Electronic, but not inside the EHR: staff upload to Medicare's system (esMD) via an approved service, for listed services only. State Medicaid uses its own portals until 2027."],
   todayLabel: "Original Medicare today",
   medicaid: { label: "State Medicaid today", text: "Staff use the state's portal or a paper form (California: a TAR). Decisions in 72 hours or 7 days." },
   today: [
     ["Staff, by hand", "Check Medicare's PA lists and rules"],
     ["Staff, by hand", "Collect the records the checklist needs"],
-    ["Staff, online", "Upload through esMD or a portal"],
+    ["Staff, online", "Upload via an esMD service or portal"],
     ["Contractor (MAC)", "Sends a decision and tracking number"],
     ["Staff, by hand", "Resend if not approved"],
   ],
-  agent: ["Checks every Medicare PA program", "Matches the chart to the checklist", "Sends it through esMD", "Saves the tracking number", "Drafts the resubmission"],
+  agent: ["Checks every Medicare PA program", "Matches the chart to the checklist", "Sends through esMD", "Saves the tracking number", "Drafts the resubmission"],
   terms: [
     ["CMS programs", "Medicare's PA lists."],
     ["LCD", "A regional Medicare coverage rule."],
@@ -392,6 +393,7 @@ s.addNotes([
   "The decision carries a unique tracking number that must be on the claim; it is valid for 120 days for OPD, ASC and WISeR. A non-affirmation cannot be appealed but can be resubmitted; appeals start after a claim denial [48][63][90][93]. OPD and DMEPOS decide within 7 calendar days, 2 business days if expedited; home health review choice takes 10 business days [47][49][53].",
   "With the agent: the prototype already screens every program by state and date. The agent adds evidence matching against the local coverage determination, X12 278 through esMD via a health information handler, and tracking of the number's validity [57].",
   "Second row, state Medicaid today: each state runs its own process, for example Texas through its portal and on paper, and California through Treatment Authorization Requests (TARs) in its electronic TAR system [60][61]. Decisions within 72 hours (expedited) or 7 calendar days (standard) from 2026, or shorter under state law [21]; a PA decision gets a state fair hearing [119][120]. Today the agent can only prepare a state portal package for staff to submit. Medicaid fee-for-service is run by each state today, through portals and paper [60][61]. Medicaid and CHIP are CMS-0057-F payers, so they move to Route A from 2027 [3][66]. A PA decision gets a state fair hearing [119][120].",
+  "Connectors research (separate pack): providers do not send to esMD directly. They use one of the 18 CMS-listed Health Information Handlers, or become one; CMS stopped running its own handler service in September 2025.",
 ].join("\n"));
 
 // ---------- 7. A person decides ----------
@@ -417,7 +419,7 @@ title(s, "A person decides at every point that matters");
   box(s, "Response", col(4), ly(2), bw, bh, "4  Response", null, "staff");
   const ow = 1.75, ox = R - ow;
   box(s, "Denied", ox, ly(0), ow, bh, "Denied", "Person decides next", "person");
-  box(s, "Approved", ox, ly(1), ow, bh, "Approved", "Saved to the EHR", "agent");
+  box(s, "Approved", ox, ly(1), ow, bh, "Approved", "Recorded for clinic", "agent");
   box(s, "More information", ox, ly(2), ow, bh, "More information", "Back to step 2", "staff");
   arrow(s, col(0) + bw + 0.04, cy(1), col(1) - 0.04, cy(1));
   elbow(s, [[col(1) + bw + 0.04, cy(1)], [col(2) - 0.17, cy(1)], [col(2) - 0.17, cy(0)], [col(2) - 0.04, cy(0)]]);
@@ -456,7 +458,7 @@ title(s, "A set of agents on one platform, each usable alone");
   text(s, "What runs the steps", O.x, top - 0.02, O.w, 0.26, { size: 12, head: true, bold: true, color: MUTED, name: "Orch heading" });
   text(s, "The agents", A.x, top - 0.02, A.w, 0.26, { size: 12, head: true, bold: true, color: MUTED, name: "Agents heading" });
   const y0 = top + 0.32;
-  const plugs = [["Any EHR", "CDS Hooks and a SMART app"], ["An EHR with its own ePA", "FHIR API"], ["Billing or front desk", "REST API"], ["An AI assistant", "MCP server"]];
+  const plugs = [["Most EHRs", "A SMART app; CDS Hooks where offered"], ["An EHR with its own ePA", "FHIR API"], ["Billing or front desk", "REST API"], ["An AI assistant", "MCP server"]];
   plugs.forEach(([t, d], i) => {
     const y = y0 + i * ap;
     box(s, `Plug ${i + 1}`, P.x, y, P.w, ah, t, d, "staff", { size: 13 });
@@ -492,6 +494,7 @@ s.addNotes([
   "The agents. Check and Gather decides whether PA is needed (the payer's CRD answer decides when offered; the rule store is the backup) and builds this payer's evidence, including DTR answers saved as a QuestionnaireResponse [5][112]. Submit has one adapter per payer channel and one routing rule: ePA (PAS, a FHIR Claim bundle) when the payer offers it; otherwise X12 278 through a clearinghouse, a portal package or fax that staff send, or esMD for Original Medicare. The three routes become payer configuration, and the PAS adapter is built first [7][57][30]. Response and Follow-up reads the ClaimResponse or reply, tracks clocks, answers requests for more information (PAS Task, CDex $submit-attachment) and drafts appeals [7][105][106].",
   "Review is for the payer persona only. It may approve clear cases automatically: CMS expects some decisions in real time, with others needing clinical review, and the 2025 industry pledge commits to real-time approvals for more requests [129][15]. Anything else goes to a clinician. It never denies on medical necessity: for Medicare Advantage, such adverse decisions must be reviewed by a physician or other appropriate health care professional (42 CFR 422.566(d)) [20], and CMS says algorithms may assist but decisions must rest on the individual's circumstances [17]. California SB 1120 says AI tools may not supplant provider decision making [40]; Maryland and Nebraska have similar laws (document Part 7) [130][131].",
   "The shared base holds the payer configuration (routes, rule store, endpoints), the audit log, and plug-in capabilities such as document AI for faxed or scanned records, whose output a person checks (Part 7).",
+  "Connectors research (separate pack): all seven major EHRs checked offer FHIR R4 and a SMART app launch, but order-time CDS Hooks was confirmed only for Epic, which also runs CRD, DTR and PAS itself. Hence the label 'Most EHRs: a SMART app; CDS Hooks where offered'.",
 ].join("\n"));
 
 // ---------- 9. Build time and run time ----------
@@ -724,7 +727,7 @@ s = pres.addSlide({ masterName: "KANINI_TITLE_ONLY" });
 title(s, "Different connectors, the same agents behind them");
 {
   const cards = [
-    ["CDS Hooks + SMART", "Any EHR", "Checks PA as the order is signed"],
+    ["SMART + CDS Hooks", "Most EHRs", "An app in the EHR; order-time checks where allowed"],
     ["FHIR API", "EHRs with ePA", "Adds backup channels and appeals"],
     ["REST API", "Billing tools", "Includes overnight screening"],
     ["MCP server", "An AI assistant", "A person still approves sending"],
@@ -753,13 +756,14 @@ title(s, "Different connectors, the same agents behind them");
     s.addText(runs, { x: x + 0.3, y: py + 0.18, w: half - 0.6, h: ph - 0.3, fontFace: BODY, color: INK, valign: "top", margin: 0, isTextBox: true, objectName: `${name} text` });
   };
   panel(MX, "What the host app must provide", "Patient and order details, access to the chart, the signed-in user, and a screen to approve.", "Host panel");
-  panel(MX + half + 0.3, "How it is delivered", "Runs in the client's environment, one setup per client, secure sign-in (SMART and OAuth), registered once with each EHR vendor.", "Delivery panel");
+  panel(MX + half + 0.3, "How it is delivered", "Runs in the client's own environment with secure sign-in (SMART and OAuth). Registered with each EHR vendor, then switched on by each hospital or practice.", "Delivery panel");
 }
 source(s, "Sources: KANINI analysis; HL7 CDS Hooks 2.0; Da Vinci CRD and PAS");
 s.addNotes([
-  "Four different connectors, one set of agents: whichever way an app connects, the same Check and Gather, Submit, and Response and Follow-up agents and the same rules run behind it. These are the same four plug-in points as slide 9, with the recommended starting point. The two lower panels list what the host app must provide (patient and order context, chart access through FHIR, the signed-in user through SMART sign-in, an approval screen) and how the agents are delivered [4][113][116]. Registering once with each EHR vendor is a design assumption to confirm with each vendor.",
+  "Four different connectors, one set of agents: whichever way an app connects, the same Check and Gather, Submit, and Response and Follow-up agents and the same rules run behind it. These are the same four plug-in points as slide 9, with the recommended starting point. The two lower panels list what the host app must provide (patient and order context, chart access through FHIR, the signed-in user through SMART sign-in, an approval screen) and how the agents are delivered [4][113][116]. Each EHR vendor registers the app, and then each hospital or practice must switch it on; some EHRs charge fees or need a contract for write access (connectors research, Part 1).",
   "For a provider organisation, start inside the EHR: a CDS Hooks service at order signing with a SMART on FHIR app for the form, approval and status. Clinicians and staff then never leave the EHR. CRD servers must answer most hooks within 5 seconds, so the agent needs a fallback card when a payer is slow [5][6][113][114].",
   "For a client that is another application, start with an API or the MCP server: that application already has its own screens and needs only the operations. An EHR that already has certified CRD, DTR and PAS clients uses a PAS-shaped FHIR API, and the agent adds routing, fallbacks, clocks and audit behind it [7][65]. Billing and front-desk systems use the REST API. AI assistants use the MCP server; submission tools need an approval token bound to a user, an order and a content hash.",
+  "Connectors research (separate pack): CDS Hooks at order time was confirmed only for Epic; the other EHRs offer a SMART app launch. Each hospital or practice switches on the app after vendor registration.",
 ].join("\n"));
 
 (async () => {

@@ -726,6 +726,8 @@ This tests routing and fallback, not only the happy path. The ESA and IV iron ru
 | MCP server | Tools: `pa_check`, `pa_documentation`, `pa_prepare_submission`, `pa_submit` (approval-gated), `pa_status`, `pa_followup_draft` | AI applications and assistants | Same contract as the REST API; submission tools need an approval token |
 | Plain REST API | The same operations as JSON | Practice management, RCM and scheduling systems | OpenAPI contract; idempotency keys on submission |
 
+**Connection checks (from the separate connectors research, `docs/pa-integration/CONNECTORS_RESEARCH.md`).** All seven major EHRs checked offer FHIR R4 and a SMART app launch, but order-time CDS Hooks was confirmed only for Epic. Each EHR vendor registers an app, and then each hospital or practice must switch it on; some charge fees or need a contract for write access. Writing the decision back into the EHR is possible through FHIR on some EHRs and not on others, so the agent also keeps its own work list. For Original Medicare, esMD is reached through a CMS-listed Health Information Handler.
+
 **Recommended starting point.** For a provider organisation, start inside the EHR: a CDS Hooks service at order time with a SMART app for the form, approval and status, because clinicians and staff then never leave the EHR. For a client that is another application (billing, scheduling, an EHR that already has its own ePA, or an AI assistant), start with the FHIR or REST API or the MCP server, because that application already has its own screens and needs only the operations. The agent core, the rules and the approvals are the same behind every plug-in point.
 
 ### Authentication and authorization
