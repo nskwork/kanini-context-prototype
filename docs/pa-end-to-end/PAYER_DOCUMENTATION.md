@@ -151,7 +151,7 @@ If the same member were on a UnitedHealthcare commercial plan, the agent would r
 | Genetic counseling | Not mentioned | Recommended by NCCN, "not required for payment" [23] | Not required for this test [24] | "strongly recommended", not required [25] |
 | Other | Results go to the treating physician [22] | Records kept and available on request [23] | Not for people under 18 [24] | Prior test results, family members' results, and "How clinical management will be impacted" [25] |
 
-**What it shows.** Medicare and UnitedHealthcare disagree on who can be tested at all, not just on paperwork. The most important item, the pedigree, usually sits outside structured data. Medicare's lab program, MolDX, works through test registration and coverage rules rather than PA (partly verified; see PA_DECISION_MAP.md section 3).
+**What it shows.** Medicare and UnitedHealthcare disagree on who can be tested at all, not just on paperwork. The most important item, the pedigree, usually sits outside structured data. Medicare's lab program, MolDX, works through test registration and coverage rules rather than PA (partly verified; see PA_DECISION_MAP.md section 5).
 
 ### 4.5 Structured data and free text
 
@@ -353,7 +353,7 @@ For each payer and service, four questions decide what an assistant can do and w
 | UnitedHealthcare commercial, lumbar MRI | Yes [10] | Portal, plus EDI and API [30] | Partly: dates and codes yes; graded exam and trial failure in notes | Confirm the exam and trial evidence; judge red flags |
 | UnitedHealthcare commercial, lumbar fusion | Checklist yes [16]; criteria licensed [15] | Portal; images by portal only [16] | Labs yes; radiology findings and function in notes | Apply licensed criteria; confirm imaging findings |
 | Aetna commercial, lumbar fusion | Yes [14] | Not verified | Labs and therapy claims yes; function and addenda in notes | Surgeon addendum; function |
-| UnitedHealthcare MA, Injectafer | Yes [18]; in the rule store today | Under CMS-0057-F, but drugs are excluded, so no PA API for this drug [PA_DECISION_MAP.md] | Mostly: administration records and claims | Confirm "minimal clinical response" |
+| UnitedHealthcare MA, Injectafer | Yes [18]; in the rule store today | Under CMS-0057-F, but drugs are excluded, so no PA API for this drug [PA_DECISION_MAP.md, sections 2.2 and 5] | Mostly: administration records and claims | Confirm "minimal clinical response" |
 | UnitedHealthcare commercial, Injectafer | Yes [19] | Not verified | Labs yes, with a timing window | The prescriber attestation |
 | Cigna commercial, Injectafer (IDA, other) | Yes [20] | Not verified | Little to test | The prescriber statement |
 | UnitedHealthcare commercial, BRCA | Yes [25][47] | Not verified | Cancer codes yes; pedigree usually not | Pedigree and family history; the reason for testing |
@@ -379,7 +379,7 @@ For each payer and service, four questions decide what an assistant can do and w
 - MolDX described as registration and coverage, not PA.
 - The meaning of AAA03 code 36. Also a conflict between two public guides on AAA03 codes 43 and 51.
 - Portal file type and size limits.
-- Whether X12 278 would stay allowed alongside FHIR if CMS-0062-P is finalized. Its comment period closed on 15 June 2026, and its payer provisions were still proposed on 4 December 2026 (PA_DECISION_MAP.md, section 4.6).
+- Whether X12 278 would stay allowed alongside FHIR if CMS-0062-P is finalized. Its comment period closed on 15 June 2026, and its payer provisions were still proposed on 4 December 2026 (PA_DECISION_MAP.md, sections 2.2 and 2.4).
 
 **Access notes.** None of the following was worked around:
 - The OIG report was read on oversight.gov, the official Inspectors General site, because oig.hhs.gov returned a server error.
