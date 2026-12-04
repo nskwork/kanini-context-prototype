@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prior authorization today</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="name">Prior authorization today</span>
+      <span class="proto">Research draft</span>
+    </div>
+    <nav class="pages" aria-label="Pages">
+      <button data-page="map">Decision map</button>
+      <button data-page="walk">Walk a path</button>
+      <button data-page="ref">Reference</button>
+      <button data-page="src">Sources and open questions</button>
+    </nav>
+    <span class="ver" id="ver"></span>
+  </header>
+
+  <main>
+    <!-- 1. Decision map: which path is this case on? -->
+    <section class="page map" id="page-map" aria-labelledby="map-title">
+      <div class="maphead">
+        <h1 id="map-title">Which path is this case on?</h1>
+        <p class="sub">Four things change the steps: an emergency, a hospital stay, a pharmacy benefit, and someone else performing what was ordered. Everything else changes a detail inside a step.</p>
+      </div>
+      <div class="settings" role="group" aria-labelledby="settings-label">
+        <span class="lbl-inline" id="settings-label">Care setting</span>
+        <div class="pills" id="settings"></div>
+      </div>
+      <div class="mapgrid">
+        <section class="panel col-left" aria-labelledby="left-title">
+          <h2 class="h3" id="left-title">Questions that pick the path</h2>
+          <div id="left"></div>
+        </section>
+        <section class="col-paths" aria-label="Six paths">
+          <div class="pathgrid" id="pathcards"></div>
+        </section>
+        <section class="panel col-payer" aria-labelledby="payer-title">
+          <h2 class="h3" id="payer-title">What the payer changes</h2>
+          <p class="small mute">The payer changes the channel and the decision clock, not the path.</p>
+          <div id="payercards"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 2. Walk a path: who does each step today -->
+    <section class="page walk" id="page-walk" aria-label="Walk a path" hidden>
+      <div class="controls" role="region" aria-label="Choose what to show">
+        <div class="group">
+          <h2 class="lbl" id="pathpick-label">Path</h2>
+          <div class="pathpick" role="tablist" aria-labelledby="pathpick-label" id="pathpick"></div>
+        </div>
+        <div class="group">
+          <label class="lbl" for="casepick">Start from a case</label>
+          <select id="casepick"></select>
+        </div>
+        <div class="group" id="switches"></div>
+        <div class="group" id="lens"></div>
+        <div class="group" id="outcome"></div>
+        <div class="group" id="painbox"></div>
+        <div class="group" id="openbox"></div>
+      </div>
+      <div class="lanewrap" id="lanepanel" role="tabpanel">
+        <div class="lanehead">
+          <div class="lanetext">
+            <span class="lbl" id="lane-kicker"></span>
+            <h1 id="lane-title"></h1>
+            <p class="when" id="lane-when"></p>
+          </div>
+          <button class="btn ghost sm" id="fullcard">Full path card</button>
+        </div>
+        <div class="swim" id="swim">
+          <div class="swimgrid" id="swimgrid"></div>
+          <svg class="arrows" id="arrows" aria-hidden="true">
+            <defs>
+              <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b778a"/></marker>
+              <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#4d9bff"/></marker>
+            </defs>
+            <g id="arrowg"></g>
+          </svg>
+        </div>
+        <div class="legend">
+          <span><i class="k lit"></i>On this route</span>
+          <span><i class="k ok"></i>Route ends here</span>
+          <span><i class="k open"></i>Open: an expert question. Unverified: not in a public source</span>
+          <span>Click a step for details and sources</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Reference -->
+    <section class="page doc" id="page-ref" aria-label="Reference" hidden>
+      <div class="wrap">
+        <div class="seg" role="tablist" aria-label="Reference" id="reftabs"></div>
+        <div id="refbody" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 4. Sources and open questions -->
+    <section class="page doc" id="page-src" aria-label="Sources and open questions" hidden>
+      <div class="wrap">
+        <div class="seg" role="tablist" aria-label="Sources and open questions" id="srctabs"></div>
+        <div id="srcbody" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Details drawer, shared by every page -->
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+      <div class="drawer-head">
+        <span class="lbl" id="dkind"></span>
+        <button class="xbtn" id="dclose" aria-label="Close details">&times;</button>
+      </div>
+      <div class="drawer-body" id="dbody"></div>
+    </div>
+  </main>
+</div>
+
+<script src="data/research.js"></script>
+<script src="data/model.js"></script>
+<script src="data/numbers.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
