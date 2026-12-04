@@ -105,7 +105,7 @@ flowchart TD
 | Confirm before the service | At UnitedHealthcare, a freestanding imaging center must confirm PA is complete before the scan | [56] |
 | Notify at admission | 24 hours at UnitedHealthcare, two business days at Aetna | [24][48] |
 
-Pharmacy PA can also be sent through web ePA portals such as CoverMyMeds and Surescripts, or a plan's own portal [86][87].
+Pharmacy PA can also be sent through web ePA portals run by ePA vendors, or a plan's own portal [86][87].
 
 ### 1.4 The six paths in plain words
 
@@ -334,7 +334,7 @@ flowchart LR
 | :-- | :-- | :-- |
 | Check | The prescriber checks the plan's formulary and benefit rules [66]; or the pharmacy claim rejects with code 75 [65]. Medical or pharmacy benefit? | Prescriber and office staff; the pharmacist sees the reject |
 | Gather | Prior drugs tried, labs, diagnosis | Office staff; the prescriber signs |
-| Submit | NCPDP SCRIPT ePA through e-prescribing [66]; a web ePA portal such as CoverMyMeds or Surescripts, or the PBM's own portal [86][87]; phone [86]; or fax [65][87]. Part D has required support since 2022 [29] (partly verified) | Prescriber and office staff [66] |
+| Submit | NCPDP SCRIPT ePA through e-prescribing [66]; a web ePA portal run by an ePA vendor, or the PBM's own portal [86][87]; phone [86]; or fax [65][87]. Part D has required support since 2022 [29] (partly verified) | Prescriber and office staff [66] |
 | Response | Approve, deny or ask for more information, in SCRIPT [66] | Payer or PBM reviewer |
 | Follow-up | Appeal if denied, also in SCRIPT [66] | Prescriber |
 
@@ -754,7 +754,7 @@ Checked between 1 and 4 December 2026. Sources 58 to 69 were added on 4 December
 84. Ohio Department of Medicaid, MyCare Ohio Prior Authorization and Level of Care for Medicare Nursing Facility Stays, October 2018. https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/Providers/ProviderTypes/Managed%20Care/PolicyGuidance/MCOP-NF-FAQ.pdf
 85. UnitedHealthcare, Skilled nursing facility prior authorization and inpatient admission process, quick reference guide PCA-3-24-02281 (December 2024). https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-PA-Inpatient-Admission-Process.pdf
 86. Express Scripts, Prior Authorization Program, updated 2 August 2023. https://www.express-scripts.com/art/open_enrollment/KeyCorpPriorAuthorization.pdf
-87. Medi-Cal Rx (California DHCS), Prior Authorization Submission Reminders, last updated 31 August 2026. https://medi-calrx.dhcs.ca.gov/cms/medicalrx/static-assets/documents/provider/bulletins/2022.05_A_PA_Submission_Reminders.pdf
+87. Medi-Cal Rx (California DHCS), Prior Authorization Submission Reminders (read 4 December 2026). https://medi-calrx.dhcs.ca.gov/cms/medicalrx/static-assets/documents/provider/bulletins/2022.05_A_PA_Submission_Reminders.pdf
 88. CMS, Prior Authorization Application Programming Interface Workflow (CMS-0057-F). https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf
 89. CMS, Prior Authorization Process for Certain Hospital Outpatient Department (OPD) Services: Frequently Asked Questions, 14 November 2024. https://www.cms.gov/files/document/opd-frequently-asked-questions.pdf
 90. 42 CFR 422.568 (LII). https://www.law.cornell.edu/cfr/text/42/422.568

@@ -975,10 +975,11 @@ So each agent can be offered on its own, or the set as one product.
 
 ## Phase 2 additions (4 December 2026)
 
-Two documents extend this research. Each has its own numbered sources.
+Two documents and a dashboard extend this research. Each document has its own numbered sources.
 
-- **`PA_DECISION_MAP.md`** is the path map. It opens with "Find your path": a hub diagram and a plain-language table that sort every case into one of six paths by care setting and service. Each path has a card with a swimlane diagram, when PA happens, the five steps, where a person decides and the main pain points. A lookup table maps setting and service to path, and a second table maps payer to channel. It also checks the belief that emergencies have no PA. `PA_PATH_MAP.pptx` shows the same map as slides.
-- **`PAYER_DOCUMENTATION.md`** shows how documentation requirements differ for the same service, with four side-by-side examples: lumbar MRI, lumbar fusion, IV iron and BRCA testing. It designs a documentation assembly agent for the Gather step that feeds the Submit agent, describes the package for each channel, verifies the expert's denial codes, and sets out a per-payer, per-step framework for what an assistant can do and what needs a person.
+- **`PA_DECISION_MAP.md`** shows how prior authorization works today. It sorts every case into one of six paths by care setting and service: emergency, scheduled outpatient, split ownership, pharmacy-benefit drugs, elective inpatient and post-acute. Each path has a card with a flowchart, when PA happens, the five steps and the main pain points. It also sets out who does the work today, a lookup table from setting and service to path, the payer route and channel today, and a check of the belief that emergencies have no PA. `PA_PATH_MAP.pptx` shows the map as slides.
+- **`PAYER_DOCUMENTATION.md`** shows why documentation requirements differ by payer for the same service. It gives four side-by-side examples: lumbar MRI, lumbar fusion, IV iron and BRCA testing. It also covers what each channel carries today and the denial reasons that missing documentation causes.
+- **`docs/pa-end-to-end/dashboard`** is an interactive view of the two documents. Open `dashboard/index.html` in a browser; no server or internet connection is needed. It adds no facts of its own. Its check script fails if the dashboard drifts from the documents.
 
 **Corrections and refinements to this document.**
 

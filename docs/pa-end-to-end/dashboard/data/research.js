@@ -533,7 +533,7 @@ window.PA_RESEARCH = {
     ],
     [
      "Submit",
-     "NCPDP SCRIPT ePA through e-prescribing [66]; a web ePA portal such as CoverMyMeds or Surescripts, or the PBM's own portal [86][87]; phone [86]; or fax [65][87]. Part D has required support since 2022 [29] (partly verified)",
+     "NCPDP SCRIPT ePA through e-prescribing [66]; a web ePA portal run by an ePA vendor, or the PBM's own portal [86][87]; phone [86]; or fax [65][87]. Part D has required support since 2022 [29] (partly verified)",
      "Prescriber and office staff [66]"
     ],
     [
@@ -1724,7 +1724,7 @@ window.PA_RESEARCH = {
    "notVerified": false
   },
   "87": {
-   "title": "Medi-Cal Rx (California DHCS), Prior Authorization Submission Reminders, last updated 31 August 2026",
+   "title": "Medi-Cal Rx (California DHCS), Prior Authorization Submission Reminders (read 4 December 2026)",
    "url": "https://medi-calrx.dhcs.ca.gov/cms/medicalrx/static-assets/documents/provider/bulletins/2022.05_A_PA_Submission_Reminders.pdf",
    "notVerified": false
   },
