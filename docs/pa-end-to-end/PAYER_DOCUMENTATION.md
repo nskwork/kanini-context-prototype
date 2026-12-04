@@ -1,8 +1,8 @@
-# Payer documentation: why it differs, and an agent that assembles it
+# Payer documentation today: why it differs
 
-Research and design only. No application code was written or changed. Status as of 4 December 2026. Every regulatory, standards, payer and policy claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Design proposals are labeled as proposals. Points marked "KANINI analysis" are reasoning, not sourced fact. All patient details are synthetic.
+Research only. No application code was written or changed. Status as of 4 December 2026. This document describes how payer documentation works today. Every regulatory, standards, payer and policy claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Points marked "KANINI analysis" are reasoning, not sourced fact. All patient details are synthetic.
 
-This document extends phase 1 (`PA_END_TO_END.md`) and sits beside `PA_DECISION_MAP.md`. It covers the Gather step: for one order and one payer, what evidence the payer wants, where that evidence sits in the chart, and how it reaches the Submit agent.
+This document extends phase 1 (`PA_END_TO_END.md`) and sits beside `PA_DECISION_MAP.md`. It covers the Gather step: for one order and one payer, what evidence the payer wants, where that evidence sits in the chart, and what each channel carries today. Design proposals that were here are in `PA_PROPOSAL_NOTES.md`.
 
 ## Contents
 
@@ -10,12 +10,10 @@ This document extends phase 1 (`PA_END_TO_END.md`) and sits beside `PA_DECISION_
 - [2. Evidence that requirements differ](#2-evidence-that-requirements-differ)
 - [3. Where payers publish requirements](#3-where-payers-publish-requirements)
 - [4. Worked examples, side by side](#4-worked-examples-side-by-side)
-- [5. The documentation assembly agent (design)](#5-the-documentation-assembly-agent-design)
-- [6. The package for each channel](#6-the-package-for-each-channel)
-- [7. Denial reasons and the documentation that prevents them](#7-denial-reasons-and-the-documentation-that-prevents-them)
-- [8. Assistant or person: a per-payer, per-step framework](#8-assistant-or-person-a-per-payer-per-step-framework)
-- [9. Questions for the subject-matter expert](#9-questions-for-the-subject-matter-expert)
-- [10. Not verified](#10-not-verified)
+- [5. What each channel carries today](#5-what-each-channel-carries-today)
+- [6. Denial reasons and the documentation that prevents them](#6-denial-reasons-and-the-documentation-that-prevents-them)
+- [7. Questions for the subject-matter expert](#7-questions-for-the-subject-matter-expert)
+- [8. Not verified](#8-not-verified)
 - [Sources](#sources)
 
 ---
@@ -32,7 +30,7 @@ The same service needs different evidence for different payers. The differences 
 - **Different places.** Criteria sit in public policies, in licensed criteria sets, in vendor guidelines, or in questionnaires that only appear when a request is made (section 3).
 - **Different sources in the chart.** Lab values and codes are structured data. "Failed" conservative care, functional limits and family history usually sit in free-text notes (section 4.5).
 
-Staff today read each policy, find each item in the chart, and build a package for each channel. When an item is missing, the request is pended or denied (section 7).
+Staff today read each policy, find each item in the chart, and build a package for each channel. When an item is missing, the request is pended or denied (section 6).
 
 ## 2. Evidence that requirements differ
 
@@ -74,8 +72,6 @@ The survey has no item that measures documentation burden on its own (not verifi
 | Payer questionnaires (Da Vinci DTR) | Questionnaires "represent the information needs that providers must satisfy"; they "SHALL include logic that supports population from the EHR where possible" [7] | Yes, through the payer's DTR service, at request time |
 | Medicare WISeR checklists | Documentation checklists per service, in the WISeR provider guide [8] | Yes, public |
 
-**What this means for the ingestion agent.** Policy documents go in, draft rules come out, and a person approves every rule before use. Public policies and checklists can feed that pipeline. Licensed criteria, and guidelines whose terms bar AI use, cannot. For those, a person writes the rule by hand from the client's licensed copy, or the rule store records only that PA is required and leaves the criteria to staff.
-
 ## 4. Worked examples, side by side
 
 Each example compares the same service across payers. The quotes are the payers' own words.
@@ -110,7 +106,7 @@ Lumbar fusion was chosen over knee arthroscopy because more payers publish compa
 
 **What it shows.** Aetna names specific lab thresholds and the evidence it accepts. UnitedHealthcare keeps its criteria in a licensed set but publishes a records checklist. Medicare sets no duration for degenerative instability.
 
-### 4.3 Drug, medical benefit: IV iron, Injectafer (HCPCS J1439), with the rule store in use
+### 4.3 Drug, medical benefit: IV iron, Injectafer (HCPCS J1439)
 
 | | Original Medicare | UnitedHealthcare MA | UnitedHealthcare commercial | Cigna commercial |
 | :-- | :-- | :-- | :-- | :-- |
@@ -119,26 +115,6 @@ Lumbar fusion was chosen over knee arthroscopy because more payers publish compa
 | Step therapy | None | "Trial of at least 3 weeks of therapy, to at least two of the preferred intravenous iron therapies each, resulting in minimal clinical response"; or contraindication or intolerance to two; or "Continuation of prior therapy within the past 365 days" [18] | Oral iron failure first. Then "laboratory values demonstrating treatment failure to at least two" IV irons, taken "within 4 to 12 weeks following the last dose" [19] | For "IDA, Other", oral iron tried and, "According to the prescriber", ineffective or intolerable. No IV step for that indication [20] |
 | Labs | None stated | Not stated in the step policy | Iron deficiency defined as "Serum ferritin < 30 ng/mL or transferrin saturation (TSAT) < 20%", with other limits for CKD and heart failure [19] | None in the criteria |
 | Other | | A paid claim "within the past 365 days" counts as current therapy [18] | A prescriber attestation that Injectafer "would be expected to be superior" [19] | CKD: prescribed by or with a nephrologist or hematologist [20] |
-
-**The rule store already holds the UnitedHealthcare MA rule.** The prototype rule `kc:rule/J1439/uhc-step-therapy` (in `kanini_context/rules/uhc-ma-partb-step-therapy.json`) is a `documentation_requirement`:
-- **Scope:** `medicare_advantage` and `uhc`, with the condition `dialysis_status = none`.
-- **One group with `logic: any`.** Any one of three items satisfies it:
-  - `KCDE|iv-iron-preferred-trials`;
-  - `KCDE|iv-iron-preferred-intolerance`;
-  - `KCDE|iv-iron-continuation-365d`.
-- **Value type:** all three items are `attachment`.
-- **Source text:** the payer's quote, page and section are stored with the rule, and a named person approved it.
-
-**A synthetic walk-through.** A Medicare Advantage member with CKD, not on dialysis, has an order for Injectafer.
-1. The assembly agent resolves rules for HCPCS J1439 with the member's coverage and the fact `dialysis_status = none`. It gets the rule above.
-2. It searches medication administration records for the four preferred IV irons. It finds two courses, each longer than 3 weeks, with dates.
-3. It checks for an Injectafer claim or administration in the past 365 days and finds none.
-4. It marks `iv-iron-preferred-trials` as "evidence found, needs review". It attaches the two administration summaries and the progress note that records "minimal clinical response".
-5. Staff confirm the note says what the agent says it says. The clinician signs.
-
-If the same member were on a UnitedHealthcare commercial plan, the agent would resolve a different rule: post-infusion ferritin or TSAT values in a 4 to 12 week window, plus an attestation. If the member were on Cigna for "IDA, Other", it would resolve only a prescriber statement. The rule store holds these as separate `documentation_requirement` rules, scoped by payer and program.
-
-**A gap the example exposes (proposal).** The three IV iron items are typed `attachment`, but two of them can be partly answered from structured data: administration records with dates, and claims. A proposed change is to give each item two parts. A structured part is tested by the rules engine (for example, "two distinct preferred products, each given over at least 21 days"). An attachment part holds the clinical note on response. The registry already supports this: a rule can hold several groups, and `data_element.value_type` allows `date`, `coded` and `attachment` [registry].
 
 ### 4.4 Lab test: BRCA1 and BRCA2 hereditary cancer testing (CPT 81162, 81163, 81165)
 
@@ -151,7 +127,7 @@ If the same member were on a UnitedHealthcare commercial plan, the agent would r
 | Genetic counseling | Not mentioned | Recommended by NCCN, "not required for payment" [23] | Not required for this test [24] | "strongly recommended", not required [25] |
 | Other | Results go to the treating physician [22] | Records kept and available on request [23] | Not for people under 18 [24] | Prior test results, family members' results, and "How clinical management will be impacted" [25] |
 
-**What it shows.** Medicare and UnitedHealthcare disagree on who can be tested at all, not just on paperwork. The most important item, the pedigree, usually sits outside structured data. Medicare's lab program, MolDX, works through test registration and coverage rules rather than PA (partly verified; see PA_DECISION_MAP.md section 5).
+**What it shows.** Medicare and UnitedHealthcare disagree on who can be tested at all, not just on paperwork. The most important item, the pedigree, usually sits outside structured data. Medicare's lab program, MolDX, works through test registration and coverage rules rather than PA (partly verified; see PA_DECISION_MAP.md section 6).
 
 ### 4.5 Structured data and free text
 
@@ -166,105 +142,9 @@ Source: payer text in sections 4.1 to 4.4. The split into structured and free te
 
 **The pattern.** Payers ask for exam findings in graded, near-structured terms (motor strength 0 to 5, reflexes 0 to 4+) [10]. Most notes do not record them that way (KANINI analysis; SME question 3).
 
-## 5. The documentation assembly agent (design)
+## 5. What each channel carries today
 
-This is a design proposal. It is part of the Check and Gather agent in phase 1, Part 7, and it feeds the Submit agent.
-
-### 5.1 Where it sits
-
-```mermaid
-flowchart LR
-    A[Order and coverage] --> B[Resolve rules<br/>from the rule store]
-    B --> C{Payer DTR<br/>questionnaire live?}
-    C -- Yes --> D[Prefill questionnaire<br/>and cross-check]
-    C -- No --> E[Find evidence<br/>in the chart]
-    D --> E
-    E --> F[Gap list<br/>person reviews and signs]
-    F --> G[Evidence manifest<br/>to the Submit agent]
-```
-
-### 5.2 Inputs
-
-- **The order:** service code, diagnosis codes, place of service, and whether it is initial or continuation.
-- **Coverage:** program, payer, plan and state. These are the same scope keys the rule store resolves on.
-- **The rule store**, through the existing resolver, for the rule kinds `coverage_criteria` and `documentation_requirement` [registry]. Each requirement item gives:
-  - its data element (LOINC, ICD-10-CM or a KCDE id);
-  - a test (for example `lt 10 g/dL`, or `present`);
-  - a lookback;
-  - when it applies: `initial`, `continuation`, `both`, `appeal` or `always`;
-  - the group logic (`all` or `any`).
-- **The payer's DTR questionnaire,** where the payer offers DTR. The registry links it to a rule through `documented_by` and stores it as a `knowledge_artifact` [registry].
-- **The chart,** through the EHR's FHIR API (US Core resources), plus facts that document AI extracted from scanned pages (phase 1, Part 7.4).
-
-### 5.3 Steps
-
-1. **Resolve.** Ask the rule store for every documentation and coverage rule that applies to this code, coverage and date. Keep the rule key and source quote with each item, so staff can see why it is asked for.
-2. **Use the payer's questionnaire if there is one.** DTR is the payer's own statement of what it needs at request time, so its questions are answered first [7]. The agent cross-checks the questionnaire against the rule store and flags any difference. A difference is either a payer change or a rule store gap.
-3. **Find evidence for each item, by value type:**
-   - `quantity`, `coded` or `date`: query the chart for the coded resource (Observation by LOINC, Condition by ICD-10-CM, medication administration, procedure), apply the lookback, and run the test. The result is met, not met, or missing.
-   - `attachment`: find candidate notes or reports and propose the passage that answers the item, with a link to the source page. The result is always "evidence found, needs review" or "not found". The agent never marks an attachment item as met by itself.
-4. **Evaluate groups.** Apply each group's `all` or `any` logic, and the rule's own logic across groups.
-5. **Build the gap list:**
-   - items missing;
-   - items not met;
-   - items that need review;
-   - items only a person can supply, such as attestations and signatures.
-6. **Hand over.** Once a person has reviewed and signed, pass an evidence manifest to the Submit agent.
-
-### 5.4 Output: the evidence manifest
-
-The manifest does not depend on the channel. The Submit agent turns it into the payer's format (section 6). For each item it records:
-- the rule key, the data element and the requirement text;
-- the status: met, not met, missing, or reviewed by a person;
-- references to the evidence (FHIR resource ids, document pages);
-- who reviewed it and when;
-- the payer questionnaire response, where one exists.
-
-### 5.5 How the ingestion agent and the rule store stay current
-
-The ingestion agent is being redesigned, so this design depends only on its contract: payer policy documents in, draft rules out, and a person approves every rule before it is used.
-
-```mermaid
-flowchart LR
-    A[Payer policy changes<br/>or new denial reason] --> B[Ingestion agent<br/>drafts rule]
-    B --> C[Person approves]
-    C --> D[Rule store release]
-    D --> E[Assembly agent<br/>uses rule]
-    E --> F[De-identified signals<br/>gaps, DTR mismatches, denial codes]
-    F --> A
-```
-
-Three signals from the assembly agent tell curation where a rule is wrong or missing. No patient data leaves the client, in line with phase 1, Part 3.
-- **A DTR mismatch:** the payer asked for an item the rule store does not hold.
-- **A request for more information** (code 0U or 0P, or a CDex task) that names a document the rule store did not list.
-- **A denial reason** that points at documentation, such as code 44 (conservative treatment failure) or 36 (signed documentation).
-
-The prototype already counts agreement per rule in `kc_client.feedback_count` (phase 1, Part 3). These signals would extend that count.
-
-### 5.6 Proposed additions to the registry
-
-These are proposals for the curation team. Nothing was added.
-
-| Proposal | Why |
-| :-- | :-- |
-| New KCDE data elements for the worked examples:<br/>- a 6-week provider-directed trial;<br/>- a graded neurological exam;<br/>- a clinical re-evaluation;<br/>- an in-person PT course;<br/>- a three-generation pedigree;<br/>- a prescriber attestation | They are needed to express sections 4.1, 4.2 and 4.4 as rules |
-| A `source_kind` on each requirement item: `structured`, `note`, `attestation` or `signature` | It tells the assembly agent which items it can test and which a person must supply |
-| Split mixed items into a structured part and an attachment part (section 4.3) | More items become testable without removing the person's review |
-| A `licensed_criteria` flag on `approval_required` rules | It records that PA is required while the criteria sit in a licensed set the client must read itself, such as InterQual for UnitedHealthcare fusion [15] |
-| Link `rule_requirement` to X12 denial codes | When a payer denies with code 44, the agent can show which items were weak (section 7) |
-
-### 5.7 Where a person decides
-
-| Step | Person |
-| :-- | :-- |
-| Every `attachment` item | Staff confirm the proposed passage says what the agent says it says |
-| Attestations and signatures | The clinician only. The agent never attests |
-| Any fact from document AI | Staff check it against the page (phase 1, Part 7.4) |
-| A gap the chart cannot fill | The clinician decides whether to document more, order a test, or change the plan |
-| The package before sending | Staff approve (phase 1, Part 7.5) |
-| A new or changed rule | A reviewer approves it before release |
-
-## 6. The package for each channel
+This section describes the packages payers accept today and the standards they use.
 
 | Channel | What the package is | Attachments | Source |
 | :-- | :-- | :-- | :-- |
@@ -277,11 +157,9 @@ These are proposals for the curation team. Nothing was added.
 
 **The proposed change.** CMS-0062-P proposes FHIR "in place of the X12N 278 and X12N 270/271" for PA transactions, with CDex for attachments. HIPAA covered entities would have 24 months after a final rule, and 36 months for small health plans [37][38]. It is a proposed rule only.
 
-**For the Submit agent.** One evidence manifest produces each of these packages. The PAS and CDex forms carry references to coded resources. The X12 and fax forms carry documents. Phase 1's rule still applies: the agent never automates a payer portal against its terms (phase 1, Part 6).
+## 6. Denial reasons and the documentation that prevents them
 
-## 7. Denial reasons and the documentation that prevents them
-
-### 7.1 The expert's codes, verified
+### 6.1 The expert's codes, verified
 
 All eleven codes from the expert are on X12's public code list 886, "Service Review Decision Reason Codes" [39]. In the X12 278 response they go in **HCR03**, the review decision reason, next to the action code in HCR01 (A3 means not certified) [29]. PAS carries the same codes as `reviewAction.reasonCode`, with a required binding to this list [40].
 
@@ -304,13 +182,13 @@ All eleven codes from the expert are on X12's public code list 886, "Service Rev
 - The AAA03 meaning of 36 was not verified.
 - The full AAA03 list sits in the licensed X12 guide, which was not accessed.
 
-The agent should always read a code together with its element.
+A code has to be read together with its element.
 
-**What CMS-0057-F adds.** From 1 January 2026, an impacted payer's denial "must include a specific reason for the denial, regardless of the method used to communicate that information" [44]. CMS says this "goes beyond using a single code set". The provider must be able to tell whether to "appeal, submit additional documentation, or identify alternative treatment options" [44]. So a bare code may not be enough, and the agent should also capture the payer's free-text reason (KANINI analysis).
+**What CMS-0057-F adds.** From 1 January 2026, an impacted payer's denial "must include a specific reason for the denial, regardless of the method used to communicate that information" [44]. CMS says this "goes beyond using a single code set". The provider must be able to tell whether to "appeal, submit additional documentation, or identify alternative treatment options" [44]. So a bare code may not be enough on its own; the payer's free-text reason also matters (KANINI analysis).
 
 X12 claims copyright on its code lists [39]. This document quotes only the codes needed and links to X12 for the full list.
 
-### 7.2 Mapping reasons to prevention
+### 6.2 Mapping reasons to prevention
 
 | Denial reason | X12 list 886 codes | What prevents it | Basis |
 | :-- | :-- | :-- | :-- |
@@ -323,44 +201,7 @@ X12 claims copyright on its code lists [39]. This document quotes only the codes
 | Patient not eligible | 53 (from 1 July 2026) | An eligibility check for the dates of service before submission | Sourced: the same state program says to "review the recipient's eligibility information prior to PA submission" [45] |
 | No prior approval | 0N | Run the "is PA needed" check before the service | Reasoned |
 
-### 7.3 How denial codes feed back
-
-Each code the payer returns is recorded against the rule items in the evidence manifest (section 5.6, last proposal). Codes 44, 36, 35 and 0P point at documentation. When the same code recurs for one payer and service, curation looks first at that rule's documentation items (section 5.5). Codes 09, 0M, 0Q and 53 point at checks before the Gather step, not at documentation.
-
-## 8. Assistant or person: a per-payer, per-step framework
-
-### 8.1 Four questions decide the split
-
-For each payer and service, four questions decide what an assistant can do and what needs a person:
-
-1. **Are the requirements published in a form the pipeline may use?** Public policy, licensed criteria, or vendor terms that bar AI use (section 3).
-2. **Is there an electronic channel?** FHIR, X12, or only portal, fax and phone.
-3. **Is the evidence structured?** Coded data, or free-text notes (section 4.5).
-4. **Does the step need judgment or a signature?** For example an attestation, a decision to appeal, or a clinical choice.
-
-| Step | Assistant can do alone | Assistant drafts, person approves | Person only |
-| :-- | :-- | :-- | :-- |
-| 1. Check | Answer from the payer's CRD, or from approved rules when the PA list is public and the store is current | When the rule source is stale beyond its sync limit (the registry's `sync_limit` table) | When the criteria are licensed or unpublished |
-| 2. Gather | Test structured items | Propose passages for note items; extract scanned pages | Attestations, signatures, clinical choices |
-| 3. Submit | Format the package for the channel | Every submission (phase 1, Part 7.5) | Portal entry where automation would break the terms |
-| 4. Response | Read the decision, map codes to rule items, start clocks | Answers to requests for more information | |
-| 5. Follow-up | Track deadlines, draft appeal letters | Appeal content | Whether to appeal, take a peer-to-peer call, or change the plan |
-
-### 8.2 Filled in for the worked examples
-
-| Payer and service | 1. Published? | 2. Channel | 3. Structured? | Where the person is needed most |
-| :-- | :-- | :-- | :-- | :-- |
-| UnitedHealthcare commercial, lumbar MRI | Yes [10] | Portal, plus EDI and API [30] | Partly: dates and codes yes; graded exam and trial failure in notes | Confirm the exam and trial evidence; judge red flags |
-| UnitedHealthcare commercial, lumbar fusion | Checklist yes [16]; criteria licensed [15] | Portal; images by portal only [16] | Labs yes; radiology findings and function in notes | Apply licensed criteria; confirm imaging findings |
-| Aetna commercial, lumbar fusion | Yes [14] | Not verified | Labs and therapy claims yes; function and addenda in notes | Surgeon addendum; function |
-| UnitedHealthcare MA, Injectafer | Yes [18]; in the rule store today | Under CMS-0057-F, but drugs are excluded, so no PA API for this drug [PA_DECISION_MAP.md, sections 2.2 and 5] | Mostly: administration records and claims | Confirm "minimal clinical response" |
-| UnitedHealthcare commercial, Injectafer | Yes [19] | Not verified | Labs yes, with a timing window | The prescriber attestation |
-| Cigna commercial, Injectafer (IDA, other) | Yes [20] | Not verified | Little to test | The prescriber statement |
-| UnitedHealthcare commercial, BRCA | Yes [25][47] | Not verified | Cancer codes yes; pedigree usually not | Pedigree and family history; the reason for testing |
-| Original Medicare, any of the four | Yes [9][13][17][22] | No PA for these services | Not applicable | Coverage limits, such as the personal cancer rule for BRCA [22][23] |
-| Iowa Medicaid, lumbar MRI | PA list yes [12]; only a general rule, no MRI criteria [48] | Not verified | Not known | Everything after the PA check: the reviewer's criteria are not published |
-
-## 9. Questions for the subject-matter expert
+## 7. Questions for the subject-matter expert
 
 1. Which denial reason codes do the client's payers actually return? Is HCR03 filled in, or only free text?
 2. How often do payers ask for more information, and for which services?
@@ -369,9 +210,9 @@ For each payer and service, four questions decide what an assistant can do and w
 5. Do staff send full notes, or excerpts marked against the payer's criteria?
 6. Which payers accept which file types and sizes in their portals?
 7. When a payer's questionnaire and its published policy disagree, which one do staff follow?
-8. Who holds the client's InterQual or MCG license, and may an internal tool read it?
+8. Who holds the client's InterQual or MCG license, and who on staff reads it today?
 
-## 10. Not verified
+## 8. Not verified
 
 - Which clinical criteria Iowa Medicaid's reviewer applies to lumbar MRI. The state publishes only a general rule [48], and its criteria library has no lumbar MRI item.
 - Whether a vendor reviews UnitedHealthcare commercial imaging cases.
@@ -389,7 +230,7 @@ For each payer and service, four questions decide what an assistant can do and w
 
 ## Sources
 
-Checked between 1 and 4 December 2026. [registry] refers to `kanini_context/db/registry.sql` and `kanini_context/db/schema.sql` in this repository.
+Checked between 1 and 4 December 2026.
 
 1. American Medical Association, 2025 prior authorization physician survey. https://www.ama-assn.org/system/files/prior-authorization-survey.pdf
 2. CAQH, 2025 CAQH Index Executive Report. https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf

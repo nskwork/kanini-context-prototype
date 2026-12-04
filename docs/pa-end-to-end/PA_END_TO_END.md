@@ -984,9 +984,9 @@ Two documents extend this research. Each has its own numbered sources.
 
 | Statement here | Finding in phase 2 |
 | :-- | :-- |
-| Part 1: PAS carries X12 review decision reason codes, and "using them needs an X12 licence check" | Refined. X12 code list 886 can be read in public without a login, and all eleven expert codes are on it as HCR03 review decision reasons. X12 claims copyright on the list, so quote only the codes needed and link to X12. The AAA03 reject reason list is in the licensed X12 guide (PAYER_DOCUMENTATION.md, section 7.1) |
-| Expert notes: the listed codes are "reject reason" codes | In a denial they are review decision reasons (HCR03). AAA03 reject reasons are a different element, and some numbers mean something else there (PAYER_DOCUMENTATION.md, section 7.1) |
-| No statement on emergency care | Added. No payer type may require PA for emergency screening and stabilization. Notification, post-stabilization pre-approval in Medicare Advantage and Medicaid managed care, and normal PA for later care still apply. The ACA emergency rule (45 CFR 147.138) applies only to plan years before 2022; the No Surprises Act rule (45 CFR 149.110) replaced it (PA_DECISION_MAP.md, path 1 in section 2.1, and section 6) |
+| Part 1: PAS carries X12 review decision reason codes, and "using them needs an X12 licence check" | Refined. X12 code list 886 can be read in public without a login, and all eleven expert codes are on it as HCR03 review decision reasons. X12 claims copyright on the list, so quote only the codes needed and link to X12. The AAA03 reject reason list is in the licensed X12 guide (PAYER_DOCUMENTATION.md, section 6.1) |
+| Expert notes: the listed codes are "reject reason" codes | In a denial they are review decision reasons (HCR03). AAA03 reject reasons are a different element, and some numbers mean something else there (PAYER_DOCUMENTATION.md, section 6.1) |
+| No statement on emergency care | Added. No payer type may require PA for emergency screening and stabilization. Notification, post-stabilization pre-approval in Medicare Advantage and Medicaid managed care, and normal PA for later care still apply. The ACA emergency rule (45 CFR 147.138) applies only to plan years before 2022; the No Surprises Act rule (45 CFR 149.110) replaced it (PA_DECISION_MAP.md, path 1 in section 2.1, and section 7) |
 | Inpatient and concurrent review given one line | Added as path 5 (PA_DECISION_MAP.md, section 2.5) |
 
 **Does the recommendation change?** No. Starting on the provider side with the ePA route still holds. Phase 2 adds two points for choosing the pilot service:
@@ -995,7 +995,7 @@ Two documents extend this research. Each has its own numbered sources.
 
 A pilot on a service of the first kind shows value sooner, but drugs stay outside CMS-0057-F (KANINI analysis). The decision belongs to the team.
 
-**New questions for the subject-matter expert** are listed in PA_DECISION_MAP.md (section 8) and PAYER_DOCUMENTATION.md (section 9).
+**New questions for the subject-matter expert** are listed in PA_DECISION_MAP.md (section 8) and PAYER_DOCUMENTATION.md (section 7).
 
 ## Corrections to the inputs
 
