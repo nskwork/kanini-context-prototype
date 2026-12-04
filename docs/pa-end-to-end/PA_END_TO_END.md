@@ -12,6 +12,7 @@ Research and design only. No application code was written or changed. Status as 
 - [Part 5: options and recommendation](#part-5-options-and-recommendation)
 - [Part 6: a pluggable ePA agent (design only)](#part-6-a-pluggable-epa-agent-design-only)
 - [Part 7: multi-agent design](#part-7-multi-agent-design)
+- [Phase 2 additions (4 December 2026)](#phase-2-additions-4-december-2026)
 - [Corrections to the inputs](#corrections-to-the-inputs)
 - [Not verified](#not-verified)
 - [Sources](#sources)
@@ -971,6 +972,30 @@ Each agent lines up with a kind of product that is already bought separately. Th
 So each agent can be offered on its own, or the set as one product.
 
 ---
+
+## Phase 2 additions (4 December 2026)
+
+Two documents extend this research. Each has its own numbered sources.
+
+- **`PA_DECISION_MAP.md`** splits PA by care setting and service type before the payer route. It gives a flowchart for each path, with today's flow, pain points, where an agent fits and where a person decides. It also checks the belief that emergencies have no PA.
+- **`PAYER_DOCUMENTATION.md`** shows how documentation requirements differ for the same service, with four side-by-side examples: lumbar MRI, lumbar fusion, IV iron and BRCA testing. It designs a documentation assembly agent for the Gather step that feeds the Submit agent, describes the package for each channel, verifies the expert's denial codes, and sets out a per-payer, per-step framework for what an assistant can do and what needs a person.
+
+**Corrections and refinements to this document.**
+
+| Statement here | Finding in phase 2 |
+| :-- | :-- |
+| Part 1: PAS carries X12 review decision reason codes, and "using them needs an X12 licence check" | Refined. X12 code list 886 can be read in public without a login, and all eleven expert codes are on it as HCR03 review decision reasons. X12 claims copyright on the list, so quote only the codes needed and link to X12. The AAA03 reject reason list is in the licensed X12 guide (PAYER_DOCUMENTATION.md, section 7.1) |
+| Expert notes: the listed codes are "reject reason" codes | In a denial they are review decision reasons (HCR03). AAA03 reject reasons are a different element, and some numbers mean something else there (PAYER_DOCUMENTATION.md, section 7.1) |
+| No statement on emergency care | Added. No payer type may require PA for emergency screening and stabilization. Notification, post-stabilization pre-approval in Medicare Advantage and Medicaid managed care, and normal PA for later care still apply. The ACA emergency rule (45 CFR 147.138) applies only to plan years before 2022; the No Surprises Act rule (45 CFR 149.110) replaced it (PA_DECISION_MAP.md, section 5) |
+| Inpatient and concurrent review given one line | Added as a path (PA_DECISION_MAP.md, section 4.3) |
+
+**Does the recommendation change?** No. Starting on the provider side with the ePA route still holds. Phase 2 adds two points for choosing the pilot service:
+- Documentation for some services is mostly structured data and can be tested. Examples are lab values and drug administration records for IV iron step therapy.
+- For other services, most evidence sits in notes and needs a person's review. Examples are the graded exam and the failed trial for a lumbar MRI.
+
+A pilot on a service of the first kind shows value sooner, but drugs stay outside CMS-0057-F (KANINI analysis). The decision belongs to the team.
+
+**New questions for the subject-matter expert** are listed in PA_DECISION_MAP.md (section 8) and PAYER_DOCUMENTATION.md (section 9).
 
 ## Corrections to the inputs
 
