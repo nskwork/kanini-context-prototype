@@ -56,8 +56,6 @@ The survey has no item that measures documentation burden on its own (not verifi
 - 11.5% of denials were appealed, and 80.7% of appeals were partly or fully overturned.
 - Denial rates ranged from 4.2% to 12.8% across insurers.
 
-The KFF figures were read through a page reader; spot-check them before external use.
-
 **Electronic adoption (CAQH Index 2025) [2]:**
 - Fully electronic PA among medical plans rose from 31% (2023) to 35% (2024) to 40% (2025).
 - Attachments were the lowest of all transactions.
@@ -88,7 +86,7 @@ Each example compares the same service across payers. The quotes are the payers'
 | :-- | :-- | :-- | :-- |
 | Source | NCD 220.2 [9] | Spine Imaging Guidelines SP-1, SP-5.1, SP-6.1, effective 2 February 2027 [10]; code list [11] | Radiology codes requiring PA, updated 4 February 2026 [12] |
 | PA needed | No | Yes. Approval "valid for 45 calendar days" [11] | Yes [12] |
-| Conservative care | Not required [9] | "A documented failure of a 6-week trial of provider-directed treatment", unless a red flag is present [10] | Criteria not published on the page found (not verified) |
+| Conservative care | Not required [9] | "A documented failure of a 6-week trial of provider-directed treatment", unless a red flag is present [10] | No MRI-specific criteria published. The state rule bases approval on "diagnosis, symptoms, history of illness, course of treatment, and treatment plan" [48] |
 | Re-evaluation | Not required | "Clinical re-evaluation after treatment period", which may be "other meaningful contact" such as a call or video visit [10] | Not verified |
 | Exam | General reasonable and necessary standard | An in-person evaluation with a neurological exam documenting at least one of: motor strength, sensory exam, reflexes, nerve root tension signs. Motor deficits graded 0 to 5, reflexes 0 to 4+ [10] | Not verified |
 | Red flags (skip the 6 weeks) | Not applicable | Motor weakness, aortic aneurysm or dissection, cancer, cauda equina syndrome, fracture, infection, severe radicular pain [10] | Not verified |
@@ -103,7 +101,7 @@ Lumbar fusion was chosen over knee arthroscopy because more payers publish compa
 | | Original Medicare (Palmetto) | Aetna commercial | UnitedHealthcare commercial |
 | :-- | :-- | :-- | :-- |
 | Source | LCD L37848, revision effective 12 September 2024 [13] | CPB 0743, last reviewed 30 July 2026 [14] | Policy 2026T0639K, effective 1 December 2026 [15]; records checklist effective 1 December 2026 [16] |
-| PA needed | No routine PA for lumbar fusion | Not stated in the policy (not verified) | Not verified |
+| PA needed | No routine PA for lumbar fusion | Yes. Spinal fusion codes 22630 and 22633 are on the precertification list [46] | Yes, "for all states" [47] |
 | Criteria | One of four indications, such as instability or neural compression needing disc excision [13] | Spondylolisthesis grade II to V, or dynamic instability of at least 4 mm or 10 degrees, after 6 weeks of conservative care. Fusion for degenerative disc disease is experimental [14] | Licensed: the policy refers to InterQual [15] |
 | Conservative care | The record must show which treatments were tried. No duration is set for degenerative instability [13] | "within the past year", including "active physical therapy (in-person as opposed to home or virtual physical therapy)", confirmed "by the actual PT notes, or by documentation in the member claims history" [14] | "Prior treatments tried, failed, or contraindicated. Include the dates, duration and reason for discontinuation" [16] |
 | Imaging | Radiographic evidence of instability [13] | Advanced imaging within the past year. Aetna reads the official report, and a surgeon who disagrees needs "a written addendum to the official report" [14] | A radiologist report stating instability on a validated scale, compression levels and other findings. Images must go through the portal: "faxes will not be accepted" [16] |
@@ -147,7 +145,7 @@ If the same member were on a UnitedHealthcare commercial plan, the agent would r
 | | Original Medicare (NCD 90.2) | Original Medicare (Novitas LCD L36715) | Aetna commercial | UnitedHealthcare commercial |
 | :-- | :-- | :-- | :-- | :-- |
 | Source | NCD 90.2 [22] | LCD L36715, revision effective 10 December 2020 [23] | CPB 0227, last reviewed 17 November 2026 [24] | Policy 2026T0009VV, effective 1 October 2026 [25] |
-| PA needed | No | No | Not verified | Not verified |
+| PA needed | No | No | 81163 and 81165: yes. 81162: "for Medicare Advantage members only" [46] | 81162 and 81163: yes, "performed in an outpatient setting". 81165 is not on the list [47] |
 | Personal cancer required | Yes: breast or ovarian cancer, plus a risk factor, and not tested before with the same test [22] | Yes. Testing an unaffected person "is considered not reasonable and necessary" [23] | No. Covered "once per lifetime" for people who meet NCCN criteria [24]; NCCN needs free registration | No. Covers people with cancer (for example breast cancer at 65 or younger) and people without cancer with a risk model score of 5% or more [25] |
 | Family history | Through the risk factor | Personal or family history criteria [23] | Through NCCN criteria [24] | "Complete family history (usually three-generation pedigree)" [25] |
 | Genetic counseling | Not mentioned | Recommended by NCCN, "not required for payment" [23] | Not required for this test [24] | "strongly recommended", not required [25] |
@@ -358,9 +356,9 @@ For each payer and service, four questions decide what an assistant can do and w
 | UnitedHealthcare MA, Injectafer | Yes [18]; in the rule store today | Under CMS-0057-F, but drugs are excluded, so no PA API for this drug [PA_DECISION_MAP.md] | Mostly: administration records and claims | Confirm "minimal clinical response" |
 | UnitedHealthcare commercial, Injectafer | Yes [19] | Not verified | Labs yes, with a timing window | The prescriber attestation |
 | Cigna commercial, Injectafer (IDA, other) | Yes [20] | Not verified | Little to test | The prescriber statement |
-| UnitedHealthcare commercial, BRCA | Yes [25]; PA status not verified | Not verified | Cancer codes yes; pedigree usually not | Pedigree and family history; the reason for testing |
+| UnitedHealthcare commercial, BRCA | Yes [25][47] | Not verified | Cancer codes yes; pedigree usually not | Pedigree and family history; the reason for testing |
 | Original Medicare, any of the four | Yes [9][13][17][22] | No PA for these services | Not applicable | Coverage limits, such as the personal cancer rule for BRCA [22][23] |
-| Iowa Medicaid, lumbar MRI | PA list yes; criteria not found [12] | Not verified | Not known | Everything after the PA check, until criteria are found |
+| Iowa Medicaid, lumbar MRI | PA list yes [12]; only a general rule, no MRI criteria [48] | Not verified | Not known | Everything after the PA check: the reviewer's criteria are not published |
 
 ## 9. Questions for the subject-matter expert
 
@@ -375,16 +373,13 @@ For each payer and service, four questions decide what an assistant can do and w
 
 ## 10. Not verified
 
-- Whether PA applies to lumbar fusion at Aetna and UnitedHealthcare commercial, and to BRCA testing at Aetna and UnitedHealthcare commercial.
-- Iowa Medicaid's lumbar MRI criteria.
+- Which clinical criteria Iowa Medicaid's reviewer applies to lumbar MRI. The state publishes only a general rule [48], and its criteria library has no lumbar MRI item.
 - Whether a vendor reviews UnitedHealthcare commercial imaging cases.
 - Vendor guidelines that did not render, or were left out because their terms bar AI use.
-- The KFF figures, which were read through a page reader.
 - MolDX described as registration and coverage, not PA.
 - The meaning of AAA03 code 36. Also a conflict between two public guides on AAA03 codes 43 and 51.
 - Portal file type and size limits.
-- The CMS-0062-P comment deadline, and whether X12 278 would stay allowed alongside FHIR if it is finalized.
-- Whether the latest version of NCD 90.2 changes the germline text quoted here.
+- Whether X12 278 would stay allowed alongside FHIR if CMS-0062-P is finalized. Its comment period closed on 15 June 2026, and its payer provisions were still proposed on 4 December 2026 (PA_DECISION_MAP.md, section 4.6).
 
 **Access notes.** None of the following was worked around:
 - The OIG report was read on oversight.gov, the official Inspectors General site, because oig.hhs.gov returned a server error.
@@ -441,5 +436,8 @@ Checked between 1 and 4 December 2026. [registry] refers to `kanini_context/db/r
 43. Wisconsin ForwardHealth, 278 companion guide, P-00293, version 1.1, September 2025. https://dhs.wisconsin.gov/publications/p0/p00293.pdf
 44. CMS, CMS-0057-F final rule text. https://www.cms.gov/files/document/cms-0057-f.pdf
 45. Nevada Medicaid, Web Announcement 3227, 30 November 2023. https://www.medicaid.nv.gov/Downloads/provider/web_announcement_3227_20231130.pdf
+46. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
+47. UnitedHealthcare, Prior authorization requirements for UnitedHealthcare commercial plans, effective 1 November 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/pa-requirements/commercial/UHC-Commercial-PA-Requirements-11-2026.pdf
+48. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
 
 Prepared by NANDHU S K

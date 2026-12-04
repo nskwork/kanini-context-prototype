@@ -6,6 +6,7 @@ This document extends phase 1 (`PA_END_TO_END.md`). Phase 1 split prior authoriz
 
 ## Contents
 
+- [Find your path](#find-your-path)
 - [1. How to read the map](#1-how-to-read-the-map)
 - [2. The first decisions](#2-the-first-decisions)
 - [3. Service types](#3-service-types)
@@ -19,6 +20,22 @@ This document extends phase 1 (`PA_END_TO_END.md`). Phase 1 split prior authoriz
 - [Sources](#sources)
 
 ---
+
+## Find your path
+
+One row for each common path. Each row links to its section, where the sources are.
+
+| Path | Payer route and channel | Main pain points | Which agent helps, and how | Where a person decides |
+| :-- | :-- | :-- | :-- | :-- |
+| [Clinic order: a scan or procedure ordered at a visit](#41-clinic-order-imaging-procedure-or-lab-ordered-at-a-visit) | Any route. The payer's API where it is live (ePA payers, from 2027); otherwise portal, phone or fax | Hard to know whether PA is needed. Phone is still the most common channel. Care is delayed | **Check and Gather** says whether PA is needed and lists what to send. **Submit** sends it by the payer's channel | The clinician signs the clinical answers. Staff approve before anything is sent |
+| [Procedure in a hospital outpatient department or surgery center](#42-hospital-outpatient-department-or-ambulatory-surgery-center-scheduled-procedure) | Original Medicare for listed procedures, through esMD. Other payers by their own channel | The same procedure can need PA in one setting and not another. The approval number must reach the hospital's claim. It is unclear whether the surgeon or the facility submits | **Check and Gather** checks both the procedure and the site. **Submit** uses esMD for Original Medicare. **Follow-up** passes the approval number to billing | The surgeon signs. Staff decide whether to move the case to another site |
+| [Planned admission and the hospital stay](#43-elective-inpatient-admission-and-concurrent-review) | Medicare Advantage and private plans. Original Medicare has no PA for admission. Notice goes by portal or electronic transaction | PA and admission notice run on different clocks. Notice deadlines differ by payer: 24 hours at one, two business days at another. The plan asks for clinical updates during the stay | **Check and Gather** checks PA before admission. **Follow-up** tracks the notice deadline and each review request, and drafts the clinical update | The admitting physician decides on admission. Review staff approve each update. A person decides on appeals |
+| [Emergency visit, then admission](#44-emergency-visit-admission-and-post-stabilization-care) | All routes. No PA for emergency screening and stabilization | Knowing when PA rules start again. Admission notice after the emergency. A 1-hour answer rule for care after stabilization in Medicare Advantage and Medicaid | The agents never prompt for PA before screening is done and stabilizing treatment has started. **Follow-up** tracks the notice deadline and the 1-hour clock | The treating physician decides when the patient is stable, and that decision binds the plan. Staff send the notice |
+| [Hospital to a nursing or rehab facility](#45-post-acute-transition-snf-irf-ltch-home-health) | Mainly Medicare Advantage and private plans. Original Medicare has no PA here; some states offer pre-claim review for rehab and home health | The patient waits in the hospital for the decision. Medicare Advantage plans overturned 95% of appealed nursing facility denials | **Check and Gather** pulls functional status and therapy notes. **Follow-up** tracks the decision against the discharge date and flags denials that conflict with CMS rules | The physician orders the setting. The case manager approves the package. A person decides on appeal |
+| [Drug given in a clinic or infusion center](#46-drugs-given-in-a-clinic-or-infusion-center-medical-benefit) | Medical benefit. Drugs are outside the federal ePA rule, so portal, fax or X12. A pharmacy drug goes through e-prescribing ePA instead | Each payer asks for different evidence for the same drug. Records of earlier drug trials sit in notes | **Check and Gather** decides the benefit, tests the payer's criteria against lab results, and lists the step therapy evidence. The rule store already holds IV iron rules | The clinician signs. Staff decide the benefit when the plan's rules are unclear |
+| [Genetic test or scan at a lab or imaging center](#47-lab-or-imaging-center-performing-an-ordered-test) | Mostly private plans and Medicare Advantage. Original Medicare uses coverage rules, not PA, for these tests | It is unclear whether the ordering clinician or the lab submits. Key evidence, such as family history, sits in notes | **Check and Gather** works at the ordering side. A status check runs at the lab before the test | The ordering clinician signs the clinical answers |
+
+Specialty hospitals follow the same rows by service ([section 4.8](#48-specialty-hospitals)).
 
 ## 1. How to read the map
 
@@ -123,6 +140,7 @@ flowchart LR
 - **Original Medicare, hospital outpatient list:**
   - Covers blepharoplasty, botulinum toxin injections, panniculectomy, rhinoplasty and vein ablation since July 2020.
   - Cervical fusion with disc removal and implanted spinal neurostimulators were added in July 2021, and facet joint interventions in July 2023 [6].
+  - The CY 2027 outpatient payment rule keeps the same eight categories. It adds eight botulinum toxin injection codes to the process for services on or after 1 July 2027 [51].
   - Standard decisions take 7 calendar days and expedited decisions 2 business days, for requests from 1 January 2025 [6].
   - A physician may submit for the hospital. The person who submits passes the decision and tracking number (UTN) to the hospital, which puts it on its claim (partly verified).
 - **Original Medicare, ASC demonstration:**
@@ -177,10 +195,11 @@ flowchart LR
   - Notices go through its portal or an electronic transaction, not by phone or fax, "except in states where required by law" [24].
   - From 1 September 2025, late notice reduces payment [24].
   - After notification, it requests clinical information and decides "within 1 business day of receiving complete clinical information" [25].
+- **A second payer example:** Aetna needs notice of "all inpatient admissions, including those through the emergency department, within two business days of the admission" [48][49].
 - **Elective admissions** may also need PA before admission. Aetna lists "Inpatient stays (except hospice)" [17].
 
 **Pain points.**
-- Two separate duties, PA and notification, on different clocks [24][25].
+- Two separate duties, PA and notification, on different clocks [24][25]. The notice deadline also differs by payer: 24 hours at UnitedHealthcare, two business days at Aetna [24][48].
 - Payment loss for late notice [24].
 - Repeated clinical updates during the stay. The cadence is not found in a public source (SME question 2).
 
@@ -247,7 +266,8 @@ flowchart LR
 
 **Pain points.**
 - The patient waits in the hospital until the decision comes (KANINI analysis; how long they wait is SME question 4).
-- An OIG report from 2026 is titled as finding that MA plans "overturned nearly all appealed prior authorization denials for skilled nursing facility admission". Its findings were not read: the page returned an error (not verified).
+- An OIG review of 19 Medicare Advantage plans found that in June 2024 they denied 12% of requests for SNF admission, with plan rates from 0.4% to 23%. Enrollees and providers appealed 18% of denials, and the plans overturned 95% of those. OIG: "The extremely high overturn rate indicates that some enrollees were initially denied medically necessary care" [55].
+- One contractor handled half of all requests in that review and denied 14%, against 11% for plans reviewing in-house. Plans overturned 97% of its appealed denials. Requests from nursing home residents were denied 40% of the time, against 11% for other enrollees [55].
 
 **Where an agent fits.**
 - Check and Gather pulls functional status and therapy notes into the payer's evidence list.
@@ -274,7 +294,7 @@ flowchart LR
 
 **Today.**
 - CMS-0057-F excludes drugs [1], so its 2027 API does not cover this path.
-- CMS-0062-P proposes the FHIR PA API for medical-benefit drugs and NCPDP SCRIPT for pharmacy-benefit drugs, both from 1 October 2027. It is a proposed rule only [4].
+- CMS-0062-P proposes the FHIR PA API for medical-benefit drugs and NCPDP SCRIPT for pharmacy-benefit drugs, both from 1 October 2027. It is a proposed rule only [4]. Only its health IT standards were finalized, on 4 August 2026. That rule says the other proposals "are still being reviewed and considered" [54].
 - Medicare Advantage plans may use step therapy for Part B drugs [28].
 - The prototype already holds rules for this path: the Palmetto ESA LCD and the UnitedHealthcare MA Part B step therapy policy for IV iron (phase 1, Part 4).
 
@@ -345,7 +365,7 @@ Emergency services include inpatient care needed to stabilize the patient. Medic
 ### 5.2 What still applies
 
 1. **Contact with the plan.** Once screening is done and stabilizing treatment has started, the hospital "may seek authorization for all services from the plan", as long as this does not delay care [32].
-2. **Admission notification.** Notification is not PA. Federal examples say a plan that "merely required that it be notified rather than a prior authorization" does not break the rule [38]. Payer contracts often require notice of an admission. UnitedHealthcare's example asks for notice within 24 hours, or the next business day, "from the time coverage information is known", and does not reduce payment for an emergency delay [25].
+2. **Admission notification.** Notification is not PA. Federal examples say a plan that "merely required that it be notified rather than a prior authorization" does not break the rule [38]. Payer contracts often require notice of an admission. UnitedHealthcare's example asks for notice within 24 hours, or the next business day, "from the time coverage information is known", and does not reduce payment for an emergency delay [25]. Aetna asks for notice of admissions through the emergency department "within two business days of the admission" [48].
 3. **Post-stabilization care, Medicare Advantage and Medicaid managed care.**
    - Pre-approval applies [34][37]. The plan must still pay for care given:
      - to keep the patient stable within 1 hour of a pre-approval request;
@@ -362,7 +382,8 @@ Emergency services include inpatient care needed to stabilize the patient. Medic
      - the patient can travel by non-medical or non-emergency transport;
      - notice and consent are given;
      - the patient can consent.
-   - Whether in-network post-stabilization care can be put through ordinary utilization review is an interpretation, not verified in agency text.
+   - Notice and consent never apply to care given "as a result of unforeseen, urgent medical needs that arise at the time an item or service is furnished" [43].
+   - No agency text was found on whether in-network post-stabilization care can be put through ordinary utilization review. The 2021 interim final rules speak only of emergency services and of post-stabilization care that stays covered until notice and consent are given [50].
 5. **Later and unrelated care.**
    - Elective follow-up after discharge falls under normal PA rules.
    - So does non-emergency transport.
@@ -380,7 +401,7 @@ Two different ideas share the word "urgent":
 
 So a visit to an in-network urgent care center inside the plan's area is not, by that fact alone, an "urgently needed service". Whether any MA plan requires PA for such visits was not verified. For private plans, the federal emergency rule covers hospital emergency departments and state-licensed freestanding emergency departments [41].
 
-Standard decisions under CMS-0057-F take 7 calendar days from 2026 [44][46].
+Standard decisions under CMS-0057-F take 7 calendar days from 2026, with 72 hours for expedited requests. This applies to Medicare Advantage, Medicaid managed care, Medicaid fee-for-service and CHIP [44][46][52][53].
 
 ### 5.4 Verdict
 
@@ -446,14 +467,9 @@ No public source was found for these. They are listed instead of guessed.
 - MA Part B drug decision times of 72 hours standard and 24 hours expedited: confirmed only in a payer guide.
 - That no Original Medicare PA covers inpatient admission: inferred from the CMS program list.
 - One plan's rule that the performing lab must confirm the ordering physician's PA: read in a search summary only.
-- The findings of the 2026 OIG report on SNF denials: the page returned an error.
 - Whether any MA plan requires PA for in-network urgent care center visits.
-- Whether in-network post-stabilization care for private plans may be put through utilization review.
-- The rest of the text of 45 CFR 149.410(c).
-- The CMS-0057-F decision-time provisions for Medicaid fee-for-service, CHIP and exchange plans, beyond the fact sheet.
-- The amendment to 42 CFR 419.83 published at 91 FR 70762 (6 November 2026).
-- Admission notification rules of payers other than UnitedHealthcare.
-- Whether CMS-0062-P has been finalized.
+- Whether in-network post-stabilization care for private plans may be put through utilization review. No agency text was found [50].
+- Admission notification rules of payers other than UnitedHealthcare and Aetna.
 
 ## Sources
 
@@ -506,5 +522,13 @@ Checked between 1 and 4 December 2026.
 45. 42 CFR 422.572. https://www.ecfr.gov/current/title-42/section-422.572
 46. 42 CFR 438.210. https://www.ecfr.gov/current/title-42/section-438.210
 47. 29 CFR 2560.503-1. https://www.ecfr.gov/current/title-29/section-2560.503-1
+48. Aetna, Provider manual (form 8102800-01-01, June 2026), page 34. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/health-care-professionals/office_manual_hcp.pdf
+49. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
+50. Federal Register via GovInfo, Requirements Related to Surprise Billing; Part I, interim final rules, 86 FR 36872 (13 July 2021). https://www.govinfo.gov/content/pkg/FR-2021-07-13/html/2021-14379.htm
+51. Federal Register via GovInfo, CY 2027 OPPS and ASC payment system final rule, FR Doc 2026-22739 (6 November 2026), amending 42 CFR 419.83. https://www.govinfo.gov/content/pkg/FR-2026-11-06/html/2026-22739.htm
+52. 42 CFR 440.230. https://www.ecfr.gov/current/title-42/section-440.230
+53. 42 CFR 457.495. https://www.ecfr.gov/current/title-42/section-457.495
+54. Federal Register via GovInfo, FY 2027 IPPS and LTCH final rule (CMS-1849-F and CMS-0062-F), 91 FR 49570 (4 August 2026). https://www.govinfo.gov/content/pkg/FR-2026-08-04/html/2026-15833.htm
+55. HHS OIG, Medicare Advantage Organizations Overturned Nearly All Appealed Prior Authorization Denials for Skilled Nursing Facility Admission, Raising Concerns About Initial Denials, OEI-09-24-00331, June 2026, highlights. https://oig.hhs.gov/documents/evaluation/11696/OEI-09-24-00331-highlights.pdf
 
 Prepared by NANDHU S K
