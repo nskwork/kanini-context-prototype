@@ -43,6 +43,7 @@ ol li{overflow-wrap:anywhere}
 <li><a href="#part-5-options-and-recommendation">Part 5: options and recommendation</a></li>
 <li><a href="#part-6-a-pluggable-epa-agent-design-only">Part 6: a pluggable ePA agent (design only)</a></li>
 <li><a href="#part-7-multi-agent-design">Part 7: multi-agent design</a></li>
+<li><a href="#phase-2-additions-4-december-2026">Phase 2 additions (4 December 2026)</a></li>
 <li><a href="#corrections-to-the-inputs">Corrections to the inputs</a></li>
 <li><a href="#not-verified">Not verified</a></li>
 <li><a href="#sources">Sources</a></li>
@@ -415,7 +416,7 @@ ol li{overflow-wrap:anywhere}
 <p>Illinois' Prior Authorization Reform Act (215 ILCS 200) could not be read: the legislature's site returned an error on three attempts (not verified).</p>
 <p><strong>Pharmacy benefit and medical benefit.</strong></p>
 <ul>
-<li><strong>Pharmacy benefit.</strong> Drugs under the pharmacy benefit use NCPDP SCRIPT ePA transactions, such as PAInitiationRequest, PARequest, PAResponse and PAAppealRequest [41]. Medicare Part D must use SCRIPT version 2023011 exclusively from 1 January 2028 [41][42]. ePA networks carry these transactions; Surescripts and CoverMyMeds are well-known examples [33][43].</li>
+<li><strong>Pharmacy benefit.</strong> Drugs under the pharmacy benefit use NCPDP SCRIPT ePA transactions, such as PAInitiationRequest, PARequest, PAResponse and PAAppealRequest [41]. Medicare Part D must use SCRIPT version 2023011 exclusively from 1 January 2028 [41][42]. ePA networks carry these transactions [33][43].</li>
 <li><strong>Medical benefit.</strong> Drugs given in a clinic, such as ESAs and IV iron (the prototype's demo example), go through the medical PA channels above.</li>
 </ul>
 <p><strong>Electronic adoption.</strong></p>
@@ -1427,13 +1428,54 @@ ol li{overflow-wrap:anywhere}
 <p>Each agent lines up with a kind of product that is already bought separately. This list names categories only and is not a recommendation:</p>
 <ul>
 <li><strong>Check and Gather:</strong> PA requirement lookup and documentation tools, often inside EHRs (EHR-native ePA [65]).</li>
-<li><strong>Submit:</strong> clearinghouses and multi-payer portals (for example Availity [29]); ePA networks for pharmacy-benefit drugs (for example Surescripts and CoverMyMeds [43]).</li>
+<li><strong>Submit:</strong> clearinghouses and multi-payer portals (for example Availity [29]); ePA networks for pharmacy-benefit drugs [43].</li>
 <li><strong>Response and Follow-up:</strong> revenue cycle and denial management tools.</li>
 <li><strong>Review (payer):</strong> utilization management platforms and vendors (for example EviCore and Carelon [33][87]).</li>
 <li><strong>Document AI:</strong> intelligent document processing.</li>
 </ul>
 <p>So each agent can be offered on its own, or the set as one product.</p>
 <hr />
+<h2 id="phase-2-additions-4-december-2026">Phase 2 additions (4 December 2026)</h2>
+<p>Two documents and a dashboard extend this research. Each document has its own numbered sources.</p>
+<ul>
+<li><strong><code>PA_DECISION_MAP.md</code></strong> shows how prior authorization works today. It sorts every case into one of six paths by care setting and service: emergency, scheduled outpatient, split ownership, pharmacy-benefit drugs, elective inpatient and post-acute. Each path has a card with a flowchart, when PA happens, the five steps and the main pain points. It also sets out who does the work today, a lookup table from setting and service to path, the payer route and channel today, and a check of the belief that emergencies have no PA. <code>PA_PATH_MAP.pptx</code> shows the map as slides.</li>
+<li><strong><code>PAYER_DOCUMENTATION.md</code></strong> shows why documentation requirements differ by payer for the same service. It gives four side-by-side examples: lumbar MRI, lumbar fusion, IV iron and BRCA testing. It also covers what each channel carries today and the denial reasons that missing documentation causes.</li>
+<li><strong><code>docs/pa-end-to-end/dashboard</code></strong> is an interactive view of the two documents. Open <code>dashboard/index.html</code> in a browser; no server or internet connection is needed. It adds no facts of its own. Its check script fails if the dashboard drifts from the documents.</li>
+</ul>
+<p><strong>Corrections and refinements to this document.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Statement here</th>
+<th style="text-align: left;">Finding in phase 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Part 1: PAS carries X12 review decision reason codes, and "using them needs an X12 licence check"</td>
+<td style="text-align: left;">Refined. X12 code list 886 can be read in public without a login, and all eleven expert codes are on it as HCR03 review decision reasons. X12 claims copyright on the list, so quote only the codes needed and link to X12. The AAA03 reject reason list is in the licensed X12 guide (PAYER_DOCUMENTATION.md, section 6.1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expert notes: the listed codes are "reject reason" codes</td>
+<td style="text-align: left;">In a denial they are review decision reasons (HCR03). AAA03 reject reasons are a different element, and some numbers mean something else there (PAYER_DOCUMENTATION.md, section 6.1)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">No statement on emergency care</td>
+<td style="text-align: left;">Added. No payer type may require PA for emergency screening and stabilization. Notification, post-stabilization pre-approval in Medicare Advantage and Medicaid managed care, and normal PA for later care still apply. The ACA emergency rule (45 CFR 147.138) applies only to plan years before 2022; the No Surprises Act rule (45 CFR 149.110) replaced it (PA_DECISION_MAP.md, path 1 in section 2.1, and section 7)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inpatient and concurrent review given one line</td>
+<td style="text-align: left;">Added as path 5 (PA_DECISION_MAP.md, section 2.5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Does the recommendation change?</strong> No. Starting on the provider side with the ePA route still holds. Phase 2 adds two points for choosing the pilot service:</p>
+<ul>
+<li>Documentation for some services is mostly structured data and can be tested. Examples are lab values and drug administration records for IV iron step therapy.</li>
+<li>For other services, most evidence sits in notes and needs a person's review. Examples are the graded exam and the failed trial for a lumbar MRI.</li>
+</ul>
+<p>A pilot on a service of the first kind shows value sooner, but drugs stay outside CMS-0057-F (KANINI analysis). The decision belongs to the team.</p>
+<p><strong>New questions for the subject-matter expert</strong> are listed in PA_DECISION_MAP.md (section 8) and PAYER_DOCUMENTATION.md (section 7).</p>
 <h2 id="corrections-to-the-inputs">Corrections to the inputs</h2>
 <div class="tw"><table>
 <thead>

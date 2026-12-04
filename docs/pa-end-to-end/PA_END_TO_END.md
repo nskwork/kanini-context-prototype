@@ -278,7 +278,7 @@ Illinois' Prior Authorization Reform Act (215 ILCS 200) could not be read: the l
 
 **Pharmacy benefit and medical benefit.**
 
-- **Pharmacy benefit.** Drugs under the pharmacy benefit use NCPDP SCRIPT ePA transactions, such as PAInitiationRequest, PARequest, PAResponse and PAAppealRequest [41]. Medicare Part D must use SCRIPT version 2023011 exclusively from 1 January 2028 [41][42]. ePA networks carry these transactions; Surescripts and CoverMyMeds are well-known examples [33][43].
+- **Pharmacy benefit.** Drugs under the pharmacy benefit use NCPDP SCRIPT ePA transactions, such as PAInitiationRequest, PARequest, PAResponse and PAAppealRequest [41]. Medicare Part D must use SCRIPT version 2023011 exclusively from 1 January 2028 [41][42]. ePA networks carry these transactions [33][43].
 - **Medical benefit.** Drugs given in a clinic, such as ESAs and IV iron (the prototype's demo example), go through the medical PA channels above.
 
 **Electronic adoption.**
@@ -964,7 +964,7 @@ This follows GR-AI-02 and GR-PA-02 (Part 4).
 Each agent lines up with a kind of product that is already bought separately. This list names categories only and is not a recommendation:
 
 - **Check and Gather:** PA requirement lookup and documentation tools, often inside EHRs (EHR-native ePA [65]).
-- **Submit:** clearinghouses and multi-payer portals (for example Availity [29]); ePA networks for pharmacy-benefit drugs (for example Surescripts and CoverMyMeds [43]).
+- **Submit:** clearinghouses and multi-payer portals (for example Availity [29]); ePA networks for pharmacy-benefit drugs [43].
 - **Response and Follow-up:** revenue cycle and denial management tools.
 - **Review (payer):** utilization management platforms and vendors (for example EviCore and Carelon [33][87]).
 - **Document AI:** intelligent document processing.
