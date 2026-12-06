@@ -169,13 +169,17 @@ function renderMap() {
       <span class="pn">${n}</span>
       <span class="pb"><span class="pt">${esc(pathName(n))}</span>
       <span class="pr"><b>When:</b> ${esc(first(s.when))}</span>
-      <span class="pr pain"><b>Pain:</b> ${esc(first(s.pains))}</span></span></button>`;
+      <span class="pr pain"><b>Pain:</b> ${esc(first(s.pains))}</span></span>${shapeSvg(G.route(n, {}, M.paths[n].outcomes ? "ok" : null), 13, 8)}</button>`;
   }).join("");
 
+  /* what the payer changes; the "who" line shortens the research table's Who column for the map */
+  const SENT_SHORT = { "Original Medicare": "esMD to the MAC; the outpatient program also takes fax, mail or the MAC's portal" };
+  const WHO_SHORT = { "ePA payers": "Medicare Advantage; Medicaid and CHIP; exchange plans", "Original Medicare": "Paid through its contractors (MACs)" };
   /* what the payer changes */
   $("#payerpanel").innerHTML =
-    R.routes.slice(1).map(r => `<div class="payer"><h3>${esc(r[0])}</h3><p><b>Channel:</b> ${esc(strip(r[2]).split(". ")[0])}</p><p><b>Clock:</b> ${esc(clockShort(r))}</p></div>`).join("") +
-    `<div class="payer drug"><h3>Pharmacy drugs (path 4)</h3><p>${rich("Outside the federal ePA rule on every route [1]. SCRIPT ePA, web portal, phone or fax [66][86][87].")}</p></div>`;
+    `<div class="mf-head"><h2 id="payer-title"><span class="mf-n">3</span>The payer changes two things</h2><p>Not who does the work: only how the request is sent and how fast the payer must answer, on every path.</p></div>` +
+    R.routes.slice(1).map(r => { const who = WHO_SHORT[r[0]] || strip(r[1]); return `<div class="payer"><h3>${esc(r[0])}</h3><p class="who">${esc(who[0].toUpperCase() + who.slice(1))}</p><p><b>Sent by:</b> ${esc(SENT_SHORT[r[0]] || strip(r[2]).split(". ")[0])}</p><p><b>Answer within:</b> ${esc(clockShort(r))}</p></div>`; }).join("") +
+    `<div class="payer drug"><h3>Pharmacy drugs (path 4)</h3><p>${rich("Outside the federal ePA rule [1]. Sent by SCRIPT ePA, portal, phone or fax [66][86][87].")}</p></div>`;
 
   /* setting detail replaces the hint line */
   const fac = selSetting && M.facilities.find(f => f.label === selSetting);
@@ -215,15 +219,6 @@ function drawMapArrows() {
         add(`M${x},${y1} L${x},${y2}`, lit);
       }
     }
-  }
-  const P = rect($("#payerpanel"));                     /* every path to the payer panel */
-  for (const n of [1, 2, 3, 4, 5, 6]) {
-    const B = rect(flow.querySelector(`.mpath[data-path="${n}"]`));
-    if (P.x < B.x + B.w) break;                         /* payer panel sits below on narrow screens */
-    const x1 = B.x + B.w, y = B.y + B.h / 2, x2 = P.x - 2;
-    const drug = n === 4 && $("#payerpanel .payer.drug");     /* pharmacy drugs point at their own card */
-    if (drug) { const D = rect(drug), y2 = D.y + D.h / 2, k = (x2 - x1) / 2; add(`M${x1},${y} C${x1 + k},${y} ${x2 - k},${y2} ${x2},${y2}`, st.lit.has(n), true); }
-    else add(`M${x1},${y} L${x2},${y}`, st.lit.has(n), n === 4);
   }
   $("#maparrowg").innerHTML = out + flows;
 }
@@ -295,14 +290,16 @@ function renderWalk() {
 }
 
 let lastRoute = null;
+let routeIx = new Map();
 function drawLanes() {
   const n = cur.path, p = M.paths[n];
   const r = lastRoute = G.route(n, cur.sw[n] || {}, p.outcomes ? cur.outcome : null);
+  routeIx = new Map(routeOrder(r).map((id, i) => [id, i + 1]));
   const L = r.layout, vis = new Set(r.visible.map(s => s.id));
   const grid = $("#swimgrid");
   grid.classList.toggle("wide", L.cols.length > 5);
   grid.style.gridTemplateColumns = `minmax(92px,${L.cols.length > 5 ? 100 : 140}px) repeat(${L.cols.length}, minmax(${L.cols.length > 5 ? 118 : 140}px,1fr))`;
-  grid.style.gridTemplateRows = `40px repeat(${L.lanes.length}, minmax(70px,auto))`;
+  grid.style.gridTemplateRows = `32px repeat(${L.lanes.length}, minmax(70px,auto))`;
   const routeRow = M.payers.find(x => x.id === cur.route);
   const lensRow = p.payerLens ? R.routes.find(x => x[0] === routeRow.row) : null;
   /* cells are placed explicitly, so "order" can put them in step order on a phone */
@@ -311,11 +308,59 @@ function drawLanes() {
     h += `<div class="lanelabel" style="grid-area:${li + 2}/1">${esc(lane.label)}</div>`;
     L.cols.forEach((col, ci) => {
       const here = r.visible.filter(s => s.lane === lane.id && s.col === ci);
-      h += `<div class="cell" style="grid-area:${li + 2}/${ci + 2};order:${ci * 10 + li}">${here.map(s => stepHtml(s, r, lane, lensRow, n)).join("")}</div>`;
+      const ordIx = Math.min(...here.map(x => routeIx.get(x.id) || 1e4));
+      h += `<div class="cell" style="grid-area:${li + 2}/${ci + 2};order:${ordIx < 1e4 ? ordIx : 1000 + ci * 10 + li}">${here.map(s => stepHtml(s, r, lane, lensRow, n)).join("")}</div>`;
     });
   });
   grid.innerHTML = h;
+  drawRouteLine(n, r);
   requestAnimationFrame(drawArrows);
+}
+/* the label a step shows for the chosen payer */
+function shownLabel(n, s) {
+  const p = M.paths[n], ll = p.payerLens && p.lensLabel && p.lensLabel[cur.route];
+  return (ll && ll[s.id]) || s.label;
+}
+/* lit steps in the order the work happens: follow forward arrows, earlier columns first */
+function routeOrder(r) {
+  const L = r.layout, st = id => L.steps.find(x => x.id === id), laneIx = id => L.lanes.findIndex(l => l.id === st(id).lane);
+  const fwd = r.lit.filter(([a, b]) => a !== b && !G.isBack(L, a, b) && r.on.has(b));
+  const indeg = new Map([...r.on].map(id => [id, 0]));
+  for (const [, b] of fwd) indeg.set(b, (indeg.get(b) || 0) + 1);
+  const key = id => st(id).col * 100 + laneIx(id);
+  let ready = [...r.on].filter(id => !indeg.get(id)).sort((x, y) => key(x) - key(y)), out = [];
+  while (ready.length) {
+    const id = ready.shift(); out.push(id);
+    for (const [a, b] of fwd) if (a === id) { indeg.set(b, indeg.get(b) - 1); if (!indeg.get(b)) ready.push(b); }
+    ready.sort((x, y) => key(x) - key(y));
+  }
+  for (const id of r.on) if (!out.includes(id)) out.push(id);
+  return out;
+}
+/* the shape of a path: a small swimlane with a mark for each step, the route in blue */
+function shapeSvg(r, cw, ch) {
+  const L = r.layout, gx = 3, gy = 3, W = L.cols.length * (cw + gx) - gx, H = L.lanes.length * (ch + gy) - gy;
+  const pos = s => ({ x: s.col * (cw + gx), y: L.lanes.findIndex(l => l.id === s.lane) * (ch + gy) });
+  let g = L.lanes.map((l, i) => `<rect x="0" y="${i * (ch + gy)}" width="${W}" height="${ch}" rx="2" class="sh-lane"/>`).join("");
+  for (const [a, b] of r.lit) {
+    if (a === b || G.isBack(L, a, b)) continue;
+    const A = pos(L.steps.find(x => x.id === a)), B = pos(L.steps.find(x => x.id === b));
+    g += `<line x1="${A.x + cw / 2}" y1="${A.y + ch / 2}" x2="${B.x + cw / 2}" y2="${B.y + ch / 2}" class="sh-edge"/>`;
+  }
+  for (const s of r.visible) { const P = pos(s); g += `<rect x="${P.x + 1}" y="${P.y + 1}" width="${cw - 2}" height="${ch - 2}" rx="2" class="${r.on.has(s.id) ? "sh-on" : "sh-off"}"/>`; }
+  return `<svg class="shape" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+/* the route in plain words, under the path title */
+function drawRouteLine(n, r) {
+  const L = r.layout, st = id => L.steps.find(x => x.id === id);
+  const items = routeOrder(r).map((id, i) => {
+    const s = st(id), lane = L.lanes.find(l => l.id === s.lane);
+    return `<li><button class="rl-step" data-open="${id}" title="${esc(lane.label)}" aria-label="Step ${i + 1}: ${esc(shownLabel(n, s))}, ${esc(lane.label)}"><span class="rl-n">${i + 1}</span><span class="rl-t">${esc(shownLabel(n, s))}</span></button></li>`;
+  }).join("");
+  const back = r.lit.filter(([a, b]) => G.isBack(L, a, b) && a !== b && r.on.has(a) && r.on.has(b));
+  const loops = [...new Map(back.map(([a, b, l]) => [b + l, `${l ? l[0].toUpperCase() + l.slice(1) : "Then"}: back to "${shownLabel(n, st(b))}"`])).values()];
+  $("#routeline").innerHTML = `<h2 class="rl-head">The route, step by step</h2><ol class="rl">${items}</ol>${loops.length ? `<p class="rl-loop">${loops.map(esc).join(". ")}.</p>` : ""}`;
+  $("#laneshape").innerHTML = shapeSvg(r, 16, 10);
 }
 function rowOf(n, s) { return s.row ? card(n).rows.find(x => x[0] === s.row) : null; }
 function stepHtml(s, r, lane, lensRow, n) {
@@ -338,7 +383,7 @@ function stepHtml(s, r, lane, lensRow, n) {
     extra = s.row === "Submit" ? `<span class="x"><b>Channel:</b> ${esc(strip(lensRow[2]))}</span>` : `<span class="x"><b>Clock:</b> ${esc(clockShort(lensRow))}</span>`;
   }
   const cls = ["step", on ? "on" : (r.on.size ? "dim" : ""), on && s.ok && isEnd ? "okend" : ""].join(" ");
-  return `<button class="${cls}" data-step="${s.id}" aria-label="${esc(lane.label + ": " + s.label + (on ? ", on this route" : ""))}">
+  return `<button class="${cls}" data-step="${s.id}" aria-label="${esc((on && routeIx.get(s.id) ? "Step " + routeIx.get(s.id) + ". " : "") + lane.label + ": " + s.label + (on ? ", on this route" : ""))}">${on && routeIx.get(s.id) ? `<span class="ord" aria-hidden="true">${routeIx.get(s.id)}</span>` : ""}
     <span class="lanetag">${esc(lane.label)} · ${esc(M.paths[n].cols[s.col])}</span>
     ${ins.length && !(P.lensLabel && lensRow && P.lensLabel[cur.route] && P.lensLabel[cur.route][s.id]) ? `<span class="kick">${esc(ins.map(l => l[0].toUpperCase() + l.slice(1)).join(" or "))}</span>` : ""}<span class="t">${esc((P.lensLabel && lensRow && P.lensLabel[cur.route] && P.lensLabel[cur.route][s.id]) || s.label)}</span>${extra}${tags.length ? `<span class="tags">${tags.join("")}</span>` : ""}${s.link ? `<span class="x keep">Continues on path ${s.link}</span>` : ""}</button>`;
 }
@@ -405,6 +450,8 @@ $("#page-walk").addEventListener("click", e => {
     if (again) again.focus();
     return;
   }
+  const ro = e.target.closest("[data-open]");
+  if (ro) { openStep(ro.dataset.open); const el = document.querySelector(`#swimgrid [data-step="${ro.dataset.open}"]`); if (el) el.classList.add("sel"); return; }
   const s = e.target.closest(".step");
   if (s) { openStep(s.dataset.step); s.classList.add("sel"); return; }
   if (e.target.closest("#fullcard")) openPathCard(cur.path);

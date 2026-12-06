@@ -27,7 +27,7 @@
     <section class="page map" id="page-map" aria-labelledby="map-title">
       <div class="maphead">
         <h1 id="map-title">Which path is this case on?</h1>
-        <p class="sub">Only four things change the steps: an emergency, a hospital stay, a pharmacy benefit, and someone else performing what was ordered. Pick a care setting or answer the questions, and the route lights up.</p>
+        <p class="sub">Only four facts change who does the work: an emergency, a hospital stay, a pharmacy benefit, and someone else performing what was ordered. Answer the questions or pick a care setting, and the case's path lights up. Click a path to walk through it.</p>
       </div>
       <div class="settings" role="group" aria-labelledby="settings-label">
         <span class="lbl-inline" id="settings-label">Care setting</span>
@@ -36,12 +36,11 @@
       </div>
       <div class="mapnote" id="mapnote" aria-live="polite"></div>
       <div class="mapflow" id="mapflow">
-        <h2 class="mf-head" style="grid-area:1/1">Questions that change the steps</h2>
-        <h2 class="mf-head" style="grid-area:1/3">The six paths</h2>
-        <h2 class="mf-head" style="grid-area:1/5">What the payer changes</h2>
+        <div class="mf-head" style="grid-area:1/1"><h2><span class="mf-n">1</span>Answer the questions</h2><p>Each answer picks a path or moves on.</p></div>
+        <div class="mf-head" style="grid-area:1/3"><h2><span class="mf-n">2</span>The path the case takes</h2><p>Who does each of the five steps, and when. Diagram: one row per role, one column per step.</p></div>
         <div id="gates" class="mf-gates"></div>
         <div id="pathcards" class="mf-paths"></div>
-        <section class="panel mf-payer" id="payerpanel" aria-label="What the payer changes"></section>
+        <section class="panel mf-payer" id="payerpanel" aria-labelledby="payer-title"></section>
         <svg class="maparrows" id="maparrows" aria-hidden="true">
           <defs>
             <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b778a"/></marker>
@@ -84,7 +83,9 @@
             <h1 id="lane-title"></h1>
             <p class="when" id="lane-when"></p>
           </div>
+          <div class="laneshape" id="laneshape" title="The shape of this path: one row per role, one column per step, the route in blue"></div>
         </div>
+        <nav class="routeline" id="routeline" aria-label="The route, step by step"></nav>
         <div class="swim" id="swim">
           <div class="swimgrid" id="swimgrid"></div>
           <svg class="arrows" id="arrows" aria-hidden="true">
