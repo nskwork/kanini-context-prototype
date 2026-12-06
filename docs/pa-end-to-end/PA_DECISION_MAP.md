@@ -1,6 +1,6 @@
 # How prior authorization works today: decision map
 
-Research only. No application code was written or changed. Status as of 4 December 2026. This document describes how prior authorization (PA) is done today: by care setting, service and payer, who does each step, through which channel, and where it hurts. Every regulatory, date, payer and program claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Where no source describes how work is done, the item is listed as a question for the subject-matter expert (SME) instead of a guess. Points marked "KANINI analysis" are reasoning, not sourced fact.
+Research only. No application code was written or changed. Status as of 4 December 2026, updated 6 December 2026. This document describes how prior authorization (PA) is done today: by care setting, service and payer, who does each step, through which channel, and where it hurts. Every regulatory, date, payer and program claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Where no source describes how work is done, the item is listed as a question for the subject-matter expert (SME) instead of a guess. Points marked "KANINI analysis" are reasoning, not sourced fact.
 
 This document extends phase 1 (`PA_END_TO_END.md`). Phase 1 split PA by payer: Route A (ePA payers), private payers, and Medicare and Medicaid. After this first use, the plain names are used. This document puts the care setting and the service first, and groups them into six paths. Proposals for what could be built are kept apart, in `PA_PROPOSAL_NOTES.md`, and are not part of this review.
 
@@ -522,7 +522,7 @@ The payer route and the channel change how the request is sent and how fast the 
 | Private payers | Employer and commercial plans | X12 278 through a clearinghouse, portal, fax or phone [1] | No federal change | ERISA plans: 72 hours urgent, 15 days standard [47] |
 | Original Medicare | Original Medicare, through its contractors (MACs) | esMD to the MAC for the listed programs [6][7]; for the hospital outpatient program, also fax, mail or the MAC's portal [89] | No change | 7 calendar days standard, 2 business days expedited [6][7][89] |
 
-Phase 1's third route, Medicare and Medicaid, is narrowed here to Original Medicare: state Medicaid and CHIP fee-for-service programs are ePA payers under CMS-0057-F, so they sit in the first row [2].
+Phase 1's third route, Medicare and Medicaid, is narrowed here to Original Medicare: state Medicaid and CHIP fee-for-service programs are ePA payers under CMS-0057-F, so they sit in the first row [2]. Phase 1 grouped them by channel, keeping them in its third route until their PA API is due in 2027; their decision clocks already follow the rule from 2026.
 
 | Channel | Used today for | Source |
 | :-- | :-- | :-- |

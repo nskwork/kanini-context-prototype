@@ -1,6 +1,6 @@
 # Prior authorization, end to end: summary
 
-Short version of `PA_END_TO_END.md`, in the same order as the slide deck. Status as of 30 November 2026. Numbers in brackets are sources in the full document.
+Short version of `PA_END_TO_END.md`, in the same order as the slide deck. Status as of 30 November 2026, updated 6 December 2026. Numbers in brackets are sources in the full document.
 
 ## What PA is
 
@@ -22,7 +22,7 @@ A person approves before anything is sent, and a person decides on every denial.
 
 **Route C: government programs run directly (Original Medicare; Medicaid until 2027).** Who: Original Medicare, through its contractors (MACs), and Medicaid run by each state [55][60][61]. Today Original Medicare uses PA only for listed programs, sent by portal, esMD or fax; the decision carries a tracking number for the claim [46][48][56]. With the agent: the rule store screens every program by state and date (built today), and after a person approves the agent sends X12 278 through esMD and tracks the number [57]. Key dates: 7 calendar days for OPD and DMEPOS since 1 January 2025, other programs vary [47][49]; Medicaid and CHIP move to Route A from 2027 [3][66].
 
-**Medicare and Medicaid in two routes.** Medicare Advantage is Route A; Original Medicare is Route C. State-run Medicaid is Route C today and joins Route A in 2027; Medicaid managed care plans are Route A already [3][66].
+**Medicare and Medicaid in two routes.** Medicare Advantage is Route A; Original Medicare is Route C. State-run Medicaid is Route C today for its channels and joins Route A in 2027, but the Route A decision clocks already apply to it from 2026; Medicaid managed care plans are Route A already [3][66].
 
 ## First choice: provider or payer first (two options)
 

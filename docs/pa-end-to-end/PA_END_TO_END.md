@@ -1,6 +1,6 @@
 # Prior authorization end to end: three kinds of payer, and where KANINI's work fits
 
-Research and design only. No application code was written or changed. Status as of 30 November 2026. Every regulatory, standards, date, payer and program claim carries a source number from the list at the end. Anything that could not be read in an official source is marked "not verified".
+Research and design only. No application code was written or changed. Status as of 30 November 2026; Original Medicare channel wording corrected 6 December 2026. Every regulatory, standards, date, payer and program claim carries a source number from the list at the end. Anything that could not be read in an official source is marked "not verified".
 
 ## Contents
 
@@ -348,7 +348,7 @@ The prototype's manifest already holds the program statistics, WISeR, ASC, DMEPO
 
 **How requests are submitted and answered.**
 
-- **Channels.** Providers submit to their MAC by fax, mail, esMD or the MAC's portal [48]. esMD replaces mail and fax for PA documentation in OPD, RSNAT, home health review choice and DMEPOS [56].
+- **Channels.** For the OPD program, providers submit to their MAC by fax, mail, esMD or the MAC's portal [48]. esMD replaces mail and fax for PA documentation in OPD, RSNAT, home health review choice and DMEPOS [56].
 - **X12 278 through esMD.** esMD accepts X12 278 requests from health information handlers over CAQH CORE connectivity [57].
 - **Decisions.** The decision notice carries a unique tracking number (UTN), which must be on the claim [48]. How long it is valid depends on the program:
   - 120 days for OPD, ASC and WISeR [48][90][93];

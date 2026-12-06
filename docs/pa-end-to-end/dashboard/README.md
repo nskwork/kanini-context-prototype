@@ -6,8 +6,8 @@ Prepared by NANDHU S K, KANINI Software Solutions.
 
 ## Pages
 
-1. **Decision map.** One drawn map on one screen: the four questions that change the steps on the left, joined by arrows to the six paths in the middle, joined to what the payer changes on the right. Pick a care setting or answer the questions, and the route lights up. Click a path to walk it.
-2. **Walk a path.** One path at a time, as role lanes (who does it) across the five steps: Check, Gather, Submit, Response and Follow-up. Choose a preset case, or answer the path's questions, the payer type and the payer's decision; the route lights up. Click any step for the research text for that step, who does it today, and the sources. On the Gather step, the drawer shows the same case across payers.
+1. **Decision map.** One screen in three numbered parts: (1) the four questions, joined by arrows to (2) the six paths, each with a small diagram of who does each of the five steps (one row per role, one column per step); and (3) what the payer changes on every path: how the request is sent and how fast the payer must answer. Pick a care setting or answer the questions, and the case's path lights up. Click a path to walk it.
+2. **Walk a path.** One path at a time, as role lanes (who does it) across the five steps: Check, Gather, Submit, Response and Follow-up. Choose a preset case, or answer the path's questions, the payer type and the payer's decision; the route lights up. A numbered line under the title gives the route in plain words, and the same numbers sit on the steps. Click any step for the research text for that step, who does it today, and the sources. On the Gather step, the drawer shows the same case across payers.
 3. **Reference.** Today in numbers, types of PA, electronic PA today and from 2027, the worked payer examples, who does the work, and the setting lookup table.
 4. **Sources and open questions.** All 91 research sources and the 48 payer documentation sources (shown as P1, P2 and so on), the 12 open questions for the subject-matter expert, and the points that are not verified.
 
@@ -23,7 +23,7 @@ python -m http.server 8080
 
 ## How the content stays true to the research
 
-The dashboard writes no facts of its own. Every card, table and drawer shows text taken from the research documents.
+The dashboard writes no facts of its own. Every card, table and drawer shows text taken from the research documents. The one exception is the payer column on the decision map, which shortens two cells of the research document's payer table (the payer list for ePA payers and the Original Medicare channel); both short forms are in `app.js` and match the wording on the deck's payer slide.
 
 | File | What it holds |
 | :-- | :-- |

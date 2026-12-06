@@ -2,7 +2,7 @@
 title: "Prior authorization, end to end"
 subtitle: "How prior authorization works across payer types, where the work is still manual, and a proposed agent design to automate it"
 author: "Prepared by NANDHU S K"
-date: "Status as of 2 December 2026"
+date: "Status as of 2 December 2026, updated 6 December 2026"
 ---
 
 ## About this report
@@ -23,7 +23,7 @@ How the remaining steps work depends on the type of plan. US plans fall into thr
 
 - **ePA payers.** Medicare Advantage, Medicaid and CHIP managed care, and plans sold on healthcare.gov. Under CMS-0057-F they must offer an electronic PA API from 1 January 2027, and most must already decide within 72 hours (urgent) or 7 calendar days (standard) [3]. State-run Medicaid joins this group in 2027.
 - **Private payers.** Employer and commercial plans. No federal ePA mandate applies. Each insurer sets its own rules and channels, and most requests still go through payer websites, fax and phone [26].
-- **Medicare and Medicaid.** The programs the government runs itself. Original Medicare requires PA only for listed services, submitted through its esMD system, and state-run Medicaid uses its own portals and forms until 2027 [46][56].
+- **Medicare and Medicaid.** The programs the government runs itself. Original Medicare requires PA only for listed services, submitted through its esMD system, and state-run Medicaid uses its own portals and forms until 2027, although the 72-hour and 7-day decision clocks already apply to it from 2026 [46][56][66].
 
 The proposed design is a set of agents on a shared platform: one checks whether PA is needed and assembles the evidence, one submits through whichever channel the payer accepts, one tracks the response and handles follow-up, and, for health plans only, one reviews incoming requests. A clinician or staff member approves every submission, and no denial is issued or accepted without a human decision.
 
@@ -83,7 +83,7 @@ A request can use ePA when three conditions hold: the patient's plan is on the e
 | :-- | :-- | :-- | :-- |
 | Check | CRD returns the answer when the order is signed (from 2027) | Staff read each payer's PA lists, policies and criteria | Medicare program lists and local coverage determinations |
 | Gather | DTR questionnaire, prefilled from the chart | Whatever each payer's policy asks for | The program's documentation checklist |
-| Submit | PAS; until the API is live, website, fax or X12 278 | Mostly payer websites: about 16 minutes each, 24 by phone or fax | esMD through a CMS-listed handler, a MAC portal, fax or mail |
+| Submit | PAS; until the API is live, website, fax or X12 278 | Mostly payer websites: about 16 minutes each, 24 by phone or fax | esMD through a CMS-listed handler; for the hospital outpatient program also a MAC portal, fax or mail |
 | Response | Electronic, with a specific reason for any denial | Same channel as the request | Decision letter with a unique tracking number |
 | Deadline | 72 hours urgent, 7 days standard (not exchange plans) | Employer plans under ERISA: 72 hours urgent, 15 days standard | Mostly 7 calendar days; a non-affirmation is resubmitted, not appealed |
 
@@ -141,7 +141,7 @@ If CMS-0062-P is finalized as proposed, the Da Vinci standards would replace X12
 
 Original Medicare uses PA only within named programs, each with a fixed list of services, such as certain hospital outpatient procedures and some durable medical equipment [46][47][49]. MACs review the requests [55], mostly within 7 calendar days, or 2 business days when expedited [47][49]. An approval carries a unique tracking number that must appear on the claim; for hospital outpatient services it is valid for 120 days [48]. A non-affirmation cannot be appealed. The provider can resubmit, and appeal rights start only after a claim is denied [48][63].
 
-Providers send requests to their MAC through its portal, esMD, fax or mail [48]. esMD, Medicare's electronic submission system, has replaced mail and fax for PA documentation in several programs and accepts X12 278 requests [56][57]. Providers cannot connect to esMD directly; they go through one of the 18 health information handlers that CMS lists, or become one. CMS stopped operating its own handler service in September 2025 [C30][C31]. CMS is piloting FHIR services for Original Medicare, but no production FHIR PA interface was found [58][123].
+For the hospital outpatient program, providers send requests to their MAC through its portal, esMD, fax or mail [48]. esMD, Medicare's electronic submission system, has replaced mail and fax for PA documentation in several programs and accepts X12 278 requests [56][57]. Providers cannot connect to esMD directly; they go through one of the 18 health information handlers that CMS lists, or become one. CMS stopped operating its own handler service in September 2025 [C30][C31]. CMS is piloting FHIR services for Original Medicare, but no production FHIR PA interface was found [58][123].
 
 State-run Medicaid programs use their own portals and forms today; California's Medi-Cal, for example, uses Treatment Authorization Requests. The federal 72-hour and 7-day deadlines already apply, and a denial can go to a state fair hearing [21][60][61][119]. In 2027 these programs move to the ePA route.
 
