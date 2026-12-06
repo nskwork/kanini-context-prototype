@@ -380,7 +380,7 @@ flowchart LR
 | Gather | Evidence for admission. Medicare Advantage plans must follow the inpatient admission criteria in 42 CFR 412.3, including the "two-midnight benchmark" [22] | Staff collect; the admitting physician decides on admission, and plans should defer to that judgment [22] |
 | Submit | The PA request, then notice at admission: 24 hours at UnitedHealthcare, two business days at Aetna [24][48][49] | Request: question for the expert. Notice: hospital staff; which team is a question for the expert (SME question 2) |
 | Response | After notice, UnitedHealthcare decides "within 1 business day of receiving complete clinical information" [25]. From 2026, a Medicare Advantage plan may reopen an approved admission only "for obvious error or fraud" [23]. An approval made before or during the stay cannot later be denied for lack of medical necessity [71] | Payer reviewer |
-| Follow-up | Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63] Original Medicare: no payer concurrent review found in the sources; the hospital runs its own utilization review [63]. | Hospital utilization or case management staff at one plan [81]; which team at the client's hospitals is SME question 2 |
+| Follow-up | Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63]. Original Medicare: no payer concurrent review found in the sources; the hospital runs its own utilization review [63]. | Hospital utilization or case management staff at one plan [81]; which team at the client's hospitals is SME question 2 |
 
 **Pain points.**
 1. PA and notice run on different clocks, and the notice deadline differs by payer [24][25][48].
@@ -508,8 +508,8 @@ This section answers SME questions 1 to 5 as far as public sources allow. Where 
 | Hospital inpatient | Planned surgery or medical stay | 5 |
 | Hospital inpatient | Move to SNF, IRF, LTCH or home health | 6 |
 | Hospital outpatient or surgery center | Procedure that ends in an admission | 2, then 5 for the rest of the stay (section 2.5) |
-| Hospital | Observation stay | Outpatient status; notice if it becomes an admission (section 2.5) |
-| Nursing facility | Long-term custodial stay paid by Medicaid | Not a hospital PA path: level of care follows state criteria. The long-term care note in section 2.6 explains it |
+| Hospital | Observation stay | Outpatient status; path 5 notice if it becomes an admission |
+| Nursing facility | Long-term custodial stay paid by Medicaid | Not a hospital PA path: level of care follows state criteria (the long-term care note in section 2.6 explains it) |
 | Specialty hospital | Any | 2 or 5, by service |
 
 ## 5. Payer route and channel today
@@ -536,7 +536,7 @@ Phase 1's third route, Medicare and Medicaid, is narrowed here to Original Medic
 
 Drugs are outside CMS-0057-F on every route [1]. What each channel carries today is described in PAYER_DOCUMENTATION.md, section 5.
 
-**When the payer needs more information.** A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only when the enrollee asks, when the plan needs medical evidence from an out-of-network provider that could change a denial, or in extraordinary circumstances [90]. For standard (non-urgent) pre-service requests, employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91].
+**When the payer needs more information.** A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only when the enrollee asks, when the plan needs medical evidence from an out-of-network provider that could change a denial, or in extraordinary circumstances [90]. For standard (non-urgent) pre-service requests, employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91]. Extension rules for state Medicaid and CHIP fee-for-service programs were not checked for this document.
 
 ### 5.1 Electronic PA today and from 2027
 

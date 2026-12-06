@@ -134,6 +134,14 @@ for (const g of NUMS) for (const t of g.tiles) {
 const grouped = M.facilities.flatMap(f => f.settings);
 for (const r of R.lookup.slice(1)) if (!grouped.includes(r[0])) err(`lookup setting "${r[0]}" has no care-setting button`);
 for (const s of grouped) if (!R.lookup.some(r => r[0] === s)) err(`care-setting button lists unknown setting "${s}"`);
+// 6b. The map lights paths from the lookup text the same way app.js does; a row that is not a PA path lights none
+const appSrc = readFileSync(path.join(root, "app.js"), "utf8");
+const pathsIn = eval(appSrc.match(/const pathsIn = (t => [^\n]+);/)[1]);
+for (const r of R.lookup.slice(1)) {
+  const got = pathsIn(r[2]);
+  if (/^Not a hospital PA path/.test(r[2]) && got.length) err(`lookup "${r[1]}" says it is not a PA path but lights paths ${got}`);
+  if (!/^Not a hospital PA path/.test(r[2]) && !got.length) note(`lookup "${r[1]}" lights no path`);
+}
 
 // 7. Gates point at real paths
 for (const g of M.gates) for (const [, to] of g.answers) if (typeof to === "number" ? !M.paths[to] : !M.gates.some(x => x.id === to)) err(`gate ${g.id}: bad target ${to}`);

@@ -139,13 +139,14 @@ window.PA_MODEL = {
       cols: ["Check", "Gather", "Submit", "Response", "Follow-up", "During the stay", "After each review"],
       payerLens: true, outcomes: true,
       outcomeLabel: "The admission decision", outcomeWhen: { start: "planned", adpa: "yes" },
-      noLens: ["NT", "R2"],
-      lensText: { gov: { PL: "Original Medicare has no PA for admission", R2: "Original Medicare: no payer concurrent review found in the sources" } },
-      lensLabel: { gov: { NT: "Admit the patient" } },
+      noLens: ["NT", "R2", "CU"],
+      lensText: { gov: { PL: "Original Medicare has no PA for admission", CU: "Original Medicare: no payer concurrent review found in the sources" } },
+      lensLabel: { gov: { NT: "Admit the patient", CU: "The hospital's own utilization review" } },
       switches: [
         { id: "start", q: "How does the stay start?", options: [["planned", "A planned admission"], ["op", "An outpatient procedure that ends in an admission"], ["obs", "Observation that becomes an admission"]] },
         { id: "adpa", q: "Does the admission need PA?", options: [["yes", "Yes"], ["no", "No"]], when: { start: "planned" }, hidden: true, fromLens: { gov: "no" } },
-        { id: "cs", q: "The continued-stay decision", hideOnOutcome: "no", options: [["ok", "Approved"], ["more", "More information"], ["no", "Denied"]], last: true, decision: true }
+        { id: "pcr", q: "Does the payer review the stay?", options: [["yes", "Yes"], ["no", "No"]], hidden: true, fromLens: { gov: "no" } },
+        { id: "cs", q: "The continued-stay decision", hideOnOutcome: "no", when: { pcr: "yes" }, options: [["ok", "Approved"], ["more", "More information"], ["no", "Denied"]], last: true, decision: true }
       ],
       steps: [
         { id: "PL", col: 0, row: "Check", when: { start: "planned" } },
@@ -156,16 +157,16 @@ window.PA_MODEL = {
         { id: "R1", col: 3, row: "Response", when: { start: "planned", adpa: "yes" } },
         { id: "NT", col: 4, row: "Submit" },
         { id: "CU", col: 5, row: "Follow-up" },
-        { id: "R2", col: 5, row: "Response" },
+        { id: "R2", col: 5, row: "Response", when: { pcr: "yes" } },
         { id: "DS", extra: true, lane: "HS", col: 6, label: "Discharge, or move to path 6", common: "AP --> ST", ok: true, end: true, link: 6 },
         { id: "PP0", extra: true, lane: "PH", col: 4, label: "Peer-to-peer talk, then appeal", common: "DC -- Denied --> P2P --> APL", when: { start: "planned", adpa: "yes" }, end: true },
-        { id: "PP", col: 6, row: "Follow-up" }
+        { id: "PP", col: 6, row: "Follow-up", when: { pcr: "yes" } }
       ],
       edges: [
         ["PL", "GA", "", { adpa: "yes" }], ["PL", "NT", "admitted, no PA", { adpa: "no" }], ["GA", "RQ"], ["RQ", "R1"], ["R1", "NT", "approved", { outcome: "ok" }], ["R1", "GA", "more information", { outcome: "more" }],
         ["R1", "PP0", "denied", { outcome: "no" }],
         ["OP", "NT", "notice"], ["OB", "NT", "notice"],
-        ["NT", "CU"], ["CU", "R2"], ["R2", "DS", "approved", { cs: "ok" }], ["R2", "CU", "next review date", { cs: "ok" }],
+        ["NT", "CU"], ["CU", "R2", "", { pcr: "yes" }], ["CU", "DS", "", { pcr: "no" }], ["R2", "DS", "approved", { cs: "ok" }], ["R2", "CU", "next review date", { cs: "ok" }],
         ["R2", "CU", "more information", { cs: "more" }], ["R2", "PP", "denied", { cs: "no" }]
       ]
     },

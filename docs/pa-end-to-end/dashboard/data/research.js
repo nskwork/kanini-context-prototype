@@ -682,7 +682,7 @@ window.PA_RESEARCH = {
     ],
     [
      "Follow-up",
-     "Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63] Original Medicare: no payer concurrent review found in the sources; the hospital runs its own utilization review [63].",
+     "Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63]. Original Medicare: no payer concurrent review found in the sources; the hospital runs its own utilization review [63].",
      "Hospital utilization or case management staff at one plan [81]; which team at the client's hospitals is SME question 2"
     ]
    ],
@@ -1084,12 +1084,12 @@ window.PA_RESEARCH = {
   [
    "Hospital",
    "Observation stay",
-   "Outpatient status; notice if it becomes an admission (section 2.5)"
+   "Outpatient status; path 5 notice if it becomes an admission"
   ],
   [
    "Nursing facility",
    "Long-term custodial stay paid by Medicaid",
-   "Not a hospital PA path: level of care follows state criteria. The long-term care note in section 2.6 explains it"
+   "Not a hospital PA path: level of care follows state criteria (the long-term care note in section 2.6 explains it)"
   ],
   [
    "Specialty hospital",
@@ -1169,7 +1169,7 @@ window.PA_RESEARCH = {
    "[2]"
   ]
  ],
- "moreInfo": "A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only when the enrollee asks, when the plan needs medical evidence from an out-of-network provider that could change a denial, or in extraordinary circumstances [90]. For standard (non-urgent) pre-service requests, employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91].",
+ "moreInfo": "A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only when the enrollee asks, when the plan needs medical evidence from an out-of-network provider that could change a denial, or in extraordinary circumstances [90]. For standard (non-urgent) pre-service requests, employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91]. Extension rules for state Medicaid and CHIP fee-for-service programs were not checked for this document.",
  "epa": [
   [
    "",

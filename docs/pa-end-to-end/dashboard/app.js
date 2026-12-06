@@ -118,7 +118,7 @@ document.addEventListener("keydown", e => {
    paths in the middle, joined to what the payer changes on the right. */
 const lookRows = R.lookup.slice(1);
 const settings = M.facilities.map(f => f.label);
-const pathsIn = t => [...new Set((String(t).replace(/\([^)]*\)/g, "").match(/\b[1-6]\b/g) || []).map(Number))];
+const pathsIn = t => /^Not a hospital PA path/.test(String(t)) ? [] : [...new Set((String(t).replace(/\([^)]*\)/g, "").replace(/\bsections?\s+\d+(\.\d+)?/gi, "").match(/\b[1-6]\b/g) || []).map(Number))];
 const ROWS = { 1: 2, 5: 3, 6: 4, 4: 5, 3: 6, 2: 7 };          /* row 1 holds the column headings */          /* path order follows the questions */
 const GATE_ROWS = { emerg: "2/3", stay: "3/5", drug: "5/6", split: "6/8" };
 const strip = t => String(t).replace(/\[\d+\]/g, "").replace(/\s+([.;,])/g, "$1").trim();
@@ -221,7 +221,9 @@ function drawMapArrows() {
     const B = rect(flow.querySelector(`.mpath[data-path="${n}"]`));
     if (P.x < B.x + B.w) break;                         /* payer panel sits below on narrow screens */
     const x1 = B.x + B.w, y = B.y + B.h / 2, x2 = P.x - 2;
-    add(`M${x1},${y} L${x2},${y}`, st.lit.has(n), n === 4);
+    const drug = n === 4 && $("#payerpanel .payer.drug");     /* pharmacy drugs point at their own card */
+    if (drug) { const D = rect(drug), y2 = D.y + D.h / 2, k = (x2 - x1) / 2; add(`M${x1},${y} C${x1 + k},${y} ${x2 - k},${y2} ${x2},${y2}`, st.lit.has(n), true); }
+    else add(`M${x1},${y} L${x2},${y}`, st.lit.has(n), n === 4);
   }
   $("#maparrowg").innerHTML = out + flows;
 }
@@ -324,7 +326,11 @@ function stepHtml(s, r, lane, lensRow, n) {
   else if (row && isOpen(row[2])) tags.push('<span class="tag open" title="Who does part of this step is an open question for the expert">Open</span>');
   const colOf = id => r.layout.steps.find(x => x.id === id).col;
   const litSet = new Set(r.lit.map(e => e[0] + ">" + e[1] + ">" + e[2]));
-  const ins = [...new Set(r.edges.filter(([a, b, l]) => b === s.id && a !== b && l && colOf(a) <= s.col && (!on || litSet.has(a + ">" + b + ">" + l))).map(e => e[2]))];
+  let inE = r.edges.filter(([a, b, l]) => b === s.id && a !== b && l && colOf(a) <= s.col && (!on || litSet.has(a + ">" + b + ">" + l)));
+  /* when a decision is chosen, show only the label of the branch that matches it exactly */
+  const exact = inE.filter(e => e[3] && Object.entries(e[3]).every(([k, v]) => k === "outcome" ? v === cur.outcome : (cur.sw[n] || {})[k] === v));
+  if (on && exact.length && exact.length < inE.length) inE = exact;
+  const ins = [...new Set(inE.map(e => e[2]))];
   let extra = "";
   const P = M.paths[n], special = P.lensText && P.lensText[cur.route] && P.lensText[cur.route][s.id];
   if (lensRow && special) extra = `<span class="x">${esc(special)}</span>`;
@@ -334,7 +340,7 @@ function stepHtml(s, r, lane, lensRow, n) {
   const cls = ["step", on ? "on" : (r.on.size ? "dim" : ""), on && s.ok && isEnd ? "okend" : ""].join(" ");
   return `<button class="${cls}" data-step="${s.id}" aria-label="${esc(lane.label + ": " + s.label + (on ? ", on this route" : ""))}">
     <span class="lanetag">${esc(lane.label)} · ${esc(M.paths[n].cols[s.col])}</span>
-    ${ins.length ? `<span class="kick">${esc(ins.map(l => l[0].toUpperCase() + l.slice(1)).join(" or "))}</span>` : ""}<span class="t">${esc((P.lensLabel && lensRow && P.lensLabel[cur.route] && P.lensLabel[cur.route][s.id]) || s.label)}</span>${extra}${tags.length ? `<span class="tags">${tags.join("")}</span>` : ""}${s.link ? `<span class="x keep">Continues on path ${s.link}</span>` : ""}</button>`;
+    ${ins.length && !(P.lensLabel && lensRow && P.lensLabel[cur.route] && P.lensLabel[cur.route][s.id]) ? `<span class="kick">${esc(ins.map(l => l[0].toUpperCase() + l.slice(1)).join(" or "))}</span>` : ""}<span class="t">${esc((P.lensLabel && lensRow && P.lensLabel[cur.route] && P.lensLabel[cur.route][s.id]) || s.label)}</span>${extra}${tags.length ? `<span class="tags">${tags.join("")}</span>` : ""}${s.link ? `<span class="x keep">Continues on path ${s.link}</span>` : ""}</button>`;
 }
 
 function drawArrows() {
