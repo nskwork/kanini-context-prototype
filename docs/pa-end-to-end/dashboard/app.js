@@ -259,7 +259,7 @@ function shortName(n) { return { 1: "Emergency", 2: "Scheduled outpatient", 3: "
 $("#casepick").innerHTML = `<option value="">Choose a case</option>` + M.cases.map((c, i) => `<option value="${i}">${esc(c.name)}, ${esc(c.payer)} (path ${c.path})</option>`).join("");
 
 function radios(id, title, options, value, attr) {
-  return `<div class="sw"><span class="q" id="${id}-q">${esc(title)}</span><div class="seg${options.some(o => o[1].length > 16) ? " col" : ""}" role="radiogroup" aria-labelledby="${id}-q">${options.map(([v, l]) =>
+  return `<div class="sw"><span class="q" id="${id}-q">${esc(title)}</span><div class="seg${options.length > 2 || options.some(o => o[1].length > 16) ? " col" : ""}" role="radiogroup" aria-labelledby="${id}-q">${options.map(([v, l]) =>
     `<button role="radio" aria-checked="${v === value}" tabindex="${v === value ? 0 : -1}" ${attr}="${esc(v)}">${esc(l)}</button>`).join("")}</div></div>`;
 }
 
@@ -586,7 +586,7 @@ function drawSrc(hit) {
     const draw = () => {
       const q = srcQuery.trim().toLowerCase(), keys = Object.keys(list).sort((a, b) => a - b).filter(k => !q || (k + " " + list[k].title + " " + list[k].url).toLowerCase().includes(q));
       $("#srccount").textContent = q ? `${keys.length} of ${Object.keys(list).length} sources match` : `${keys.length} sources`;
-      $("#srclist").innerHTML = keys.length ? keys.map(k => { const s = list[k], u = safeUrl(s.url); return `<li id="${pd ? "p" : "s"}-${k}"><span class="n">${pd ? "P" : ""}${k}</span><span class="t">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.notVerified ? '<span class="nv">not verified</span>' : ""}${u ? `<span class="u">${esc(u)}</span>` : ""}</span></li>`; }).join("")
+      $("#srclist").innerHTML = keys.length ? keys.map(k => { const s = list[k], u = safeUrl(s.url); return `<li id="${pd ? "p" : "s"}-${k}"><span class="n">${pd ? "P" : ""}${k}</span><span class="t">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.notVerified ? '<span class="nv">not verified</span>' : ""}${u ? `<span class="u" title="${esc(u)}">${esc(u)}</span>` : ""}</span></li>`; }).join("")
         : `<li><span></span><span class="t">No source matches "${esc(q)}". Try a shorter word.</span></li>`;
     };
     draw();
