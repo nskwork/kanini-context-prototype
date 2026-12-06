@@ -17,13 +17,22 @@ function rich(t, opt = {}) {
     .replace(/\[([^\]]+)\]\(#[^)]+\)/g, "$1")
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\(?PAYER_DOCUMENTATION\.md(?:,? (sections? [\d.]+(?: and [\d.]+)?))?\)?/g, (m, sec) => {
-      keep.push(m.startsWith("(") && m.endsWith(")") ? `(payer documentation${sec ? ", " + sec : ""})` : `the payer documentation${sec ? ", " + sec : ""}`);
+      const where = sec ? (/\b4\b|4\.\d/.test(sec) ? "Reference, Same case, different payers" : "Sources, Payer documentation") : "";
+      keep.push(m.startsWith("(") && m.endsWith(")") ? (where ? `(see ${where})` : "(payer documentation)") : `the payer documentation${where ? " (see " + where + ")" : ""}`);
       return "\u0001" + (keep.length - 1) + "\u0002";
     })
-    .replace(/PA_PROPOSAL_NOTES\.md/g, "the proposal notes")
     .replace(/PA_DECISION_MAP\.md\s*/g, "")
+    .replace(/\(path (\d), section 2\.\1\)/g, "(path $1)")
     .replace(/\(section 2\.(\d)\)/g, (m, n) => `(path ${n})`)
     .replace(/[Ss]ection 2\.(\d)/g, (m, n) => `path ${n}`)
+    .replace(/\b[Ss]ections? 3(\.\d)?\b/g, "Reference, Who does the work")
+    .replace(/\b[Ss]ection 4\b/g, "Reference, Setting lookup")
+    .replace(/\b[Ss]ection 5(\.1)?\b/g, "Reference, Electronic PA")
+    .replace(/\b[Ss]ection 6\b/g, "Reference, Types of PA")
+    .replace(/\b[Ss]ection 1\.3\b/g, "the common steps")
+    .replace(/\b[Ss]ection 8\b/g, "Sources, Open questions")
+    .replace(/\s*\([Ss]ections? 7(\.\d)?\)/g, "")
+    .replace(/\b[Ss]ection 7(\.\d)?\b/g, "the emergency rules")
     .replace(/\b([Ss]ections?) (\d+(?:\.\d+)?(?: and \d+(?:\.\d+)?)?)/g, "$1 $2 of the research document")
     .replace(/SME questions? (\d+)(?: and (\d+))?/g, (m, a, c) => `<button class="oq" data-q="${a}">open question ${a}</button>${c ? ` and <button class="oq" data-q="${c}">${c}</button>` : ""}`)
     .replace(/\(KANINI analysis(?:;\s*([^)]*))?\)/g, (m, rest) => KA + (rest ? ` (${rest})` : ""))
@@ -55,8 +64,10 @@ let page = "map";
 function show(p, push, arg) {
   if (!PAGES.includes(p)) p = "map";
   page = p;
+  if (typeof closeDrawer === "function" && !drawer.hidden) closeDrawer(true);
   for (const id of PAGES) $("#page-" + id).hidden = id !== p;
   document.querySelectorAll(".pages button").forEach(b => b.dataset.page === p ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (p === "map") requestAnimationFrame(drawMapArrows);
   if (p === "walk") { if (arg && M.paths[+arg]) setPath(+arg, false); renderWalk(); }
   if (p === "ref") renderRef(arg && REFTABS.some(t => t[0] === arg) ? arg : refTab);
   if (p === "src") renderSrc(arg);
@@ -65,7 +76,7 @@ function show(p, push, arg) {
 }
 document.querySelector(".pages").addEventListener("click", e => {
   const b = e.target.closest("button[data-page]"); if (!b) return;
-  show(b.dataset.page, true, b.dataset.page === "walk" ? String(cur.path) : null);
+  show(b.dataset.page, true, b.dataset.page === "walk" ? String(cur.path) : b.dataset.page === "ref" ? refTab : b.dataset.page === "src" ? srcTab : null);
 });
 addEventListener("hashchange", () => { const h = location.hash.slice(1); const i = h.indexOf("-"); show(i < 0 ? h : h.slice(0, i), false, i < 0 ? null : h.slice(i + 1)); });
 document.addEventListener("click", e => {
@@ -103,64 +114,135 @@ document.addEventListener("keydown", e => {
 });
 
 /* ======================= 1. Decision map ======================= */
+/* A drawn map on one screen: the four questions on the left, joined by arrows to the six
+   paths in the middle, joined to what the payer changes on the right. */
 const lookRows = R.lookup.slice(1);
 const settings = M.facilities.map(f => f.label);
 const pathsIn = t => [...new Set((String(t).replace(/\([^)]*\)/g, "").match(/\b[1-6]\b/g) || []).map(Number))];
+const ROWS = { 1: 2, 5: 3, 6: 4, 4: 5, 3: 6, 2: 7 };          /* row 1 holds the column headings */          /* path order follows the questions */
+const GATE_ROWS = { emerg: "2/3", stay: "3/5", drug: "5/6", split: "6/8" };
+const strip = t => String(t).replace(/\[\d+\]/g, "").replace(/\s+([.;,])/g, "$1").trim();
 let selSetting = null, gateAns = {};
+/* decision clock without the drug sentence, keeping the exchange-plan exemption */
+const first = t => strip(t).split(/(?<=\.)\s+/)[0].replace(/\.$/, "");
+const clockShort = r => { const t = clockText(r), f = t.split(/(?<=\.)\s+/)[0].replace(/, from 2026\.?$/, "").replace(/\.$/, ""); return /exchange plan issuers are exempt/i.test(t) ? f + " (exchange plans exempt)" : f; };
+const clockText = r => strip(r[4]).split(/(?<=\.)\s+/).filter(x => !/^Denials/.test(x)).join(" ").replace(/\.$/, "");
+
+function mapState() {
+  const lit = new Set(), gl = new Set(), al = new Set();     /* lit paths, gates, answer keys */
+  if (selSetting) {
+    const fac = M.facilities.find(f => f.label === selSetting);
+    lookRows.filter(r => fac.settings.includes(r[0])).forEach(r => pathsIn(r[2]).forEach(n => lit.add(n)));
+  } else {
+    let g = M.gates[0];
+    while (g) {
+      const a = gateAns[g.id]; if (!a) break;
+      gl.add(g.id); al.add(g.id + "|" + a);
+      const to = g.answers.find(x => x[0] === a)[1];
+      if (typeof to === "number") { lit.add(to); break; }
+      g = M.gates.find(x => x.id === to);
+    }
+  }
+  return { lit, gl, al };
+}
 function renderMap() {
   $("#settings").innerHTML = [`<button class="pill" data-set="" aria-pressed="${selSetting === null}">All settings</button>`]
     .concat(settings.map(s => `<button class="pill" data-set="${esc(s)}" aria-pressed="${selSetting === s}">${esc(s)}</button>`)).join("");
+  const st = mapState(), any = st.lit.size > 0;
 
-  let lit = new Set();
-  if (selSetting) {
-    const fac = M.facilities.find(f => f.label === selSetting), rows = lookRows.filter(r => fac.settings.includes(r[0]));
-    rows.forEach(r => pathsIn(r[2]).forEach(n => lit.add(n)));
-    $("#left-title").textContent = selSetting;
-    $("#left").innerHTML = `<p class="small mute">Services in this setting and the path each one follows (lookup table, section 4).</p>` +
-      rows.map(r => `<div class="lookrow"><span>${fac.settings.length > 1 ? `<b>${esc(r[0])}.</b> ` : ""}${rich(r[1])}</span><span class="to">${rich(r[2])}</span></div>`).join("") +
-      `<button class="btn ghost sm" data-set="">Back to the questions</button>`;
-  } else {
-    $("#left-title").textContent = "Questions that pick the path";
-    let html = "", stop = false, next = M.gates[0].id;
-    for (const g of M.gates) {
-      const shown = g.id === next && !stop;
-      if (g.id === "drug" && gateAns.where !== "A drug") continue;
-      const a = gateAns[g.id];
-      html += `<div class="gate${shown || a ? "" : " dim"}"><span class="q">${esc(g.q)}</span>${g.answers.map(([label, to]) =>
-        `<button class="ans" data-gate="${g.id}" data-a="${esc(label)}" aria-pressed="${a === label}"><span>${esc(label)}</span><span class="to">${typeof to === "number" ? "Path " + to : "next"}</span></button>`).join("")}</div>`;
-      if (a) {
-        const to = g.answers.find(x => x[0] === a)[1];
-        if (typeof to === "number") { lit.add(to); stop = true; } else next = to;
-      } else stop = true;
-    }
-    html += `<p class="small mute">From the decision flow in section 1.2 of the research. ${Object.keys(gateAns).length ? '<button class="oq" style="color:var(--link)" data-reset>Clear answers</button>' : ""}</p>`;
-    $("#left").innerHTML = html.replace(/section 1\.2/, "section 1.2");
+  /* questions */
+  let next = M.gates[0].id, h = "";
+  for (const g of M.gates) {
+    const a = gateAns[g.id], reached = !selSetting && (g.id === next);
+    h += `<div class="gnode${st.gl.has(g.id) ? " on" : ""}" style="grid-row:${GATE_ROWS[g.id]}" data-gnode="${g.id}">
+      <span class="gq"><i class="dia" aria-hidden="true"></i>${esc(g.q)}</span>
+      <div class="gans${g.answers.length === 2 ? " inline" : ""}">${g.answers.map(([label, to]) => `<button class="ans" data-gate="${g.id}" data-a="${esc(label)}" data-to="${to}" aria-pressed="${a === label}"${selSetting ? " disabled" : ""}><span>${esc(label)}</span><span class="to">${typeof to === "number" ? "Path " + to : "next"}</span></button>`).join("")}</div></div>`;
+    if (a) { const to = g.answers.find(x => x[0] === a)[1]; if (typeof to !== "number") next = to; else next = null; }
+    else next = reached ? null : next;
   }
+  $("#gates").innerHTML = h;
+
+  /* the six paths, in the order the questions reach them */
   $("#pathcards").innerHTML = R.summary.map((s, i) => {
-    const n = i + 1, cls = lit.size ? (lit.has(n) ? " on" : " off") : "";
-    return `<button class="pcard${cls}" data-path="${n}" aria-label="Path ${n}: ${esc(pathName(n))}. Walk this path">
-      <span class="num">Path ${n}</span><h3>${esc(pathName(n))}</h3>
-      <span class="row"><b>When PA happens.</b> ${esc(strip(s.when))}</span>
-      <span class="row"><b>Main pain.</b> ${esc(strip(s.pains))}</span>
-      <span class="row who"><b>Who does it today.</b> ${esc(strip(s.who).replace(/\s*\((?:SME questions?[^)]*|not verified)\)/g, ""))}</span>
-      <span class="go">Walk this path</span></button>`;
+    const n = i + 1, on = st.lit.has(n);
+    return `<button class="mpath${on ? " on" : any ? " off" : ""}" style="grid-row:${ROWS[n]}" data-path="${n}" aria-label="Path ${n}: ${esc(pathName(n))}${on ? ", lit" : ""}. Walk this path">
+      <span class="pn">${n}</span>
+      <span class="pb"><span class="pt">${esc(pathName(n))}</span>
+      <span class="pr"><b>When:</b> ${esc(first(s.when))}</span>
+      <span class="pr pain"><b>Pain:</b> ${esc(first(s.pains))}</span></span></button>`;
   }).join("");
-  $("#payercards").innerHTML = R.routes.slice(1).map(r => `<div class="payer"><h3>${esc(r[0])}</h3><dl>
-    <dt>Who</dt><dd>${rich(r[1])}</dd><dt>Channel</dt><dd>${rich(r[2])}</dd><dt>From 2027</dt><dd>${rich(r[3])}</dd><dt>Clock</dt><dd>${rich(r[4])}</dd></dl></div>`).join("") +
-    `<p class="small mute">${rich("Drugs are outside CMS-0057-F on every route [1].")}</p>`;
+
+  /* what the payer changes */
+  $("#payerpanel").innerHTML =
+    R.routes.slice(1).map(r => `<div class="payer"><h3>${esc(r[0])}</h3><p><b>Channel:</b> ${esc(strip(r[2]).split(". ")[0])}</p><p><b>Clock:</b> ${esc(clockShort(r))}</p></div>`).join("") +
+    `<div class="payer drug"><h3>Pharmacy drugs (path 4)</h3><p>${rich("Outside the federal ePA rule on every route [1]. SCRIPT ePA, web portal, phone or fax [66][86][87].")}</p></div>`;
+
+  /* setting detail replaces the hint line */
+  const fac = selSetting && M.facilities.find(f => f.label === selSetting);
+  $("#mapreset").hidden = !selSetting && !Object.keys(gateAns).length;
+  const pool = R.paths.flatMap(p => p.notes).concat(R.who.flatMap(w => w.items)).concat(R.why.split("\n")).concat(R.tests);
+  const docLines = fac && fac.doc ? fac.doc.map(d => pool.find(l => l.includes(d))).filter(Boolean).map(l => l.replace(/^[-\s]+/, "")) : [];
+  $("#mapnote").innerHTML = fac
+    ? lookRows.filter(r => fac.settings.includes(r[0])).map(r => `<span class="lk"><b>${esc(r[1])}</b> ${rich(r[2])}</span>`).join("") +
+      docLines.map(l => `<span class="lk note">${rich(l)}</span>`).join("")
+    : "";
+  requestAnimationFrame(drawMapArrows);
 }
-const strip = t => String(t).replace(/\[\d+\]/g, "").replace(/\s+([.;,])/g, "$1").trim();
+function drawMapArrows() {
+  const svg = $("#maparrows"), flow = $("#mapflow");
+  if (!svg || page !== "map" || getComputedStyle(svg).display === "none") return;
+  const fr = flow.getBoundingClientRect();
+  svg.setAttribute("width", fr.width); svg.setAttribute("height", fr.height); svg.setAttribute("viewBox", `0 0 ${fr.width} ${fr.height}`);
+  const rect = el => { const b = el.getBoundingClientRect(); return { x: b.left - fr.left, y: b.top - fr.top, w: b.width, h: b.height }; };
+  const st = mapState();
+  let out = "", flows = "";
+  const add = (d, lit, dashed) => {
+    out += `<path class="me${lit ? " lit" : ""}${dashed ? " dash" : ""}" d="${d}" marker-end="url(#${lit ? "mb" : "mg"})"/>`;
+    if (lit && !reduced()) flows += `<path class="mflow" d="${d}"/>`;
+  };
+  for (const g of M.gates) {
+    const node = flow.querySelector(`[data-gnode="${g.id}"]`); if (!node) continue;
+    for (const [label, to] of g.answers) {
+      const b = node.querySelector(`[data-a="${CSS.escape(label)}"]`), A = rect(b), N = rect(node);
+      const lit = st.al.has(g.id + "|" + label);
+      if (typeof to === "number") {                    /* answer to its path */
+        const B = rect(flow.querySelector(`.mpath[data-path="${to}"]`));
+        const x1 = N.x + N.w, y1 = A.y + A.h / 2, x2 = B.x - 2, y2 = B.y + B.h / 2, k = (x2 - x1) / 2;
+        add(`M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}`, lit || (selSetting && st.lit.has(to)));
+      } else {                                          /* "No" goes down to the next question */
+        const B = rect(flow.querySelector(`[data-gnode="${to}"]`));
+        const x = A.x + A.w / 2, y1 = N.y + N.h, y2 = B.y - 2;
+        add(`M${x},${y1} L${x},${y2}`, lit);
+      }
+    }
+  }
+  const P = rect($("#payerpanel"));                     /* every path to the payer panel */
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    const B = rect(flow.querySelector(`.mpath[data-path="${n}"]`));
+    if (P.x < B.x + B.w) break;                         /* payer panel sits below on narrow screens */
+    const x1 = B.x + B.w, y = B.y + B.h / 2, x2 = P.x - 2;
+    add(`M${x1},${y} L${x2},${y}`, st.lit.has(n), n === 4);
+  }
+  $("#maparrowg").innerHTML = out + flows;
+}
+new ResizeObserver(() => requestAnimationFrame(drawMapArrows)).observe($("#mapflow"));
 $("#page-map").addEventListener("click", e => {
   const s = e.target.closest("[data-set]");
-  if (s) { selSetting = s.dataset.set || null; renderMap(); return; }
+  if (s) { selSetting = s.dataset.set || null; gateAns = {}; renderMap(); return; }
   const a = e.target.closest(".ans");
   if (a) {
     const ids = M.gates.map(g => g.id), i = ids.indexOf(a.dataset.gate);
     ids.slice(i).forEach(id => delete gateAns[id]);
     gateAns[a.dataset.gate] = a.dataset.a; renderMap(); return;
   }
-  if (e.target.closest("[data-reset]")) { gateAns = {}; renderMap(); return; }
-  const p = e.target.closest(".pcard");
+  if (e.target.closest("#mapreset")) { gateAns = {}; selSetting = null; renderMap(); return; }
+  const r = e.target.closest("[data-goref]");
+  if (r) { show("ref", true, r.dataset.goref); return; }
+  const cs = e.target.closest("[data-casename]");
+  if (cs) { const i = M.cases.findIndex(c => c.name === cs.dataset.casename); loadCase(i); show("walk", true, String(M.cases[i].path)); return; }
+  const st = e.target.closest("[data-setting]");
+  if (st) { selSetting = st.dataset.setting; gateAns = {}; renderMap(); return; }
+  const p = e.target.closest(".mpath");
   if (p) show("walk", true, p.dataset.path);
 });
 
@@ -175,7 +257,7 @@ function shortName(n) { return { 1: "Emergency", 2: "Scheduled outpatient", 3: "
 $("#casepick").innerHTML = `<option value="">Choose a case</option>` + M.cases.map((c, i) => `<option value="${i}">${esc(c.name)}, ${esc(c.payer)} (path ${c.path})</option>`).join("");
 
 function radios(id, title, options, value, attr) {
-  return `<div class="sw"><span class="q" id="${id}-q">${esc(title)}</span><div class="seg${options.length > 2 || options.some(o => o[1].length > 22) ? " col" : ""}" role="radiogroup" aria-labelledby="${id}-q">${options.map(([v, l]) =>
+  return `<div class="sw"><span class="q" id="${id}-q">${esc(title)}</span><div class="seg${options.some(o => o[1].length > 16) ? " col" : ""}" role="radiogroup" aria-labelledby="${id}-q">${options.map(([v, l]) =>
     `<button role="radio" aria-checked="${v === value}" tabindex="${v === value ? 0 : -1}" ${attr}="${esc(v)}">${esc(l)}</button>`).join("")}</div></div>`;
 }
 
@@ -185,22 +267,26 @@ function renderWalk() {
   $("#lanepanel").setAttribute("aria-labelledby", "pt-" + n);
   $("#casepick").value = cur.caseIdx;
   const sw = cur.sw[n] || (cur.sw[n] = {});
+  /* a hidden switch follows the payer lens (path 5: Original Medicare has no PA for admission) */
+  for (const s of p.switches || []) if (s.fromLens) sw[s.id] = (p.payerLens && s.fromLens[cur.route]) || s.options[0][0];
   const act = G.activeSwitches(n, sw);
-  $("#switches").innerHTML = (p.switches || []).filter(s => !s.when || G.matches(s.when, act))
-    .map(s => radios("sw-" + s.id, s.q, s.options, act[s.id], "data-sw-" + s.id)).join("");
+  const showOutEarly = p.outcomes && (!p.outcomeWhen || G.matches(p.outcomeWhen, act));
+  const shownSw = (p.switches || []).filter(s => !s.hidden && (!s.when || G.matches(s.when, act)) && !(s.hideOnOutcome && showOutEarly && cur.outcome === s.hideOnOutcome));
+  $("#switches").innerHTML = shownSw.filter(s => !s.last).map(s => radios("sw-" + s.id, s.q, s.options, act[s.id], "data-sw-" + s.id)).join("");
   if (p.payerLens) {
     $("#lens").innerHTML = radios("lens", "Who pays?", M.payers.map(x => [x.id, x.label]), cur.route, "data-route") +
       `<p class="lensnote">Changes the channel and the decision clock shown on the Submit and Response steps.</p>`;
   } else {
     $("#lens").innerHTML = `<div class="sw"><span class="q">Who pays?</span><p class="lensnote">${n === 4 ? rich("Drugs are outside CMS-0057-F on every route [1]. The channel is the same for every payer.") : "The payer type is the question above: Medicare Advantage and Medicaid managed care use the 1-hour rule."}</p></div>`;
   }
-  $("#outcome").innerHTML = p.outcomes ? radios("out", "The payer's decision", M.outcomes.map(o => [o.id, o.label]), cur.outcome, "data-out") : "";
+  const showOut = p.outcomes && (!p.outcomeWhen || G.matches(p.outcomeWhen, act));
+  $("#outcome").innerHTML = (showOut ? radios("out", p.outcomeLabel || "The payer's decision", M.outcomes.map(o => [o.id, o.label]), cur.outcome, "data-out") : "") +
+    shownSw.filter(s => s.last).map(s => radios("sw-" + s.id, s.q, s.options, act[s.id], "data-sw-" + s.id)).join("");
   $("#painbox").innerHTML = `<h2 class="lbl">Pain points on this path</h2><ol class="painlist">${c.pains.map(x => `<li>${rich(x)}</li>`).join("")}</ol>`;
   const qs = [...new Set([...JSON.stringify(c).matchAll(/SME questions? (\d+)(?: and (\d+))?/g)].flatMap(m => [m[1], m[2]]).filter(Boolean).map(Number))].sort((a, b) => a - b);
-  $("#openbox").innerHTML = qs.length ? `<h2 class="lbl">Still open on this path</h2><ul class="openlist">${qs.map(q => `<li><b>Q${q}</b>${esc(R.sme[q - 1])}</li>`).join("")}</ul>` : "";
+  $("#openbox").innerHTML = qs.length ? `<h2 class="lbl">Still open on this path</h2><ul class="openlist">${qs.map(q => `<li><b>Q${q}</b>${rich(R.sme[q - 1])}</li>`).join("")}</ul>` : "";
 
-  $("#lane-kicker").textContent = "Path " + n;
-  $("#lane-title").textContent = c.title;
+  $("#lane-title").textContent = "Path " + n + ": " + c.title;
   $("#lane-when").innerHTML = `<b>When PA happens.</b> ${rich(c.when)}`;
   drawLanes();
   save();
@@ -212,8 +298,9 @@ function drawLanes() {
   const r = lastRoute = G.route(n, cur.sw[n] || {}, p.outcomes ? cur.outcome : null);
   const L = r.layout, vis = new Set(r.visible.map(s => s.id));
   const grid = $("#swimgrid");
-  grid.style.gridTemplateColumns = `minmax(92px,${L.cols.length > 5 ? 112 : 140}px) repeat(${L.cols.length}, minmax(${L.cols.length > 5 ? 118 : 140}px,1fr))`;
-  grid.style.gridTemplateRows = `40px repeat(${L.lanes.length}, minmax(84px,auto))`;
+  grid.classList.toggle("wide", L.cols.length > 5);
+  grid.style.gridTemplateColumns = `minmax(92px,${L.cols.length > 5 ? 100 : 140}px) repeat(${L.cols.length}, minmax(${L.cols.length > 5 ? 118 : 140}px,1fr))`;
+  grid.style.gridTemplateRows = `40px repeat(${L.lanes.length}, minmax(70px,auto))`;
   const routeRow = M.payers.find(x => x.id === cur.route);
   const lensRow = p.payerLens ? R.routes.find(x => x[0] === routeRow.row) : null;
   /* cells are placed explicitly, so "order" can put them in step order on a phone */
@@ -236,15 +323,18 @@ function stepHtml(s, r, lane, lensRow, n) {
   if (row && isNV(text)) tags.push('<span class="tag open" title="Part of this step is not verified in a public source">Unverified</span>');
   else if (row && isOpen(row[2])) tags.push('<span class="tag open" title="Who does part of this step is an open question for the expert">Open</span>');
   const colOf = id => r.layout.steps.find(x => x.id === id).col;
-  const ins = [...new Set(r.edges.filter(([a, b, l]) => b === s.id && l && colOf(a) < s.col).map(e => e[2]))];
+  const litSet = new Set(r.lit.map(e => e[0] + ">" + e[1] + ">" + e[2]));
+  const ins = [...new Set(r.edges.filter(([a, b, l]) => b === s.id && a !== b && l && colOf(a) <= s.col && (!on || litSet.has(a + ">" + b + ">" + l))).map(e => e[2]))];
   let extra = "";
-  if (lensRow && (s.row === "Submit" || s.row === "Response") && (s.id !== "NT")) {
-    extra = s.row === "Submit" ? `<span class="x"><b>Channel:</b> ${esc(strip(lensRow[2]))}</span>` : `<span class="x"><b>Clock:</b> ${esc(strip(lensRow[4]).split(". ")[0].replace(/, from 2026$/, ""))}</span>`;
+  const P = M.paths[n], special = P.lensText && P.lensText[cur.route] && P.lensText[cur.route][s.id];
+  if (lensRow && special) extra = `<span class="x">${esc(special)}</span>`;
+  else if (lensRow && (s.row === "Submit" || s.row === "Response") && !(P.noLens || []).includes(s.id)) {
+    extra = s.row === "Submit" ? `<span class="x"><b>Channel:</b> ${esc(strip(lensRow[2]))}</span>` : `<span class="x"><b>Clock:</b> ${esc(clockShort(lensRow))}</span>`;
   }
   const cls = ["step", on ? "on" : (r.on.size ? "dim" : ""), on && s.ok && isEnd ? "okend" : ""].join(" ");
   return `<button class="${cls}" data-step="${s.id}" aria-label="${esc(lane.label + ": " + s.label + (on ? ", on this route" : ""))}">
     <span class="lanetag">${esc(lane.label)} · ${esc(M.paths[n].cols[s.col])}</span>
-    ${ins.length ? `<span class="kick">${esc(ins.map(l => l[0].toUpperCase() + l.slice(1)).join(" or "))}</span>` : ""}<span class="t">${esc(s.label)}</span>${extra}${tags.length ? `<span class="tags">${tags.join("")}</span>` : ""}${s.link ? `<span class="x keep">Continues on path ${s.link}</span>` : ""}</button>`;
+    ${ins.length ? `<span class="kick">${esc(ins.map(l => l[0].toUpperCase() + l.slice(1)).join(" or "))}</span>` : ""}<span class="t">${esc((P.lensLabel && lensRow && P.lensLabel[cur.route] && P.lensLabel[cur.route][s.id]) || s.label)}</span>${extra}${tags.length ? `<span class="tags">${tags.join("")}</span>` : ""}${s.link ? `<span class="x keep">Continues on path ${s.link}</span>` : ""}</button>`;
 }
 
 function drawArrows() {
@@ -256,19 +346,29 @@ function drawArrows() {
   const box = id => { const el = grid.querySelector(`[data-step="${id}"]`); if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.left - gr.left, y: b.top - gr.top, w: b.width, h: b.height }; };
   const litKeys = new Set(r.lit.map(e => e[0] + ">" + e[1]));
   let paths = "", flows = "", labels = "";
-  const ordered = [...r.edges].sort((a, b) => litKeys.has(a[0] + ">" + a[1]) - litKeys.has(b[0] + ">" + b[1]));
+  /* one arrow per pair of steps; when two branches share it, show the lit branch's label */
+  const pairs = new Map();
+  for (const e of r.edges) {
+    const k = e[0] + ">" + e[1], litE = r.lit.includes(e), cur0 = pairs.get(k);
+    if (!cur0 || (litE && !cur0.lit) || (litE === cur0.lit && e[3] && r.sw && Object.entries(e[3]).every(([kk, v]) => kk === "outcome" ? v === (M.paths[cur.path].outcomes ? cur.outcome : v) : r.sw[kk] === v))) pairs.set(k, { e, lit: litE });
+  }
+  const ordered = [...pairs.values()].map(x => x.e).sort((a, b) => litKeys.has(a[0] + ">" + a[1]) - litKeys.has(b[0] + ">" + b[1]));
   for (const [a, b, label] of ordered) {
     const A = box(a), B = box(b); if (!A || !B) continue;
     const sa = r.layout.steps.find(s => s.id === a), sb = r.layout.steps.find(s => s.id === b);
     const lit = litKeys.has(a + ">" + b);
     let d, lx, ly, anchor = "middle";
     if (sb.col > sa.col) {                       /* forward: right edge to left edge */
-      const x1 = A.x + A.w, y1 = A.y + A.h / 2, x2 = B.x - 2, y2 = B.y + B.h / 2, k = Math.max(24, (x2 - x1) / 2);
+      const x1 = A.x + A.w, y1 = A.y + A.h / 2, x2 = B.x - 2, y2 = B.y + B.h / 2, k = Math.max(10, (x2 - x1) / 2);
       d = `M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}`; lx = x2 - 8; ly = y2 - 9; anchor = "end";
+      /* a long drop into the next column leaves from the step's underside, so it passes beside the steps above the target */
+      const drop = Math.abs(y2 - y1) > A.h && sb.col === sa.col + 1;
+      const blocked = r.visible.some(v => v.col === sa.col && v.id !== a && (() => { const V = box(v.id); return V && V.y + V.h > Math.min(A.y, y2) && V.y < Math.max(A.y + A.h, y2); })());
+      if (drop && !blocked) { const dx = A.x + A.w / 2, dy = y2 > y1 ? A.y + A.h : A.y; d = `M${dx},${dy} C${dx},${y2} ${dx},${y2} ${x2},${y2}`; }
     } else if (sb.col === sa.col) {              /* same column: down on the left, up on the right */
       const down = B.y > A.y, off = down ? -16 : 16;
       const x1 = A.x + A.w / 2 + off, y1 = down ? A.y + A.h : A.y, x2 = B.x + B.w / 2 + off, y2 = down ? B.y - 2 : B.y + B.h + 2;
-      d = `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`; lx = x1 + (down ? -8 : 8); ly = (y1 + y2) / 2 + 4; anchor = down ? "end" : "start";
+      d = `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`; lx = Math.min(A.x, B.x) - 6; ly = (y1 + y2) / 2 + 4; anchor = "end";
     } else {                                     /* back to an earlier step: from the left edge to the step's underside */
       const x1 = A.x - 2, y1 = A.y + A.h / 2, x2 = B.x + B.w / 2, y2 = B.y + B.h + 2;
       const cy = y2 + Math.min(90, Math.abs(y1 - y2) / 2 + 30);
@@ -277,7 +377,7 @@ function drawArrows() {
     }
     paths += `<path class="e${lit ? " lit" : ""}" d="${d}" marker-end="url(#${lit ? "ab" : "ag"})"/>`;
     if (lit && !reduced()) flows += `<path class="flowline" d="${d}"/>`;
-    if (label && sb.col <= sa.col) labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" class="${lit ? "lit" : ""}">${esc(label)}</text>`;
+    if (label && sb.col < sa.col) labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" class="${lit ? "lit" : ""}">${esc(label)}</text>`;
   }
   g.innerHTML = paths + flows + labels;
 }
@@ -313,12 +413,15 @@ $("#page-walk").addEventListener("keydown", e => {
   if (j < 0) return;
   e.preventDefault(); items[j].click();
 });
+function loadCase(i) {
+  const c = M.cases[+i];
+  cur.caseIdx = String(i); cur.path = c.path; cur.sw[c.path] = { ...c.sw };
+  if (c.route) cur.route = c.route; if (c.outcome) cur.outcome = c.outcome;
+}
 $("#casepick").addEventListener("change", e => {
   const i = e.target.value; if (i === "") { cur.caseIdx = ""; save(); return; }
-  const c = M.cases[+i];
-  cur.caseIdx = i; cur.path = c.path; cur.sw[c.path] = { ...c.sw };
-  if (c.route) cur.route = c.route; if (c.outcome) cur.outcome = c.outcome;
-  closeDrawer(true); history.replaceState(null, "", "#walk-" + c.path); renderWalk();
+  loadCase(i);
+  closeDrawer(true); history.replaceState(null, "", "#walk-" + M.cases[+i].path); renderWalk();
 });
 
 /* The drawer for one step: the document's own text for that step */
@@ -327,22 +430,25 @@ function openStep(id) {
   const n = cur.path, p = M.paths[n], c = card(n);
   const s = G.layout(n).steps.find(x => x.id === id), lane = G.layout(n).lanes.find(l => l.id === s.lane);
   const row = rowOf(n, s);
-  let h = `<h2 id="dtitle">${esc(s.label)}</h2><p class="wholine">Lane: <b>${esc(lane.label)}</b>. Column: <b>${esc(p.cols[s.col])}</b>.</p>`, used = "";
+  const lensLbl = p.payerLens && p.lensLabel && p.lensLabel[cur.route] && p.lensLabel[cur.route][s.id];
+  let h = `<h2 id="dtitle">${esc(lensLbl || s.label)}</h2>${lensLbl ? `<p class="wholine">For ${esc(M.payers.find(x => x.id === cur.route).label)}. The research step is "${esc(s.label)}".</p>` : ""}<p class="wholine">Lane: <b>${esc(lane.label)}</b>. Column: <b>${esc(p.cols[s.col])}</b>.</p>`, used = "";
   if (row) {
     h += `<div class="fact"><span class="lbl">What happens today (${esc(row[0])} step)</span><div>${rich(row[1])}</div></div>
           <div class="fact"><span class="lbl">Who does it today</span><div>${rich(row[2])}</div></div>`;
     used += row[1] + row[2];
   }
-  if (p.payerLens && (s.row === "Submit" || s.row === "Response")) {
+  const special = p.lensText && p.lensText[cur.route] && p.lensText[cur.route][s.id];
+  if (p.payerLens && special) { h += `<div class="lensline"><b>${esc(M.payers.find(x => x.id === cur.route).label)}.</b> ${esc(special)} (Check step of this path).</div>`; }
+  else if (p.payerLens && (s.row === "Submit" || s.row === "Response") && !(p.noLens || []).includes(s.id)) {
     const pr = M.payers.find(x => x.id === cur.route), rr = R.routes.find(x => x[0] === pr.row);
     h += `<div class="lensline"><b>${esc(pr.label)}.</b> Channel today: ${rich(rr[2])} From 2027: ${rich(rr[3])} Decision clock: ${rich(rr[4])}</div>`;
     used += rr.join(" ");
-    if (s.row === "Response" && p.outcomes && cur.outcome === "more") { h += `<div class="fact"><span class="lbl">When the payer needs more information</span><div>${rich(R.moreInfo)}</div></div>`; used += R.moreInfo; }
+    if (s.row === "Response" && p.outcomes && (cur.outcome === "more" || (cur.sw[n] || {}).cs === "more")) { h += `<div class="fact"><span class="lbl">When the payer needs more information</span><div>${rich(R.moreInfo)}</div></div>`; used += R.moreInfo; }
   }
   if (s.note) { const t = noteBlock(s.notePath || n, s.note); h += `<div class="fact">${t.html}</div>`; used += t.text; }
   if (s.common) {
     const dec = R.commonTable.find(r => r[0] === "Decision");
-    h += `<div class="fact"><span class="lbl">From the common steps</span><div>This step is one of the steps every path shares (section 1.3 of the research).${/Denied|Approved|AP -->/.test(s.common) && dec ? " " + rich(dec[1] + " " + dec[2]) : ""}</div></div>`;
+    h += `<div class="fact"><span class="lbl">From the common steps</span><div>This step is one of the steps every path shares.${/Denied|Approved|AP -->/.test(s.common) && dec ? " " + rich(dec[1] + " " + dec[2]) : ""}</div></div>`;
     if (dec) used += dec[2];
   }
   if (s.show === "when") { h += `<div class="fact"><span class="lbl">When PA happens</span><div>${rich(c.when)}</div></div>`; used += c.when; }
@@ -371,19 +477,26 @@ function notesHtml(lines) {
 function examplesHtml(ids, compact) {
   const first = ids[0];
   return `<div class="fact"><span class="lbl">Same case, different payers</span><div>${rich(R.gatherNote)}</div>
-    ${ids.length > 1 ? `<div class="seg" role="tablist" aria-label="Worked example">${ids.map(x => `<button role="tab" aria-selected="${x === first}" data-ex="${x}">${esc(R.payerdoc.examples.find(e => e.id === x).title.split(":")[0])}</button>`).join("")}</div>` : ""}
-    <div class="exbody">${exampleTable(first)}</div></div>`;
+    ${ids.length > 1 ? exTabs(ids, "d") : ""}
+    <div class="exbody" id="exbody-d" role="tabpanel" aria-labelledby="ex-d-${first}" tabindex="0">${exampleTable(first)}</div></div>`;
+}
+function exTabs(ids, k) {
+  return `<div class="seg" role="tablist" aria-label="Worked example">${ids.map((x, i) => `<button role="tab" id="ex-${k}-${x}" aria-controls="exbody-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-ex="${x}">${esc(R.payerdoc.examples.find(e => e.id === x).title.split(":")[0])}</button>`).join("")}</div>`;
 }
 function exampleTable(id) {
   const ex = R.payerdoc.examples.find(e => e.id === id), t = ex.table;
-  const st = R.payerdoc.structured.find(r => ex.title.toLowerCase().includes(r[0].toLowerCase().split(" ").pop()));
+  const st = ex.structured ? [null, ...ex.structured] : null;
   return `<p class="extitle">${esc(ex.title)}</p><div class="tblwrap"><table class="tbl wide"><thead><tr>${t[0].map(c => `<th scope="col">${c ? esc(c) : '<span class="sr">Item</span>'}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${rich(c, { pd: true })}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     ${ex.shows ? `<p><b>What it shows.</b> ${rich(ex.shows, { pd: true })}</p>` : ""}
     ${st ? `<p><b>Usually in structured data:</b> ${esc(st[1])}.</p><p><b>Usually in free text:</b> ${esc(st[2])}. <span class="tag ka">KANINI analysis</span></p>` : ""}`;
 }
 document.addEventListener("click", e => {
   const x = e.target.closest("[data-ex]");
-  if (x) { const box = x.closest(".fact,.exwrap"); box.querySelectorAll("[data-ex]").forEach(b => b.setAttribute("aria-selected", b === x)); box.querySelector(".exbody").innerHTML = exampleTable(x.dataset.ex); return; }
+  if (x) {
+    const box = x.closest(".fact,.exwrap"), body = box.querySelector(".exbody");
+    box.querySelectorAll("[data-ex]").forEach(b => { b.setAttribute("aria-selected", b === x); b.tabIndex = b === x ? 0 : -1; });
+    body.innerHTML = exampleTable(x.dataset.ex); body.setAttribute("aria-labelledby", x.id); return;
+  }
   const go = e.target.closest("[data-go]");
   if (go) { closeDrawer(true); show("walk", true, go.dataset.go); }
 });
@@ -425,9 +538,9 @@ function renderRef(id) {
       <div class="prose"><p><b>When the payer needs more information.</b> ${rich(R.moreInfo)}</p></div>`;
   } else if (id === "examples") {
     const ids = R.payerdoc.examples.map(e => e.id);
-    h = `<div class="intro"><h1>Same case, different payers</h1><p>${rich(R.gatherNote)}</p></div>
-      <div class="exwrap"><div class="seg" role="tablist" aria-label="Worked example">${ids.map((x, i) => `<button role="tab" aria-selected="${i === 0}" data-ex="${x}">${esc(R.payerdoc.examples[i].title.split(":")[0])}</button>`).join("")}</div>
-      <div class="exbody">${exampleTable(ids[0])}</div></div>
+    h = `<div class="intro"><h1>Same case, different payers</h1><p>${rich(R.gatherNote).replace(" (see Reference, Same case, different payers)", "")}</p></div>
+      <div class="exwrap">${exTabs(ids, "r")}
+      <div class="exbody" id="exbody-r" role="tabpanel" aria-labelledby="ex-r-${ids[0]}" tabindex="0">${exampleTable(ids[0])}</div></div>
       <div class="prose"><p><b>The pattern.</b> ${rich(R.payerdoc.pattern, { pd: true })}</p><p class="small mute">Source numbers starting with P are from the payer documentation's own list.</p></div>`;
   } else if (id === "who") {
     h = `<div class="intro"><h1>Who does the work today</h1><p>What public sources say about who does each part of the work, and what is still open.</p></div><div class="whogrid">${R.who.map(w => w.table
@@ -443,13 +556,14 @@ function renderRef(id) {
 const SRCTABS = [["research", `Research sources (${Object.keys(R.sources).length})`], ["payerdoc", `Payer documentation sources (${Object.keys(R.payerdoc.sources).length})`], ["questions", `Open questions (${R.sme.length})`], ["nv", "Not verified"]];
 let srcTab = "research", srcQuery = "";
 $("#srctabs").innerHTML = SRCTABS.map(([id, l]) => `<button role="tab" id="st-${id}" data-st="${id}" aria-controls="srcbody" aria-selected="false">${esc(l)}</button>`).join("");
-$("#srctabs").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) { srcTab = b.dataset.st; srcQuery = ""; drawSrc(); } });
+$("#srctabs").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) { srcTab = b.dataset.st; srcQuery = ""; history.replaceState(null, "", "#src-" + srcTab); drawSrc(); } });
 tabKeys("#srctabs");
 function renderSrc(arg) {
   let hit = null;
   if (arg && /^\d+$/.test(arg)) { srcTab = "research"; hit = "s-" + arg; }
   else if (arg && /^p\d+$/.test(arg)) { srcTab = "payerdoc"; hit = "p-" + arg.slice(1); }
   else if (arg && /^q\d+$/.test(arg)) { srcTab = "questions"; hit = "q-" + arg.slice(1); }
+  else if (arg && SRCTABS.some(t => t[0] === arg)) srcTab = arg;
   srcQuery = "";
   drawSrc(hit);
 }
@@ -472,7 +586,7 @@ function drawSrc(hit) {
     draw();
     $("#q").addEventListener("input", e => { srcQuery = e.target.value; draw(); });
   } else if (srcTab === "questions") {
-    $("#srcbody").innerHTML = `<div class="intro"><h1>Open questions for the subject-matter expert</h1><p>No public source fully answers these. They are listed instead of guessed. Section 3 of the research gives partial answers where sources allow.</p></div>
+    $("#srcbody").innerHTML = `<div class="intro"><h1>Open questions for the subject-matter expert</h1><p>No public source fully answers these. They are listed instead of guessed. The Who does the work tab under Reference gives partial answers where sources allow.</p></div>
       <ol class="qlist">${R.sme.map((q, i) => `<li id="q-${i + 1}"><b>Q${i + 1}</b><span>${rich(q)}</span></li>`).join("")}</ol>`;
   } else {
     $("#srcbody").innerHTML = `<div class="intro"><h1>Not verified</h1><p>Points the research could not confirm in a public source. They are kept apart from the facts.</p></div>
@@ -483,6 +597,15 @@ function drawSrc(hit) {
   else $("#page-src").scrollTop = 0;
 }
 
+document.addEventListener("keydown", e => {
+  const list = e.target.closest('[role="tablist"]');
+  if (!list || ["#reftabs", "#srctabs", "#pathpick"].some(id => list.matches(id))) return;
+  const items = [...list.querySelectorAll('[role="tab"]')], i = items.indexOf(e.target);
+  let j = -1;
+  if (e.key === "ArrowRight") j = (i + 1) % items.length; if (e.key === "ArrowLeft") j = (i - 1 + items.length) % items.length;
+  if (e.key === "Home") j = 0; if (e.key === "End") j = items.length - 1;
+  if (j < 0) return; e.preventDefault(); items[j].click(); items[j].focus();
+});
 function tabKeys(sel) {
   $(sel).addEventListener("keydown", e => {
     const items = [...$(sel).querySelectorAll("button")], i = items.indexOf(e.target);

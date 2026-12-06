@@ -144,6 +144,7 @@ common_table = tables(common)[0]
 common_flow = re.search(r"```mermaid\n(.*?)```", common, re.S).group(1)
 gather_note = re.search(r"\*\*Gather is where most of the pain sits\.\*\*\s*(.+)", common).group(1).strip()
 why = section(DM, "### 1.1 Why six paths, not hundreds", "### 1.2")
+tests = bullets(section(DM, "### 1.5 Testing the proposed six paths", "## 2."))
 
 # ---------- payer documentation ----------
 examples = []
@@ -154,12 +155,18 @@ for m in re.finditer(r"^### (4\.\d) (.+?)\n(.*?)(?=^### |\Z)", ex, re.M | re.S):
     examples.append({"id": m.group(1), "title": m.group(2).strip(), "table": t[0] if t else None,
                      "shows": shows.group(1).strip() if shows else ""})
 structured = tables(section(PD, "### 4.5 Structured data and free text", "## 5."))[0]
+# row i of the 4.5 table belongs to worked example 4.(i+1); check the names agree
+for ex, row in zip(examples, structured[1:]):
+    key = row[0].lower().split()[-1]
+    assert key in ex["title"].lower(), (row[0], ex["title"])
+    ex["structured"] = row[1:3]
 pattern = re.search(r"\*\*The pattern\.\*\*\s*(.+)", PD).group(1).strip()
 
 data = {
     "status": "4 December 2026",
     "numbers": numbers,
     "why": why.strip(),
+    "tests": tests,
     "gatherNote": gather_note,
     "commonTable": common_table,
     "commonFlow": common_flow,

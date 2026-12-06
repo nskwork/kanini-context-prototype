@@ -7,6 +7,17 @@ window.PA_RESEARCH = {
   "**Decisions, Medicare Advantage, 2024:** nearly 53 million PA requests; 4.1 million (7.7%) denied in full or in part; 11.5% of denials appealed; 80.7% of appeals partly or fully overturned [67]."
  ],
  "why": "Settings, services, payers and channels multiply into hundreds of branches. Most of them do not change the steps. They change only a detail inside a step. So the map separates the two (KANINI analysis):\n\n- **What changes the flow, and so makes a separate path:**\n  - clinical timing: an emergency, or an inpatient stay with review during the stay;\n  - the benefit: pharmacy-benefit drugs run on their own ePA standard;\n  - who holds the PA: the ordering clinician is not the organization that performs and bills;\n  - a discharge dependency: a post-acute transfer during an inpatient stay.\n- **What changes only a detail, and so is a table:**\n  - the payer route and the channel (section 5);\n  - a specialty hospital, which follows the path for its service;\n  - the specific service, which changes the documents the payer wants in the Gather step, not the steps themselves (PAYER_DOCUMENTATION.md, section 4).\n\nEvery path runs the same five steps today: **Check** (is PA needed), **Gather** (collect the payer's documents), **Submit**, **Response** and **Follow-up**.",
+ "tests": [
+  "**Non-emergency ambulance moves from path 2 to path 3.** Medicare's ambulance PA program applies to the ambulance supplier, not the ordering clinician (phase 1, Route C table) [8].",
+  "**DME stays in path 3.** In Medicare's DME program, CMS answers \"the requester of the PAR (i.e., the entity who will submit the claim for payment)\", which is the supplier, not the ordering clinician [57].",
+  "**Hospital outpatient and surgery center procedures stay in path 2,** with one hand-off. Under Original Medicare, a physician may submit for the hospital, and the tracking number must reach the hospital's claim (partly verified). At one health system, physician offices start the requests for hospital-scheduled services [59]. The steps are the same, so this is a note on the card, not a separate path. Who submits for surgery center cases is SME question 5.",
+  "**Imaging at a freestanding center** sits in path 3 when the center is a separate organization from the ordering clinician. At UnitedHealthcare, \"The ordering health care professional's office is responsible\" for the PA, and the center must confirm it before the scan [56]. Other payers were not checked (SME question 12).",
+  "**Specialty hospitals** are not a path. No public source sets PA rules specific to them, so they follow path 2 or path 5 by service (SME question 9).",
+  "**An outpatient case that becomes a hospital stay** is not a new path. Payers treat it as an admission that needs notice, so the case moves from path 2 to path 5 for the rest of the stay (section 2.5) [76][78].",
+  "**Observation** is a hospital outpatient status, not an admission. It is described with path 5 because a change to inpatient status triggers admission notice (section 2.5) [73][75].",
+  "**Long-term nursing home care** is not path 6. Path 6 covers skilled post-acute care after a hospital stay. Long-term custodial care paid by Medicaid needs a state-defined level of care, decided outside the hospital's PA work (section 2.6) [82][83].",
+  "**Later care after an emergency** leaves path 1. Follow-up after discharge falls under normal PA rules (section 7.2), so it joins path 2, 3 or 5."
+ ],
  "gatherNote": "The same case needs different documents for different payers. For example, IV iron needs trials of two preferred irons for one plan, post-infusion lab results for another, and a prescriber statement for a third (PAYER_DOCUMENTATION.md, sections 1 and 4.3).",
  "commonTable": [
   [
@@ -26,7 +37,7 @@ window.PA_RESEARCH = {
   ],
   [
    "",
-   "Original Medicare listed services: fax, mail, esMD or the MAC's portal",
+   "Original Medicare listed services: esMD to the MAC; for the hospital outpatient program, also fax, mail or the MAC's portal",
    "[6][7][89]"
   ],
   [
@@ -146,7 +157,7 @@ window.PA_RESEARCH = {
    ],
    "notes": [
     "The treating physician decides when the patient is stable, and that decision binds the plan [34][37].",
-    "Original Medicare has no PA program that covers emergency services [5][11]. Section 7 gives the full rules and sources."
+    "Original Medicare has no PA program that covers emergency services [5][11]."
    ],
    "flow": {
     "lanes": [
@@ -276,7 +287,7 @@ window.PA_RESEARCH = {
     "- **The WISeR model** covers selected services in outpatient hospitals, surgery centers, offices and homes, in six states, for Original Medicare only. Technology companies review the requests, and their clinicians review any non-affirmation [10].",
     "- **Medical-benefit drugs** are outside CMS-0057-F [1]. CMS-0062-P would bring them onto the FHIR PA API from 1 October 2027, but its payer provisions are still proposed [4][54].",
     "- **Therapy** example: UnitedHealthcare Medicare Advantage requires PA for physical, speech and occupational therapy in some Arizona and California plans from 1 February 2026 [26].",
-    "- **Delay:** at one orthopedic specialty hospital, it took 11 days on average from order to scheduling \"because of inefficiencies related to prior authorization\" [61]."
+    "- **Delay:** at one orthopedic specialty hospital, it took 11 days on average from order to scheduling \"because of inefficiencies related to prior authorization\" [61] (sponsored content)."
    ],
    "flow": {
     "lanes": [
@@ -671,7 +682,7 @@ window.PA_RESEARCH = {
     ],
     [
      "Follow-up",
-     "Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63]",
+     "Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63] Original Medicare: no payer concurrent review found in the sources; the hospital runs its own utilization review [63].",
      "Hospital utilization or case management staff at one plan [81]; which team at the client's hospitals is SME question 2"
     ]
    ],
@@ -912,7 +923,7 @@ window.PA_RESEARCH = {
     "At one health system (Texas Health Resources), \"The majority of scheduled patients are scheduled by their physician offices\", and \"health plans require that physicians initiate authorization requests\". The source adds that this \"is not the access center's purview\" [59].",
     "At one health system, a central pre-registration and financial clearance team calls insurers \"to confirm the authorization initiated by the physician's office\", checking the dates of service and the CPT and ICD-10 codes. At another, patient access staff handle more than 1,500 requests a month from physician offices to obtain authorizations for scheduled services [60].",
     "At a third, pre-registration \"contacts the patient's insurance carrier to verify benefits and required authorizations\" after scheduling, and patient access \"follows up with the physician's office to obtain any necessary authorizations that are pending\" [80].",
-    "Delay: at one orthopedic specialty hospital, it took 11 days on average from order to scheduling because of PA [61].",
+    "Delay: at one orthopedic specialty hospital, it took 11 days on average from order to scheduling because of PA [61] (sponsored content).",
     "**Still open:** how the split works at the client's hospitals; whether it differs for elective admissions and admissions from the emergency department (question 1); who submits for surgery center cases (question 5). The sources above describe four health systems, not a standard."
    ],
    "table": null
@@ -1078,7 +1089,7 @@ window.PA_RESEARCH = {
   [
    "Nursing facility",
    "Long-term custodial stay paid by Medicaid",
-   "Not a hospital PA path: state level of care (section 2.6)"
+   "Not a hospital PA path: level of care follows state criteria. The long-term care note in section 2.6 explains it"
   ],
   [
    "Specialty hospital",
@@ -1109,11 +1120,11 @@ window.PA_RESEARCH = {
    "ERISA plans: 72 hours urgent, 15 days standard [47]"
   ],
   [
-   "Medicare and Medicaid",
-   "Original Medicare; each state's own process",
-   "Original Medicare: fax, mail, esMD or the MAC's portal for the listed programs [89]. Medicaid: the state's channel",
-   "Original Medicare unchanged. State-run Medicaid and CHIP join the ePA payers",
-   "Original Medicare programs: 7 calendar days standard, 2 business days expedited [6][7][89]"
+   "Original Medicare",
+   "Original Medicare, through its contractors (MACs)",
+   "esMD to the MAC for the listed programs [6][7]; for the hospital outpatient program, also fax, mail or the MAC's portal [89]",
+   "No change",
+   "7 calendar days standard, 2 business days expedited [6][7][89]"
   ]
  ],
  "channels": [
@@ -1143,8 +1154,8 @@ window.PA_RESEARCH = {
    "[1]"
   ],
   [
-   "esMD, fax, mail or the MAC's portal",
-   "Original Medicare's listed programs",
+   "esMD",
+   "Original Medicare's listed programs; fax, mail and the MAC's portal are also accepted for the hospital outpatient program",
    "[6][7][89]"
   ],
   [
@@ -1158,7 +1169,7 @@ window.PA_RESEARCH = {
    "[2]"
   ]
  ],
- "moreInfo": "A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only in listed cases, such as when the enrollee asks [90]. Employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91].",
+ "moreInfo": "A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only when the enrollee asks, when the plan needs medical evidence from an out-of-network provider that could change a denial, or in extraordinary circumstances [90]. For standard (non-urgent) pre-service requests, employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91].",
  "epa": [
   [
    "",
@@ -1804,7 +1815,11 @@ window.PA_RESEARCH = {
       "Not verified"
      ]
     ],
-    "shows": "The 6-week rule exists in a commercial guideline. OIG found a Medicare Advantage plan using the same kind of rule to deny a Medicare patient, although Medicare does not require it [3]. Whether a vendor reviews UnitedHealthcare commercial imaging cases is not stated on the page (not verified)."
+    "shows": "The 6-week rule exists in a commercial guideline. OIG found a Medicare Advantage plan using the same kind of rule to deny a Medicare patient, although Medicare does not require it [3]. Whether a vendor reviews UnitedHealthcare commercial imaging cases is not stated on the page (not verified).",
+    "structured": [
+     "Diagnosis codes; prior imaging and therapy procedure codes with dates; medication orders; encounter dates",
+     "Symptom onset; failure of the 6-week trial; graded exam findings; red-flag reasoning; a call or video visit counted as re-evaluation"
+    ]
    },
    {
     "id": "4.2",
@@ -1859,7 +1874,11 @@ window.PA_RESEARCH = {
       "Symptoms, pain and their effect on daily activities; a neurological exam; the planned technique [16]"
      ]
     ],
-    "shows": "Aetna names specific lab thresholds and the evidence it accepts. UnitedHealthcare keeps its criteria in a licensed set but publishes a records checklist. Medicare sets no duration for degenerative instability."
+    "shows": "Aetna names specific lab thresholds and the evidence it accepts. UnitedHealthcare keeps its criteria in a licensed set but publishes a records checklist. Medicare sets no duration for degenerative instability.",
+    "structured": [
+     "Diagnosis codes; therapy procedure codes and dates; HbA1c and nicotine results; smoking status; imaging dates",
+     "Radiologist findings on slip and instability; surgeon addendum; limits on daily activities; reasons therapy stopped; shared decision note"
+    ]
    },
    {
     "id": "4.3",
@@ -1908,7 +1927,11 @@ window.PA_RESEARCH = {
       "CKD: prescribed by or with a nephrologist or hematologist [20]"
      ]
     ],
-    "shows": ""
+    "shows": "",
+    "structured": [
+     "Ferritin, TSAT, hemoglobin with dates; diagnosis codes; medication administration records; dialysis status; ejection fraction",
+     "Intolerance or failure of oral iron; \"minimal clinical response\"; prescriber attestation; specialist consultation"
+    ]
    },
    {
     "id": "4.4",
@@ -1964,7 +1987,11 @@ window.PA_RESEARCH = {
       "Prior test results, family members' results, and \"How clinical management will be impacted\" [25]"
      ]
     ],
-    "shows": "Medicare and UnitedHealthcare disagree on who can be tested at all, not just on paperwork. The most important item, the pedigree, usually sits outside structured data. Medicare's lab program, MolDX, works through test registration and coverage rules rather than PA (partly verified; see PA_DECISION_MAP.md section 6)."
+    "shows": "Medicare and UnitedHealthcare disagree on who can be tested at all, not just on paperwork. The most important item, the pedigree, usually sits outside structured data. Medicare's lab program, MolDX, works through test registration and coverage rules rather than PA (partly verified; see PA_DECISION_MAP.md section 6).",
+    "structured": [
+     "Cancer diagnosis codes and age at diagnosis; receptor results; prior germline test orders and results",
+     "Three-generation pedigree; ancestry; counseling note; how results will change care"
+    ]
    }
   ],
   "structured": [

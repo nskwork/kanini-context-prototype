@@ -16,6 +16,11 @@
     for (const [k, v] of Object.entries(cond || {})) if (k !== "outcome" && sw[k] !== v) return false;
     return true;
   }
+  function choiceOk(edgeVal, chosen) {
+    if (chosen === "ok") return edgeVal === "ok";
+    if (chosen === "more") return edgeVal === "more" || edgeVal === "ok";
+    return edgeVal === chosen;
+  }
   function outcomeOk(cond, outcome, pathHasOutcomes) {
     if (!cond || !cond.outcome || !pathHasOutcomes) return true;
     if (outcome === "ok") return cond.outcome === "ok";
@@ -39,8 +44,12 @@
     const sw = activeSwitches(pathNo, swIn || {});
     const visible = L.steps.filter(s => matches(s.when, sw));
     const vis = new Set(visible.map(s => s.id));
-    const edges = L.edges.filter(([a, b, , c]) => vis.has(a) && vis.has(b) && matches(c, sw));
-    const lit = edges.filter(([, , , c]) => outcomeOk(c, outcome, p.outcomes));
+    /* a "decision" switch works like the payer's decision: its other branches stay drawn, unlit */
+    const dec = new Set((p.switches || []).filter(s => s.decision).map(s => s.id));
+    const nonDec = c => Object.fromEntries(Object.entries(c || {}).filter(([k]) => !dec.has(k)));
+    const decOk = c => [...dec].every(k => !c || c[k] === undefined || choiceOk(c[k], sw[k]));
+    const edges = L.edges.filter(([a, b, , c]) => vis.has(a) && vis.has(b) && matches(nonDec(c), sw));
+    const lit = edges.filter(([, , , c]) => outcomeOk(c, outcome, p.outcomes) && decOk(c));
     const incoming = new Set(lit.map(e => e[1]));
     const starts = visible.filter(s => s.col === 0 && !incoming.has(s.id)).map(s => s.id);
     const on = new Set(starts), q = [...starts];

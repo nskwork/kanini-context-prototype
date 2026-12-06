@@ -98,7 +98,7 @@ flowchart TD
 | :-- | :-- | :-- |
 | Staff submit by the payer's channel | Portal, fax, X12 278 or phone | [1] |
 | | Plans under the federal rule (Medicare Advantage; Medicaid and CHIP; exchange plan issuers) must offer a FHIR PA API from 1 January 2027 | [2] |
-| | Original Medicare listed services: fax, mail, esMD or the MAC's portal | [6][7][89] |
+| | Original Medicare listed services: esMD to the MAC; for the hospital outpatient program, also fax, mail or the MAC's portal | [6][7][89] |
 | | Pharmacy-benefit drugs: NCPDP SCRIPT ePA in the EHR or a web ePA portal, phone or fax | [65][66][86][87] |
 | The plan's reviewer reviews | In Medicare Advantage, a partly or fully adverse medical-necessity decision "must be reviewed by a physician or other appropriate health care professional" before it is issued | 42 CFR 422.566(d) [69] |
 | Decision | Approve, deny or ask for more information. For pharmacy drugs this is the SCRIPT workflow's wording | [66] |
@@ -184,7 +184,7 @@ The treating physician decides when the patient is stable, and that decision bin
 2. Post-stabilization rules differ by payer type. Medicare Advantage and Medicaid managed care use pre-approval with a 1-hour rule [34][37]. For private plans, out-of-network care stays emergency care until notice and consent conditions are met [41][43].
 3. Staff must judge when PA rules start again (KANINI analysis).
 
-Original Medicare has no PA program that covers emergency services [5][11]. Section 7 gives the full rules and sources.
+Original Medicare has no PA program that covers emergency services [5][11].
 
 ### 2.2 Path 2: Scheduled outpatient, clinic and infusion
 
@@ -237,7 +237,7 @@ flowchart LR
 - **The WISeR model** covers selected services in outpatient hospitals, surgery centers, offices and homes, in six states, for Original Medicare only. Technology companies review the requests, and their clinicians review any non-affirmation [10].
 - **Medical-benefit drugs** are outside CMS-0057-F [1]. CMS-0062-P would bring them onto the FHIR PA API from 1 October 2027, but its payer provisions are still proposed [4][54].
 - **Therapy** example: UnitedHealthcare Medicare Advantage requires PA for physical, speech and occupational therapy in some Arizona and California plans from 1 February 2026 [26].
-- **Delay:** at one orthopedic specialty hospital, it took 11 days on average from order to scheduling "because of inefficiencies related to prior authorization" [61].
+- **Delay:** at one orthopedic specialty hospital, it took 11 days on average from order to scheduling "because of inefficiencies related to prior authorization" [61] (sponsored content).
 
 **Pain points.**
 1. It is hard to know whether PA is needed: 63% of physicians say so for drugs and 62% for medical services. Phone is still the most common channel for medical services [15].
@@ -380,7 +380,7 @@ flowchart LR
 | Gather | Evidence for admission. Medicare Advantage plans must follow the inpatient admission criteria in 42 CFR 412.3, including the "two-midnight benchmark" [22] | Staff collect; the admitting physician decides on admission, and plans should defer to that judgment [22] |
 | Submit | The PA request, then notice at admission: 24 hours at UnitedHealthcare, two business days at Aetna [24][48][49] | Request: question for the expert. Notice: hospital staff; which team is a question for the expert (SME question 2) |
 | Response | After notice, UnitedHealthcare decides "within 1 business day of receiving complete clinical information" [25]. From 2026, a Medicare Advantage plan may reopen an approved admission only "for obvious error or fraud" [23]. An approval made before or during the stay cannot later be denied for lack of medical necessity [71] | Payer reviewer |
-| Follow-up | Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63] | Hospital utilization or case management staff at one plan [81]; which team at the client's hospitals is SME question 2 |
+| Follow-up | Concurrent review during the stay. At one Medicaid managed care plan, the plan reviews the continued stay against national criteria, sets the next review date, and on that date asks the hospital's utilization or case management department for clinical information by phone, fax, e-mail or on site [68][81]. Decisions during a stay can be appealed [23]. Separately, a hospital must run its own utilization review plan for Medicare and Medicaid patients, through a committee of two or more practitioners [63] Original Medicare: no payer concurrent review found in the sources; the hospital runs its own utilization review [63]. | Hospital utilization or case management staff at one plan [81]; which team at the client's hospitals is SME question 2 |
 
 **Pain points.**
 1. PA and notice run on different clocks, and the notice deadline differs by payer [24][25][48].
@@ -454,7 +454,7 @@ This section answers SME questions 1 to 5 as far as public sources allow. Where 
 - At one health system (Texas Health Resources), "The majority of scheduled patients are scheduled by their physician offices", and "health plans require that physicians initiate authorization requests". The source adds that this "is not the access center's purview" [59].
 - At one health system, a central pre-registration and financial clearance team calls insurers "to confirm the authorization initiated by the physician's office", checking the dates of service and the CPT and ICD-10 codes. At another, patient access staff handle more than 1,500 requests a month from physician offices to obtain authorizations for scheduled services [60].
 - At a third, pre-registration "contacts the patient's insurance carrier to verify benefits and required authorizations" after scheduling, and patient access "follows up with the physician's office to obtain any necessary authorizations that are pending" [80].
-- Delay: at one orthopedic specialty hospital, it took 11 days on average from order to scheduling because of PA [61].
+- Delay: at one orthopedic specialty hospital, it took 11 days on average from order to scheduling because of PA [61] (sponsored content).
 - **Still open:** how the split works at the client's hospitals; whether it differs for elective admissions and admissions from the emergency department (question 1); who submits for surgery center cases (question 5). The sources above describe four health systems, not a standard.
 
 ### 3.3 Admission notice and concurrent review (SME question 2)
@@ -509,7 +509,7 @@ This section answers SME questions 1 to 5 as far as public sources allow. Where 
 | Hospital inpatient | Move to SNF, IRF, LTCH or home health | 6 |
 | Hospital outpatient or surgery center | Procedure that ends in an admission | 2, then 5 for the rest of the stay (section 2.5) |
 | Hospital | Observation stay | Outpatient status; notice if it becomes an admission (section 2.5) |
-| Nursing facility | Long-term custodial stay paid by Medicaid | Not a hospital PA path: state level of care (section 2.6) |
+| Nursing facility | Long-term custodial stay paid by Medicaid | Not a hospital PA path: level of care follows state criteria. The long-term care note in section 2.6 explains it |
 | Specialty hospital | Any | 2 or 5, by service |
 
 ## 5. Payer route and channel today
@@ -520,7 +520,9 @@ The payer route and the channel change how the request is sent and how fast the 
 | :-- | :-- | :-- | :-- | :-- |
 | ePA payers | Medicare Advantage; Medicaid and CHIP, fee-for-service and managed care; QHP issuers on the federally facilitated exchanges [2] | X12 278, portal or fax [1] | FHIR PA API (CRD, DTR, PAS) from 1 January 2027 [2] | 72 hours expedited, 7 calendar days standard, from 2026. Exchange plan issuers are exempt from these clocks. Denials must give a specific reason from 2026, except for drugs [2] |
 | Private payers | Employer and commercial plans | X12 278 through a clearinghouse, portal, fax or phone [1] | No federal change | ERISA plans: 72 hours urgent, 15 days standard [47] |
-| Medicare and Medicaid | Original Medicare; each state's own process | Original Medicare: fax, mail, esMD or the MAC's portal for the listed programs [89]. Medicaid: the state's channel | Original Medicare unchanged. State-run Medicaid and CHIP join the ePA payers | Original Medicare programs: 7 calendar days standard, 2 business days expedited [6][7][89] |
+| Original Medicare | Original Medicare, through its contractors (MACs) | esMD to the MAC for the listed programs [6][7]; for the hospital outpatient program, also fax, mail or the MAC's portal [89] | No change | 7 calendar days standard, 2 business days expedited [6][7][89] |
+
+Phase 1's third route, Medicare and Medicaid, is narrowed here to Original Medicare: state Medicaid and CHIP fee-for-service programs are ePA payers under CMS-0057-F, so they sit in the first row [2].
 
 | Channel | Used today for | Source |
 | :-- | :-- | :-- |
@@ -528,13 +530,13 @@ The payer route and the channel change how the request is sent and how fast the 
 | Fax | Payers with no electronic channel; pharmacy PA in one CMS program | [1][65] |
 | Phone | Still the most common channel for medical services | [15] |
 | X12 278 with X12 275 attachments | Payers reached through a clearinghouse | [1] |
-| esMD, fax, mail or the MAC's portal | Original Medicare's listed programs | [6][7][89] |
+| esMD | Original Medicare's listed programs; fax, mail and the MAC's portal are also accepted for the hospital outpatient program | [6][7][89] |
 | NCPDP SCRIPT ePA, in the EHR or through web ePA portals | Pharmacy-benefit drugs; phone and fax are also accepted | [66][86][87] |
 | Da Vinci PAS (FHIR PA API) | Plans under CMS-0057-F, required from 1 January 2027 | [2] |
 
 Drugs are outside CMS-0057-F on every route [1]. What each channel carries today is described in PAYER_DOCUMENTATION.md, section 5.
 
-**When the payer needs more information.** A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only in listed cases, such as when the enrollee asks [90]. Employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91].
+**When the payer needs more information.** A request for more information can extend the decision time. Medicaid managed care plans may extend a standard decision by up to 14 calendar days when they need more information [46]. Medicare Advantage plans may extend by up to 14 calendar days only when the enrollee asks, when the plan needs medical evidence from an out-of-network provider that could change a denial, or in extraordinary circumstances [90]. For standard (non-urgent) pre-service requests, employer plans may take one 15-day extension and must give at least 45 days to supply missing information [91].
 
 ### 5.1 Electronic PA today and from 2027
 
@@ -648,7 +650,7 @@ No public source fully answers these. They are listed instead of guessed. Sectio
 - **ACA emergency rule.** Any phase 1 reference to 45 CFR 147.138 as the current emergency rule for private plans should point to the No Surprises Act rule, 45 CFR 149.110, for plan years from 2022 [38][41]. Phase 1 does not cite 147.138 directly; this note guards later work.
 - **Emergency care.** Phase 1 did not cover emergency care. Path 1 (section 2.1) and section 7 add it.
 - **Inpatient and concurrent review.** Phase 1 gave these one line. Path 5 (section 2.5) adds them.
-- **Second review, 4 December 2026.** Added observation status, the outpatient case that becomes a hospital stay, long-term care versus post-acute care, electronic PA today and from 2027, and the rules when a payer needs more information. Sources [60] and [68] are now verified. Pharmacy PA by web portal is now sourced [86][87]. Original Medicare channels now include fax, mail and the MAC's portal [89]. Sources 70 to 91 were added.
+- **Second review, 4 December 2026.** Added observation status, the outpatient case that becomes a hospital stay, long-term care versus post-acute care, electronic PA today and from 2027, and the rules when a payer needs more information. Sources [60] and [68] are now verified. Pharmacy PA by web portal is now sourced [86][87]. For the hospital outpatient program, Original Medicare also accepts fax, mail and the MAC's portal [89]. Sources 70 to 91 were added.
 
 ## 10. Not verified
 

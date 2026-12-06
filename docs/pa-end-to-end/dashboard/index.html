@@ -27,35 +27,43 @@
     <section class="page map" id="page-map" aria-labelledby="map-title">
       <div class="maphead">
         <h1 id="map-title">Which path is this case on?</h1>
-        <p class="sub">Four things change the steps: an emergency, a hospital stay, a pharmacy benefit, and someone else performing what was ordered. Everything else changes a detail inside a step.</p>
+        <p class="sub">Only four things change the steps: an emergency, a hospital stay, a pharmacy benefit, and someone else performing what was ordered. Pick a care setting or answer the questions, and the route lights up.</p>
       </div>
       <div class="settings" role="group" aria-labelledby="settings-label">
         <span class="lbl-inline" id="settings-label">Care setting</span>
         <div class="pills" id="settings"></div>
+        <button class="btn ghost sm" id="mapreset" hidden>Clear</button>
       </div>
-      <div class="mapgrid">
-        <section class="panel col-left" aria-labelledby="left-title">
-          <h2 class="h3" id="left-title">Questions that pick the path</h2>
-          <div id="left"></div>
-        </section>
-        <section class="col-paths" aria-label="Six paths">
-          <div class="pathgrid" id="pathcards"></div>
-        </section>
-        <section class="panel col-payer" aria-labelledby="payer-title">
-          <h2 class="h3" id="payer-title">What the payer changes</h2>
-          <p class="small mute">The payer changes the channel and the decision clock, not the path.</p>
-          <div id="payercards"></div>
-        </section>
+      <div class="mapnote" id="mapnote" aria-live="polite"></div>
+      <div class="mapflow" id="mapflow">
+        <h2 class="mf-head" style="grid-area:1/1">Questions that change the steps</h2>
+        <h2 class="mf-head" style="grid-area:1/3">The six paths</h2>
+        <h2 class="mf-head" style="grid-area:1/5">What the payer changes</h2>
+        <div id="gates" class="mf-gates"></div>
+        <div id="pathcards" class="mf-paths"></div>
+        <section class="panel mf-payer" id="payerpanel" aria-label="What the payer changes"></section>
+        <svg class="maparrows" id="maparrows" aria-hidden="true">
+          <defs>
+            <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6b778a"/></marker>
+            <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#4d9bff"/></marker>
+          </defs>
+          <g id="maparrowg"></g>
+        </svg>
+      </div>
+      <div class="maplegend">
+        <span class="lbl-inline">Cases that cross paths</span>
+        <button class="chip" data-casename="Outpatient surgery that ends in an admission">Outpatient surgery, then admitted</button>
+        <button class="chip" data-casename="Observation that becomes an admission">Observation, then admitted</button>
+        <button class="chip" data-setting="Nursing facility">Long-term nursing home care</button>
+        <span class="lbl-inline sep">In detail</span>
+        <button class="chip alt" data-goref="examples">Same case, different payers</button>
+        <button class="chip alt" data-goref="epa">Channels and 2027</button>
       </div>
     </section>
 
     <!-- 2. Walk a path: who does each step today -->
     <section class="page walk" id="page-walk" aria-label="Walk a path" hidden>
       <div class="controls" role="region" aria-label="Choose what to show">
-        <div class="group">
-          <h2 class="lbl" id="pathpick-label">Path</h2>
-          <div class="pathpick" role="tablist" aria-labelledby="pathpick-label" id="pathpick"></div>
-        </div>
         <div class="group">
           <label class="lbl" for="casepick">Start from a case</label>
           <select id="casepick"></select>
@@ -67,13 +75,15 @@
         <div class="group" id="openbox"></div>
       </div>
       <div class="lanewrap" id="lanepanel" role="tabpanel">
+        <div class="toprow">
+          <div class="pathpick" role="tablist" aria-label="Path" id="pathpick"></div>
+          <button class="btn ghost sm" id="fullcard">Full path card</button>
+        </div>
         <div class="lanehead">
           <div class="lanetext">
-            <span class="lbl" id="lane-kicker"></span>
             <h1 id="lane-title"></h1>
             <p class="when" id="lane-when"></p>
           </div>
-          <button class="btn ghost sm" id="fullcard">Full path card</button>
         </div>
         <div class="swim" id="swim">
           <div class="swimgrid" id="swimgrid"></div>

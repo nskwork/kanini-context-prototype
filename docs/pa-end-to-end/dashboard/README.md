@@ -6,7 +6,7 @@ Prepared by NANDHU S K, KANINI Software Solutions.
 
 ## Pages
 
-1. **Decision map.** Pick a care setting, or answer the questions from the decision flow, and the matching paths light up. The six path cards show when PA happens, the main pain and who does the work. The right column shows what the payer changes: the channel and the decision clock.
+1. **Decision map.** One drawn map on one screen: the four questions that change the steps on the left, joined by arrows to the six paths in the middle, joined to what the payer changes on the right. Pick a care setting or answer the questions, and the route lights up. Click a path to walk it.
 2. **Walk a path.** One path at a time, as role lanes (who does it) across the five steps: Check, Gather, Submit, Response and Follow-up. Choose a preset case, or answer the path's questions, the payer type and the payer's decision; the route lights up. Click any step for the research text for that step, who does it today, and the sources. On the Gather step, the drawer shows the same case across payers.
 3. **Reference.** Today in numbers, types of PA, electronic PA today and from 2027, the worked payer examples, who does the work, and the setting lookup table.
 4. **Sources and open questions.** All 91 research sources and the 48 payer documentation sources (shown as P1, P2 and so on), the 12 open questions for the subject-matter expert, and the points that are not verified.

@@ -81,6 +81,36 @@ for (const card of R.paths) {
   }
 }
 
+// 3b. Every step can be reached by some answer, and each decision changes the route
+for (const card of R.paths) {
+  const p = M.paths[card.n], outs = p.outcomes ? M.outcomes.map(o => o.id) : [null];
+  const reached = new Set();
+  for (const sw of G.combos(card.n)) {
+    const routes = outs.map(out => { const r = G.route(card.n, sw, out); r.on.forEach(id => reached.add(id)); return r; });
+    const showOut = p.outcomes && (!p.outcomeWhen || G.matches(p.outcomeWhen, G.activeSwitches(card.n, sw)));
+    if (showOut) {
+      const keys = routes.map(r => r.lit.map(e => e.join(">")).sort().join("|"));
+      if (new Set(keys).size !== keys.length) err(`path ${card.n} ${JSON.stringify(sw)}: two outcomes light the same route`);
+    }
+  }
+  for (const s of p.steps) if (!reached.has(s.id)) err(`path ${card.n}: step ${s.id} is never on any route`);
+  for (const sw of p.switches || []) {
+    /* each option of a switch must change what is shown or lit somewhere */
+    const sig = c => { const r = G.route(card.n, c, p.outcomes ? "ok" : null); return r.lit.map(e => e.join(">")).sort().join("|") + "#" + r.visible.map(v => v.id).join(","); };
+    const byOpt = {};
+    for (const c of G.combos(card.n)) if (c[sw.id] !== undefined) (byOpt[c[sw.id]] = byOpt[c[sw.id]] || new Set()).add(sig(c));
+    const sets = Object.values(byOpt).map(x => [...x].sort().join("~"));
+    if (new Set(sets).size < 2) err(`path ${card.n}: switch ${sw.id} never changes the route`);
+  }
+  for (const [route, byStep] of Object.entries(p.lensText || {})) for (const [id, t] of Object.entries(byStep)) {
+    if (!JSON.stringify(card.rows).includes(t)) err(`path ${card.n}: lens text for ${route}/${id} not found in the path card`);
+  }
+}
+for (const f of M.facilities) for (const d of f.doc || []) {
+  const pool = R.paths.flatMap(p => p.notes).concat(R.who.flatMap(w => w.items)).concat(R.why.split("\n")).concat(R.tests);
+  if (!pool.some(l => l.includes(d))) err(`care setting ${f.label}: note "${d}" not found in the document`);
+}
+
 // 4. Preset cases
 for (const c of M.cases) {
   const p = M.paths[c.path];
