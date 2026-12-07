@@ -19,7 +19,7 @@ Screen: 1366 by 768 or larger. Open `PA_OVERVIEW.md` in a second tab.
 
 ## Run-through
 
-### 1. The problem (3 minutes): `PA_OVERVIEW.md`, sections 1 to 4
+### 1. The problem (3 minutes): `PA_OVERVIEW.md`, sections 1, 3, 4 and 5
 
 Show the summary diagram, then the three routes and the six paths.
 
@@ -27,7 +27,7 @@ Show the summary diagram, then the three routes and the six paths.
 - Who pays decides the channel and the clock (three routes). Where the care happens decides who does each step (six paths).
 - Scale: physicians complete an average of 40 PAs a week, about 13 hours of physician and staff time [DM 58]. In Medicare Advantage in 2024, 7.7% of nearly 53 million requests were denied in full or in part, and 80.7% of appealed denials were partly or fully overturned [DM 67].
 
-### 2. Where payers differ (3 minutes): `PA_OVERVIEW.md`, section 7
+### 2. Where payers differ (3 minutes): `PA_OVERVIEW.md`, section 8
 
 Show the IV iron diagram, then the ESA contractor diagram.
 
@@ -68,7 +68,7 @@ Points to make:
 ### 6. Limits and next steps (1 minute)
 
 - Scope today: two plans, a few regions and two drugs. Every new payer or state is curation work, with a person approving each rule.
-- Next: Medicaid rules for the same drugs in more states, measured the same way, and the open questions in `PA_OVERVIEW.md` section 10 for a revenue-cycle expert.
+- Next: Medicaid rules for the same drugs in more states, measured the same way, and the open questions in `PA_OVERVIEW.md` section 11 for a revenue-cycle expert.
 
 ## If something goes wrong
 
