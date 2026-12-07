@@ -605,6 +605,13 @@ BEGIN
             WHERE it2 ->> 'element_id' = it ->> 'element_id' AND it2 -> 'test' ->> 'op' <> 'present'
               AND (v_rt IS NULL OR it2 ->> 'when' IN ('both','always', v_rt))));
 
+  -- One line per element and test: two rules asking for the same record (body weight in both the LCD and its
+  -- article) list it once, under the first rule.
+  SELECT jsonb_agg(x ORDER BY n) INTO v_items
+    FROM (SELECT DISTINCT ON (x ->> 'code', x -> 'test', x ->> 'when_needed') x, n
+            FROM jsonb_array_elements(v_items) WITH ORDINALITY t(x, n)
+           ORDER BY x ->> 'code', x -> 'test', x ->> 'when_needed', n) d;
+
   -- The insurer's own questionnaire, if a winning rule points to one (relation documented_by).
   SELECT jsonb_agg(DISTINCT jsonb_build_object('canonical_url', ka.canonical_url, 'version', ka.version, 'format', ka.format))
     INTO v_q

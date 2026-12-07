@@ -1,0 +1,99 @@
+{
+ "C": {
+  "maria-tn": {
+   "expected": 11,
+   "found": 11,
+   "missed": [],
+   "status": "resolved",
+   "items": [
+    "Body weight",
+    "Blood pressure (most recent)",
+    "Diagnosis: anemia in chronic kidney disease",
+    "Diagnosis: chronic kidney disease stage (listed codes)",
+    "Assessment ruling out other causes of anemia, or showing they were managed",
+    "ESA dosage and route of administration",
+    "Hematocrit",
+    "Hemoglobin",
+    "ESA dose in units per kilogram of body weight",
+    "Serum creatinine (date of most recent result)",
+    "Ferritin",
+    "Transferrin saturation",
+    "eGFR (CKD-EPI 2021)"
+   ]
+  },
+  "maria-tn-egfr52": {
+   "expected": 11,
+   "found": 11,
+   "missed": [],
+   "status": "resolved",
+   "items": [
+    "Body weight",
+    "Blood pressure (most recent)",
+    "Diagnosis: anemia in chronic kidney disease",
+    "Diagnosis: chronic kidney disease stage (listed codes)",
+    "Assessment ruling out other causes of anemia, or showing they were managed",
+    "ESA dosage and route of administration",
+    "Hematocrit",
+    "Hemoglobin",
+    "ESA dose in units per kilogram of body weight",
+    "Serum creatinine (date of most recent result)",
+    "Ferritin",
+    "Transferrin saturation",
+    "eGFR (CKD-EPI 2021)"
+   ]
+  },
+  "maria-nohgb": {
+   "expected": 11,
+   "found": 11,
+   "missed": [],
+   "status": "resolved",
+   "items": [
+    "Body weight",
+    "Blood pressure (most recent)",
+    "Diagnosis: anemia in chronic kidney disease",
+    "Diagnosis: chronic kidney disease stage (listed codes)",
+    "Assessment ruling out other causes of anemia, or showing they were managed",
+    "ESA dosage and route of administration",
+    "Hematocrit",
+    "Hemoglobin",
+    "ESA dose in units per kilogram of body weight",
+    "Serum creatinine (date of most recent result)",
+    "Ferritin",
+    "Transferrin saturation",
+    "eGFR (CKD-EPI 2021)"
+   ]
+  },
+  "maria-oh": {
+   "expected": 7,
+   "found": 7,
+   "missed": [],
+   "status": "resolved",
+   "items": [
+    "Body weight",
+    "Diagnosis: anemia in chronic kidney disease",
+    "ESA dose in units per kilogram of body weight",
+    "Diagnosis: chronic kidney disease stage (listed codes)",
+    "Ferritin",
+    "Transferrin saturation",
+    "Hematocrit",
+    "Hemoglobin",
+    "Serum creatinine",
+    "Creatinine clearance",
+    "eGFR (CKD-EPI 2021)"
+   ]
+  },
+  "maria-uhc": {
+   "expected": 1,
+   "found": 1,
+   "missed": [],
+   "status": "resolved",
+   "items": [
+    "Continuation of prior Injectafer or Monoferric therapy within the past 365 days",
+    "Contraindication, intolerance or adverse event to at least two preferred IV iron therapies",
+    "Trial of at least 3 weeks of at least two preferred IV iron therapies, each with minimal clinical response"
+   ]
+  }
+ },
+ "runs": null,
+ "source": ""
+}

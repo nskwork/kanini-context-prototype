@@ -33,7 +33,7 @@ LOG = Path(os.environ.get("PROPEL_DECISION_LOG", ROOT / "propel" / "journey" / "
 REVIEWER = os.environ.get("PROPEL_REVIEWER", "demo-staff")
 KC_URL = os.environ.get("KC_MCP_URL", "http://127.0.0.1:8765/mcp")
 from propel.llm import MODEL  # noqa: E402  (OpenAI or Azure OpenAI: propel/llm.py)
-KC_TOOLS = ["context_applicable_rules", "rules_evaluate", "policy_search"]
+KC_TOOLS = ["context_applicable_rules", "rules_evaluate", "documents_needed", "policy_search"]
 
 INSTRUCTION = """You are the Propel authorization agent. For each order you answer one question: does this order need
 prior authorization, under this plan, in this state, on this date? Kanini Context holds the reviewed payer and
@@ -41,9 +41,9 @@ Medicare rules. You never decide from your own knowledge of payer policy.
 
 For every request, in this order (four turns):
 1. Call journey_get for the patient or order named.
-2. In one turn, call both context_applicable_rules (plan, state, date_of_service and code from the order's
-   rules_evaluate_args) and rules_evaluate (the order's rules_evaluate_args exactly as journey_get returned them;
-   facts is one object).
+2. In one turn, call context_applicable_rules (plan, state, date_of_service and code from the order's
+   rules_evaluate_args), rules_evaluate and documents_needed (both with the order's rules_evaluate_args exactly as
+   journey_get returned them; facts is one object).
 3. Call policy_search with rule_ref = primary_rule.rule_ref from the rules_evaluate result, to quote the deciding passage.
 4. In one turn, reply with the decision card below, built only from the tool results, and, if safe_to_act is true or
    the outcome is other_gate or needs_facts, call journey_record for the order with outcome, primary_rule.rule_ref,
@@ -68,6 +68,7 @@ Next step: <next_step_detail>
 Deadline: <decision_clock.text, if present>
 Submit via: <route.submit_via and first channel, if present>
 Evidence to send: <evidence documents, if present>
+Records: <every item from documents_needed: its element and test, separated by "; ", with "any one of:" before the items of a group whose group_logic is any; "none listed" if it returned no items>
 Rule: <primary_rule.rule_ref> (<primary_rule.citation>), quoting a short passage from policy_search
 Pack: <pack_release>, sources <freshness><, review note: review_exceptions if any>
 """
@@ -84,8 +85,9 @@ date noted, clinical notes, and the order. You build the facts for rules_evaluat
 
 For every request, in this order (four turns):
 1. Call journey_get for the patient or order named.
-2. Build the facts, then in one turn call both context_applicable_rules (plan, state, date_of_service and code) and
-   rules_evaluate (plan, state, code, date_of_service and facts as one object). Building the facts:
+2. Build the facts, then in one turn call context_applicable_rules (plan, state, date_of_service and code),
+   rules_evaluate and documents_needed (both with plan, state, code, date_of_service and facts as one object).
+   Building the facts:
    - Use only the registered fact names that rules_evaluate's description lists, in their units.
    - Labs: the most recent result on or before the date of service, wherever the chart records it (a lab entry or a
      note that states the value and date). Convert units to the registered unit (hemoglobin in g/L divided by 10 is

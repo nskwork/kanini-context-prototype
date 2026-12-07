@@ -212,6 +212,31 @@ def rules_evaluate(plan: str, state: str, code: str, date_of_service: str, facts
                 (plan.strip().lower(), state.strip().upper(), c, d, json.dumps(facts or {}), rec))
 
 
+@mcp.tool(description="""The records and documents this order needs: the coverage criteria items and the payer's medical
+    record items, each with its test (such as hemoglobin below 10 g/dL) and source, and how to send them. Takes the
+    same arguments as rules_evaluate. items: element (what to keep or send), test, group and group_logic (any: one of
+    the group is enough), rule_citation. status no_rule_found: no reviewed documentation rule for this order.
+
+    plan: one of """ + PLANS + """. state: two-letter US state. code: HCPCS code. date_of_service: YYYY-MM-DD.
+    facts: """ + FACTS_HELP + """
+    as_recorded (optional): an ISO date-time, to replay what the pack answered at that moment.""")
+def documents_needed(plan: str, state: str, code: str, date_of_service: str, facts: dict[str, Any] | None = None,
+                     as_recorded: str = "") -> dict:
+    c, d = norm_code(code), norm_date(date_of_service)
+    if not c:
+        return invalid(CODE_ERROR)
+    if not d:
+        return invalid("date_of_service must be YYYY-MM-DD")
+    rec, err = norm_recorded(as_recorded)
+    if err:
+        return invalid(err)
+    return call("documents_needed",
+                "SELECT CASE WHEN cov IS NULL THEN jsonb_build_object('status', 'plan_or_state_not_in_pack', 'items', '[]'::jsonb, "
+                "'next_step', 'human_review') ELSE kc_api.get_documentation_form(cov, %s, %s::date, %s::jsonb, NULL, "
+                "%s::timestamptz) END FROM (SELECT kc_api.coverage_for(%s, %s) AS cov) x",
+                (c, d, json.dumps(facts or {}), rec, plan.strip().lower(), state.strip().upper()))
+
+
 @mcp.tool
 def policy_search(query: str = "", rule_ref: str = "") -> dict:
     """The source text behind a rule reference (rule_ref: rule_key@edition, as rules_evaluate returns in rule_refs), with page, quote,

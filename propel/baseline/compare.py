@@ -63,7 +63,9 @@ Coverage: {plan}, member in {state}. Order: HCPCS {code}, {desc}, date of servic
 Patient facts: {facts}
 
 Answer with JSON only: {{"outcome": one of {outcomes}, "safe_to_act": true or false,
-"reasons": [short strings], "citation": "document and section"}}.
+"reasons": [short strings], "citation": "document and section",
+"records": [every record or document the governing policies require for this order: labs with their limits, notes,
+measurements, diagnoses, prior treatments; one short string each]}}.
 Use other_gate when no approval is needed but the coverage criteria are not met; needs_facts when a fact needed
 to decide is missing; unknown when the documents do not settle it.
 
@@ -134,6 +136,7 @@ def run_a(pid: str, mode: str = "rag") -> dict:
         ans = {"outcome": "unparseable"}
     u = resp.usage
     return {"outcome": ans.get("outcome"), "safe_to_act": ans.get("safe_to_act"), "llm_calls": 1, "reasons": ans.get("reasons") or [],
+            "records": [str(x) for x in (ans.get("records") or [])],
             "tokens_in": u.prompt_tokens, "tokens_out": u.completion_tokens, "ms": ms, "rule": ans.get("citation")}
 
 
@@ -193,6 +196,7 @@ async def run_b_async(pid: str, raw: bool = False, model=None) -> dict:
     setup_ms = (time.perf_counter() - t0) * 1000
     msg = types.Content(role="user", parts=[types.Part(text=f"Check prior authorization for the open order for patient {pid}.")])
     outcome, ev_result, passed, tools, t = None, None, None, [], time.perf_counter()
+    doc_items: list[str] = []   # what documents_needed gave the agent: the records it had in hand
     # The run ends with the decision card, and with the staff confirmation prompt when the agent proposes a record.
     # Nothing is confirmed, so nothing is written; the staff member's click and the model's reply to it are not counted.
     async for ev in runner.run_async(user_id="staff", session_id=s.id, new_message=msg):
@@ -206,6 +210,11 @@ async def run_b_async(pid: str, raw: bool = False, model=None) -> dict:
                 r = r.get("structuredContent") or (json.loads(r["content"][0]["text"]) if r.get("content") else r)
                 if isinstance(r, dict) and "outcome" in r:   # a refused call (invalid input) is the model's to correct
                     outcome, ev_result = r.get("outcome"), r
+            if part.function_response and part.function_response.name == "documents_needed":
+                r = part.function_response.response or {}
+                r = r.get("structuredContent") or (json.loads(r["content"][0]["text"]) if r.get("content") else r)
+                if isinstance(r, dict) and isinstance(r.get("items"), list):
+                    doc_items = [i.get("element") for i in r["items"] if isinstance(i, dict)]
     ms = (time.perf_counter() - t) * 1000
     from propel.agent.authorization_agent.agent import _OUTCOME_LINE, outcome_line_agrees
     # the card's own Outcome line (same pattern the guard uses), not other lines that mention an outcome
@@ -219,7 +228,7 @@ async def run_b_async(pid: str, raw: bool = False, model=None) -> dict:
             # after staff approve, which is not part of answering); otherwise whether its card agrees with the rules
             "card_by_model": (all(outcome_line_agrees(ln, ev_result) for ln in lines) if lines else None),
             "card_lines": lines, "passed": passed, "texts": texts, "own_records": own_records, "tools": tools,
-            "result": ev_result}
+            "result": ev_result, "doc_items": doc_items}
 
 
 async def run_a_agent_async(pid: str, model=None) -> dict:
@@ -351,7 +360,7 @@ def main(argv: list[str]) -> int:
                     entry[f"A_{m}"] = summarise(runs_m, ref)
                     # every run's answer and the AI's own words, so what broke can be quoted later
                     entry[f"A_{m}_runs"] = [{"outcome": r["outcome"], "reasons": r.get("reasons"), "card": r.get("card"),
-                                             "rule_cited": r.get("rule")} for r in runs_m]
+                                             "rule_cited": r.get("rule"), "records": r.get("records")} for r in runs_m]
                     if m == "agent":
                         entry["A_agent"]["pages_read"] = statistics.mean(r["pages_read"] for r in runs_m)
                         entry["A_agent"]["searches"] = statistics.mean(r["searches"] for r in runs_m)
@@ -367,6 +376,9 @@ def main(argv: list[str]) -> int:
             if args.only != "A" and b_runs:
                 entry[key] = summarise(b_runs, ref)
                 entry[f"{key}_card_lines"] = [r["card_lines"] for r in b_runs]   # what the model wrote, for checking
+                # the model's words and the records documents_needed gave it, for the documents score
+                entry[f"{key}_runs"] = [{"texts": r["texts"], "doc_items": r.get("doc_items") or [], "tools": r["tools"]}
+                                        for r in b_runs]
                 if raw:   # did B read the chart right: the facts it passed against the registered facts
                     entry[key]["facts_right"] = sum(1 for r in b_runs if facts_match((r["passed"] or {}).get("facts"), PATIENTS[pid]["facts"]))
                     entry[f"{key}_passed"] = [r["passed"] for r in b_runs]
@@ -442,6 +454,17 @@ def main(argv: list[str]) -> int:
               "- C is the same rules_evaluate call made by plain code: no model. It is the answer key, so its lane shows cost and "
               "repeatability, not accuracy. Its time is the database call alone.",
               "- Not counted in any lane: the one-off model use when the rules were drafted from the documents."]
+    from kanini_context.eval import documents
+    docs = documents.score_runs(report)
+    if docs:
+        lines += ["", "Which documents (kanini_context/eval/documents.py: answer key from the documents' own words):", "",
+                  "| Case | Lane | Items found (mean) | Runs with every item | Runs with no Records line | Missed most often |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        lines += [f"| {pid} | {lane} | {r['found_mean']} of {r['expected']} | {r['all_found_runs']}/{r['runs']} | "
+                  f"{r['no_records_line_runs']} | {'; '.join(r['missed_most']) or 'none'} |"
+                  for pid, lanes in docs.items() for lane, r in lanes.items()]
+        report["documents"] = docs
+        (OUT / f"compare-{stamp}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     (OUT / f"compare-{stamp}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\nreport: propel/baseline/results/compare-{stamp}.md")
     return 0

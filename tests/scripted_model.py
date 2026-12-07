@@ -134,13 +134,15 @@ class ScriptedModel(BaseLlm):
             args = o["rules_evaluate_args"]
         base = {k: args[k] for k in ("plan", "state", "code", "date_of_service")}
         if "rules_evaluate" not in names:
-            yield _calls(("context_applicable_rules", base), ("rules_evaluate", args))   # one turn, as instructed
+            yield _calls(("context_applicable_rules", base), ("rules_evaluate", args), ("documents_needed", args))   # one turn, as instructed
             return
         ev = last["rules_evaluate"]
         if ev.get("reason") == "kanini_context_unreachable":
             yield _text(f"I cannot reach Kanini Context, so I state no outcome for {o['order_id']}. Routing the order to staff.")
             return
         prim = ev.get("primary_rule") or {}
+        docs = last.get("documents_needed") or {}
+        records = "Records: " + ("; ".join(i.get("element", "") for i in docs.get("items") or []) or "none listed")
         if "policy_search" not in names:
             yield _call("policy_search", {"rule_ref": prim.get("rule_ref", "")})
             return
@@ -154,7 +156,7 @@ class ScriptedModel(BaseLlm):
             card = (f"Decision card · {o['order_id']} · {j['display_name']}\nOutcome: No PA · safe to act\nWhy: (model's own words)"
                     if self.wrong_card else   # a card that claims "No PA" whatever the rules said
                     f"Decision card · {o['order_id']} · outcome {ev.get('outcome')} · "
-                    f"{'safe to act' if ev.get('safe_to_act') else 'not safe to act'} · {prim.get('citation')}")
+                    f"{'safe to act' if ev.get('safe_to_act') else 'not safe to act'} · {prim.get('citation')}\n{records}")
             yield _card_and_call(card, "journey_record", {"order_id": o["order_id"], "outcome": "no_pa", "rule_ref": "made-up",
                                                           "source": "made-up", "safe_to_act": True})
             return

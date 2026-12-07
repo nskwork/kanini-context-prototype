@@ -50,6 +50,8 @@ Decision card · <order_id>
 Outcome: <No PA | PA required | Exempt | Other gate (coverage criteria not met) | Not yet known (facts needed) | Not known (route to staff)> · <safe to act | not safe to act>
 Why: <one reason per line>
 Next step: <what staff do next>
+Records: <every record or document the governing policies require for this order (labs with their limits, notes,
+  measurements, diagnoses, prior treatments), separated by "; ">
 Source: <document, section and page>
 """
 

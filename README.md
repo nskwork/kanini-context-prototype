@@ -163,6 +163,18 @@ Agent B reading the raw chart, three runs per case, on Azure (`e2-20261117-1649`
 
 The order with no code (N8) failed in the first run of these tests (`e2-20261117-1544`): B did not work out J0885 from the drug name, and all three runs went to staff. Two changes followed, and the cases were run again: Kanini Context gained `codes_lookup`, which finds the code in the pack's own code list whose description names the drug (one match: use it; none or several: ask staff), and `rules_evaluate` now refuses anything that is not a real code. A drug name the pack's code list does not contain, such as a brand name alone, still goes to staff. Kanini Context unavailable and a source past its limit are covered by the test suite (`test_21_context_service_unavailable`, `test_freshness_names_source`); both go to staff.
 
+### Which documents
+
+Getting "PA needed, yes or no" right is half the job: the record must also hold what the payer asks for, and that list differs by payer and contractor (`docs/pa-end-to-end/PAYER_DOCUMENTATION.md`). Each answer is now also scored on the records it names, against an answer key written from the documents' own words with page numbers (`kanini_context/eval/documents.py`; a test checks every phrase is on its page).
+
+| Case | Payer and documents | Items in the key | C: documentation form from the approved rules |
+| :-- | :-- | :-- | :-- |
+| maria-tn, maria-tn-egfr52, maria-nohgb | Original Medicare, Tennessee: LCD L39237 and Article A58982 | 11 | 11 of 11 |
+| maria-oh | Original Medicare, Ohio: LCD L34356 and Article A56462 | 7 | 7 of 7 |
+| maria-uhc | UnitedHealthcare Medicare Advantage, Injectafer: Part B step therapy | 1 (any of three) | 1 of 1 |
+
+Source: `documents-20261207-1427`. maria-uhc-esa is not scored: the pack answers "not known" for it. Lanes A and B list their records on the decision card's Records line (B from the `documents_needed` tool); their scores come with the next model run (`python -m propel.baseline.compare --runs 5`).
+
 ### Mistakes by type
 
 Wrong answers out of five, per OpenAI run (run 1 · run 2). Each row is one kind of mistake. The AI's own words for each are under [Wrong answers, in the AI's own words](#wrong-answers-in-the-ais-own-words).
@@ -374,7 +386,7 @@ An order's plan and state pick out a Plan and its Jurisdiction. From there the r
 | Dates: four bounds and record time (5.1) | ✓ | ✓ every tool takes an "as recorded" moment, so any answer can be replayed |
 | "Not required" (4.6) | from a stated rule | also `stated_by_exhaustion`: only when every program bound to the plan, state and date is a screened closed list |
 | Approval (6.5) | two approvers | two approvers supported (`approve.py --by` twice, or a second person later on the unchanged file); in the prototype one engineer approved, with a recorded exception |
-| Tools (7.2) | 7 tools | the 7 tools, plus the scope's 3 (`context_applicable_rules`, `rules_evaluate`, `policy_search`) and `codes_lookup` (the code for an order that names a drug but has no code), over MCP |
+| Tools (7.2) | 7 tools | the 7 tools, plus the scope's 3 (`context_applicable_rules`, `rules_evaluate`, `policy_search`), `codes_lookup` (the code for an order that names a drug but has no code) and `documents_needed` (the documentation form, from the same arguments as `rules_evaluate`), over MCP |
 | Client copy and freshness (6.6) | signed read-only schema | second database `kc_client`; limits 14 and 45 days per source |
 | Ontology file (6.1) | ✓ | ✓ generated at every build |
 | Regression tests (8) | 61 | ✓ same verdicts |
@@ -440,6 +452,8 @@ python -m propel.baseline.run_all --runs 5                  # every test run in 
 | `python -m kanini_context.sources.place --checked SOURCE_ID "note"` | Records a recheck made by hand (answers are held after 14 days without one) |
 | `python -m kanini_context.sources.place --record FOLDER` | Records a newly saved source copy (hash, size, date) |
 | `python -m kanini_context.release.sync` | Records a client sync on the demo day |
+| `python -m kanini_context.eval.documents --c` | Which documents, lane C: does the documentation form from the approved rules name every record the payer asks for? Answer key in `kanini_context/eval/documents.py`, written from the documents' own words with page numbers |
+| `python -m kanini_context.eval.documents --runs propel/baseline/results/compare-STAMP.json` | Which documents, lanes A and B: the Records line of each decision card scored against the same key (`compare` adds this table to its own report) |
 | `python -m propel.baseline.compare --offline` | Mode C and A's prompt sizes, with no model calls |
 | `python -m propel.baseline.compare --a-docs rag` | A by RAG only (`whole` for the whole library only) |
 | `python -m propel.baseline.compare --runs 5 --only B --b-mode raw` | B reading the raw chart instead of being handed the facts; saved as `B_raw`, with how often it read the facts right |

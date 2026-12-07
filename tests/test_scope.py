@@ -142,7 +142,7 @@ def _agent(patient, decision="approve", **kw):
 
 def test_09_agent_end_to_end(kc_http, decision_log, asc_screened):
     out = _agent("maria-tn")
-    assert out["trace"][:4] == ["journey_get", "context_applicable_rules", "rules_evaluate", "policy_search"]
+    assert out["trace"][:5] == ["journey_get", "context_applicable_rules", "rules_evaluate", "documents_needed", "policy_search"]
     if asc_screened:
         assert "no_pa" in out["text"] and "safe to act" in out["text"] and "LCD L39237" in out["text"]
     else:   # held for staff, and not recorded: the agent records only actionable or settled outcomes

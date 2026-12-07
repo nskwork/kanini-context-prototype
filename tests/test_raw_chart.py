@@ -108,7 +108,7 @@ def test_an_invalid_rules_evaluate_result_is_not_kept():
 @pytest.mark.parametrize("pid", list(PATIENTS))
 def test_raw_mode_reaches_the_same_answer_as_structured(pid, kc_http, decision_log, kc):
     out = _agent(pid, "reject", raw=True)
-    assert out["trace"][:4] == ["journey_get", "context_applicable_rules", "rules_evaluate", "policy_search"]
+    assert out["trace"][:5] == ["journey_get", "context_applicable_rules", "rules_evaluate", "documents_needed", "policy_search"]
     passed = out["calls"]["rules_evaluate"]
     p, o = PATIENTS[pid], PATIENTS[pid]["orders"][0]
     want = kc("rules_evaluate", plan=p["coverage"]["plan"], state=p["coverage"]["state"], code=o["code"], date_of_service=DOS,
