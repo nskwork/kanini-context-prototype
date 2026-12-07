@@ -238,13 +238,13 @@
       "NANDHU S K"
     ],
     "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
-    "reviewed_at": "2026-11-17",
+    "reviewed_at": "2026-12-07",
     "approvals": [
       {
         "by": "NANDHU S K",
-        "at": "2026-11-17"
+        "at": "2026-12-07"
       }
     ],
-    "reviewed_sha": "4e89c89b84bba73803c1aacc0fe9dc80de61f2a6e2e0965462277ead9008e424"
+    "reviewed_sha": "3a5c0144227e17312494d98ab15a1bcaeaef362e0e1d95cd71fe4e2140d86710"
   }
 }
