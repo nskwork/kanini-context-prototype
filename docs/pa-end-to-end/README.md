@@ -8,7 +8,7 @@ The work has two phases. Phase 1 describes PA by payer route and proposes how to
 
 | File | What it is | Status |
 | :-- | :-- | :-- |
-| `PA_OVERVIEW.md` | The simplest view, for presenting: the five steps, the three routes, the six paths, how a case is placed, where Gather hurts, emergencies, what changes and when. 12 diagrams. Combines the two research documents below and adds no new facts | As of 7 December 2026 |
+| `PA_OVERVIEW.md` | Overview of the research: the five steps, the three routes, the six paths, how a case is placed, where payers' documentation differs, emergency care, upcoming dates. 12 diagrams. Summarizes the documents below; every figure cites them | As of 7 December 2026 |
 
 ## Phase 2: how PA is done today
 

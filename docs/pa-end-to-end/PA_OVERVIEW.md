@@ -1,32 +1,32 @@
-# Prior authorization today: the overview
+# Prior authorization today: overview
 
-The simplest view of the research, for presenting. Status as of 7 December 2026. Prepared by NANDHU S K.
+Status as of 7 December 2026. Prepared by NANDHU S K.
 
-This document combines `PA_DECISION_MAP.md` (how PA works today, by care setting) and `PA_END_TO_END.md` (PA by kind of payer) into one short read. It adds no new facts. Every number and rule carries a source from the full documents:
+This document summarizes `PA_DECISION_MAP.md` (how PA works today, by care setting), `PA_END_TO_END.md` (PA by kind of payer) and `PAYER_DOCUMENTATION.md` (how payers ask for evidence). Every number and rule cites its source in those documents:
 
 - **[DM n]** is source n in `PA_DECISION_MAP.md`;
 - **[PD n]** is source n in `PAYER_DOCUMENTATION.md`;
 - **[E2E n]** is source n in `PA_END_TO_END.md`.
 
-Points marked "KANINI analysis" are reasoning, not sourced fact. It describes how PA works today; design ideas are kept in `PA_PROPOSAL_NOTES.md`.
+Points marked "KANINI analysis" are reasoning, not sourced fact. The document describes current practice only.
 
 ## Contents
 
-- [1. PA in one page](#1-pa-in-one-page)
+- [1. Summary](#1-summary)
 - [2. The five steps](#2-the-five-steps)
 - [3. Who pays: the three routes](#3-who-pays-the-three-routes)
 - [4. Where the care happens: the six paths](#4-where-the-care-happens-the-six-paths)
 - [5. How a case is placed](#5-how-a-case-is-placed)
-- [6. The six paths, one picture each](#6-the-six-paths-one-picture-each)
-- [7. Where it hurts most: Gather](#7-where-it-hurts-most-gather)
-- [8. Emergencies: what is true](#8-emergencies-what-is-true)
+- [6. The six paths in detail](#6-the-six-paths-in-detail)
+- [7. Gather: where payers differ most](#7-gather-where-payers-differ-most)
+- [8. Emergency care](#8-emergency-care)
 - [9. What changes and when](#9-what-changes-and-when)
 - [10. Open questions for the expert](#10-open-questions-for-the-expert)
 - [11. Where to read more](#11-where-to-read-more)
 
 ---
 
-## 1. PA in one page
+## 1. Summary
 
 **What PA is.** Prior authorization (PA) is the payer's approval, asked for before a service is given, that the service meets the plan's coverage rules.
 
@@ -36,13 +36,13 @@ Points marked "KANINI analysis" are reasoning, not sourced fact. It describes ho
 2. **Three routes.** Who pays decides how a request is sent and how fast the payer must answer: ePA payers, private payers, Original Medicare.
 3. **Six paths.** Where the care happens decides the order of the steps and who does them: emergency, scheduled outpatient, split ownership, pharmacy drugs, inpatient stay, post-acute move.
 
-**Where it hurts.** The same service needs different documents for different payers. Gathering them is where most of the work and most of the delays sit (section 7).
+**Where payers differ most.** The same service needs different documents for different payers, so the Gather step carries most of the variation (section 7; KANINI analysis).
 
 > **Today in numbers**
 >
 > - Physicians complete an average of **40 PAs a week**, about **13 hours** of physician and staff time; 40% of physicians employ staff who work only on PA [DM 58].
-> - Only about **40%** of medical PA is fully electronic (2025 CAQH Index, up from 31% in 2023) [DM 62].
-> - Medicare Advantage, 2024: nearly **53 million** PA requests; **7.7%** denied in full or in part; of the denials appealed, **80.7%** were partly or fully overturned [DM 67].
+> - Electronic adoption for medical PA was **40%** in the 2025 CAQH Index, up from 31% in 2023 [DM 62].
+> - Medicare Advantage, 2024: nearly **53 million** PA requests; **7.7%** denied in full or in part; 11.5% of denials appealed, and **80.7%** of appeals partly or fully overturned [DM 67].
 
 ```mermaid
 flowchart LR
@@ -75,12 +75,12 @@ flowchart LR
 | Step | What happens today | Who does it today |
 | :-- | :-- | :-- |
 | 1. Check | Staff look up the payer's lists, portal or phone line to see if PA is needed [DM 15] | Office or hospital staff |
-| 2. Gather | Staff collect the notes, labs and answers this payer wants; the clinician completes and signs the clinical answers | Staff, then the clinician signs |
+| 2. Gather | Staff collect the notes, labs and answers this payer wants; the clinician completes and signs the clinical answers ([DM] section 1.3) | Staff, then the clinician signs |
 | 3. Submit | Portal, fax, phone or X12 278; esMD for Original Medicare's listed services [DM 1][DM 6] | Staff |
 | 4. Response | Approved, denied, or more information needed. A payer reviewer decides | The payer |
 | 5. Follow-up | Watch deadlines, answer requests, peer-to-peer talk, appeal | Staff and the clinician |
 
-The payer's answer can also be pended or partly approved [E2E] Part 2.
+The payer's answer can also be pended or partly approved ([E2E] Part 2).
 
 ---
 
@@ -91,7 +91,7 @@ flowchart TD
     Q{"Who pays?"} --> A["Medicare Advantage,<br/>Medicaid and CHIP,<br/>exchange plans"]
     Q --> B["Employer and<br/>commercial plans"]
     Q --> C["Original Medicare"]
-    A --> RA["Route: ePA payers<br/>Federal rule: answer in 72 hours or 7 days<br/>FHIR PA API from 1 January 2027"]
+    A --> RA["Route: ePA payers<br/>Decisions in 72 hours or 7 days<br/>(exchange plans exempt)<br/>FHIR PA API from 1 January 2027"]
     B --> RB["Route: private payers<br/>Each payer's own lists and portals<br/>Clocks set by ERISA and state law"]
     C --> RC["Route: Original Medicare<br/>PA only for listed services<br/>Sent by esMD to the contractor"]
     classDef route fill:#0072B4,color:#fff,stroke:#0072B4
@@ -105,7 +105,7 @@ flowchart TD
 | **From 2027** | FHIR PA API, from 1 January 2027 [DM 2] | No federal change | No change |
 | **How fast the payer must answer** | 72 hours urgent, 7 calendar days standard, from 2026 (exchange plans exempt) [DM 2] | ERISA plans: 72 hours urgent, 15 days standard [DM 47] | 7 calendar days standard, 2 business days expedited [DM 6][DM 7][DM 89] |
 
-**Why Medicare and Medicaid appear in two places.** Medicare Advantage is a private plan under the federal rule, so it is an ePA payer. Original Medicare is run by CMS through its contractors and is not under the rule, so it is its own route. State Medicaid already follows the rule's decision clocks from 2026 [DM 2]. Phase 1 kept state Medicaid with Original Medicare until its API is due in 2027 ([DM] section 5).
+**Why Medicare and Medicaid appear in two places.** Medicare Advantage is a private plan under the federal rule, so it is an ePA payer. Original Medicare is run by CMS through its contractors and is not under the rule, so it is its own route. State Medicaid and CHIP fee-for-service programs are under the rule and follow its decision clocks from 2026 [DM 2].
 
 **Drugs.** Drugs are outside the federal ePA rule on every route [DM 1]. Pharmacy-benefit drugs use their own ePA standard, NCPDP SCRIPT [DM 66].
 
@@ -120,7 +120,7 @@ Settings, services and payers multiply into hundreds of branches, but only four 
 - who holds the PA: the ordering clinician is not the organization that performs the service;
 - a discharge: a move to post-acute care during an inpatient stay.
 
-Each of these makes one path. Everything else changes only a detail inside a step.
+Clinical timing gives paths 1 and 5; the benefit gives path 4; who holds the PA gives path 3; a discharge gives path 6. A scheduled service with none of these is path 2. Everything else, such as the payer or the specific service, changes only a detail inside a step.
 
 ```mermaid
 flowchart TD
@@ -138,7 +138,7 @@ flowchart TD
     class P1,P2,P3,P4,P5,P6 path
 ```
 
-The order of the questions is simplified for this picture; the full flow is in [DM] section 1.2.
+The diagram simplifies the order of the questions; the full flow is in [DM] section 1.2.
 
 | Path | Examples | When PA happens | Main pain |
 | :-- | :-- | :-- | :-- |
@@ -147,7 +147,7 @@ The order of the questions is simplified for this picture; the full flow is in [
 | **3. Split ownership** | Outside lab or genetic test; freestanding imaging; DME; scheduled ambulance | At ordering, or by the supplier before delivery | Unclear who submits: the supplier for Medicare DME, the ordering office for some imaging [DM 56][DM 57] |
 | **4. Pharmacy drug** | A drug filled at a retail or mail pharmacy | At prescribing, or when the pharmacy claim is rejected | Only 24% of physicians say their EHR offers drug ePA [DM 15] |
 | **5. Inpatient stay** | A planned surgery with a hospital stay | Before admission, at admission (notice), and during the stay (review) | PA and notice run on different clocks; late notice can cut payment [DM 24] |
-| **6. Post-acute move** | Hospital to a nursing facility, rehab, long-term care hospital or home health | During discharge planning | The patient waits in hospital. In one review, Medicare Advantage plans overturned 95% of appealed nursing facility denials [DM 55] |
+| **6. Post-acute move** | Hospital to a nursing facility, rehab, long-term care hospital or home health | During discharge planning | The patient waits in hospital for the decision. In an OIG review of 19 Medicare Advantage plans, 95% of appealed nursing facility denials were overturned [DM 55] |
 
 ---
 
@@ -158,10 +158,10 @@ Three questions place any case. The answers combine; they do not compete.
 | Question | It decides | Example |
 | :-- | :-- | :-- |
 | Where is the care, and what is it? | The **path**: the order of the steps and who does them | An infused drug in a hospital outpatient department is path 2 |
-| Who pays? | The **route**: the channel and the clock | A Medicare Advantage member is an ePA payer: 7 days standard, FHIR API from 2027 |
+| Who pays? | The **route**: the channel and the clock | A Medicare Advantage plan is an ePA payer: 7 days standard, FHIR PA API from 2027 |
 | What is the service, and which plan? | The **documents** to gather | IV iron: one plan wants two preferred irons tried first, another wants lab results (section 7) |
 
-A few cases that often confuse ([DM] sections 1.5 and 4):
+Cases that are often placed wrongly ([DM] sections 1.5 and 4):
 
 - An outpatient procedure that ends in an admission starts on path 2 and moves to path 5.
 - Imaging at a freestanding center is path 3; imaging in the clinic's own department is path 2.
@@ -171,9 +171,9 @@ A few cases that often confuse ([DM] sections 1.5 and 4):
 
 ---
 
-## 6. The six paths, one picture each
+## 6. The six paths in detail
 
-Green boxes are decisions made by a person; blue boxes are the payer.
+Green boxes are decisions or signatures by a person; blue boxes are the payer.
 
 **Path 1: Emergency** [DM 31][DM 34][DM 37][DM 24]
 
@@ -183,10 +183,12 @@ flowchart LR
     B --> C{"Admitted?"}
     C -- No --> D["Later care follows<br/>normal PA rules"]
     C -- Yes --> E["Notify the plan"]
-    E --> F["Medicare Advantage or Medicaid<br/>managed care: ask approval for<br/>post-stabilization care, 1-hour answer"]
-    F --> G["Continued-stay review"]
+    E --> PS{"Medicare Advantage or<br/>Medicaid managed care?"}
+    PS -- Yes --> F["Ask approval for<br/>post-stabilization care:<br/>1-hour answer"]
+    PS -- No --> G["Continued-stay review"]
+    F --> G
     classDef payer fill:#0072B4,color:#fff,stroke:#0072B4
-    class F,G payer
+    class G payer
 ```
 
 **Path 2: Scheduled outpatient** [DM 1][DM 15][DM 56]
@@ -222,7 +224,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A(["Prescription"]) --> B["Pharmacy claim<br/>rejected: code 75"]
+    A(["Prescription"]) --> B["At prescribing, or when<br/>the pharmacy claim is<br/>rejected (code 75)"]
     B --> C["Prescriber sends ePA<br/>(NCPDP SCRIPT), or by<br/>portal, phone or fax"]
     C --> D{"Payer decides"}
     D --> E["Pharmacy fills"]
@@ -248,9 +250,9 @@ flowchart LR
 flowchart LR
     A(["Inpatient stay"]) --> B["Physician picks the setting;<br/>case manager plans discharge"]
     B --> C["Hospital or receiving facility<br/>requests PA, by payer"]
-    C --> D{"Payer decides"}
-    D --> E(["Move to nursing facility, rehab,<br/>long-term care hospital or home health"])
-    D -- Denied --> F["Patient waits;<br/>appeal"]
+    C --> D{"Payer decides,<br/>while the patient<br/>waits in hospital"}
+    D -- Approved --> E(["Move to nursing facility, rehab,<br/>long-term care hospital or home health"])
+    D -- Denied --> F["Appeal"]
     classDef person fill:#C5DD6F,color:#231F20,stroke:#C5DD6F
     classDef payer fill:#0072B4,color:#fff,stroke:#0072B4
     class B person
@@ -259,9 +261,9 @@ flowchart LR
 
 ---
 
-## 7. Where it hurts most: Gather
+## 7. Gather: where payers differ most
 
-The same service needs different documents for different payers. This is the core problem the research found ([PD] section 1).
+The same service needs different documents for different payers ([PD] section 1).
 
 ```mermaid
 flowchart LR
@@ -284,13 +286,13 @@ flowchart LR
 
 **Even inside one payer the lists differ.** Original Medicare needs no PA for the anemia drug for kidney disease (ESA), but the medical record must hold a set list, and each Medicare contractor writes its own. The contractor for Tennessee asks for blood pressure and names iron levels for continuing treatment; the contractor for Ohio and Kentucky asks for "adequate iron stores" with no number [PD 21][PD 49][PD 50].
 
-**Why this matters.** Some evidence is structured and easy to find (labs, drug records). Some sits in notes (a failed trial, a family history, a graded exam) and needs a person to read it ([PD] section 4.5, KANINI analysis).
+**Where the evidence sits.** Some evidence is structured and easy to find (labs, drug records). Some sits in notes (a failed trial, a family history, a graded exam) and needs a person to read it ([PD] section 4.5, KANINI analysis).
 
 ---
 
-## 8. Emergencies: what is true
+## 8. Emergency care
 
-A common belief is that emergencies need no PA. It is right at the core, but too broad ([DM] section 7).
+The common statement that emergencies need no PA is correct at its core but too broad ([DM] section 7).
 
 | | |
 | :-- | :-- |
@@ -311,7 +313,7 @@ flowchart LR
     class Y27b prop
 ```
 
-The green box is a proposal, not yet a rule. Sources: 2026 and 2027 [DM 2]; drugs, a proposed rule only (CMS-0062-P) [DM 4]; the ePA measure, optional with bonus points in 2027 and mandatory from 2028 [E2E 15].
+The green box is a proposal, not yet a rule. Exchange plan issuers are exempt from the 2026 decision clocks, and the denial-reason rule does not cover drugs. Sources: 2026 and 2027 [DM 2]; drugs, a proposed rule only (CMS-0062-P) [DM 4]; the ePA measure, optional with bonus points in 2027 and mandatory from 2028 [E2E 15].
 
 | | Medical services today | From 1 January 2027, ePA payers |
 | :-- | :-- | :-- |
@@ -319,11 +321,13 @@ The green box is a proposal, not yet a rule. Sources: 2026 and 2027 [DM 2]; drug
 | What to send | Staff collect each payer's documents by hand | The payer sends its documentation questions (DTR) [DM 88] |
 | How it is sent | Portal, fax, phone or X12 278 | Through the FHIR PA API (PAS) [DM 88] |
 
+CMS requires the FHIR PA API and lists the CRD, DTR and PAS guides as recommended, not required [DM 88].
+
 ---
 
 ## 10. Open questions for the expert
 
-The research could not answer these from public sources. The numbers are those in [DM] section 8, which has all twelve:
+Public sources do not answer these. Numbering follows [DM] section 8, which lists all twelve:
 
 1. **(Q1)** In a hospital, how is PA work split between scheduling or patient access, utilization review, case management and physician office staff?
 2. **(Q2)** Who sends the admission notice, and who handles the clinical updates during a stay?
@@ -340,8 +344,8 @@ The research could not answer these from public sources. The numbers are those i
 | :-- | :-- |
 | Each path in detail, with swimlanes and who does what | `PA_DECISION_MAP.md`, section 2 |
 | Routes, channels and clocks in detail | `PA_DECISION_MAP.md`, section 5; `PA_END_TO_END.md`, Part 1 |
-| Why payers ask for different documents, with four worked examples | `PAYER_DOCUMENTATION.md` |
-| The same material as slides | `PA_PATH_MAP.pptx` |
-| The same material to click through | `dashboard/index.html` |
+| Why payers ask for different documents, with worked examples | `PAYER_DOCUMENTATION.md` |
+| The decision map as slides | `PA_PATH_MAP.pptx` |
+| The decision map as an interactive page | `dashboard/index.html` |
 
 Prepared by NANDHU S K
