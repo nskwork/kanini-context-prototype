@@ -1,0 +1,1 @@
+{"message": {"content": "{\"same_meaning\":\"no\",\"differs\":\"For all plans including Erickson Advantage, prior authorization required*\"}"}, "usage": {"in": 1746, "out": 3876, "finish": "stop", "usd": 0.008188, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "readback", "at": "2026-12-02T17:16:19"}

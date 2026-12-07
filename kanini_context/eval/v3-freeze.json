@@ -1,0 +1,9 @@
+{
+ "code_hash": "5b4c340437023f51",
+ "git_commit": "921c67b04807e80c9bc437a1dd5a7f005f8f30d1",
+ "v3_uncommitted_changes": true,
+ "frozen_at": "2026-12-02T16:52:54",
+ "note": "Code frozen after development round 3 (hash in previous_code_hash). Re-frozen once, before any held-out run: the GPT-5 mini comparison run crashed on an approval rule whose subject is a concept; a guard now skips the code-cell locator for such a subject. Runs that did not crash give the same output. The held-out runs and the stability runs use this code; golden.py records the same hash with every score.",
+ "previous_code_hash": "8357689549b63f00",
+ "refrozen_at": "2026-12-03T08:28:40"
+}

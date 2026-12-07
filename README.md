@@ -379,7 +379,7 @@ An order's plan and state pick out a Plan and its Jurisdiction. From there the r
 | Ontology file (6.1) | ✓ | ✓ generated at every build |
 | Regression tests (8) | 61 | ✓ same verdicts |
 
-`docs/PROTOTYPE_NOTES.md` goes through the build section by section with the reasons, and `docs/COVERAGE.md` maps every scope item and test to its evidence. The schema and resolver changes are listed at the top of `kanini_context/db/schema.sql` and `resolver.sql`.
+`docs/PROTOTYPE_NOTES.md` goes through the build section by section with the reasons, and `docs/COVERAGE.md` maps every scope item and test to its evidence. `docs/eval/VALIDATION.md` reports how the conversion from documents to rules is checked: the logic check, the mutation test, the decision test bench and the ingestion agent's drafts scored against the approved rules. The schema and resolver changes are listed at the top of `kanini_context/db/schema.sql` and `resolver.sql`.
 
 <br>
 

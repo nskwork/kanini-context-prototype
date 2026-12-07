@@ -1,0 +1,86 @@
+{
+ "source_id": "mcd-lcd-l34356",
+ "rule_kind": "coverage_criteria",
+ "example": {
+  "kind": "coverage_criteria",
+  "page": 8,
+  "quote": "B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2",
+  "section": "Coverage Indications, Limitations, and/or Medical Necessity",
+  "item": "Coverage Criteria B",
+  "subject": {
+   "concept": "esa-ckd-nd"
+  },
+  "conditions": [
+   {
+    "fact": "dialysis_status",
+    "op": "in",
+    "value": [
+     "none"
+    ]
+   }
+  ],
+  "criteria": {
+   "logic": "all",
+   "groups": [
+    {
+     "logic": "any",
+     "tests": [
+      {
+       "element": "LOINC|718-7",
+       "op": "lt",
+       "value": 10,
+       "unit": "g/dL",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      },
+      {
+       "element": "LOINC|4544-3",
+       "op": "lt",
+       "value": 30,
+       "unit": "%",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    },
+    {
+     "logic": "any",
+     "tests": [
+      {
+       "element": "LOINC|2160-0",
+       "op": "gte",
+       "value": 3,
+       "unit": "mg/dL",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      },
+      {
+       "element": "LOINC|2164-2",
+       "op": "lt",
+       "value": 60,
+       "unit": "mL/min",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      },
+      {
+       "element": "LOINC|98979-8",
+       "op": "lt",
+       "value": 60,
+       "unit": "mL/min/{1.73_m2}",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    }
+   ],
+   "indication": "Chronic kidney disease, patient not on dialysis (Coverage Criteria B)",
+   "applies_when": null
+  },
+  "basis": "stated"
+ }
+}

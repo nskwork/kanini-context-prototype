@@ -177,7 +177,7 @@ class Result:
     source_id: str
     kind: str
     signal: str = ""                 # what was read, in plain words
-    outcome: str = "unreadable"      # unchanged | changed | baseline | unreadable | already_flagged
+    outcome: str = "unreadable"      # unchanged | changed | changed_file_same_text | baseline | unreadable | already_flagged
     note: str = ""
     applies_from: str | None = None
     new_url: str | None = None
@@ -185,6 +185,7 @@ class Result:
     suffix: str = ".bin"
     watch: dict | None = None        # baseline stored on the source (cms_page)
     detail: list[str] = field(default_factory=list)
+    seen_sha256: str | None = None   # changed_file_same_text: the new file's fingerprint, recorded on the check
 
 
 def sha(b: bytes) -> str:
@@ -440,6 +441,11 @@ def check_payer_pdf(m: dict, cfg: dict, get: Get) -> Result:
             r.content = q.body
         return r
     if same is False:
+        unchanged_text, why = cited_text_same(m, p.body)
+        r.detail.append(why)
+        if unchanged_text:
+            r.outcome, r.note, r.seen_sha256 = "changed_file_same_text", "the file at the saved URL changed but its cited text is the same", sha(p.body)
+            return r
         r.outcome, r.note, r.new_url, r.content = "changed", "the file at the saved URL has changed", m["url"], p.body
         return r
     if same is None and not found:
@@ -449,6 +455,88 @@ def check_payer_pdf(m: dict, cfg: dict, get: Get) -> Result:
     r.note = ("newer edition already recorded: " + ", ".join(Path(k[0]).name for k in known)) if known else "saved edition still current"
     return r
 
+
+
+# --- a changed PDF whose cited text is the same ---------------------------------------------------------------------
+# A file can change without its words changing (a new print date in the metadata, a re-saved file). Before raising a
+# change flag for a PDF, the pages the approved rules cite are read from the new file and the saved copy and compared
+# as normalised text. Same text: recorded as a check (changed_file_same_text), no flag. Different, or unreadable: flagged.
+RULES_DIR = ROOT.parent / "rules"
+RAW_DIR = ROOT / "raw"
+
+
+def cited_pages(source_id: str) -> list[int] | None:
+    """The pages the approved rules cite in this source (their locators). None means every page: a closed code list,
+    which a screen reads whole."""
+    found: set[int] = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("page"), int):
+                found.add(x["page"])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    for f in sorted(RULES_DIR.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for e in d.get("programs", [d]):
+            if e.get("codes_source_id") == source_id:
+                return None
+            if e.get("source_id") == source_id:
+                walk({k: v for k, v in e.items() if k != "bindings"})
+    return sorted(found)
+
+
+def _pdf_pages_text(data: bytes, pages: list[int] | None, columns: int = 1) -> list[str] | None:
+    """Normalised text of the given pages (1-based; None: all) of a PDF held in memory; None if it cannot be read
+    or lacks a page."""
+    import io
+    import logging
+
+    import pdfplumber
+    from kanini_context.curation.pdftext import normalise
+    logging.getLogger("pdfminer").setLevel(logging.ERROR)
+    try:
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            wanted = pages if pages is not None else list(range(1, len(pdf.pages) + 1))
+            if any(n < 1 or n > len(pdf.pages) for n in wanted):
+                return None
+            out = []
+            for n in wanted:
+                pg = pdf.pages[n - 1]
+                if columns == 2:
+                    t = ((pg.crop((0, 0, pg.width / 2, pg.height)).extract_text() or "") + "\n" +
+                         (pg.crop((pg.width / 2, 0, pg.width, pg.height)).extract_text() or ""))
+                else:
+                    t = pg.extract_text() or ""
+                out.append(normalise(t))
+            return out
+    except Exception:   # not a readable PDF
+        return None
+
+
+def cited_text_same(m: dict, new: bytes) -> tuple[bool, str]:
+    """Whether the new file has the same text as the saved copy on every page the approved rules cite."""
+    saved = RAW_DIR / m["file"]
+    if not saved.exists():
+        return False, "saved copy not on this machine; cannot compare the text"
+    pages = cited_pages(m["source_id"])
+    if pages == []:
+        return False, "no approved rule cites this file; nothing to compare"
+    cols = m.get("columns", 1)
+    old_t, new_t = _pdf_pages_text(saved.read_bytes(), pages, cols), _pdf_pages_text(new, pages, cols)
+    what = "every page (a closed code list)" if pages is None else "cited page(s) " + ", ".join(map(str, pages))
+    if old_t is None or new_t is None:
+        return False, f"could not read the text of {what} in {'the saved copy' if old_t is None else 'the new file'}"
+    if pages is None and len(old_t) != len(new_t):
+        return False, f"page count differs ({len(old_t)} saved, {len(new_t)} new)"
+    diff = [str(pages[i] if pages else i + 1) for i, (a, b) in enumerate(zip(old_t, new_t)) if a != b]
+    if diff:
+        return False, f"text differs on page(s) {', '.join(diff)}"
+    return True, f"text of {what} is the same as the saved copy"
 
 # --- pdf: other direct PDFs ------------------------------------------------------------------------------------------
 
@@ -473,7 +561,12 @@ def check_pdf(m: dict, cfg: dict, get: Get) -> Result:
     elif any(f.get("sha256") == now for f in m.get("change_flags", [])):
         r.outcome, r.note = "already_flagged", "this new content is already recorded as a change"
     else:
-        r.outcome, r.note, r.new_url, r.content = "changed", "the file has changed", m["url"], p.body
+        unchanged_text, why = cited_text_same(m, p.body)
+        r.detail.append(why)
+        if unchanged_text:
+            r.outcome, r.note, r.seen_sha256 = "changed_file_same_text", "the file changed but its cited text is the same", now
+        else:
+            r.outcome, r.note, r.new_url, r.content = "changed", "the file has changed", m["url"], p.body
     return r
 
 
@@ -551,8 +644,11 @@ def record(manifest: list[dict], results: list[Result], now: datetime, incoming:
             m["watch"] = {**(m.get("watch") or {}), **r.watch, "at": at}
         # ok (which resets the freshness clock) only when the saved copy was confirmed current. A change, new or
         # already recorded, and a first baseline are logged as checks but leave the clock where it was.
-        check = {"at": at, "ok": r.outcome == "unchanged", "by": BY,
+        check = {"at": at, "ok": r.outcome in ("unchanged", "changed_file_same_text"), "by": BY,
                  "note": f"automatic check: {r.note}" + (f" [{r.signal}]" if r.signal else "")}
+        if r.outcome == "changed_file_same_text":
+            # the cited text was confirmed current: no change flag; the saved copy stays the reviewed one
+            check.update({"outcome": "changed_file_same_text", "sha256_seen": r.seen_sha256})
         if r.outcome == "changed":
             saved = None
             if r.content is not None:
@@ -573,7 +669,7 @@ def record(manifest: list[dict], results: list[Result], now: datetime, incoming:
     return writes
 
 
-WORD = {"unchanged": "unchanged", "changed": "CHANGED", "baseline": "baseline", "unreadable": "CHECK BY HAND",
+WORD = {"unchanged": "unchanged", "changed": "CHANGED", "changed_file_same_text": "same text", "baseline": "baseline", "unreadable": "CHECK BY HAND",
         "blocked": "BLOCKED", "already_flagged": "already flagged"}
 
 
@@ -591,7 +687,8 @@ def report(results: list[Result], dry: bool) -> str:
             lines.append(f"{'':28} {'':10} {'':16} → {act}")
     n = {k: sum(1 for r in results if r.outcome == k) for k in WORD}
     lines.append("")
-    lines.append(f"{len(results)} checked: {n['unchanged']} unchanged, {n['changed']} changed, {n['already_flagged']} already flagged, "
+    lines.append(f"{len(results)} checked: {n['unchanged']} unchanged, {n['changed']} changed, "
+                 f"{n['changed_file_same_text']} changed file with the same cited text, {n['already_flagged']} already flagged, "
                  f"{n['baseline']} baseline recorded, {n['unreadable'] + n['blocked']} to check by hand"
                  + (f" ({n['blocked']} blocked by the site: save those from a browser, then place --record or --checked)" if n["blocked"] else "")
                  + "." + (" Dry run: nothing written." if dry else ""))

@@ -1,6 +1,6 @@
 # Kanini Context Prototype: notes
 
-Prepared by NANDHU S K. Read with the prototype scope (12 Nov 2026), the scope findings (`SCOPE_FINDINGS.md`) and the schema specification v1.5.
+Prepared by NANDHU S K. Read with the prototype scope (12 Nov 2026), the scope findings (`SCOPE_FINDINGS.md`) and the schema specification v1.5. How the conversion from documents to rules is validated is in `eval/VALIDATION.md` (interim).
 
 ## 1. What is built
 

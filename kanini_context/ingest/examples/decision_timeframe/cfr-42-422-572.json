@@ -1,0 +1,23 @@
+{
+ "source_id": "cfr-42-422-572",
+ "rule_kind": "decision_timeframe",
+ "example": {
+  "kind": "decision_timeframe",
+  "page": 1,
+  "quote": "but no later than 24 hours after receiving the request. This 24-hour period may not be extended",
+  "section": "422.572(a)(2)",
+  "item": "Requests for a Part B drug",
+  "subject": {
+   "value_set": "vs:all-drugs"
+  },
+  "timeframe": {
+   "standard": null,
+   "expedited": {
+    "hours": 24,
+    "quote": "but no later than 24 hours after receiving the request. This 24-hour period may not be extended"
+   },
+   "clock_starts": "receipt"
+  },
+  "basis": "stated"
+ }
+}

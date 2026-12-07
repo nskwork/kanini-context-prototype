@@ -1,0 +1,1 @@
+{"message": {"content": "{\"labels\":[{\"id\":\"p021.08\",\"about\":[\"none\"],\"type\":\"other\",\"qualifiers\":[\"C44.102\",\"C44.109\",\"C44.112\"],\"continues\":null}]}"}, "usage": {"in": 1118, "out": 954, "finish": "stop", "usd": 0.002187, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "label-again", "at": "2026-12-03T10:38:17"}

@@ -1,0 +1,1 @@
+{"message": {"content": "{\"same_meaning\":\"yes\",\"differs\":\"\"}"}, "usage": {"in": 1751, "out": 5593, "finish": "stop", "usd": 0.011624, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "readback", "at": "2026-12-03T15:14:16"}

@@ -120,6 +120,8 @@ def main(argv: list[str]) -> int:
         d = json.loads(p.read_text(encoding="utf-8"))
         print(f"\n=== {p.name}")
         show(d)
+        for w in rep.warnings:   # the logic check on a file that is not an agent's draft: the approver decides
+            print(f"\n    WARNING (logic check, read before approving): {w}")
         try:
             approvers_after(d["review"], content_sha(d), args.by)   # refuse before asking
         except ReviewError as ex:

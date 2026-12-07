@@ -1,0 +1,181 @@
+{
+  "about": "Running spend of the v3 ingestion runs, across runs. OpenRouter: the cost OpenRouter reports per response (usage.cost), else the listed price. Azure: list price.",
+  "openrouter_usd": 25.534951,
+  "azure_usd": 5.29868,
+  "by_model": {
+    "openrouter:anthropic/claude-opus-4.5": {
+      "calls": 446,
+      "in": 1252010,
+      "out": 634110,
+      "usd": 22.1128
+    },
+    "azure:azure/gpt-5-mini": {
+      "calls": 380,
+      "in": 643791,
+      "out": 2568868,
+      "usd": 5.29868
+    },
+    "openrouter:anthropic/claude-sonnet-4.5": {
+      "calls": 89,
+      "in": 254972,
+      "out": 177149,
+      "usd": 3.422151
+    }
+  },
+  "by_part": {
+    "openrouter:anthropic/claude-opus-4.5:label": {
+      "calls": 376,
+      "in": 1101772,
+      "out": 573503,
+      "usd": 19.846435
+    },
+    "azure:azure/gpt-5-mini:second-label": {
+      "calls": 84,
+      "in": 154619,
+      "out": 605051,
+      "usd": 1.24875
+    },
+    "openrouter:anthropic/claude-opus-4.5:fill": {
+      "calls": 67,
+      "in": 146962,
+      "out": 60191,
+      "usd": 2.239585
+    },
+    "azure:azure/gpt-5-mini:readback": {
+      "calls": 106,
+      "in": 80272,
+      "out": 591974,
+      "usd": 1.204017
+    },
+    "azure:azure/gpt-5-mini:quiz": {
+      "calls": 101,
+      "in": 172889,
+      "out": 289765,
+      "usd": 0.622753
+    },
+    "openrouter:anthropic/claude-opus-4.5:label-again": {
+      "calls": 3,
+      "in": 3276,
+      "out": 416,
+      "usd": 0.02678
+    },
+    "openrouter:anthropic/claude-sonnet-4.5:label": {
+      "calls": 76,
+      "in": 223953,
+      "out": 162928,
+      "usd": 3.115779
+    },
+    "openrouter:anthropic/claude-sonnet-4.5:label-again": {
+      "calls": 2,
+      "in": 2200,
+      "out": 132,
+      "usd": 0.00858
+    },
+    "openrouter:anthropic/claude-sonnet-4.5:fill": {
+      "calls": 11,
+      "in": 28819,
+      "out": 14089,
+      "usd": 0.297792
+    },
+    "azure:azure/gpt-5-mini:label": {
+      "calls": 76,
+      "in": 209927,
+      "out": 935909,
+      "usd": 1.924301
+    },
+    "azure:azure/gpt-5-mini:fill": {
+      "calls": 12,
+      "in": 24966,
+      "out": 145215,
+      "usd": 0.296672
+    },
+    "azure:azure/gpt-5-mini:label-again": {
+      "calls": 1,
+      "in": 1118,
+      "out": 954,
+      "usd": 0.002187
+    }
+  },
+  "by_run": {
+    "dev-r1": {
+      "calls": 85,
+      "in": 195853,
+      "out": 199409,
+      "usd": 3.105985
+    },
+    "dev-r2": {
+      "calls": 95,
+      "in": 217528,
+      "out": 264524,
+      "usd": 3.265496
+    },
+    "dev-r3": {
+      "calls": 79,
+      "in": 197811,
+      "out": 220997,
+      "usd": 3.007309
+    },
+    "dev-sonnet": {
+      "calls": 72,
+      "in": 196612,
+      "out": 228119,
+      "usd": 2.34165
+    },
+    "dev-gpt5mini": {
+      "calls": 76,
+      "in": 178642,
+      "out": 791970,
+      "usd": 1.628603
+    },
+    "final-opus-1": {
+      "calls": 57,
+      "in": 114389,
+      "out": 134864,
+      "usd": 1.995447
+    },
+    "final-opus-2": {
+      "calls": 57,
+      "in": 116185,
+      "out": 151323,
+      "usd": 2.008268
+    },
+    "final-opus-3": {
+      "calls": 57,
+      "in": 115922,
+      "out": 145877,
+      "usd": 2.004459
+    },
+    "final-sonnet": {
+      "calls": 52,
+      "in": 110376,
+      "out": 157162,
+      "usd": 1.509767
+    },
+    "final-gpt5mini": {
+      "calls": 37,
+      "in": 89233,
+      "out": 398919,
+      "usd": 0.820147
+    },
+    "stab-1": {
+      "calls": 83,
+      "in": 206342,
+      "out": 224507,
+      "usd": 3.041498
+    },
+    "stab-2": {
+      "calls": 83,
+      "in": 207162,
+      "out": 225905,
+      "usd": 3.039495
+    },
+    "stab-3": {
+      "calls": 82,
+      "in": 204718,
+      "out": 236551,
+      "usd": 3.065507
+    }
+  },
+  "calls": 915,
+  "updated": "2026-12-03T18:53:07"
+}

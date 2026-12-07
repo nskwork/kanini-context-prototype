@@ -1,0 +1,23 @@
+{
+ "source_id": "ecfr-42-422-568",
+ "rule_kind": "decision_timeframe",
+ "example": {
+  "kind": "decision_timeframe",
+  "page": 2,
+  "quote": "but no later than 72 hours after receipt of the request. This 72-hour period may not be extended",
+  "section": "422.568(b)(3)",
+  "item": "Requests for a Part B drug",
+  "subject": {
+   "value_set": "vs:all-drugs"
+  },
+  "timeframe": {
+   "standard": {
+    "hours": 72,
+    "quote": "but no later than 72 hours after receipt of the request. This 72-hour period may not be extended"
+   },
+   "expedited": null,
+   "clock_starts": "receipt"
+  },
+  "basis": "stated"
+ }
+}

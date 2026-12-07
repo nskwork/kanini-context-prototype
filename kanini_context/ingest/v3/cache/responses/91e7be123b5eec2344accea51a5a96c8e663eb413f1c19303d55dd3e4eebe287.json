@@ -1,0 +1,1 @@
+{"message": {"content": "{\"answers\":[{\"patient\":1,\"answer\":\"24\"}]}"}, "usage": {"in": 464, "out": 473, "finish": "stop", "usd": 0.001062, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "quiz", "at": "2026-12-03T13:49:29"}

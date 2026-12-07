@@ -1,0 +1,1 @@
+{"message": {"content": "{\"same_meaning\":\"no\",\"differs\":\"references ESA (not in document); adds coverage condition 'covered only when no tested criteria' (not in document)\"}"}, "usage": {"in": 327, "out": 3631, "finish": "stop", "usd": 0.007344, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "readback", "at": "2026-12-03T08:04:33"}

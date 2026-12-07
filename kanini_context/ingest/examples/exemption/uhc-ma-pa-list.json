@@ -1,0 +1,28 @@
+{
+ "source_id": "uhc-ma-pa-list",
+ "rule_kind": "exemption",
+ "example": {
+  "kind": "exemption",
+  "page": 1,
+  "quote": "Prior authorization is not required for emergency or urgent care.",
+  "section": "General information",
+  "item": null,
+  "subject": {
+   "value_set": "vs:all-items"
+  },
+  "conditions": [
+   {
+    "fact": "encounter_type",
+    "op": "in",
+    "value": [
+     "emergency",
+     "urgent"
+    ]
+   }
+  ],
+  "exemption": {
+   "reason": "emergency_or_urgent"
+  },
+  "basis": "stated"
+ }
+}
