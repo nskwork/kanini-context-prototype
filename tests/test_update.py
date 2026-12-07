@@ -162,3 +162,48 @@ def test_07_accept_waits_for_the_new_edition_to_take_effect(drafts, monkeypatch,
     assert up.accept(SID, "Test Reviewer", log=lambda s: None) == 1
     assert "takes effect on 2027-01-01" in capsys.readouterr().out
     assert rp.read_bytes() == before
+
+
+def test_08_a_changed_rule_pairs_with_the_draft_by_its_quote():
+    """The agent named the subject and key differently and the page moved: the rule pairs by its quote. The approved
+    rule's key, kind, subject, scope and conditions stay; wording, page and requirements come from the draft."""
+    a = approved()
+    old = a["rules"][0]
+    new_quote = old["quote"].replace("at initiation", "when therapy starts") + " (revised in the new edition)"
+    drafted = {"rules": [
+        {"rule_key": "kc:rule/part-b-drug/draft-0", "rule_kind": "documentation_requirement", "subject": {"code_list": "part-b"},
+         "locator": {"page": 2}, "quote": "A member cannot be required under this policy to change a current drug/product."},
+        {"rule_key": "kc:rule/iv-iron/draft-0", "rule_kind": "other_kind", "subject": {"code_list": "iv-iron"},
+         "scope": old["scope"], "locator": {"page": 10}, "quote": new_quote,
+         "requirements": [dict(r, lookback="365 days") for r in old["requirements"]]},
+    ]}
+    status = [{"rule": old["rule_key"], "status": "changed"}]
+    d, notes = up.merge(a, a, status, drafted)
+    r = d["rules"][0]
+    assert r["rule_key"] == old["rule_key"] and r["subject"] == old["subject"] and r["rule_kind"] == old["rule_kind"]
+    assert r["locator"]["page"] == 10 and r["quote"] == new_quote
+    assert r["requirements"] and all(x.get("lookback") == "365 days" for x in r["requirements"])
+    assert any("different subject" in n for n in notes) and any("different rule_kind" in n for n in notes)
+    assert any("draft-0 (documentation_requirement, page 2)" in n for n in notes)   # the unrelated rule stays a suggestion
+
+
+def test_09_an_unrelated_draft_is_not_paired():
+    a = approved()
+    old = a["rules"][0]
+    drafted = {"rules": [{"rule_key": "kc:rule/x/draft-0", "rule_kind": old["rule_kind"], "subject": {"code": "HCPCS|J9999"},
+                          "locator": {"page": 4}, "quote": "Bevacizumab may be covered when any of the criteria are satisfied."}]}
+    d, notes = up.merge(a, a, [{"rule": old["rule_key"], "status": "changed"}], drafted)
+    assert d["rules"][0] == old
+    assert any("drafted no matching rule" in n for n in notes)
+
+
+def test_10_a_new_policy_number_reaches_the_citation():
+    d = {"authority": {"citation": "UHC MA Drug Policy IAP.001.30", "title": "Step Therapy Programs (IAP.001.30)"}}
+    notes = []
+    up.renumber(d, "Policy Number: IAP.001.30 Effective Date: July 1, 2026",
+                "Policy Number: IAP.001.32 Effective Date: January 1, 2027", notes)
+    assert d["authority"] == {"citation": "UHC MA Drug Policy IAP.001.32", "title": "Step Therapy Programs (IAP.001.32)"}
+    assert notes == ["policy number IAP.001.30 -> IAP.001.32: authority citation and title updated"]
+    d2 = {"authority": {"citation": "LCD L34356"}}
+    up.renumber(d2, "version 35", "version 36", notes)
+    assert d2["authority"]["citation"] == "LCD L34356"

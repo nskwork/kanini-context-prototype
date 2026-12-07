@@ -31,6 +31,7 @@ import copy
 import datetime as dt
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -164,9 +165,34 @@ def new_edition(sid: str, d: dict) -> list[str]:
             d["edition"]["label"] = ed["quote"]
             notes.append(f"edition: {old.get('valid_from')} -> {d['edition']['valid_from']} (label set from the new copy: "
                          f"{ed['quote']!r})")
+        renumber(d, old.get("quote", ""), ed["quote"] + " " + first_page(sid), notes)
     else:
         notes.append("edition: not found in the new copy's header; the approver sets it")
     return notes
+
+
+def first_page(sid: str) -> str:
+    """The new copy's first page, where a payer's header names the policy number."""
+    from kanini_context.curation import pdftext
+    try:
+        return (pdftext.pages(MANIFEST[sid]["file"]) or [""])[0]
+    except Exception:
+        return ""
+
+
+POLICY_NO = re.compile(r"\b[A-Z]{2,}[A-Z0-9-]*\.\d+(?:\.\d+)*\b")
+
+
+def renumber(d: dict, old_quote: str, new_quote: str, notes: list[str]) -> None:
+    """A policy number in the header that changed (IAP.001.30 to IAP.001.32): carried into the authority's citation,
+    title and the edition label, so the file names the edition it quotes."""
+    a, b = sorted(set(POLICY_NO.findall(old_quote))), sorted(set(POLICY_NO.findall(new_quote)))
+    if len(a) != 1 or len(b) != 1 or a == b:
+        return
+    for k in ("citation", "title"):
+        if a[0] in (d.get("authority") or {}).get(k, ""):
+            d["authority"][k] = d["authority"][k].replace(a[0], b[0])
+    notes.append(f"policy number {a[0]} -> {b[0]}: authority citation and title updated")
 
 
 # --- the model path: v3 drafts the new copy -----------------------------------------------------------------------------
@@ -184,6 +210,33 @@ def draft_with_agent(sid: str, extractor: str, max_usd: float, log, checker_on: 
     return d, {"calls": call.calls, "cached": getattr(call, "cached", 0)}
 
 
+IDENTITY = ("rule_key", "rule_kind", "subject", "scope", "conditions")   # set by a person at approval; kept on update
+
+
+def _words(t: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", (t or "").lower()))
+
+
+def pair_by_quote(pairs: list, extra: list, changed: set, least: float = 0.5) -> tuple[list, list]:
+    """A changed rule the scoring match left unpaired (the agent named its subject or key differently, and the page
+    moved): the drafted rule whose quote shares most words with the approved quote, if they share at least half."""
+    extra = list(extra)
+    out = []
+    for a, c in pairs:
+        if c is None and a["rule_key"] in changed and extra:
+            aw = _words(a.get("quote", "") + " " + (a.get("quote_continued") or {}).get("quote", ""))
+
+            def score(x):
+                xw = _words(x.get("quote", "") + " " + (x.get("quote_continued") or {}).get("quote", ""))
+                return len(aw & xw) / max(1, len(aw | xw)) + (0.05 if x.get("rule_kind") == a.get("rule_kind") else 0)
+            best = max(extra, key=score)
+            if score(best) >= least:
+                extra.remove(best)
+                c = best
+        out.append((a, c))
+    return out, extra
+
+
 def merge(approved: dict, carried: dict, status: list[dict], agent: dict | None) -> tuple[dict, list[dict]]:
     """Unchanged and moved rules as approved; each changed rule from the agent's draft (matched as golden.py matches)."""
     d = copy.deepcopy(carried)
@@ -192,6 +245,7 @@ def merge(approved: dict, carried: dict, status: list[dict], agent: dict | None)
         return d, notes
     changed = {s["rule"] for s in status if s["status"] == "changed"}
     pairs, extra = golden._match_rules(approved.get("rules", []), agent.get("rules", []))
+    pairs, extra = pair_by_quote(pairs, extra, changed)
     rr = (agent.get("review") or {}).get("rule_reviews") or {}
     new_rules = []
     for (a, c), r in zip(pairs, d.get("rules", [])):
@@ -204,7 +258,12 @@ def merge(approved: dict, carried: dict, status: list[dict], agent: dict | None)
         else:
             for f in (rr.get(c.get("rule_key")) or {}).get("flags", []):   # the agent's flags on its own rule key
                 notes.append(f"{a['rule_key']}: {f.get('layer')}: {f.get('message')}")
-            new_rules.append({**c, "rule_key": a["rule_key"]})
+            r2 = {**c, **{k: a[k] for k in IDENTITY if k in a}}
+            for k in IDENTITY:
+                if k != "rule_key" and k in c and c.get(k) != a.get(k):
+                    notes.append(f"{a['rule_key']}: the draft has a different {k} ({json.dumps(c.get(k))}); kept as approved "
+                                 f"({json.dumps(a.get(k))}), for the approver to change if the new copy calls for it")
+            new_rules.append(r2)
     for c in extra:
         notes.append(f"new rule drafted by the agent, not added: {c.get('rule_key')} ({c.get('rule_kind')}, page "
                      f"{(c.get('locator') or {}).get('page')}); the approver decides whether to add it")
