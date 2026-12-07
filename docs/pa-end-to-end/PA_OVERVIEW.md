@@ -78,7 +78,7 @@ Each case is placed by three questions. Who pays sets the route: the channel for
 | MAC | Medicare Administrative Contractor: a company that handles Original Medicare claims for a region. Palmetto GBA covers Tennessee; CGS covers Ohio and Kentucky |
 | NCD, LCD and billing article | Coverage rules for Original Medicare. A National Coverage Determination applies everywhere; a Local Coverage Determination applies in one contractor's region. The contractor's billing article adds coding and documentation rules |
 | PBM | Pharmacy benefit manager: a company that runs a plan's pharmacy drug benefit, including PA for pharmacy drugs |
-| Benefit manager | A company a plan hires to review requests in one area, such as imaging or lab tests |
+| Benefit manager | A company a plan hires to review requests in one area, such as imaging or lab tests (a lab benefit manager) |
 | OIG | The Office of Inspector General of the Department of Health and Human Services, which audits Medicare and Medicaid |
 
 **Requests and channels**
@@ -114,7 +114,8 @@ Each case is placed by three questions. Who pays sets the route: the channel for
 | Prudent layperson | The test for an emergency: whether a person with average knowledge of health would expect serious harm without immediate care, whatever the final diagnosis |
 | ESA | Erythropoiesis-stimulating agent: a drug that treats anemia, for example in chronic kidney disease (CKD). Epoetin alfa is one (code J0885) |
 | IV iron | Iron given through a vein. Injectafer (ferric carboxymaltose, code J1439) is one product |
-| HCPCS code | The code that identifies a drug, supply or service on a claim, such as J0885 |
+| HCPCS code, CPT code | Codes that identify what is billed on a claim: HCPCS for drugs and supplies, such as J0885; CPT for procedures and tests, such as 81162 for a BRCA gene test |
+| MolDX | A program run by some Medicare contractors for molecular and genetic lab tests: each test is registered, and coverage rules apply to it |
 | Hemoglobin (Hb), hematocrit (HCT), ferritin, TSAT, eGFR | Lab results: Hb and HCT measure anemia; ferritin and transferrin saturation (TSAT) measure iron stores; eGFR measures kidney function |
 | Step therapy | A payer rule that preferred, usually lower-cost, treatments must be tried before the requested one |
 
@@ -228,8 +229,8 @@ Each of these gives its own path, and a scheduled service with none of them is p
 **The six paths:**
 
 1. **Emergency.** *What:* care that starts with an emergency, and the hospital stay that may follow. *When:* the patient arrives with an emergency, usually at an emergency department. No PA applies to screening and stabilizing; the plan is notified afterwards, and some plans must approve care after stabilization.
-2. **Scheduled outpatient.** *What:* a planned service with no hospital stay, done by the organization whose clinician orders it. *When:* a procedure in an office, a hospital outpatient department or a surgery center; an infused or injected drug given by a clinician; therapy. PA is asked for when the service is ordered or booked.
-3. **Split ownership.** *What:* one organization orders the service and another performs and bills it. *When:* an outside lab or genetic test, a scan at a separate imaging center, equipment from a DME supplier, or scheduled non-emergency ambulance. Either the ordering office or the performing organization requests PA, depending on the payer and the service.
+2. **Scheduled outpatient.** *What:* a planned service with no hospital stay, done by the organization whose clinician orders it. *When:* a procedure in an office, a hospital outpatient department or a surgery center; an infused or injected drug given by a clinician; therapy; a lab test done by the ordering organization's own lab. PA is asked for when the service is ordered or booked.
+3. **Split ownership.** *What:* one organization orders the service and another performs and bills it. *When:* a lab or genetic test sent to an outside lab, a scan at a separate imaging center, equipment from a DME supplier, or scheduled non-emergency ambulance. Either the ordering office or the performing organization requests PA, depending on the payer and the service.
 4. **Pharmacy drug.** *What:* a drug the patient fills at a retail or mail pharmacy. *When:* PA is started when the drug is prescribed, or when the pharmacy's claim is rejected because PA is missing.
 5. **Inpatient stay.** *What:* a planned hospital admission. *When:* a planned surgery or medical stay. PA comes before admission, the plan is notified at admission, and the plan reviews the stay while it lasts.
 6. **Post-acute move.** *What:* a move from the hospital to a skilled nursing facility, rehabilitation facility, long-term care hospital or home health. *When:* during discharge planning, while the patient is still in hospital.
@@ -284,6 +285,7 @@ Three questions place any case. Each answers a different part, so the answers co
 | Physician office or clinic | Imaging done in its own department | 2 |
 | Physician office or clinic | Imaging at a separate imaging center | 3 |
 | Physician office or clinic | Outside lab test, including genetic tests | 3 |
+| Hospital outpatient department or clinic | Lab test done in its own lab, including genetic tests | 2 (KANINI analysis) |
 | Physician office or clinic | Equipment from a DME supplier | 3 |
 | Physician office or clinic | Drug filled at a pharmacy | 4 |
 | Hospital outpatient department | Scheduled procedure, infusion or therapy | 2 |
@@ -394,6 +396,7 @@ flowchart LR
 ```
 
 - Deadlines: 7 calendar days for a standard decision and 72 hours for an expedited one for ePA payers from 2026 [17][43]; 7 calendar days, or 2 business days if expedited, for Original Medicare's hospital outpatient list [6]. Under Original Medicare, the tracking number on the approval must reach the hospital's claim (partly verified).
+- Lab tests done by the ordering organization's own lab, such as a hospital outpatient lab, stay on this path (KANINI analysis). Some payers tie lab PA to the setting: UnitedHealthcare commercial plans require PA for the BRCA gene tests 81162 and 81163 when "performed in an outpatient setting" [88].
 - Who submits: physician office staff. At one health system, plans require the physician to start requests for services the hospital schedules [44].
 - The same procedure can need PA in one setting and not in another; Aetna reviews some procedures only when they are done in a hospital outpatient department [45].
 - Original Medicare's hospital outpatient PA list has eight categories of service, such as eyelid surgery (blepharoplasty), cervical fusion with disc removal and facet joint interventions; eight botulinum toxin codes are added from 1 July 2027 [6][46]. A voluntary surgery center demonstration in ten states and the WISeR model in six states add PA or review for selected services [47][48].
@@ -433,6 +436,16 @@ flowchart LR
 
 - Who submits differs: the supplier for Medicare DME [27]; ambulance suppliers under Medicare's ambulance program [21]; the ordering office for imaging at UnitedHealthcare, where the imaging center must confirm the PA before the scan [12]. For many genetic tests no public rule says who submits (open questions 6 and 12).
 - Some plans hand lab and imaging review to benefit managers [51][52]. UnitedHealthcare requires labs to register their tests in its genetic test registry [53].
+- Lab tests that need PA are mostly genetic and molecular tests. Aetna's Medicare PA list includes whole exome and whole genome sequencing [45]. Lab tests count as items and services under CMS-0057-F, so ePA payers' deadlines apply to them [5].
+- Original Medicare has no PA for lab tests. For molecular tests, some contractors run MolDX, which works through test registration and coverage rules rather than PA (partly verified).
+
+**Lab test example: BRCA1 and BRCA2 genetic testing (CPT 81162, 81163, 81165).** The same test is treated differently by each payer:
+
+| Payer | PA needed? | Who can be tested | Evidence asked for |
+| :-- | :-- | :-- | :-- |
+| Original Medicare | No | A patient with breast or ovarian cancer and a risk factor, not tested before with the same test [89]. In one contractor's region (LCD L36715, Novitas), testing a person without cancer "is considered not reasonable and necessary" [90] | The personal or family history that meets the criteria [90] |
+| Aetna commercial | 81163 and 81165: yes. 81162: for Medicare Advantage members only [91] | People who meet the national cancer guideline (NCCN) criteria, once per lifetime; not people under 18 [92] | What shows the NCCN criteria are met; genetic counseling is not required for this test [92] |
+| UnitedHealthcare commercial | 81162 and 81163: yes, when "performed in an outpatient setting"; 81165 is not on the list [88] | People with cancer (for example breast cancer at 65 or younger), and people without cancer with a risk score of 5% or more [55] | "Complete family history (usually three-generation pedigree)", earlier test results, and how the result will change care [55] |
 - Home health started from the community, without a hospital stay before it, belongs here. Under the Review Choice Demonstration, the home health agency chooses review before the claim or review after payment [54].
 - Main difficulty: key evidence for genetic tests, such as the "complete family history (usually three-generation pedigree)" that UnitedHealthcare asks for [55], usually sits in clinical notes rather than structured data, and the performing organization needs an approval that it did not request (KANINI analysis).
 
@@ -772,5 +785,10 @@ Each source was read between 30 November and 7 December 2026.
 85. 42 CFR 422.572. https://www.ecfr.gov/current/title-42/section-422.572
 86. CMS, Electronic prior authorization: industry commitments, finalized and proposed rulemaking (snapshot PDF). https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf
 87. CMS, Prior Authorization Application Programming Interface Workflow (CMS-0057-F). https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf
+88. UnitedHealthcare, Prior authorization requirements for UnitedHealthcare commercial plans, effective 1 November 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/pa-requirements/commercial/UHC-Commercial-PA-Requirements-11-2026.pdf
+89. CMS, NCD 90.2 Next Generation Sequencing. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=372
+90. CMS, LCD L36715 BRCA1 and BRCA2 Genetic Testing (Novitas). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36715
+91. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
+92. Aetna, Clinical Policy Bulletin 0227, Breast and Ovarian Cancer Susceptibility Gene Testing. https://www.aetna.com/cpb/medical/data/200_299/0227.html
 
 Prepared by NANDHU S K
