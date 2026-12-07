@@ -90,9 +90,13 @@ class OpenRouter:
             raise ModelError(f"OpenRouter /models answered {r.status_code}: {_redact(r.text[:200])}")
         return r.json().get("data", [])
 
-    def chat(self, model: str, messages: list[dict], rf: dict | None, max_tokens: int) -> tuple[dict, dict]:
-        body = {"model": model, "messages": messages, "max_tokens": max_tokens, "usage": {"include": True},
-                "temperature": 0}
+    def chat(self, model: str, messages: list[dict], rf: dict | None, max_tokens: int,
+             effort: str | None = None) -> tuple[dict, dict]:
+        body = {"model": model, "messages": messages, "max_tokens": max_tokens, "usage": {"include": True}}
+        if effort:
+            body["reasoning"] = {"effort": effort}   # reasoning models take no temperature
+        else:
+            body["temperature"] = 0
         if rf:
             body["response_format"] = rf
         r = self.client.post("/chat/completions", headers=self._headers(), json=body)
@@ -137,6 +141,14 @@ def pick_model(models: list[dict], family: str) -> dict | None:
     cands = sorted((m for m in models if m["id"].startswith("anthropic/") and family in m["id"]),
                    key=lambda m: m.get("created", 0), reverse=True)
     return cands[0] if cands else None
+
+
+CHECKER_OR = "openai/gpt-5-mini"   # the checker on OpenRouter, when Azure is not set up
+
+
+def pick_checker(models: list[dict]) -> dict | None:
+    """GPT-5 mini as OpenRouter lists it, so the checker is the same model whichever provider serves it."""
+    return next((m for m in models if m["id"] == CHECKER_OR), None)
 
 
 def price_of(model: dict) -> dict:
@@ -235,7 +247,7 @@ class Model:
         self.price = price or (AZURE_PRICE if provider == "azure" else {"in": 0.0, "out": 0.0})
 
     def describe(self) -> dict:
-        return {"provider": self.provider, "model": self.id, "settings": {"temperature": 0 if self.provider == "openrouter" else None,
+        return {"provider": self.provider, "model": self.id, "settings": {"temperature": 0 if self.provider == "openrouter" and not self.effort else None,
                                                                            "reasoning_effort": self.effort,
                                                                            "max_tokens": self.max_tokens,
                                                                            "extended_thinking": False if self.provider == "openrouter" else None},
@@ -263,7 +275,7 @@ class Caller:
     def _openrouter_chat(self, model, messages, rf, effort, max_tokens):
         if self._or is None:
             self._or = OpenRouter()
-        return self._or.chat(model, messages, rf, max_tokens)
+        return self._or.chat(model, messages, rf, max_tokens, effort)
 
     @staticmethod
     def _azure_chat(model, messages, rf, effort, max_tokens):

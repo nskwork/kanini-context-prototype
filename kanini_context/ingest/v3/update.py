@@ -171,10 +171,11 @@ def new_edition(sid: str, d: dict) -> list[str]:
 
 # --- the model path: v3 drafts the new copy -----------------------------------------------------------------------------
 
-def draft_with_agent(sid: str, extractor: str, max_usd: float, log) -> tuple[dict, dict]:
+def draft_with_agent(sid: str, extractor: str, max_usd: float, log, checker_on: str = "auto") -> tuple[dict, dict]:
     from kanini_context.ingest.v3 import client as cl
     from kanini_context.ingest.v3 import run as v3
-    ext, chk, info = v3.resolve_models(extractor)
+    ext, chk, info = v3.resolve_models(extractor, checker=checker_on)
+    log(f"{sid}: extractor {ext.provider}/{ext.id}; checker {chk.provider}/{chk.id}")
     run_id = f"update-{sid}-{dt.date.today():%Y%m%d}"
     call = cl.Caller(run_id, max_calls=150, max_usd=max_usd)
     d = v3.run_target(sid, call, ext, chk, log, {"extractor": ext.describe(), "checker": chk.describe(), **info})
@@ -248,7 +249,8 @@ def write_report(out: Path, sid: str, file: str, status: list[dict], diff: dict,
 
 # --- commands -----------------------------------------------------------------------------------------------------------
 
-def update(sid: str, file: str | None, no_model: bool, extractor: str, max_usd: float, log=print) -> Path:
+def update(sid: str, file: str | None, no_model: bool, extractor: str, max_usd: float, log=print,
+           checker_on: str = "auto") -> Path:
     if sid not in MANIFEST:
         raise SystemExit(f"unknown source {sid}")
     rp = approved_file(sid)
@@ -264,7 +266,7 @@ def update(sid: str, file: str | None, no_model: bool, extractor: str, max_usd: 
                 notes.append("rules marked changed were kept as approved (--no-model); their quotes are not in the new copy")
             else:
                 log(f"{sid}: {sum(s['status'] == 'changed' for s in status)} rule(s) changed; drafting the new copy")
-                agent, calls = draft_with_agent(sid, extractor, max_usd, log)
+                agent, calls = draft_with_agent(sid, extractor, max_usd, log, checker_on)
         draft, more = merge(approved, carried, status, agent)
         notes += more
         draft["review"] = {"status": "draft", "pipeline": "update", "base_sha": approved["review"].get("reviewed_sha"),
@@ -351,11 +353,17 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--file", help="the new copy, when it was saved by hand")
     ap.add_argument("--no-model", action="store_true", help="carry-over only; no model call")
     ap.add_argument("--extractor", default="opus", choices=["opus", "sonnet", "gpt5mini"])
+    ap.add_argument("--checker-on", default="auto", choices=["auto", "azure", "openrouter"],
+                    help="where the GPT-5 mini checker runs: Azure if set up, else OpenRouter (auto)")
     ap.add_argument("--max-usd", type=float, default=10.0)
+    ap.add_argument("--check-key", action="store_true",
+                    help="check the OpenRouter key and the models a run would use; no model call, no cost")
     ap.add_argument("--accept", action="store_true")
     ap.add_argument("--by", default="")
     ap.add_argument("--stats", action="store_true")
     a = ap.parse_args(argv)
+    if a.check_key:
+        return check_key(a.extractor, a.checker_on)
     if a.stats:
         s = stats()
         print(f"{s['updates']} update(s), {s['with_no_model_call']} with no model call")
@@ -366,7 +374,29 @@ def main(argv: list[str]) -> int:
         ap.error("give a source id")
     if a.accept:
         return accept(a.source, a.by)
-    update(a.source, a.file, a.no_model, a.extractor, a.max_usd)
+    update(a.source, a.file, a.no_model, a.extractor, a.max_usd, checker_on=a.checker_on)
+    return 0
+
+
+def check_key(extractor: str, checker_on: str) -> int:
+    """The key's limit and usage, and the extractor and checker a run would use. Reads only; never prints the key."""
+    from kanini_context.ingest.v3 import client as cl
+    from kanini_context.ingest.v3 import run as v3
+    try:
+        st = cl.OpenRouter().key_status()
+        ext, chk, _ = v3.resolve_models(extractor, checker=checker_on)
+    except (cl.ModelError, SystemExit) as ex:
+        print(f"not ready: {ex}")
+        return 1
+    print("OpenRouter key: works")
+    for k in ("limit", "usage", "limit_remaining", "is_free_tier"):
+        if k in st:
+            print(f"  {k}: {st[k]}")
+    for name, m in (("extractor", ext), ("checker", chk)):
+        pm = m.describe()["price_per_million"]
+        print(f"  {name}: {m.provider}/{m.id}  (${pm['in']}/M in, ${pm['out']}/M out)")
+    sp = cl.load_spend(cl.SPEND)
+    print(f"  spend so far across runs: ${sp['openrouter_usd']:.2f} OpenRouter, ${sp['azure_usd']:.2f} Azure")
     return 0
 
 

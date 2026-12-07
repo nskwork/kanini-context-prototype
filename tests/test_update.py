@@ -60,7 +60,7 @@ def test_an_unchanged_copy_is_carried_over_with_no_model_call(drafts, tmp_path):
 def test_a_changed_rule_goes_to_the_agent_and_the_report_shows_the_new_value(drafts, changed_copy, monkeypatch):
     a = approved()
 
-    def fake_agent(sid, extractor, max_usd, log):
+    def fake_agent(sid, extractor, max_usd, log, checker_on="auto"):
         d = copy.deepcopy(a)
         r = d["rules"][0]
         r["rule_key"] = "kc:rule/esa-ckd-nd/agent-1"   # the agent names its own rules; the update keeps the approved key

@@ -47,22 +47,48 @@ def docs_of(target: str) -> list[str]:
 
 # --- models -------------------------------------------------------------------------------------------------------------
 
-def resolve_models(extractor: str, offline_prices: bool = False) -> tuple[cl.Model, cl.Model, dict]:
-    """The extractor and the checker. Claude ids and prices come from OpenRouter's model list."""
+def resolve_models(extractor: str, offline_prices: bool = False, checker: str = "auto") -> tuple[cl.Model, cl.Model, dict]:
+    """The extractor and the checker. Claude ids and prices come from OpenRouter's model list. GPT-5 mini runs on
+    Azure when Azure is set up in .env, otherwise through OpenRouter (checker "auto"); "azure" or "openrouter"
+    forces one."""
     info = {}
+    ms = None
+
+    def listed():
+        nonlocal ms
+        if ms is None:
+            ms = cl.OpenRouter().models()
+        return ms
+
+    def gpt5mini() -> cl.Model:
+        where = checker if checker != "auto" else ("azure" if _azure_ready() else "openrouter")
+        if where == "azure":
+            return cl.Model("azure", _azure_id(), cl.AZURE_PRICE, CHECKER_EFFORT, max_tokens=16000)
+        m = cl.pick_checker(listed())
+        if m is None:
+            raise SystemExit(f"OpenRouter lists no {cl.CHECKER_OR} for this key, and Azure is not set up")
+        return cl.Model("openrouter", m["id"], cl.price_of(m), CHECKER_EFFORT, max_tokens=16000)
+
     if extractor in ("opus", "sonnet"):
-        ms = cl.OpenRouter().models()
-        m = cl.pick_model(ms, extractor)
+        m = cl.pick_model(listed(), extractor)
         if m is None:
             raise SystemExit(f"OpenRouter lists no {extractor} model for this key")
         ext = cl.Model("openrouter", m["id"], cl.price_of(m), None, max_tokens=8000)
         info["listed"] = {"id": m["id"], "price_per_million": {k: round(v * 1e6, 4) for k, v in cl.price_of(m).items()}}
     elif extractor == "gpt5mini":
-        ext = cl.Model("azure", _azure_id(), cl.AZURE_PRICE, CHECKER_EFFORT, max_tokens=16000)
+        ext = gpt5mini()
     else:
         raise SystemExit(f"unknown extractor {extractor}")
-    chk = cl.Model("azure", _azure_id(), cl.AZURE_PRICE, CHECKER_EFFORT, max_tokens=16000)
+    chk = gpt5mini()
     return ext, chk, info
+
+
+def _azure_ready() -> bool:
+    try:
+        from propel import llm
+    except Exception:
+        return False
+    return bool(getattr(llm, "AZURE", False))
 
 
 def _azure_id() -> str:
@@ -431,6 +457,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--final", action="store_true", help="needed to run the held-out set (after the code is frozen)")
     ap.add_argument("--extractor", default="opus", choices=["opus", "sonnet", "gpt5mini"])
     ap.add_argument("--checker", default="gpt5mini", choices=["gpt5mini"])
+    ap.add_argument("--checker-on", default="auto", choices=["auto", "azure", "openrouter"],
+                    help="where GPT-5 mini runs: Azure if set up, else OpenRouter (auto)")
     ap.add_argument("--run-id")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -467,7 +495,7 @@ def main(argv: list[str]) -> int:
     if a.extractor in ("opus", "sonnet"):
         ks = o.key_status()
         log(f"OpenRouter key: limit {ks.get('limit')}, used {ks.get('usage')}, remaining {ks.get('limit_remaining')}")
-    ext, chk, info = resolve_models(a.extractor)
+    ext, chk, info = resolve_models(a.extractor, checker=a.checker_on)
     models = {"extractor": ext.describe(), "checker": chk.describe(), **info}
     log(f"run {run_id}: extractor {ext.provider}:{ext.id}, checker {chk.provider}:{chk.id} (effort {chk.effort})")
     spend = cl.load_spend()

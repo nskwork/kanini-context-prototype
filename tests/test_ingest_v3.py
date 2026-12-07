@@ -433,7 +433,7 @@ def test_pick_model_prefers_the_4_5_ids():
 def test_runner_stops_cleanly_and_prints_the_resume_command(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(run, "DRAFTS", tmp_path)
     monkeypatch.setattr(cl, "SPEND", tmp_path / "spend.json")
-    monkeypatch.setattr(run, "resolve_models", lambda e: (EXT, CHK, {}))
+    monkeypatch.setattr(run, "resolve_models", lambda e, **k: (EXT, CHK, {}))
 
     class O:
         def key_status(self):
