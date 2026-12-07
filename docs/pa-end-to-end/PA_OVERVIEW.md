@@ -40,6 +40,8 @@ How to read it:
 
 **Where payers differ most.** The same service needs different evidence for different payers, so the Gather step carries most of the variation (section 8; KANINI analysis).
 
+**Is PA needed for an appointment?** Booking a routine office visit with an in-network doctor does not by itself need PA in the payer lists found. PA depends on what the visit is for or leads to: a test, scan, procedure, drug, equipment or stay. Section 3, step 1 in detail, shows how staff check this at booking, including for lab tests.
+
 > **Today in numbers**
 >
 > - Physicians complete an average of **40 PA requests a week**, taking about **13 hours** of physician and staff time; 40% of physicians employ staff who work only on PA [1].
@@ -164,6 +166,57 @@ In the diagram, green boxes are a decision or signature by a person and blue box
 | 3. Submit | Portal, fax, phone or X12 278; esMD for Original Medicare's listed services; NCPDP SCRIPT ePA, a web ePA portal, phone or fax for pharmacy drugs [5][6][7][8][9] | Staff; the prescriber for pharmacy drugs |
 | 4. Response | Approved, denied, pended, more information needed, or partly approved. In Medicare Advantage, a decision against the patient on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. Original Medicare's decision letter carries a unique tracking number, which goes on the claim [11] | The payer |
 | 5. Follow-up | Confirm the approval before the service [12][13]; watch deadlines and status; answer requests; peer-to-peer call; appeal | Staff and the clinician |
+
+**Step 1 in detail: is this an appointment, and is PA required?** PA is tied to the service, not to the appointment. Staff ask three questions when a visit is booked or a service is ordered: is the patient's coverage active, does the plan need a referral, and is this service on the payer's PA list for this code, setting and plan.
+
+```mermaid
+flowchart TD
+    IN(["How the need arrives"]) --> A1["Appointment booked:<br/>office visit or consultation"]
+    IN --> A2["Order placed: lab test,<br/>imaging, procedure, infusion,<br/>therapy, equipment"]
+    IN --> A3["Planned admission, or<br/>discharge to post-acute care"]
+    IN --> A4["Prescription for a<br/>pharmacy drug"]
+    IN --> A5["Emergency arrival"]
+    A5 --> E1(["No PA for screening and<br/>stabilizing (path 1)"])
+    A4 --> RX(["The drug plan's formulary:<br/>flagged in the EHR or when<br/>the pharmacy claim rejects<br/>(path 4)"])
+    A1 --> EL["Eligibility and benefits<br/>check at booking:<br/>X12 270/271 or portal.<br/>Is the plan active?<br/>Which plan? In network?"]
+    A2 --> EL
+    A3 --> EL
+    EL --> RF{"HMO-type plan and<br/>a specialist visit?"}
+    RF -- Yes --> RR["Referral from the primary<br/>care doctor: a separate<br/>approval, not PA"]
+    RR --> Q
+    RF -- No --> Q{"Is the service on<br/>this payer's PA list<br/>for this code, setting,<br/>plan and network?<br/>Checked by list,<br/>portal tool or phone"}
+    Q -- "No: for example a routine<br/>office visit, most routine<br/>lab tests, X-ray" --> GO(["Book and give the service"])
+    Q -- "Yes: for example a genetic<br/>test, MRI, listed procedure,<br/>out-of-network care" --> PA["Request PA: steps 2 to 5,<br/>on the path for the setting"]
+    PA --> OK{"Approved before<br/>the date?"}
+    OK -- Yes --> GO
+    OK -- No --> RS["The appointment may<br/>be rescheduled"]
+    classDef payer fill:#0072B4,color:#fff,stroke:#0072B4
+    class Q,OK payer
+```
+
+In the diagram, blue boxes are answered by the payer's rules or the payer's decision.
+
+**The coverage check comes first.** Staff confirm that the plan is active and find which plan and network apply, by an X12 270 eligibility inquiry and 271 response, or on the payer's portal. Original Medicare answers these in real time through its eligibility system, HETS, which also answers eligibility for specific services [176]; its answer is not a guarantee of payment [177]. Hospitals do this before the patient arrives: one health system verifies eligibility and authorization requirements when the appointment is scheduled and may reschedule the appointment if a required PA cannot be obtained [178]; another calls patients at least five days before the appointment [179].
+
+**A referral is not PA.** A referral is a written order from the primary care doctor for the patient to see a specialist or get certain services [180]. Mainly HMOs require referrals; plans of any type can require PA, for specific services [181]. One visit can need a referral, a PA, both or neither.
+
+**Is PA required? Common requests.** The answers below come from the published lists of four payers of different types: a large commercial insurer, an integrated health plan, an Arizona provider network and an Oregon Medicaid plan. Lists apply only to their own plans and participating providers, and they change often, so staff check the payer's current list or portal tool for each code and setting [88][182].
+
+| Request | Usually needs PA? | What the published lists say | Path |
+| :-- | :-- | :-- | :-- |
+| Office visit or consultation with an in-network doctor | No, in the lists found | Kaiser Permanente Colorado: no for primary care physicians, "yes, some" for specialist services [183]. Arizona Priority Care: office visits (99202 to 99215) need no authorization [182]. Advanced Health (Oregon Medicaid): office visit codes need no PA in network for a covered diagnosis [184] | None; path 2 if a procedure is done in the office |
+| Specialist visit in an HMO-type plan | A referral, not PA | Mainly HMOs require referrals [181] | None |
+| Care from an out-of-network provider | Often yes | Arizona Priority Care: always, for providers outside its network [182]. Maryland: non-emergency visits to an out-of-network specialist generally need prior approval [181] | By service |
+| Routine lab tests | Usually no | Arizona Priority Care: in-office tests such as blood draws, urinalysis and glucose, and in-network laboratory services, need no authorization [182]. Kaiser Permanente Colorado: no for tests on its lab formulary, yes for tests not on it [183]. Advanced Health: no for most lab codes in network, but vitamin D testing needs PA [184]. Original Medicare: no PA for lab tests (path 3) | 2 in the organization's own lab, 3 at an outside lab |
+| Genetic and molecular tests | Usually yes | UnitedHealthcare commercial: PA for genetic and molecular testing in an outpatient setting, including BRCA [88]. Kaiser Permanente Colorado: yes [183]. Advanced Health: all genetic testing [184]. Original Medicare: no PA (path 3) | 3, or 2 in the organization's own lab |
+| X-ray and ultrasound | Usually no | Kaiser Permanente Colorado: no [183]. Arizona Priority Care: plain film X-ray and ultrasound need no authorization [182]. Advanced Health: ultrasounds for medical reasons need no PA [184] | 2, or 3 at a separate center |
+| CT, MRI, PET | Often yes, varies by payer | UnitedHealthcare commercial: certain CT, MRI, MRA and PET scans [88]. Kaiser Permanente Colorado: MRI, CT, PET and SPECT [183]. Advanced Health: MRI and PET [184]. Arizona Priority Care lists CT among services that need no authorization [182]. Original Medicare: no PA (section 5) | 2, or 3 at a separate center |
+| Physical, occupational or speech therapy | The evaluation usually no; visits past a limit may | Advanced Health: no PA for evaluations; PA from the 31st visit in a year [184] | 2 |
+| Elective admission, inpatient or outpatient | Yes | Arizona Priority Care: always [182]; other payers, section 5 | 2 or 5 |
+| Emergency or urgent care | No | UnitedHealthcare commercial: PA is not required for emergency or urgent care [88] | 1 |
+| Pharmacy drug | Depends on the drug plan's formulary | Flagged in the EHR or when the pharmacy claim rejects (path 4) | 4 |
+
+Procedures, drugs given in a clinic, equipment and post-acute stays are covered by type in section 5, "Which services need PA, by type".
 
 **When the payer asks for more information,** its deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
 
@@ -915,6 +968,7 @@ Public sources do not fully answer these. They need someone who works in hospita
 13. For each interaction that happens by phone today (post-stabilization requests, admission notices, review updates, peer-to-peer calls, status checks), what does the payer ask, and what does the hospital record?
 14. Which payers in the client's market accept X12 278 or an API for PA today, and for which services? Which still require fax or phone?
 15. Which payers and clearinghouses in the client's market offer a test environment for PA (FHIR PA API or X12 278), and how does a provider enrol in it?
+16. When an appointment is booked, how does the scheduling team learn which orders will need PA, how far ahead of the date is the check done, and what happens to the appointment when the PA is not ready?
 
 ---
 
@@ -1097,5 +1151,14 @@ Each source was read between 30 November and 7 December 2026.
 173. Inferno framework, Da Vinci PAS test kit repository (GitHub): suites, public reference implementation for server testing, sample collection for client testing, local install. https://github.com/inferno-framework/davinci-pas-test-kit
 174. HL7 Da Vinci, Prior Authorization Reference Implementation, container image hlseven/davinci-prior-auth. https://hub.docker.com/r/hlseven/davinci-prior-auth
 175. CMS, Interoperability frequently asked questions: general (Medicare FFS Prior Authorization API and PCG-FHIR server). https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/general
+176. CMS, HIPAA Eligibility Transaction System (HETS) 270/271. https://www.cms.gov/hetshelp
+177. CMS, HETS 270/271 5010 companion guide, version 12.0 (May 2025). https://www.cms.gov/files/document/hets2025-2-hets-270/271-companion-guide-v12-0.pdf
+178. Loma Linda University Health, pre-registration services. https://lluh.org/patients-visitors/patients/admissions
+179. HFMA, Patient access: St. Luke's pre-access registration process. https://www.hfma.org/revenue-cycle/patient-access/62346/
+180. HealthCare.gov, Glossary: Referral. https://www.healthcare.gov/glossary/referral/
+181. Maryland Insurance Administration, How to use your health plan: referrals. https://insurance.maryland.gov/Consumer/Documents/HOW-TO-USE-YOUR-HEALTH-PLAN/9-HOW-TO-USE-YOUR-HEALTH-PLAN-Referrals.pdf
+182. Arizona Priority Care, Services that do not require authorization, effective 21 May 2026. https://azprioritycare.com/wp-content/uploads/2026/06/AZPC-2026-Services-That-Do-Not-Require-Authorization_Attachment-A_Effective-5.21.2026.pdf
+183. Kaiser Permanente Colorado, commercial authorization grid, effective 1 January 2024. https://espanol.kaiserpermanente.org/content/dam/kporg/final/documents/community-providers/co/2024/commercial-ppo-prior-authorization-en.pdf
+184. Advanced Health (Oregon Health Plan), authorization grid, version 15 April 2026. https://advancedhealth.com/wp-content/uploads/2025/12/Advaced-Health-Auth-Grid-v04152026.pdf.pdf
 
 Prepared by NANDHU S K
