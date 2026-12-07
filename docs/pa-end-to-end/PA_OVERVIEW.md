@@ -167,6 +167,22 @@ In the diagram, green boxes are a decision or signature by a person and blue box
 
 **When the payer asks for more information,** its deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
 
+**How the payer asks for more documents.** In a pended answer, the payer names the documents it still needs. Without them the request is cancelled: Original Medicare's esMD system warns after 2 business days without documents and cancels after 4 [93]. Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [94]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [95][96].
+
+**Who may deny.** In Medicare Advantage, a denial on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. An algorithm or AI may assist the plan, but the decision must rest on "the individual patient's circumstances" [97]. Several states set similar rules for private insurers: California (SB 1120) and Maryland (HB 820) bar an AI tool from denying, delaying or modifying care, Nebraska (LB 77) bars it from being the sole basis, and Arizona requires the medical director to review each medical-necessity denial individually [98][99][100][101].
+
+**Why requests are denied, and the evidence that prevents it.** Each denial carries a reason code from a standard list (X12 code list 886), and from 2026 an ePA payer's denial must also give a specific reason in words [102][5].
+
+| Reason | Example codes | What prevents it |
+| :-- | :-- | :-- |
+| Medical necessity not met | 0F, 0G, 0R, 36 | Notes that answer the payer's criteria, signed, and the payer's questionnaire completed. One state Medicaid program tells providers to "document all relevant clinical aspects" [103] |
+| Information missing or not received | 0U (pended), 0P, 35 | A complete package at first submission, answered before the deadline: legible, current records and a signed order [103][93] |
+| Conservative treatment not shown | 44 | A dated record of each treatment tried, how long, and its result (KANINI analysis; the code text names the failure [102]) |
+| Not covered, out of network, patient not eligible | 0M, 09, 53 | A benefit, network and eligibility check before submitting (KANINI analysis; code texts from [102]) |
+| No prior approval | 0N | Running the "is PA needed?" check before the service (KANINI analysis) |
+
+**Appeals.** For employer plans under ERISA, internal appeals must be decided within 72 hours (urgent) or 30 days (before the service). After that, plans that are not grandfathered must offer an external review by an independent reviewer, whose decision binds the plan [104][105]. Medicare Advantage figures on appeals are in section 1.
+
 ---
 
 ## 4. Who pays: the three routes
@@ -210,6 +226,16 @@ flowchart TD
 **Why Medicare and Medicaid appear on more than one route.** Medicare Advantage is run by private insurers under the federal rule, so it is an ePA payer, while Original Medicare is run by CMS itself and is not under the rule. State Medicaid and CHIP programs are under the rule whether the state pays providers itself or through managed care plans, and follow its deadlines from 2026 [17].
 
 **Drugs.** Drugs are outside the federal rule on every route [5]. Pharmacy drugs use their own electronic standard, NCPDP SCRIPT [7].
+
+**Private payers in more detail.** Requests travel three ways: fully electronic (X12 278), partly electronic (portals and automated phone menus) and fully manual (phone, mail, fax, email). A request takes staff about 24 minutes by phone, fax or email and 16 minutes on a portal, and providers most often use a portal [106]. Some payers share one multi-payer portal, and some hand a specialty such as imaging to a benefit manager with its own portal and rules (section 7, path 3) [51][52]. State laws add their own rules for the plans they regulate, for example:
+
+| State | Rule | Source |
+| :-- | :-- | :-- |
+| Washington | Insurers must run a PA API from 1 January 2027, and answer electronic requests within 3 calendar days (1 if expedited) and other requests within 5 (2 if expedited) | [107][108] |
+| Texas | "Gold carding": a physician whose PA requests were approved at least 90% of the time over the evaluation period is exempt from PA; Medicaid and CHIP plans are not included | [109][110] |
+| Arkansas, West Virginia, Wyoming | Similar exemptions at a 90% approval rate, each with its own conditions | [111][112][113] |
+| Vermont | No PA for items and services ordered by a contracted primary care provider, except drugs and out-of-network care, from 1 January 2025 | [114] |
+| California | Only a licensed physician or health professional may decide medical necessity; an AI tool may not replace that decision | [98] |
 
 ---
 
@@ -261,6 +287,20 @@ Sources: emergency rules [22][23][24][25]; the pharmacy claim reject [26]; who m
 | **4. Pharmacy drug** | A drug filled at a retail or mail pharmacy | When the drug is prescribed, or when the pharmacy claim is rejected | Only 24% of physicians say their EHR offers ePA for drugs [4] |
 | **5. Inpatient stay** | A planned surgery with a hospital stay | Before admission, at admission (notice), and during the stay (review) | PA and notice run on different deadlines; late notice can reduce payment [29] |
 | **6. Post-acute move** | Hospital to a skilled nursing facility, rehabilitation facility, long-term care hospital or home health | During discharge planning | The patient waits in hospital for the decision. In an OIG review of 19 Medicare Advantage plans, 95% of appealed skilled nursing facility denials were overturned [30] |
+
+**Which services need PA, by type.** The kind of service decides who usually reviews it and which path it follows. Groups follow the CMS program lists and one large payer's published list [19][45].
+
+| Service type | Original Medicare PA? | Under the federal ePA rule? | Usual reviewer at private and Medicare Advantage plans | Path |
+| :-- | :-- | :-- | :-- | :-- |
+| Advanced imaging (MRI, CT, PET) | No. Medicare's imaging appropriate-use program was rescinded from 1 January 2024 (partly verified) [115] | Yes [5] | The plan, or a radiology benefit manager; some plans also review the site of care, which steers scans to separate imaging centers [52] | 2, or 3 at a separate imaging center |
+| Surgery and procedures | Only listed services: the hospital outpatient list, the surgery center demonstration and the WISeR model [6][47][48] | Yes [5] | The plan; Aetna lists orthopedic and spine surgery, cardiology procedures and neurostimulators [45] | 2, or 5 with a stay |
+| Genetic and molecular lab tests | No PA (MolDX registration and coverage rules instead; partly verified) | Yes [5] | The plan, or a lab benefit manager [51] | 3, or 2 in the organization's own lab |
+| Drugs given by a clinician (medical benefit) | Botulinum toxin in the outpatient and surgery center programs only [6][47] | No: drugs are excluded [5] | The plan's medical review | 2 |
+| Pharmacy drugs | Through Part D plans | No: drugs are excluded [5] | The plan or its pharmacy benefit manager | 4 |
+| Durable medical equipment | Yes, for items on a required list [20] | Yes [5] | The plan | 3 |
+| Post-acute stays | No PA; review before the claim for rehabilitation facilities and home health in some states [66][54] | Yes [5] | The plan, sometimes a post-acute vendor [67] | 6 |
+| Therapy (physical, occupational, speech) | No | Yes [5] | The plan or a delegated vendor; for example UnitedHealthcare Medicare Advantage in some Arizona and California plans from 1 February 2026 [116] | 2 |
+| Non-emergency ambulance | Repeated scheduled trips only [21] | Yes [5] | The plan | 3 |
 
 ---
 
@@ -566,6 +606,41 @@ flowchart LR
 
 To approve a request, each payer asks for its own set of evidence, and the same service needs different evidence for different payers. Two examples show how far this goes.
 
+Why this matters: in the 2025 AMA survey, 35% of physicians said "PA criteria are rarely or never evidence-based" [4]. In a 2022 review of Medicare Advantage denials, OIG found that 13% met Medicare's coverage rules. Causes included criteria that Medicare does not have, such as "requiring an x-ray before approving more advanced imaging", and requests for documents already in the case file [117].
+
+**Where payers publish what they want.**
+
+| Where | Example | Who can read it |
+| :-- | :-- | :-- |
+| Medicare coverage rules (NCDs, LCDs, billing articles) | NCD 220.2 for MRI; LCD L37848 for lumbar fusion [118][119] | Public |
+| Medicare Advantage plans' own criteria | Plans must publish them; they "cannot be behind a paywall or require a subscription" [97] | Public, by rule |
+| Commercial medical policies and PA code lists | Aetna's spine surgery policy; UnitedHealthcare's radiology code list [120][121] | Public |
+| Records checklists | UnitedHealthcare's list of medical records used for reviews [122] | Public |
+| Licensed criteria sets | UnitedHealthcare's commercial spinal fusion policy refers to one [123] | Only under a license |
+| Benefit managers' guidelines | Imaging and lab benefit managers | Varies; some forbid automated use |
+| The payer's questionnaire at request time | The questionnaires of the FHIR guide DTR | Only when a request is made |
+
+**One scan, three payers: lumbar spine MRI (CPT 72148) for low back pain.**
+
+| | Original Medicare | UnitedHealthcare commercial | Iowa Medicaid |
+| :-- | :-- | :-- | :-- |
+| PA needed | No [118] | Yes; an approval is "valid for 45 calendar days" [121] | Yes [124] |
+| Conservative care first | Not required [118] | "A documented failure of a 6-week trial of provider-directed treatment", unless a red flag such as cancer, fracture or infection is present [125] | No MRI-specific criteria published; approval rests on "diagnosis, symptoms, history of illness, course of treatment, and treatment plan" [126] |
+| Exam | General reasonable and necessary standard | An in-person neurological exam documenting motor strength, sensation, reflexes or nerve tension signs, with grades [125] | Not verified |
+| Records | Not applicable | "Submission of legible medical records"; without enough detail the request "cannot be approved" [125] | Not verified |
+
+OIG found a Medicare Advantage plan denying an MRI because the patient "had not completed 6 weeks of provider-directed treatment", although Medicare does not require it [117].
+
+**One surgery, three payers: lumbar spinal fusion (CPT 22630, 22633).**
+
+| | Original Medicare (Palmetto GBA) | Aetna commercial | UnitedHealthcare commercial |
+| :-- | :-- | :-- | :-- |
+| PA needed | No routine PA | Yes [91] | Yes, "for all states" [88] |
+| Criteria | One of four indications, such as instability or nerve compression needing disc removal [119] | A slipped vertebra (spondylolisthesis) of grade II to V, or instability of at least 4 mm or 10 degrees, after 6 weeks of conservative care; fusion for degenerative disc disease is treated as experimental [120] | A licensed criteria set [123] |
+| Conservative care | The record must show which treatments were tried; no length is set [119] | Within the past year, including in-person physical therapy, shown by the therapy notes or claims history [120] | Treatments tried, failed or not suitable, with dates, length and reason for stopping [122] |
+| Imaging | Imaging showing instability [119] | Advanced imaging within the past year; a surgeon who disagrees with the radiologist needs a written addendum to the report [120] | A radiologist's report on a validated scale; images through the portal, "faxes will not be accepted" [122] |
+| Labs | None | Diabetic patients: HbA1c (a blood test of long-term blood sugar) below 8% within 3 months before surgery. Recent nicotine users: a lab result of 10 ng/mL or less within 6 weeks before surgery [120] | Smoking status and the date the patient stopped [122] |
+
 **One drug, five payers.** Injectafer is an IV iron product for iron deficiency anemia. Each payer below asks for something different before it pays for it.
 
 ```mermaid
@@ -790,5 +865,39 @@ Each source was read between 30 November and 7 December 2026.
 90. CMS, LCD L36715 BRCA1 and BRCA2 Genetic Testing (Novitas). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36715
 91. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
 92. Aetna, Clinical Policy Bulletin 0227, Breast and Ovarian Cancer Susceptibility Gene Testing. https://www.aetna.com/cpb/medical/data/200_299/0227.html
+93. CMS, esMD X12N 278 Companion Guide, version 19.0, 23 January 2026. https://www.cms.gov/files/document/esmd-x12n-278-companion-guide.pdf
+94. Federal Register via GovInfo, CMS-0053-F, Adoption of Standards for Health Care Claims Attachments Transactions and Electronic Signatures (final), 91 FR 14350 (24 March 2026). https://www.govinfo.gov/content/pkg/FR-2026-03-24/pdf/2026-05676.pdf
+95. X12, Transaction sets (275 Patient Information; 277). https://x12.org/products/transaction-sets
+96. HL7, Da Vinci CDex 2.1.0, requesting attachments using attachment codes. https://hl7.org/fhir/us/davinci-cdex/STU2.1/requesting-attachments-code.html
+97. CMS, HPMS memo: FAQs on coverage criteria and utilization management requirements in CMS-4201-F (6 February 2024). https://www.cms.gov/files/document/hpms-memo-faq-coverage-criteria-and-utilization-management-020604pdf.pdf
+98. California Department of Insurance, SB 1120 guidance on AI in utilization management (5 May 2025). https://www.insurance.ca.gov/0250-insurers/0500-legal-info/0200-regulations/HealthGuidance/upload/SB-1120-1-Guidance-Use-of-Artificial-Intelligence-Algorithms-and-Other-Software-Tools-in-Utilization-Management.pdf
+99. Maryland General Assembly, HB 820, Chapter 747 (2025). https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_747_hb0820t.pdf
+100. Nebraska Legislature, LB 77 (2025), slip law. https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB77.pdf
+101. Arizona Legislature, A.R.S. 20-3407. https://www.azleg.gov/ars/20/03407.htm
+102. X12, Service Review Decision Reason Codes (code list 886). https://x12.org/codes/service-review-decision-reason-codes
+103. Nevada Medicaid, Web Announcement 3227, 30 November 2023. https://www.medicaid.nv.gov/Downloads/provider/web_announcement_3227_20231130.pdf
+104. 29 CFR 2560.503-1, GovInfo annual edition 2024. https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol9/xml/CFR-2024-title29-vol9-sec2560-503-1.xml
+105. 45 CFR 147.136 (LII). https://www.law.cornell.edu/cfr/text/45/147.136
+106. CAQH, 2024 CAQH Index Report (PDF). https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf
+107. Washington State Legislature, RCW 48.43.830. https://app.leg.wa.gov/rcw/default.aspx?cite=48.43.830
+108. Washington Administrative Code, WAC 284-43-2050. https://app.leg.wa.gov/wac/default.aspx?cite=284-43-2050
+109. Texas Department of Insurance, Preauthorization exemptions (HB 3459). https://tdi.texas.gov/health/hb3459.html
+110. Texas Legislature, HB 3812 (89R) bill analysis. https://capitol.texas.gov/tlodocs/89R/analysis/html/HB03812E.htm
+111. Arkansas General Assembly, Act 575 of 2023 (HB 1271). https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=575.pdf&ddBienniumSession=2023%2F2023R
+112. West Virginia Code 33-25A-8s. https://code.wvlegislature.gov/33-25A-8S/
+113. Wyoming Department of Insurance, Prior authorization. https://doi.wyo.gov/companies/prior-auth
+114. Vermont Statutes, 18 V.S.A. 9418b. https://legislature.vermont.gov/statutes/section/18/221/09418b
+115. CMS, Appropriate Use Criteria Program (read in summary only). https://www.cms.gov/medicare/quality/appropriate-use-criteria-program
+116. UnitedHealthcare, prior authorization for outpatient therapy in Arizona and California, 1 November 2025. https://www.uhcprovider.com/en/resource-library/news/2025/az-ca-prior-auth-outpatient.html
+117. HHS OIG, Some Medicare Advantage Organization Denials of Prior Authorization Requests Raise Concerns About Beneficiary Access to Medically Necessary Care, OEI-09-18-00260, April 2022. https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf
+118. CMS, NCD 220.2 Magnetic Resonance Imaging. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=177
+119. CMS, LCD L37848 Lumbar Spinal Fusion (Palmetto GBA). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=37848
+120. Aetna, Clinical Policy Bulletin 0743, Spinal Surgery: Laminectomy and Fusion. https://www.aetna.com/cpb/medical/data/700_799/0743.html
+121. UnitedHealthcare, commercial radiology prior notification and authorization CPT code list. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/radiology/COMM-Radiology-Prior-Notification-Authorization-CPT-Code-List.pdf
+122. UnitedHealthcare, Medical Records Documentation Used for Reviews, MRDUR01.26, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/protocols/Medical-Record-Requirements-for-Pre-Service.pdf
+123. UnitedHealthcare, Spinal Fusion and Decompression, 2026T0639K, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/spinal-fusion-decompression.pdf
+124. Iowa HHS, Radiology Codes Requiring Prior Authorization, updated 4 February 2026. https://hhs.iowa.gov/media/11666/download
+125. UnitedHealthcare, Cardiovascular and Radiology Imaging Guidelines V1.0.2027 (commercial and exchange), effective 2 February 2027. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/r-c/COMM-Exchange-Rad-Card-Guidelines-02-2027.pdf
+126. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
 
 Prepared by NANDHU S K
