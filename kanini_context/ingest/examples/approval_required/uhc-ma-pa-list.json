@@ -1,0 +1,24 @@
+{
+ "source_id": "uhc-ma-pa-list",
+ "rule_kind": "approval_required",
+ "example": {
+  "kind": "approval_required",
+  "page": 17,
+  "quote": "Intravenous Iron Replacement J1437 - Monoferric J1439 - Injectafer",
+  "section": "Injectable medications",
+  "item": null,
+  "subject": {
+   "code": "HCPCS|J1439"
+  },
+  "approval": {
+   "required": true,
+   "applies_to": null,
+   "submit_via": "Prior Authorization and Notification tool, Specialty Pharmacy",
+   "row_statement": {
+    "page": 15,
+    "quote": "For all plans including Erickson Advantage, prior authorization required"
+   }
+  },
+  "basis": "stated"
+ }
+}

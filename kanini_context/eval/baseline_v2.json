@@ -1,0 +1,20 @@
+{
+  "about": "v2 step 2, per source, as the baseline for v3. Taken from the totals of propel/baseline/results/golden-candidates-v2-step2-20261125-2006.json (v2 scorer, final checks). fields_ok/fields counts extra rules as fields; gold_* leaves them out. errors_in_passing_draft is the safety number: errors in a draft that passed every check.",
+  "results_file": "propel/baseline/results/golden-candidates-v2-step2-20261125-2006.json",
+  "sources": {
+    "mcd-lcd-l39237": {"set": "development", "fields_ok": 38, "fields": 40, "gold_fields_ok": 38, "gold_fields": 40, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 0, "passes_every_check": true, "errors_in_passing_draft": 2},
+    "mcd-article-a58982": {"set": "development", "fields_ok": 11, "fields": 21, "gold_fields_ok": 11, "gold_fields": 16, "rules_missed": 0, "rules_invented": 5, "meaning_errors": 26, "passes_every_check": false, "errors_in_passing_draft": 0},
+    "ecfr-42-422-568": {"set": "development", "fields_ok": 13, "fields": 13, "gold_fields_ok": 13, "gold_fields": 13, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 0, "passes_every_check": true, "errors_in_passing_draft": 0},
+    "cfr-42-422-572": {"set": "development", "fields_ok": 13, "fields": 13, "gold_fields_ok": 13, "gold_fields": 13, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 0, "passes_every_check": true, "errors_in_passing_draft": 0},
+    "uhc-ma-pa-list": {"set": "development", "fields_ok": 26, "fields": 32, "gold_fields_ok": 26, "gold_fields": 32, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 8, "passes_every_check": true, "errors_in_passing_draft": 7},
+    "cms-pa-programs": {"set": "development", "fields_ok": 26, "fields": 36, "gold_fields_ok": 26, "gold_fields": 36, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 0, "passes_every_check": false, "errors_in_passing_draft": 0},
+    "mcd-lcd-l34356": {"set": "held_out", "fields_ok": 44, "fields": 48, "gold_fields_ok": 44, "gold_fields": 48, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 0, "passes_every_check": false, "errors_in_passing_draft": 0},
+    "mcd-article-a56462": {"set": "held_out", "fields_ok": 5, "fields": 17, "gold_fields_ok": 5, "gold_fields": 15, "rules_missed": 1, "rules_invented": 2, "meaning_errors": 0, "passes_every_check": true, "errors_in_passing_draft": 12},
+    "uhc-ma-partb-step-therapy": {"set": "held_out", "fields_ok": 8, "fields": 15, "gold_fields_ok": 8, "gold_fields": 15, "rules_missed": 0, "rules_invented": 0, "meaning_errors": 10, "passes_every_check": true, "errors_in_passing_draft": 8}
+  },
+  "totals": {
+    "development": {"fields_ok": 127, "fields": 155, "errors_in_passing_drafts": 9},
+    "held_out": {"fields_ok": 57, "fields": 80, "errors_in_passing_drafts": 20},
+    "all": {"fields_ok": 184, "fields": 235, "errors_in_passing_drafts": 29}
+  }
+}

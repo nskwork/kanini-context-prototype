@@ -1,0 +1,1 @@
+{"message": {"content": "{\"labels\":[{\"id\":\"p005.03\",\"about\":[\"none\"],\"type\":\"other\",\"qualifiers\":[],\"continues\":null}]}"}, "usage": {"in": 1124, "out": 554, "finish": "stop", "usd": 0.001389, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "second-label", "at": "2026-12-02T16:17:38"}

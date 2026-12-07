@@ -1,0 +1,71 @@
+{
+ "source_id": "mcd-article-a56462",
+ "rule_kind": "coverage_criteria",
+ "example": {
+  "kind": "coverage_criteria",
+  "page": 9,
+  "quote": "For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis.",
+  "section": "ICD-10-CM Codes that Support Medical Necessity",
+  "item": "Group 2",
+  "subject": {
+   "concept": "esa-ckd-nd"
+  },
+  "conditions": [
+   {
+    "fact": "dialysis_status",
+    "op": "in",
+    "value": [
+     "none"
+    ]
+   }
+  ],
+  "criteria": {
+   "logic": "all",
+   "groups": [
+    {
+     "logic": "all",
+     "tests": [
+      {
+       "element": "ICD10CM|D63.1",
+       "op": "includes",
+       "value": "D63.1",
+       "unit": null,
+       "lookback": null,
+       "when": "both",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    },
+    {
+     "logic": "all",
+     "tests": [
+      {
+       "element": "ICD10CM|ckd-not-on-dialysis",
+       "op": "includes_any",
+       "value": [
+        "I12.0",
+        "I12.9",
+        "I13.0",
+        "I13.10",
+        "I13.11",
+        "I13.2",
+        "N18.30",
+        "N18.31",
+        "N18.32",
+        "N18.4",
+        "N18.5"
+       ],
+       "unit": null,
+       "lookback": null,
+       "when": "both",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    }
+   ],
+   "indication": "Diagnoses that support medical necessity for CKD not yet on dialysis (ICD-10-CM Group 2)",
+   "applies_when": null
+  },
+  "basis": "stated"
+ }
+}

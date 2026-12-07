@@ -1,0 +1,1 @@
+{"message": {"content": "{\"same_meaning\":\"no\",\"differs\":\"who and what it applies to (sentence adds 'every item and service' which is not stated in the document)\"}"}, "usage": {"in": 260, "out": 2095, "finish": "stop", "usd": 0.004255, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "readback", "at": "2026-12-02T16:10:10"}

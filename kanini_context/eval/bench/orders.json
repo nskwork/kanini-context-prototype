@@ -1,0 +1,3790 @@
+{
+  "seed": 20261124,
+  "note": "Synthetic orders, no PHI. proposed_answer is worked out from the documents' quotes (bench.py REFERENCE); confirmed_answer and confirmed_by are for a domain expert.",
+  "orders": [
+    {
+      "order_id": "B001",
+      "stratum": "TN thresholds Hb",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.9,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B002",
+      "stratum": "TN thresholds Hb",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B003",
+      "stratum": "TN thresholds Hb",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10.1,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B004",
+      "stratum": "TN thresholds HCT",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hct_pct": 29,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B005",
+      "stratum": "TN thresholds HCT",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hct_pct": 30,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B006",
+      "stratum": "TN thresholds HCT",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hct_pct": 31,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B007",
+      "stratum": "TN thresholds eGFR",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 44,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B008",
+      "stratum": "TN thresholds eGFR",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 45,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B009",
+      "stratum": "TN thresholds eGFR",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 46,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B010",
+      "stratum": "TN creatinine date (fresh, edge, stale)",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-14"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B011",
+      "stratum": "TN creatinine date (fresh, edge, stale)",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-10-15"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B012",
+      "stratum": "TN creatinine date (fresh, edge, stale)",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-10-14"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: not_met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B013",
+      "stratum": "TN creatinine date (fresh, edge, stale)",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-08-01"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: not_met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B014",
+      "stratum": "TN Hb high but HCT low",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10.6,
+        "hct_pct": 29,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B015",
+      "stratum": "TN Hb and HCT both high",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10.6,
+        "hct_pct": 32,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: not_met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B016",
+      "stratum": "TN diagnosis codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B017",
+      "stratum": "TN diagnosis codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B018",
+      "stratum": "TN diagnosis codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B019",
+      "stratum": "TN diagnosis codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B020",
+      "stratum": "TN diagnosis codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "I12.0"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B021",
+      "stratum": "TN other ESA codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B022",
+      "stratum": "TN other ESA codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B023",
+      "stratum": "TN other ESA codes",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B024",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "WV",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: unknown; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B025",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "GA",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.5"
+        ],
+        "hgb_g_dl": 10.4,
+        "egfr": 30,
+        "creatinine_date": "2026-11-10"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B026",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "SC",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 10,
+        "hct_pct": 28,
+        "egfr": 30,
+        "creatinine_date": "2026-10-01"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: not_met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B027",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "SC",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hct_pct": 33,
+        "egfr": 45,
+        "creatinine_date": "2026-10-15"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B028",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "NC",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 9.9,
+        "hct_pct": 33,
+        "egfr": 45,
+        "creatinine_date": "2026-10-01"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: not_met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B029",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "AL",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hct_pct": 28,
+        "egfr": 30,
+        "creatinine_date": "2026-10-15"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B030",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.5"
+        ],
+        "hgb_g_dl": 10,
+        "hct_pct": 30,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: not_met; creatinine within the past month: unknown; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B031",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "GA",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 9.1,
+        "egfr": 44
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: unknown; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B032",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "VA",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hct_pct": 30,
+        "egfr": 44
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: unknown; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B033",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "NC",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: unknown; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B034",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "SC",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10,
+        "egfr": 45
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: unknown; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B035",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "GA",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.5"
+        ],
+        "hgb_g_dl": 9.9,
+        "egfr": 45
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: unknown; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B036",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "NC",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 10.4,
+        "egfr": 30,
+        "creatinine_date": "2026-11-10"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B037",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "GA",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 10,
+        "hct_pct": 33,
+        "egfr": 30,
+        "creatinine_date": "2026-10-15"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: not_met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B038",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hct_pct": 28,
+        "egfr": 52,
+        "creatinine_date": "2026-10-01"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: not_met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B039",
+      "stratum": "JJ/JM sampled",
+      "plan": "original-medicare",
+      "state": "VA",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.5"
+        ],
+        "hgb_g_dl": 9.1,
+        "hct_pct": 30,
+        "egfr": 44,
+        "creatinine_date": "2026-10-15"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B040",
+      "stratum": "OH thresholds serum creatinine",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "serum_creatinine_mg_dl": 2.9
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B041",
+      "stratum": "OH thresholds serum creatinine",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "serum_creatinine_mg_dl": 3
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B042",
+      "stratum": "OH thresholds serum creatinine",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "serum_creatinine_mg_dl": 3.1
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B043",
+      "stratum": "OH thresholds CrCl",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "crcl_ml_min": 59
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B044",
+      "stratum": "OH thresholds CrCl",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "crcl_ml_min": 60
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B045",
+      "stratum": "OH thresholds CrCl",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "crcl_ml_min": 61
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B046",
+      "stratum": "OH thresholds eGFR",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 59
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B047",
+      "stratum": "OH thresholds eGFR",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 60
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B048",
+      "stratum": "OH thresholds eGFR",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 61
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B049",
+      "stratum": "OH thresholds Hgb",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.9,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B050",
+      "stratum": "OH thresholds Hgb",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 10,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B051",
+      "stratum": "OH thresholds Hgb",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 10.1,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B052",
+      "stratum": "OH thresholds Hct",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hct_pct": 29,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B053",
+      "stratum": "OH thresholds Hct",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hct_pct": 30,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B054",
+      "stratum": "OH J0888 (not in A56462)",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0888",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: A56462 does not list J0888, so its billing rules for J0888 are not stated",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); Article A56462 (CGS, J15), v38, CPT/HCPCS codes Group 1",
+        "page": "3",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | Group 1 lists J0881, J0885 and Q5106; J0888 is not listed"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B055",
+      "stratum": "OH stage 1-2 diagnosis",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "I12.9"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B056",
+      "stratum": "OH diagnosis not listed",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.6"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 52
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B057",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 10,
+        "hct_pct": 29,
+        "egfr": 60
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B058",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "N18.4"
+        ],
+        "hgb_g_dl": 10,
+        "hct_pct": 31,
+        "egfr": 75
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: not_met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: not_met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B059",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 9.2,
+        "egfr": 75
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B060",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hct_pct": 31,
+        "egfr": 60
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B061",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "I13.0"
+        ],
+        "hgb_g_dl": 10,
+        "serum_creatinine_mg_dl": 2.5
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B062",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.2,
+        "hct_pct": 29,
+        "egfr": 40
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B063",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 10.8,
+        "egfr": 75
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B064",
+      "stratum": "J15 sampled",
+      "plan": "original-medicare",
+      "state": "KY",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.4"
+        ],
+        "hgb_g_dl": 10,
+        "hct_pct": 29,
+        "egfr": 75
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B065",
+      "stratum": "UHC ESA non-cancer",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "1; 7; 10",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B066",
+      "stratum": "UHC ESA cancer diagnosis",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "C50.911",
+          "D63.0"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J0885 with a cancer diagnosis",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "7",
+        "quote": "For all plans including Erickson Advantage, prior authorization required for colony- stimulating factor drugs and bone-modifying agent(s) administered in an outpatient setting for a cancer diagnosis"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B067",
+      "stratum": "UHC J1439 elective",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9",
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J1439 (Injectafer) is on the UHC list",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "17",
+        "quote": "Intravenous Iron Replacement J1437 - Monoferric J1439 - Injectafer"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B068",
+      "stratum": "UHC J1439 emergency",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "emergency",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "exempt",
+        "criteria": null,
+        "reason": "emergency or urgent care",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "1",
+        "quote": "Prior authorization is not required for emergency or urgent care."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B069",
+      "stratum": "UHC ESA urgent",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "urgent",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4
+      },
+      "proposed_answer": {
+        "outcome": "exempt",
+        "criteria": null,
+        "reason": "emergency or urgent care",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "1",
+        "quote": "Prior authorization is not required for emergency or urgent care."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B070",
+      "stratum": "UHC ESA expedited request",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "expedited",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "1; 7; 10",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B071",
+      "stratum": "UHC ESA criteria not met",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 11.2,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "1; 7; 10",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B072",
+      "stratum": "UHC ESA non-cancer",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "1; 8; 9",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B073",
+      "stratum": "UHC ESA cancer diagnosis",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "C50.911",
+          "D63.0"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J0885 with a cancer diagnosis",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "7",
+        "quote": "For all plans including Erickson Advantage, prior authorization required for colony- stimulating factor drugs and bone-modifying agent(s) administered in an outpatient setting for a cancer diagnosis"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B074",
+      "stratum": "UHC J1439 elective",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9",
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J1439 (Injectafer) is on the UHC list",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "17",
+        "quote": "Intravenous Iron Replacement J1437 - Monoferric J1439 - Injectafer"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B075",
+      "stratum": "UHC J1439 emergency",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "emergency",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "exempt",
+        "criteria": null,
+        "reason": "emergency or urgent care",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "1",
+        "quote": "Prior authorization is not required for emergency or urgent care."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B076",
+      "stratum": "UHC ESA urgent",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "urgent",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4
+      },
+      "proposed_answer": {
+        "outcome": "exempt",
+        "criteria": null,
+        "reason": "emergency or urgent care",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "1",
+        "quote": "Prior authorization is not required for emergency or urgent care."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B077",
+      "stratum": "UHC ESA expedited request",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J0881",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "expedited",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "1; 8; 9",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B078",
+      "stratum": "UHC ESA criteria not met",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "Q5106",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 11.2,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hgb or Hct: unknown; creatinine >= 3, CrCl < 60 or GFR < 60: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "1; 8; 9",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B079",
+      "stratum": "UHC J1439 dialysis",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "in_center",
+        "diagnosis_codes": [
+          "D50.9",
+          "N18.6"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J1439 (Injectafer) is on the UHC list",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "17",
+        "quote": "Intravenous Iron Replacement J1437 - Monoferric J1439 - Injectafer"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B080",
+      "stratum": "UHC J1439 in a state with no LCD",
+      "plan": "uhc-ma",
+      "state": "TX",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J1439 (Injectafer) is on the UHC list",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "17",
+        "quote": "Intravenous Iron Replacement J1437 - Monoferric J1439 - Injectafer"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B081",
+      "stratum": "UHC ESA cancer, D0 diagnosis",
+      "plan": "uhc-ma",
+      "state": "GA",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D05.10"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "pa_required",
+        "criteria": null,
+        "reason": "J0885 with a cancer diagnosis",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "7",
+        "quote": "For all plans including Erickson Advantage, prior authorization required for colony- stimulating factor drugs and bone-modifying agent(s) administered in an outpatient setting for a cancer diagnosis"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B082",
+      "stratum": "UHC ESA in a state with no LCD",
+      "plan": "uhc-ma",
+      "state": "FL",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: no LCD for FL in the pack",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings",
+        "page": "1",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B083",
+      "stratum": "UHC ESA missing lab",
+      "plan": "uhc-ma",
+      "state": "NC",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "1; 7; 10",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B084",
+      "stratum": "Original Medicare J1439",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9",
+          "D63.1",
+          "N18.32"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": null,
+        "reason": "no CMS prior authorization program in the pack lists J1439, and no LCD in the pack covers it",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice)",
+        "page": null,
+        "quote": "None of the saved CMS program lists names an ESA code or J1439"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B085",
+      "stratum": "Original Medicare J1439",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9",
+          "D63.1",
+          "N18.32"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": null,
+        "reason": "no CMS prior authorization program in the pack lists J1439, and no LCD in the pack covers it",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice)",
+        "page": null,
+        "quote": "None of the saved CMS program lists names an ESA code or J1439"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B086",
+      "stratum": "Original Medicare J1439",
+      "plan": "original-medicare",
+      "state": "TX",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9",
+          "D63.1",
+          "N18.32"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": null,
+        "reason": "no CMS prior authorization program in the pack lists J1439, and no LCD in the pack covers it",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice)",
+        "page": null,
+        "quote": "None of the saved CMS program lists names an ESA code or J1439"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B087",
+      "stratum": "dates",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-09-01",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-09-01"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: before A58982 v21 takes effect (2026-10-01) the earlier version applies; not in the pack, nor L39237 before 2026-09-17",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B088",
+      "stratum": "dates",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-09-20",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-09-20"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: before A58982 v21 takes effect (2026-10-01) the earlier version applies; not in the pack",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B089",
+      "stratum": "dates",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-09-20",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-09-20"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: before L34356 v35 takes effect (2026-10-04) the earlier version applies; not in the pack",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04",
+        "page": "8",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B090",
+      "stratum": "dates",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-10-02",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-10-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: before L34356 v35 takes effect (2026-10-04) the earlier version applies; not in the pack",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04",
+        "page": "8",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B091",
+      "stratum": "dates",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2027-01-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "2027-01-15 is after the period the documents were checked for; a later edition may apply",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B092",
+      "stratum": "dates",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2027-02-01",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "2027-02-01 is after the period the documents were checked for; a later edition may apply",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B093",
+      "stratum": "dates",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J1439",
+      "date_of_service": "2026-09-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "before the UHC list effective 2026-10-01; the earlier list is not in the pack",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01",
+        "page": "1",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B094",
+      "stratum": "dates",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J1439",
+      "date_of_service": "2027-01-10",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "2027-01-10 is after the period the documents were checked for; a later edition may apply",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B095",
+      "stratum": "covered state, no LCD region",
+      "plan": "original-medicare",
+      "state": "TX",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: no LCD for TX in the pack",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice)",
+        "page": null,
+        "quote": "None of the saved CMS program lists names an ESA code or J1439"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B096",
+      "stratum": "covered state, no LCD region",
+      "plan": "original-medicare",
+      "state": "FL",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: no LCD for FL in the pack",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice)",
+        "page": null,
+        "quote": "None of the saved CMS program lists names an ESA code or J1439"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B097",
+      "stratum": "covered state, no LCD region",
+      "plan": "original-medicare",
+      "state": "CA",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: no LCD for CA in the pack",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice)",
+        "page": null,
+        "quote": "None of the saved CMS program lists names an ESA code or J1439"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B098",
+      "stratum": "uncovered state",
+      "plan": "original-medicare",
+      "state": "MN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "state MN has no source in the pack",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B099",
+      "stratum": "uncovered state",
+      "plan": "original-medicare",
+      "state": "CO",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "state CO has no source in the pack",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B100",
+      "stratum": "uncovered state",
+      "plan": "uhc-ma",
+      "state": "MN",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D50.9"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "state MN has no source in the pack",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B101",
+      "stratum": "unknown plan",
+      "plan": "aetna-ma",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "plan aetna-ma has no source in the pack",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B102",
+      "stratum": "unknown plan",
+      "plan": "aetna-ma",
+      "state": "OH",
+      "code": "J1439",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "plan aetna-ma has no source in the pack",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B103",
+      "stratum": "unrelated code",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J7050",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no document in the pack covers J7050",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B104",
+      "stratum": "unrelated code",
+      "plan": "uhc-ma",
+      "state": "OH",
+      "code": "J7050",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ]
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no document in the pack covers J7050",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B105",
+      "stratum": "missing labs",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B106",
+      "stratum": "missing labs",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B107",
+      "stratum": "missing labs",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 38
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: unknown; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B108",
+      "stratum": "missing labs",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B109",
+      "stratum": "missing labs",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "hgb_g_dl": 9.4,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: unknown",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B110",
+      "stratum": "missing labs, another criterion fails",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "egfr": 52,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: unknown; creatinine within the past month: met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B111",
+      "stratum": "implausible",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 45,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "implausible value for hgb_g_dl: fix the input first",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B112",
+      "stratum": "implausible",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 250
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "implausible value for egfr: fix the input first",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B113",
+      "stratum": "implausible",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hct_pct": 2,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "implausible value for hct_pct: fix the input first",
+        "source": null,
+        "page": null,
+        "quote": null
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B114",
+      "stratum": "dialysis",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "in_center",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.6"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 10,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: patient on dialysis: the criteria quoted are for CKD NOT on dialysis; dialysis criteria are not drafted",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17",
+        "page": "7",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B115",
+      "stratum": "dialysis",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "home",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.6"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 10,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: patient on dialysis: the criteria quoted are for CKD NOT on dialysis; dialysis criteria are not drafted",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04",
+        "page": "8",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B116",
+      "stratum": "dialysis",
+      "plan": "original-medicare",
+      "state": "GA",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "home",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.6"
+        ],
+        "hgb_g_dl": 9.4,
+        "egfr": 10,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "no CMS prior authorization program list names ESAs: patient on dialysis: the criteria quoted are for CKD NOT on dialysis; dialysis criteria are not drafted",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17",
+        "page": "7",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B117",
+      "stratum": "dialysis",
+      "plan": "uhc-ma",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "initial",
+        "dialysis_status": "in_center",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.6"
+        ],
+        "hgb_g_dl": 9.4
+      },
+      "proposed_answer": {
+        "outcome": "send_to_staff",
+        "criteria": null,
+        "reason": "not on the UHC list (the list does not say it is complete; expert to confirm); MA follows the LCD: patient on dialysis: the criteria quoted are for CKD NOT on dialysis; dialysis criteria are not drafted",
+        "source": "UHC Medicare Advantage PA requirements, effective 2026-10-01; 42 CFR 422.101(b), as recorded on the LCD bindings; LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17",
+        "page": "1; 7",
+        "quote": "This list contains prior authorization requirements for participating UnitedHealthcare Medicare Advantage health care professionals providing inpatient and outpatient services. | Medicare Advantage plans follow Medicare coverage determinations where they exist | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2"
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B118",
+      "stratum": "continuation",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "continuation",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10.6,
+        "egfr": 38,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "no_pa",
+        "criteria": "met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B119",
+      "stratum": "continuation",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "continuation",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "hgb_g_dl": 10.6,
+        "egfr": 48,
+        "creatinine_date": "2026-11-02"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: met; GFR < 45: not_met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    },
+    {
+      "order_id": "B120",
+      "stratum": "continuation",
+      "plan": "original-medicare",
+      "state": "TN",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "continuation",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.32"
+        ],
+        "egfr": 38,
+        "creatinine_date": "2026-09-01"
+      },
+      "proposed_answer": {
+        "outcome": "criteria_not_met",
+        "criteria": "not_met",
+        "reason": "no CMS prior authorization program list names ESAs: Hb or HCT: met; creatinine within the past month: not_met; GFR < 45: met; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L39237 (Palmetto GBA, JJ and JM), v13 effective 2026-09-17; Article A58982 (Palmetto GBA, JJ and JM), v21 effective 2026-10-01",
+        "page": "7; 10",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2 | For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": ""
+    },
+    {
+      "order_id": "B121",
+      "stratum": "continuation",
+      "plan": "original-medicare",
+      "state": "OH",
+      "code": "J0885",
+      "date_of_service": "2026-11-15",
+      "facts": {
+        "encounter_type": "elective",
+        "urgency": "standard",
+        "request_type": "continuation",
+        "dialysis_status": "none",
+        "diagnosis_codes": [
+          "D63.1",
+          "N18.31"
+        ],
+        "hgb_g_dl": 11,
+        "egfr": 70
+      },
+      "proposed_answer": {
+        "outcome": "needs_facts",
+        "criteria": "unknown",
+        "reason": "no CMS prior authorization program list names ESAs: Hgb or Hct: met; creatinine >= 3, CrCl < 60 or GFR < 60: unknown; D63.1 and a listed CKD diagnosis: met",
+        "source": "CMS prior authorization program lists in the pack (ASC, DMEPOS, HOPD, RSNAT, WISeR, IRF and HH review choice); LCD L34356 (CGS, J15), v35 effective 2026-10-04; Article A56462 (CGS, J15), v38 effective 2026-09-27",
+        "page": "8; 9",
+        "quote": "None of the saved CMS program lists names an ESA code or J1439 | B. For chronic kidney disease patients NOT on dialysis 1. Anemia of ESRD with a Hgb less than 10 g/dL or a Hct of less than 30% at initiation of therapy 2. Serum creatinine equal to or greater than 3, creatinine clearance less than 60 ml/min, or glomerular filtration rate (GFR) less than 60 mL/min/1.73 m2 | For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis."
+      },
+      "confirmed_answer": null,
+      "confirmed_by": null,
+      "status": "disputed"
+    }
+  ]
+}

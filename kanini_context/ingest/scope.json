@@ -1,0 +1,64 @@
+{
+  "about": "What the ingestion agent drafts. Written from the use case (the synthetic orders in kanini_context/eval/bench/orders.json: Part B drug orders for ESA therapy for anemia of CKD not on dialysis, and IV iron) and the registry (db/registry.sql: rule kinds, facts, data elements, value sets). Not built from any approved rule file. Anything a document says that is outside this list goes to not_drafted with a reason, so the approver still sees it.",
+  "use_case": "Prior authorization and coverage for physician-administered Part B drugs: an erythropoiesis stimulating agent (ESA) for anemia of chronic kidney disease in a patient not on dialysis, and intravenous iron (ferric carboxymaltose, Injectafer). Original Medicare and Medicare Advantage.",
+  "concepts": [
+    {
+      "key": "esa-ckd-nd",
+      "label": "ESA for anemia of CKD, patient not on dialysis",
+      "definition": "Erythropoiesis stimulating agent (ESA) therapy for anemia of chronic kidney disease, patient not on dialysis (non-ESRD use)",
+      "item_type": "drug",
+      "codes": ["HCPCS|J0881", "HCPCS|J0885", "HCPCS|J0888", "HCPCS|Q5106"],
+      "code_source": "HCPCS Level II descriptors that say non-ESRD use (darbepoetin alfa, epoetin alfa, epoetin beta, epoetin alfa-epbx); the codes the use case orders",
+      "words": ["erythropoie", "\\bESAs?\\b", "epoetin", "darbepoetin", "Retacrit", "Aranesp", "Procrit", "Epogen", "Mircera"],
+      "indication_words": ["chronic kidney disease", "\\bCKD\\b", "not on dialysis", "not yet on dialysis", "non-dialysis", "non-ESRD"],
+      "diagnosis_codes": ["ICD10CM|D63.1"]
+    },
+    {
+      "key": "iv-iron",
+      "label": "IV iron, ferric carboxymaltose",
+      "definition": "Intravenous iron replacement with ferric carboxymaltose (Injectafer)",
+      "item_type": "drug",
+      "codes": ["HCPCS|J1439"],
+      "code_source": "HCPCS J1439, injection, ferric carboxymaltose, 1 mg; the code the use case orders",
+      "words": ["Injectafer", "ferric carboxymaltose", "intravenous iron", "\\bIV iron\\b"],
+      "indication_words": ["iron deficiency anemia", "chronic kidney disease"],
+      "diagnosis_codes": []
+    }
+  ],
+  "value_sets": {
+    "vs:all-drugs": "Every drug code: a rule a source states for all Part B drug requests (for example a decision timeframe for a Part B drug)",
+    "vs:all-items": "Every item and service: a rule a source states for all requests (for example an exemption for emergency or urgent care)"
+  },
+  "rule_kinds": {
+    "coverage_criteria": "The coverage criteria for an in-scope concept's indication in the use case: CKD not on dialysis (ESA). One rule per indication.",
+    "approval_required": "Whether prior authorization is required for an in-scope code (one rule per code and stated condition).",
+    "exemption": "An exemption from prior authorization that applies to every item, such as emergency or urgent care.",
+    "documentation_requirement": "Documentation or step therapy an in-scope code needs before it is covered.",
+    "decision_timeframe": "How fast a plan must decide a request for a Part B drug (standard and expedited hours). Timeframes for items or services that are not Part B drugs are out of scope.",
+    "pa_program": "For the CMS program screen only: a named Original Medicare prior authorization program, its places and dates, and the list it covers."
+  },
+  "out_of_scope": [
+    {"key": "notice", "reason": "Notice content, form or delivery (what a denial or decision notice must say, oral and written notice)", "words": ["\\bnotice of\\b", "written notice", "oral notice", "content of the notice", "form and content", "notify the enrollee in writing", "confirmation of oral notice"]},
+    {"key": "extension", "reason": "Extensions of a timeframe and their conditions", "words": ["\\bmay extend\\b", "\\bextension\\b", "when timeframe may be extended", "notice of extension"]},
+    {"key": "dismissal", "reason": "Dismissing a request, and vacating a dismissal", "words": ["\\bdismiss", "vacat"]},
+    {"key": "withdrawal", "reason": "Withdrawing a request", "words": ["\\bwithdraw"]},
+    {"key": "payment_request", "reason": "Requests for payment and prompt payment", "words": ["requests? for payment", "prompt payment", "payment denials"]},
+    {"key": "filing", "reason": "How and where a request is filed (orally or in writing)", "words": ["method and place for filing", "orally or in writing"]},
+    {"key": "items_services_timeframe", "reason": "Timeframes for items or services that are not Part B drugs (the use case orders Part B drugs)", "words": ["requests? for (?:a )?service or item", "for a service or item", "requests for services or items"]},
+    {"key": "expedite_decision", "reason": "Whether to expedite, and what happens when a request to expedite is denied", "words": ["decide whether to expedite", "actions following denial", "punitive action"]},
+    {"key": "noncontract_info", "reason": "Requesting information from noncontract providers", "words": ["noncontract provider"]},
+    {"key": "failure_to_notify", "reason": "The effect of failing to give timely notice", "words": ["effect of failure", "failure itself constitutes"]},
+    {"key": "esa_dialysis", "reason": "ESA for patients on dialysis or with ESRD: another ESA indication", "words": ["on dialysis", "\\bESRD\\b", "end stage renal disease", "dialysis facility"], "unless_words": ["not on dialysis", "not yet on dialysis", "non-ESRD", "NOT on dialysis", "non-dialysis"]},
+    {"key": "esa_chemotherapy", "reason": "ESA for anemia caused by cancer chemotherapy: another ESA indication", "words": ["chemotherapy", "myelosuppressive", "cancer"]},
+    {"key": "esa_hiv", "reason": "ESA for anemia in HIV treated with zidovudine: another ESA indication", "words": ["\\bHIV\\b", "zidovudine", "\\bAZT\\b"]},
+    {"key": "esa_surgery", "reason": "ESA to reduce transfusion in elective surgery: another ESA indication", "words": ["surgery", "surgical", "perioperative", "transfusion"]},
+    {"key": "esa_mds", "reason": "ESA for myelodysplastic syndrome: another ESA indication", "words": ["myelodysplastic", "\\bMDS\\b"]},
+    {"key": "other_codes", "reason": "Codes outside the use case (other drugs and services, including the ESA codes for ESRD on dialysis and other IV iron products)", "words": []}
+  ],
+  "siblings": {
+    "mcd-lcd-l39237": ["mcd-lcd-l34356"],
+    "mcd-lcd-l34356": ["mcd-lcd-l39237"],
+    "mcd-article-a58982": ["mcd-article-a56462"],
+    "mcd-article-a56462": ["mcd-article-a58982"]
+  }
+}

@@ -1,0 +1,82 @@
+{
+ "source_id": "mcd-lcd-l39237",
+ "rule_kind": "coverage_criteria",
+ "example": {
+  "kind": "coverage_criteria",
+  "page": 7,
+  "quote": "B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 45 mL/min/1.73 m2",
+  "section": "Coverage Indications, Limitations, and/or Medical Necessity",
+  "item": "Coverage Criteria B",
+  "subject": {
+   "concept": "esa-ckd-nd"
+  },
+  "conditions": [
+   {
+    "fact": "dialysis_status",
+    "op": "in",
+    "value": [
+     "none"
+    ]
+   }
+  ],
+  "criteria": {
+   "logic": "all",
+   "groups": [
+    {
+     "logic": "any",
+     "tests": [
+      {
+       "element": "LOINC|718-7",
+       "op": "lt",
+       "value": 10,
+       "unit": "g/dL",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      },
+      {
+       "element": "LOINC|4544-3",
+       "op": "lt",
+       "value": 30,
+       "unit": "%",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    },
+    {
+     "logic": "all",
+     "tests": [
+      {
+       "element": "LOINC|2160-0|date",
+       "op": "present",
+       "value": null,
+       "unit": null,
+       "lookback": "1 month",
+       "when": "both",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    },
+    {
+     "logic": "all",
+     "tests": [
+      {
+       "element": "LOINC|98979-8",
+       "op": "lt",
+       "value": 45,
+       "unit": "mL/min/{1.73_m2}",
+       "lookback": null,
+       "when": "initial",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    }
+   ],
+   "indication": "Anemia of CKD, patient not on dialysis (Coverage Criteria B)",
+   "applies_when": null
+  },
+  "basis": "stated"
+ }
+}

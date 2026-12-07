@@ -1,0 +1,11 @@
+{
+  "about": "Ingestion agent v3: which sources shape the pipeline (development) and which are scored once, at the end, after the code is frozen (held out). The held-out documents were seen during the first validation run and v2; they are held out from v3's design only, not new to the project. A sibling pair (L34356 with A56462) is kept together.",
+  "development": ["mcd-lcd-l39237", "mcd-article-a58982", "ecfr-42-422-568", "cfr-42-422-572", "uhc-ma-pa-list", "cms-pa-programs"],
+  "held_out": ["mcd-lcd-l34356", "mcd-article-a56462", "uhc-ma-partb-step-therapy"],
+  "gold_disputed": {
+    "mcd-lcd-l34356": {
+      "note": "Initial against continuation for the kidney-function tests (bench orders B119 and B121): does the GFR, creatinine clearance or serum creatinine test apply to a continuation request? Scored, and listed separately.",
+      "fields": ["requirement LOINC|98979-8 when", "requirement LOINC|2164-2 when", "requirement LOINC|2160-0 when", "requirement LOINC|2160-0|date when"]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "source_id": "mcd-article-a58982",
+ "rule_kind": "coverage_criteria",
+ "example": {
+  "kind": "coverage_criteria",
+  "page": 10,
+  "quote": "For patients with CKD who are not on dialysis, a diagnosis code of D63.1 a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106.",
+  "section": "Article Text",
+  "item": "CKD NOT on Dialysis",
+  "subject": {
+   "concept": "esa-ckd-nd"
+  },
+  "conditions": [
+   {
+    "fact": "dialysis_status",
+    "op": "in",
+    "value": [
+     "none"
+    ]
+   }
+  ],
+  "criteria": {
+   "logic": "all",
+   "groups": [
+    {
+     "logic": "all",
+     "tests": [
+      {
+       "element": "ICD10CM|D63.1",
+       "op": "includes",
+       "value": "D63.1",
+       "unit": null,
+       "lookback": null,
+       "when": "both",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    },
+    {
+     "logic": "all",
+     "tests": [
+      {
+       "element": "ICD10CM|ckd-not-on-dialysis",
+       "op": "includes_any",
+       "value": [
+        "I12.0",
+        "I13.11",
+        "I13.2",
+        "N18.32",
+        "N18.4",
+        "N18.5"
+       ],
+       "unit": null,
+       "lookback": null,
+       "when": "both",
+       "as_written": "(the words of the quote for this test)"
+      }
+     ]
+    }
+   ],
+   "indication": "Diagnoses that must be billed for CKD not on dialysis",
+   "applies_when": null
+  },
+  "basis": "stated"
+ }
+}

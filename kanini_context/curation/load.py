@@ -125,6 +125,10 @@ def review_of(d: dict, test_review: bool) -> tuple[list[str], str | None, str | 
     """(approvers, exception, approval date). Two different approvers are the rule; one approver needs a recorded
     exception (curation/approve.py records the prototype scope's one-engineer check)."""
     rv = d["review"]
+    if rv.get("status") == "draft" or d.get("extracted_by") == "ingestion_agent":
+        # an ingestion agent's draft is never loaded, not even into a TEST build: a person approves the rule file first
+        raise LoadError("a draft is never loaded: review.status is draft (an ingestion agent's output); "
+                        "a reviewer writes the approved file in kanini_context/rules/")
     approvers = list({x.strip().casefold(): x.strip() for x in rv.get("reviewed_by", []) if x and x.strip()}.values())   # one person counts once
     exception = rv.get("review_exception")
     if not approvers:

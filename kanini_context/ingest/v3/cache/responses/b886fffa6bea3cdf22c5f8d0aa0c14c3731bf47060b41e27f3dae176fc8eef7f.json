@@ -1,0 +1,1 @@
+{"message": {"content": "{\"labels\":[{\"id\":\"p017.04\",\"about\":[\"esa-ckd-nd\"],\"type\":\"other\",\"qualifiers\":[\"non-dialysis requiring\"],\"continues\":null}]}"}, "usage": {"in": 1147, "out": 757, "finish": "stop", "usd": 0.001801, "cost_source": "list price"}, "model": "azure/gpt-5-mini", "provider": "azure", "part": "second-label", "at": "2026-12-03T08:03:28"}

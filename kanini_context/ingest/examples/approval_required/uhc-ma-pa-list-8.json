@@ -1,0 +1,35 @@
+{
+ "source_id": "uhc-ma-pa-list",
+ "rule_kind": "approval_required",
+ "example": {
+  "kind": "approval_required",
+  "page": 7,
+  "quote": "For all plans including Erickson Advantage, prior authorization required for colony- stimulating factor drugs and bone-modifying agent(s) administered in an outpatient setting for a cancer diagnosis",
+  "section": "Cancer supportive Care",
+  "item": null,
+  "subject": {
+   "code": "HCPCS|J0885"
+  },
+  "conditions": [
+   {
+    "fact": "diagnosis_codes",
+    "op": "prefix_overlaps",
+    "value": [
+     "C",
+     "D0"
+    ]
+   }
+  ],
+  "approval": {
+   "required": true,
+   "applies_to": null,
+   "submit_via": "Prior Authorization and Notification tool",
+   "code_cell": {
+    "page": 7,
+    "quote": "Erythropoiesis Stimulating Agents J0885"
+   }
+  },
+  "basis": "interpreted",
+  "mapping_confidence": 0.85
+ }
+}

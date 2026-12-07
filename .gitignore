@@ -35,3 +35,7 @@ propel/baseline/cache/
 
 # the source check's run log (kanini_context/sources/check_sources.py)
 kanini_context/sources/check_log.txt
+
+# ingestion agent: drafts for review (never loaded) and the model response cache
+kanini_context/ingest/drafts/
+kanini_context/ingest/cache/
