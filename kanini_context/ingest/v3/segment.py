@@ -77,7 +77,7 @@ def page_geometry(file_name: str) -> list[list[dict]]:
         for p in pdf.pages:
             out.append([{"text": l["text"], "x0": round(l["x0"], 1), "x1": round(l["x1"], 1), "top": round(l["top"], 1)}
                         for l in p.extract_text_lines()])
-    GEOM.mkdir(parents=True, exist_ok=True)
+    f.parent.mkdir(parents=True, exist_ok=True)   # a new copy sits in sources/raw/incoming/
     f.write_text(json.dumps(out), encoding="utf-8")
     return out
 
@@ -101,7 +101,7 @@ def page_tables(file_name: str) -> list[dict | None]:
     with pdfplumber.open(src) as pdf:
         for p in pdf.pages:
             out.append(_one_table(p))
-    GEOM.mkdir(parents=True, exist_ok=True)
+    f.parent.mkdir(parents=True, exist_ok=True)   # a new copy sits in sources/raw/incoming/
     f.write_text(json.dumps(out), encoding="utf-8")
     return out
 
