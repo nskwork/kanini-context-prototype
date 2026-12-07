@@ -1889,42 +1889,48 @@ window.PA_RESEARCH = {
       "Original Medicare",
       "UnitedHealthcare MA",
       "UnitedHealthcare commercial",
-      "Cigna commercial"
+      "Cigna commercial",
+      "CareSource Ohio Medicaid"
      ],
      [
       "Source",
       "NCD 110.10 [17]",
       "Part B Step Therapy Programs, effective 1 July 2026 [18]",
       "Policy 2026D0088S, effective 1 December 2026 [19]",
-      "IP0748, effective 15 October 2026 [20]"
+      "IP0748, effective 15 October 2026 [20]",
+      "OH-MED-P-366685, effective 1 July 2024 [51]"
      ],
      [
       "PA needed",
       "No. The NCD covers IV iron for dialysis patients on an ESA. No LCD for J1439 was verified",
       "Yes, for non-preferred products. Approval lasts 12 months [18]",
       "Yes [19]",
-      "\"Prior Authorization is required\" [20]"
+      "\"Prior Authorization is required\" [20]",
+      "\"Prior Authorization Required\". Approved for 3 months, then 6 more on reauthorization [51]"
      ],
      [
       "Step therapy",
       "None",
       "\"Trial of at least 3 weeks of therapy, to at least two of the preferred intravenous iron therapies each, resulting in minimal clinical response\"; or contraindication or intolerance to two; or \"Continuation of prior therapy within the past 365 days\" [18]",
       "Oral iron failure first. Then \"laboratory values demonstrating treatment failure to at least two\" IV irons, taken \"within 4 to 12 weeks following the last dose\" [19]",
-      "For \"IDA, Other\", oral iron tried and, \"According to the prescriber\", ineffective or intolerable. No IV step for that indication [20]"
+      "For \"IDA, Other\", oral iron tried and, \"According to the prescriber\", ineffective or intolerable. No IV step for that indication [20]",
+      "\"Inadequate response to 30 days of oral iron\", intolerance, or a reason oral iron is not appropriate; then \"inadequate response to at least 1 preferred alternative\" (Ferrlecit, Infed, Venofer) [51]"
      ],
      [
       "Labs",
       "None stated",
       "Not stated in the step policy",
       "Iron deficiency defined as \"Serum ferritin < 30 ng/mL or transferrin saturation (TSAT) < 20%\", with other limits for CKD and heart failure [19]",
-      "None in the criteria"
+      "None in the criteria",
+      "Both \"in the last 30 days\": hemoglobin \"<13 g/dL for male or <12 g/dL for female\" (other limits in pregnancy and for children), and \"Ferritin <100 ng/mL and/or TSAT (transferrin saturation) <20%\" [51]"
      ],
      [
       "Other",
       "",
       "A paid claim \"within the past 365 days\" counts as current therapy [18]",
       "A prescriber attestation that Injectafer \"would be expected to be superior\" [19]",
-      "CKD: prescribed by or with a nephrologist or hematologist [20]"
+      "CKD: prescribed by or with a nephrologist or hematologist [20]",
+      "Prescribed by or with a nephrologist, gastroenterologist, OB/GYN, dietician, hematologist/oncologist or cardiologist. Reauthorization: \"Chart notes/labs must show improvement\" [51]"
      ]
     ],
     "shows": "",
@@ -2261,6 +2267,21 @@ window.PA_RESEARCH = {
    "48": {
     "title": "Iowa Administrative Code, 441 IAC 78.28",
     "url": "https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf",
+    "notVerified": false
+   },
+   "49": {
+    "title": "CMS, Article A58982 Billing and Coding: Erythropoiesis Stimulating Agents (Palmetto GBA), version 21",
+    "url": "https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=58982&ver=21",
+    "notVerified": false
+   },
+   "50": {
+    "title": "CMS, Article A56462 Billing and Coding: Erythropoiesis Stimulating Agents (ESA) (CGS), version 38",
+    "url": "https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56462&ver=38",
+    "notVerified": false
+   },
+   "51": {
+    "title": "CareSource, Ohio Medicaid pharmacy policy IV Iron Products, OH-MED-P-366685, effective 1 July 2024",
+    "url": "https://www.caresource.com/documents/medicaid-oh-policy-pharmacy-iv-iron-products-20240708.pdf",
     "notVerified": false
    }
   }

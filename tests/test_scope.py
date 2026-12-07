@@ -32,7 +32,8 @@ def coverage_rules(out):
 def test_01_rules_loaded_with_sources(db):
     db.execute("LOAD 'age'")
     db.execute('SET search_path = ag_catalog, "$user", public')
-    rows = db.execute("""SELECT * FROM cypher('ref_2026_11', $$ MATCH (r:Rule)-[:SOURCED_FROM]->(s:Source)
+    graph = db.execute("SELECT name FROM ag_catalog.ag_graph WHERE name LIKE 'ref\\_%' ORDER BY name DESC LIMIT 1").fetchone()[0]
+    rows = db.execute(f"""SELECT * FROM cypher('{graph}', $$ MATCH (r:Rule)-[:SOURCED_FROM]->(s:Source)
                          RETURN r.id, s.doc, r.valid_from $$) AS (id agtype, doc agtype, valid_from agtype)""").fetchall()
     db.execute('SET search_path = "$user", public')
     got = {json.loads(i): (json.loads(d), json.loads(v)) for i, d, v in rows}
