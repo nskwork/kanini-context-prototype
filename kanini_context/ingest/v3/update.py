@@ -296,6 +296,10 @@ def update(sid: str, file: str | None, no_model: bool, extractor: str, max_usd: 
     return out
 
 
+def today() -> dt.date:
+    return dt.date.today()
+
+
 def accept(sid: str, by: str, log=print) -> int:
     """Take the newest update draft in: the new copy becomes the saved copy, the draft becomes the rule file (with no
     approval yet), and the change flag is marked reviewed."""
@@ -309,6 +313,12 @@ def accept(sid: str, by: str, log=print) -> int:
     rv = draft.pop("review")
     if rv.get("check_failures"):
         print("The draft fails its checks; fix it (or rerun the update) before taking it in:\n  " + "\n  ".join(rv["check_failures"]))
+        return 1
+    starts = (draft.get("edition") or {}).get("valid_from") or ""
+    if starts > f"{today():%Y-%m-%d}":
+        # A rule file holds one edition: taking the new one in now would drop the edition in force until then.
+        print(f"The new edition takes effect on {starts}. The current edition stays in force until then, so take the "
+              f"draft in on or after {starts}. Until then the change flag sends answers from {starts} to staff.")
         return 1
     approved = json.loads(rp.read_text(encoding="utf-8"))
     if approved["review"].get("reviewed_sha") != rv.get("base_sha"):

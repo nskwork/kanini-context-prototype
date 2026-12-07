@@ -144,3 +144,21 @@ def test_06_the_cap_counts_from_this_update(monkeypatch):
     monkeypatch.setattr(v3, "run_target", lambda *a, **k: {"rules": []})
     up.draft_with_agent(SID, "opus", 10.0, lambda m: None)
     assert seen["max_usd"] == 35.5
+
+
+def test_07_accept_waits_for_the_new_edition_to_take_effect(drafts, monkeypatch, capsys):
+    """A rule file holds one edition: an edition that starts later is taken in on or after its date, so the edition in
+    force until then stays in the release."""
+    import datetime as dt
+    rp = up.approved_file(SID)
+    d = approved()
+    d["edition"]["valid_from"] = "2027-01-01"
+    d["review"] = {"status": "draft", "pipeline": "update", "base_sha": d["review"]["reviewed_sha"], "new_copy": "incoming/new.pdf",
+                   "model_calls": 0, "drafted_at": "2026-12-07T12:00:00-06:00", "check_failures": []}
+    (drafts / f"update-{SID}-20261207").mkdir(parents=True)
+    (drafts / f"update-{SID}-20261207" / rp.name).write_text(json.dumps(d), encoding="utf-8")
+    before = rp.read_bytes()
+    monkeypatch.setattr(up, "today", lambda: dt.date(2026, 12, 7))
+    assert up.accept(SID, "Test Reviewer", log=lambda s: None) == 1
+    assert "takes effect on 2027-01-01" in capsys.readouterr().out
+    assert rp.read_bytes() == before
