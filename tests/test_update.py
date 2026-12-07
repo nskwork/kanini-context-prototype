@@ -124,3 +124,23 @@ def test_accept_refuses_a_draft_that_fails_its_checks(drafts, tmp_path):
     (drafts / f"update-{SID}-20261207").mkdir(parents=True)
     (drafts / f"update-{SID}-20261207" / rp.name).write_text(json.dumps(d), encoding="utf-8")
     assert up.accept(SID, "Test Reviewer", log=lambda s: None) == 1
+
+
+def test_06_the_cap_counts_from_this_update(monkeypatch):
+    """--max-usd is what this update may add, not a cap on the running total of all earlier runs."""
+    from kanini_context.ingest.v3 import client as cl
+    from kanini_context.ingest.v3 import run as v3
+    seen = {}
+
+    class FakeCaller:
+        def __init__(self, run_id, max_calls, max_usd):
+            seen["max_usd"] = max_usd
+            self.calls = self.cached = 0
+            self.used = {}
+
+    monkeypatch.setattr(cl, "load_spend", lambda path=None: {"openrouter_usd": 25.5, "azure_usd": 0.0})
+    monkeypatch.setattr(cl, "Caller", FakeCaller)
+    monkeypatch.setattr(v3, "resolve_models", lambda e, **k: (cl.Model("openrouter", "x"), cl.Model("openrouter", "y"), {}))
+    monkeypatch.setattr(v3, "run_target", lambda *a, **k: {"rules": []})
+    up.draft_with_agent(SID, "opus", 10.0, lambda m: None)
+    assert seen["max_usd"] == 35.5

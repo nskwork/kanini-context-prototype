@@ -177,7 +177,9 @@ def draft_with_agent(sid: str, extractor: str, max_usd: float, log, checker_on: 
     ext, chk, info = v3.resolve_models(extractor, checker=checker_on)
     log(f"{sid}: extractor {ext.provider}/{ext.id}; checker {chk.provider}/{chk.id}")
     run_id = f"update-{sid}-{dt.date.today():%Y%m%d}"
-    call = cl.Caller(run_id, max_calls=150, max_usd=max_usd)
+    before = cl.load_spend(cl.SPEND)["openrouter_usd"]   # the ledger keeps a running total across all runs
+    log(f"{sid}: OpenRouter spend so far ${before:.2f}; this update may add up to ${max_usd:.2f}")
+    call = cl.Caller(run_id, max_calls=150, max_usd=before + max_usd)
     d = v3.run_target(sid, call, ext, chk, log, {"extractor": ext.describe(), "checker": chk.describe(), **info})
     return d, {"calls": call.calls, "cached": getattr(call, "cached", 0)}
 
