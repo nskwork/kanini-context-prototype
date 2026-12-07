@@ -100,7 +100,7 @@ flowchart TD
 
 | | ePA payers | Private payers | Original Medicare |
 | :-- | :-- | :-- | :-- |
-| **Who** | Medicare Advantage; Medicaid and CHIP (fee-for-service and managed care); exchange plan issuers [DM 2] | Employer and commercial plans | Original Medicare, through its contractors (MACs) |
+| **Who** | Medicare Advantage; Medicaid and CHIP (fee-for-service and managed care); plan issuers on the federally facilitated exchanges [DM 2] | Employer and commercial plans | Original Medicare, through its contractors (MACs) |
 | **Channel today** | X12 278, portal or fax [DM 1] | X12 278 through a clearinghouse, portal, fax or phone [DM 1] | esMD to the contractor; for the hospital outpatient program also fax, mail or the contractor's portal [DM 6][DM 7][DM 89] |
 | **From 2027** | FHIR PA API, from 1 January 2027 [DM 2] | No federal change | No change |
 | **How fast the payer must answer** | 72 hours urgent, 7 calendar days standard, from 2026 (exchange plans exempt) [DM 2] | ERISA plans: 72 hours urgent, 15 days standard [DM 47] | 7 calendar days standard, 2 business days expedited [DM 6][DM 7][DM 89] |
@@ -238,7 +238,7 @@ flowchart LR
 flowchart LR
     A(["Planned surgery<br/>with a stay"]) --> B["PA before admission"]
     B --> C["Notify at admission:<br/>24 hours at one payer,<br/>2 business days at another"]
-    C --> D["Continued-stay review:<br/>clinical updates on<br/>dates the plan sets"]
+    C --> D["Continued-stay review:<br/>clinical updates<br/>when the plan asks"]
     D --> E(["Discharge"])
     classDef payer fill:#0072B4,color:#fff,stroke:#0072B4
     class D payer
@@ -313,7 +313,7 @@ flowchart LR
     class Y27b prop
 ```
 
-The green box is a proposal, not yet a rule. Exchange plan issuers are exempt from the 2026 decision clocks, and the denial-reason rule does not cover drugs. Sources: 2026 and 2027 [DM 2]; drugs, a proposed rule only (CMS-0062-P) [DM 4]; the ePA measure, optional with bonus points in 2027 and mandatory from 2028 [E2E 15].
+The green box is a proposal, not yet a rule. Exchange plan issuers are exempt from the 2026 decision clocks, and the denial-reason rule does not cover drugs. For Medicaid and CHIP managed care and exchange plans, the API date applies from the first rating period or plan year on or after 1 January 2027 [E2E 66]. Sources: 2026 and 2027 [DM 2]; drugs, a proposed rule only (CMS-0062-P) [DM 4]; the ePA measure, optional with bonus points in 2027 and mandatory from 2028 [E2E 15].
 
 | | Medical services today | From 1 January 2027, ePA payers |
 | :-- | :-- | :-- |
