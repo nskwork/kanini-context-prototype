@@ -86,7 +86,8 @@ INSERT INTO kc_meta.fact_type VALUES
  ('serum_creatinine_mg_dl','number','{"min":0.1,"max":30}','Most recent serum creatinine, mg/dL'),
  ('creatinine_date','date',NULL,'Date of the most recent serum creatinine result'),
  ('tsat_pct','number','{"min":1,"max":100}','Most recent transferrin saturation, percent'),
- ('ferritin_ng_ml','number','{"min":1,"max":10000}','Most recent serum ferritin, ng/mL');
+ ('ferritin_ng_ml','number','{"min":1,"max":10000}','Most recent serum ferritin, ng/mL'),
+ ('sex','enum','["female","male"]','Sex used by a policy that sets different lab limits for men and women');
 
 -- Code systems -------------------------------------------------------------------------
 INSERT INTO kc_core.code_system VALUES
@@ -98,10 +99,12 @@ INSERT INTO kc_core.code_system VALUES
 -- Programs and payers --------------------------------------------------------------------
 INSERT INTO kc_core.program VALUES
  (kc_core.eid('program','medicare_ffs'),'medicare_ffs','Original Medicare (fee-for-service)'),
- (kc_core.eid('program','medicare_advantage'),'medicare_advantage','Medicare Advantage');
+ (kc_core.eid('program','medicare_advantage'),'medicare_advantage','Medicare Advantage'),
+ (kc_core.eid('program','medicaid_managed_care'),'medicaid_managed_care','Medicaid managed care');
 INSERT INTO kc_core.payer (entity_id, legal_name, short_name) VALUES
  (kc_core.eid('payer','cms'),'Centers for Medicare & Medicaid Services','CMS'),
- (kc_core.eid('payer','uhc'),'UnitedHealthcare','UHC');
+ (kc_core.eid('payer','uhc'),'UnitedHealthcare','UHC'),
+ (kc_core.eid('payer','caresource'),'CareSource','CareSource');
 
 -- Places: the nation, states, and the Medicare A/B contractor regions named in the two LCDs.
 INSERT INTO kc_core.jurisdiction VALUES
@@ -126,7 +129,11 @@ INSERT INTO kc_core.plan (entity_id, payer_id, program_id, external_id, plan_typ
  (kc_core.eid('plan','original-medicare'), kc_core.eid('payer','cms'), kc_core.prog('medicare_ffs'),
   NULL, 'Original Medicare', '[1966-07-01,)'),
  (kc_core.eid('plan','uhc-ma'), kc_core.eid('payer','uhc'), kc_core.prog('medicare_advantage'),
-  NULL, 'UHC Medicare Advantage (HMO, HMO-POS, PPO, Regional PPO; AARP Medicare Advantage)', '[2026-01-01,)');
+  NULL, 'UHC Medicare Advantage (HMO, HMO-POS, PPO, Regional PPO; AARP Medicare Advantage)', '[2026-01-01,)'),
+ -- 'caresource-oh-medicaid' is CareSource's Ohio Medicaid managed care plan; its start is set to the effective date
+ -- of the pharmacy policy the pack holds (OH-MED-P-366685), not to the plan's own start, which the pack does not hold.
+ (kc_core.eid('plan','caresource-oh-medicaid'), kc_core.eid('payer','caresource'), kc_core.prog('medicaid_managed_care'),
+  NULL, 'CareSource Ohio Medicaid', '[2024-07-01,)');
 
 -- Data elements: what a criterion or a form item is about, its code, and the fact that carries its value.
 INSERT INTO kc_core.data_element (entity_id, name, code_system_id, code, value_type, unit, us_core_profile, fact) VALUES
@@ -148,7 +155,15 @@ INSERT INTO kc_core.data_element (entity_id, name, code_system_id, code, value_t
  (kc_core.eid('data_element','LOINC|2276-4'),'Ferritin','LOINC','2276-4','quantity','ng/mL','us-core-observation-lab','ferritin_ng_ml'),
  (kc_core.eid('data_element','KCDE|esa-dose-units-per-kg'),'ESA dose in units per kilogram of body weight','KCDE','esa-dose-units-per-kg','attachment',NULL,'us-core-documentreference',NULL),
  (kc_core.eid('data_element','KCDE|esa-dose-and-route'),'ESA dosage and route of administration','KCDE','esa-dose-and-route','attachment',NULL,'us-core-documentreference',NULL),
- (kc_core.eid('data_element','KCDE|anemia-other-causes-assessed'),'Assessment ruling out other causes of anemia, or showing they were managed','KCDE','anemia-other-causes-assessed','attachment',NULL,'us-core-documentreference',NULL);
+ (kc_core.eid('data_element','KCDE|anemia-other-causes-assessed'),'Assessment ruling out other causes of anemia, or showing they were managed','KCDE','anemia-other-causes-assessed','attachment',NULL,'us-core-documentreference',NULL),
+ -- IV iron items in a Medicaid plan's policy (CareSource Ohio, OH-MED-P-366685).
+ (kc_core.eid('data_element','KCDE|oral-iron-30d-inadequate'),'Inadequate response to 30 days of oral iron','KCDE','oral-iron-30d-inadequate','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|oral-iron-intolerance'),'Intolerance to oral iron','KCDE','oral-iron-intolerance','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|oral-iron-not-appropriate'),'Reason oral iron is not appropriate','KCDE','oral-iron-not-appropriate','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|iv-iron-one-preferred-inadequate'),'Inadequate response to at least one preferred IV iron','KCDE','iv-iron-one-preferred-inadequate','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|prescriber-specialty'),'Prescriber specialty, or consultation with a listed specialist','KCDE','prescriber-specialty','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|iron-labs-improved'),'Chart notes or labs showing hemoglobin, ferritin or TSAT improved','KCDE','iron-labs-improved','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|iron-still-needed'),'Continued need for iron replacement, with no iron overload','KCDE','iron-still-needed','attachment',NULL,'us-core-documentreference',NULL);
 
 -- Value sets defined by a filter: every HCPCS drug code (the federal Part B drug deadlines), and every item.
 INSERT INTO kc_core.value_set VALUES

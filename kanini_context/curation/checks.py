@@ -151,6 +151,8 @@ def check_rule(rep: Report, src: dict, rule: dict, located_codes: set[str]):
         if rq["element"] not in ELEMENTS:
             rep.err(f"{key}: requirement uses unregistered data element {rq['element']}")
         nums += _numbers(rq["test"].get("value"))
+        if "by" in rq["test"] and rq["test"]["by"] not in FACTS:
+            rep.err(f"{key}: a limit set per {rq['test']['by']} needs that fact registered")
     list_text = q
     for rq in rule.get("requirements", []):
         if "list_locator" in rq:

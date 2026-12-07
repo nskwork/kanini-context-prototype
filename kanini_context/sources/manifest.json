@@ -395,7 +395,8 @@
         "ok": true,
         "note": "saved copy recorded"
       }
-    ]
+    ],
+    "edition": "Effective 2024-07-01 (revised 2023-08-24)"
   },
   {
     "source_id": "ohio-updl",
@@ -415,7 +416,8 @@
         "ok": true,
         "note": "saved copy recorded"
       }
-    ]
+    ],
+    "edition": "Effective 2026-10-01"
   },
   {
     "source_id": "ohio-oac-5160-1-31",
@@ -435,7 +437,8 @@
         "ok": true,
         "note": "saved copy recorded"
       }
-    ]
+    ],
+    "edition": "Effective 2024-06-30"
   },
   {
     "source_id": "tenncare-criteria-pdl",
@@ -455,6 +458,7 @@
         "ok": true,
         "note": "saved copy recorded"
       }
-    ]
+    ],
+    "edition": "2026-12-01"
   }
 ]

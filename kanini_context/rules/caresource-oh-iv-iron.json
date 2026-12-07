@@ -1,0 +1,226 @@
+{
+  "source_id": "caresource-oh-iv-iron",
+  "authority": {
+    "key": "CARESOURCE-OH-IV-IRON",
+    "kind": "payer_policy",
+    "issuer": "caresource",
+    "layer": "T3",
+    "citation": "CareSource OH-MED-P-366685",
+    "title": "CareSource Ohio Medicaid pharmacy policy: IV Iron Products (OH-MED-P-366685)"
+  },
+  "edition": {
+    "label": "Effective 2024-07-01 (revised 2023-08-24)",
+    "valid_from_basis": "stated",
+    "valid_from": "2024-07-01",
+    "locator": {
+      "page": 4,
+      "section": "Policy footer"
+    },
+    "quote": "Effective date: 07/01/2024"
+  },
+  "bindings": [
+    {
+      "plan": "caresource-oh-medicaid",
+      "program": "medicaid_managed_care",
+      "jurisdiction": "OH",
+      "item_scope": "drugs",
+      "note": "CareSource's Ohio Medicaid managed care plan; the policy covers provider-administered IV iron on the medical benefit"
+    }
+  ],
+  "rules": [
+    {
+      "rule_key": "kc:rule/J1439/caresource-oh-pa",
+      "rule_kind": "approval_required",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicaid_managed_care",
+        "payer": "caresource"
+      },
+      "conditions": [],
+      "payload": {
+        "required": true,
+        "applies_to": "both"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 1,
+        "section": "Policy header"
+      },
+      "quote": "DRUG NAME IV Iron Products BENEFIT TYPE Medical STATUS Prior Authorization Required",
+      "quote_continued": {
+        "page": 1,
+        "section": "Policy summary",
+        "quote": "Parenteral iron products include Injectafer (ferric carboxymaltose)"
+      },
+      "extracted_by": "llm_assisted"
+    },
+    {
+      "rule_key": "kc:rule/J1439/caresource-oh-ida",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicaid_managed_care",
+        "payer": "caresource"
+      },
+      "conditions": [],
+      "payload": {
+        "logic": "all",
+        "indication": "Iron deficiency anemia, initial authorization",
+        "not_modelled": [
+          "Both labs must be from the last 30 days; the lab dates are not checked",
+          "Other hemoglobin limits: under 11 g/dL in pregnancy, and other limits for children aged 6 months to 15 years",
+          "Labeled age for each product (Injectafer: at least 1 year)"
+        ]
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 1,
+        "section": "Iron Deficiency Anemia (IDA)",
+        "item": "For initial authorization"
+      },
+      "quote": "3. Member has a diagnosis of iron deficiency anemia with both of the following in the last 30 days: a) Hemoglobin <13 g/dL for male or <12 g/dL for female; <11 for pregnant female, <11 for age 0.5-5 years, <11.5 for age 5-12 years, <12 for age 12-15 years; AND b) Ferritin <100 ng/mL and/or TSAT (transferrin saturation) <20%",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "lt",
+            "value": {
+              "male": 13,
+              "female": 12
+            },
+            "by": "sex",
+            "unit": "g/dL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "lt",
+            "value": 100,
+            "unit": "ng/mL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "lt",
+            "value": 20,
+            "unit": "%"
+          },
+          "when": "initial"
+        }
+      ]
+    },
+    {
+      "rule_key": "kc:rule/J1439/caresource-oh-ida-records",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicaid_managed_care",
+        "payer": "caresource"
+      },
+      "conditions": [],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Iron deficiency anemia. Initial: oral iron and one preferred IV iron first (Injectafer is non-preferred; preferred: Ferrlecit, Infed, Venofer); approved for 3 months. Reauthorization: approved for 6 more months"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 1,
+        "section": "Iron Deficiency Anemia (IDA)",
+        "item": "For initial authorization"
+      },
+      "quote": "2. Medication must be prescribed by or in consultation with a nephrologist, gastroenterologist, OB/GYN, dietician, hematologist/oncologist, or cardiologist; AND 3. Member has a diagnosis of iron deficiency anemia with both of the following in the last 30 days: a) Hemoglobin <13 g/dL for male or <12 g/dL for female; <11 for pregnant female, <11 for age 0.5-5 years, <11.5 for age 5-12 years, <12 for age 12-15 years; AND b) Ferritin <100 ng/mL and/or TSAT (transferrin saturation) <20%; AND 4. Member meets one of the following: a) Inadequate response to 30 days of oral iron supplementation b) Documentation of intolerance to oral iron c) Not appropriate for oral iron (e.g., unable to swallow, blood loss too rapid for oral iron to compensate, severe anemia (Hb <8), history of gastric bypass surgery, active inflammatory bowel disease (i.e., Crohn’s or UC), malabsorptive syndrome (e.g., celiac disease), concomitant use of an ESA, dialysis dependency); AND 5. For a non-preferred product request, inadequate response to at least 1 preferred alternative is required (Preferred products: Ferrlecit, Infed, Venofer).",
+      "quote_continued": {
+        "page": 2,
+        "section": "Iron Deficiency Anemia (IDA)",
+        "quote": "For reauthorization: 1. Chart notes/labs must show improvement of hemoglobin, ferritin, and/or TSAT; AND 2. Member continues to require iron replacement therapy, with no evidence of iron overload."
+      },
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|prescriber-specialty",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "KCDE|oral-iron-30d-inadequate",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "KCDE|oral-iron-intolerance",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "KCDE|oral-iron-not-appropriate",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "KCDE|iv-iron-one-preferred-inadequate",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 4,
+          "logic": "all",
+          "element": "KCDE|iron-labs-improved",
+          "test": {
+            "op": "present"
+          },
+          "when": "continuation"
+        },
+        {
+          "group": 4,
+          "logic": "all",
+          "element": "KCDE|iron-still-needed",
+          "test": {
+            "op": "present"
+          },
+          "when": "continuation"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "drafted_by": "AI-assisted draft from the saved copy, 2026-12-07",
+    "reviewed_by": []
+  }
+}

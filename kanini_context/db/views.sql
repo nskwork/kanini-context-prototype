@@ -68,13 +68,19 @@ CREATE FUNCTION kc_views.list_text(p_values jsonb, p_join text DEFAULT ', ') RET
 
 -- one requirement on one data element, e.g. "Hemoglobin below 10 g/dL"; p_when adds "on continuation" where the
 -- requirement applies only then (a requirement only at initiation is marked once for the whole rule, in rule_summary)
+-- a test's limit as words: "13" or, for a limit set per value of a fact, "13 (male) or 12 (female)"
+CREATE FUNCTION kc_views.limit_text(p_test jsonb) RETURNS text LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE WHEN jsonb_typeof(p_test -> 'value') = 'object'
+              THEN (SELECT string_agg(v || ' (' || k || ')', ' or ' ORDER BY k DESC) FROM jsonb_each_text(p_test -> 'value') e(k, v))
+              ELSE p_test ->> 'value' END $$;
+
 CREATE FUNCTION kc_views.requirement_text(p_name text, p_unit text, p_test jsonb, p_lookback interval, p_when text DEFAULT 'both')
 RETURNS text LANGUAGE sql IMMUTABLE AS $$
   SELECT CASE p_test ->> 'op'
-    WHEN 'lt'  THEN p_name || ' below '   || (p_test ->> 'value') || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit))
-    WHEN 'lte' THEN p_name || ' at most ' || (p_test ->> 'value') || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit))
-    WHEN 'gt'  THEN p_name || ' above '   || (p_test ->> 'value') || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit))
-    WHEN 'gte' THEN p_name || ' '         || (p_test ->> 'value') || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit)) || ' or more'
+    WHEN 'lt'  THEN p_name || ' below '   || kc_views.limit_text(p_test) || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit))
+    WHEN 'lte' THEN p_name || ' at most ' || kc_views.limit_text(p_test) || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit))
+    WHEN 'gt'  THEN p_name || ' above '   || kc_views.limit_text(p_test) || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit))
+    WHEN 'gte' THEN p_name || ' '         || kc_views.limit_text(p_test) || kc_views.unit_text(coalesce(p_test ->> 'unit', p_unit)) || ' or more'
     WHEN 'present' THEN p_name || CASE WHEN p_lookback IS NULL THEN ' on file'
                                        ELSE ' from the past ' || replace(replace(p_lookback::text, ' mons', ' months'), ' mon', ' month') END
     WHEN 'includes' THEN p_name || ' (' || (p_test ->> 'value') || ')'

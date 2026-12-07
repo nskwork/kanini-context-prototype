@@ -448,3 +448,28 @@ def test_what_broke_reads_every_source_line():
     assert failures.sources(card) == ["LCD L39237 p. 7", "LCD L34356 p. 8"]
     q = failures._quote({"outcome": "no_pa", "card": card})
     assert q["why"] == "meets criteria" and "L34356" in q["source"]
+
+
+# Medicaid managed care: CareSource Ohio IV iron (OH-MED-P-366685)
+def _cs(kc, state="OH", **f):
+    return kc("rules_evaluate", plan="caresource-oh-medicaid", state=state, code="J1439", date_of_service=DOS,
+              facts={"request_type": "initial", **f})
+
+
+def test_caresource_ohio_iv_iron_needs_pa_and_lists_the_records(kc):
+    out = _cs(kc, sex="female", hgb_g_dl=11.2, ferritin_ng_ml=18)
+    assert out["outcome"] == "pa_required"
+    docs = {d for e in out["evidence"] for d in e["documents"]}
+    assert {"Inadequate response to 30 days of oral iron", "Inadequate response to at least one preferred IV iron",
+            "Prescriber specialty, or consultation with a listed specialist"} <= docs
+
+
+def test_caresource_ohio_hemoglobin_limit_depends_on_sex(kc):
+    assert _cs(kc, sex="female", hgb_g_dl=12.5, ferritin_ng_ml=18)["outcome"] == "other_gate"   # female limit 12
+    assert _cs(kc, sex="male", hgb_g_dl=12.5, ferritin_ng_ml=18)["outcome"] == "pa_required"     # male limit 13
+    out = _cs(kc, hgb_g_dl=12.5, ferritin_ng_ml=18)
+    assert out["outcome"] == "needs_facts" and "sex" in out["missing_facts"]
+
+
+def test_caresource_ohio_policy_does_not_reach_another_state(kc):
+    assert _cs(kc, state="TN", sex="female", hgb_g_dl=11.2, ferritin_ng_ml=18)["outcome"] == "unknown"

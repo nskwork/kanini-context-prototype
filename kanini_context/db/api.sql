@@ -42,6 +42,7 @@ DECLARE
   v_missing text[] := '{}'; v_gmissing text[]; v_greasons text[]; v_reasons text[] := '{}'; v_states text[]; v_gstates text[] := '{}'; v_detail text;
   v_sym text; v_logic text := coalesce(p_rule ->> 'logic', 'all'); v_status text;
   v_met text[] := '{}'; v_gmet text[]; v_obtain text[] := '{}'; v_gnames text[]; v_repeat text[] := '{}'; v_grepeat text[];
+  v_limit text;   -- the test's limit; a policy with one limit per value of a fact (e.g. sex) gives {"value":{...},"by":fact}
 BEGIN
   FOR g IN SELECT * FROM jsonb_array_elements(coalesce(p_rule -> 'groups', '[]')) LOOP
     v_items := '[]'; v_states := '{}'; v_gmissing := '{}'; v_greasons := '{}'; v_gmet := '{}'; v_gnames := '{}'; v_grepeat := '{}';
@@ -56,15 +57,21 @@ BEGIN
         IF v_val IS NULL OR v_val = 'null'::jsonb THEN
           v_state := 'unknown'; v_gmissing := array_append(v_gmissing, it ->> 'fact'); v_gnames := array_append(v_gnames, it ->> 'element');
           v_detail := (it ->> 'element') || ' not supplied';
+        ELSIF v_op IN ('lt','lte','gt','gte') AND jsonb_typeof(v_t -> 'value') = 'object'
+              AND (v_t -> 'value' ->> (p_facts ->> (v_t ->> 'by'))) IS NULL THEN
+          v_state := 'unknown'; v_gmissing := array_append(v_gmissing, v_t ->> 'by'); v_gnames := array_append(v_gnames, v_t ->> 'by');
+          v_detail := format('%s: the limit depends on %s, not supplied', it ->> 'element', v_t ->> 'by');
         ELSIF v_op IN ('lt','lte','gt','gte') THEN
+          v_limit := CASE WHEN jsonb_typeof(v_t -> 'value') = 'object' THEN v_t -> 'value' ->> (p_facts ->> (v_t ->> 'by'))
+                          ELSE v_t ->> 'value' END;
           v_sym := CASE v_op WHEN 'lt' THEN '<' WHEN 'lte' THEN '<=' WHEN 'gt' THEN '>' ELSE '>=' END;
-          v_state := CASE WHEN CASE v_op WHEN 'lt'  THEN (v_val #>> '{}')::numeric <  (v_t ->> 'value')::numeric
-                                         WHEN 'lte' THEN (v_val #>> '{}')::numeric <= (v_t ->> 'value')::numeric
-                                         WHEN 'gt'  THEN (v_val #>> '{}')::numeric >  (v_t ->> 'value')::numeric
-                                         ELSE            (v_val #>> '{}')::numeric >= (v_t ->> 'value')::numeric END
+          v_state := CASE WHEN CASE v_op WHEN 'lt'  THEN (v_val #>> '{}')::numeric <  v_limit::numeric
+                                         WHEN 'lte' THEN (v_val #>> '{}')::numeric <= v_limit::numeric
+                                         WHEN 'gt'  THEN (v_val #>> '{}')::numeric >  v_limit::numeric
+                                         ELSE            (v_val #>> '{}')::numeric >= v_limit::numeric END
                           THEN 'met' ELSE 'not_met' END;
           v_detail := format('%s %s %s %s %s', it ->> 'element', v_val #>> '{}',
-                             CASE v_state WHEN 'met' THEN 'is' ELSE 'is not' END, v_sym, v_t ->> 'value');
+                             CASE v_state WHEN 'met' THEN 'is' ELSE 'is not' END, v_sym, v_limit);
         ELSIF v_op = 'present' THEN
           IF it ->> 'lookback' IS NOT NULL THEN
             v_state := CASE WHEN (v_val #>> '{}')::date <= p_as_of
@@ -171,7 +178,8 @@ RETURNS text[] LANGUAGE sql STABLE AS $$
 -- coverage_gap: silence about coverage criteria is never read as "no criteria". When the pack holds
 -- coverage criteria for this item but none apply here, the answer says why:
 --   no_edition_loaded_for_date            a policy that applies to this coverage has no edition loaded for the date
---   no_coverage_policy_loaded_for_region  the pack holds criteria for this item, but none bound to this coverage and place
+--   no_coverage_policy_loaded_for_region  the pack holds criteria for this item and this kind of program, but none bound
+--                                         to this coverage and place
 -------------------------------------------------------------------------------
 CREATE FUNCTION kc_api.coverage_gap(p_cov jsonb, p_code text, p_as_of date, p_recorded_as_of timestamptz DEFAULT now())
 RETURNS text LANGUAGE plpgsql STABLE AS $$
@@ -188,6 +196,12 @@ BEGIN
     SELECT * INTO c FROM kc_core.code WHERE code_system_id = split_part(p_code,'|',1) AND code = split_part(p_code,'|',2)
        AND recorded @> p_recorded_as_of LIMIT 1;
     IF EXISTS (SELECT 1 FROM kc_core.rule r WHERE r.rule_kind = 'coverage_criteria' AND r.status = 'active' AND r.recorded @> p_recorded_as_of
+                  -- only criteria written for this kind of program count: a Medicaid plan's policy says nothing about
+                  -- Medicare Advantage in another state, and the reverse
+                  AND EXISTS (SELECT 1 FROM kc_api.all_binding b
+                               WHERE b.authority_id = r.authority_id AND b.recorded @> p_recorded_as_of
+                                 AND (b.program_id IS NULL OR b.program_id = (SELECT entity_id FROM kc_core.program
+                                                                               WHERE kind = p_cov ->> 'program')))
                   AND (r.subject_id = c.entity_id
                        OR r.subject_id IN (SELECT cm.concept_id FROM kc_core.concept_map cm
                                             WHERE cm.code_system_id = c.code_system_id AND cm.code = c.code AND cm.recorded @> p_recorded_as_of)

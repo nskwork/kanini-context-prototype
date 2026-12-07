@@ -1,6 +1,6 @@
 # Payer documentation today: why it differs
 
-Research only. No application code was written or changed. Status as of 7 December 2026 (section 4.6 added). This document describes how payer documentation works today. Every regulatory, standards, payer and policy claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Points marked "KANINI analysis" are reasoning, not sourced fact. All patient details are synthetic.
+Research only. No application code was written or changed. Status as of 7 December 2026 (section 4.6 and the CareSource Ohio Medicaid column in 4.3 added). This document describes how payer documentation works today. Every regulatory, standards, payer and policy claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Points marked "KANINI analysis" are reasoning, not sourced fact. All patient details are synthetic.
 
 This document extends phase 1 (`PA_END_TO_END.md`) and sits beside `PA_DECISION_MAP.md`. It covers the Gather step: for one order and one payer, what evidence the payer wants, where that evidence sits in the chart, and what each channel carries today. Design proposals that were here are in `PA_PROPOSAL_NOTES.md`.
 
@@ -108,13 +108,13 @@ Lumbar fusion was chosen over knee arthroscopy because more payers publish compa
 
 ### 4.3 Drug, medical benefit: IV iron, Injectafer (HCPCS J1439)
 
-| | Original Medicare | UnitedHealthcare MA | UnitedHealthcare commercial | Cigna commercial |
-| :-- | :-- | :-- | :-- | :-- |
-| Source | NCD 110.10 [17] | Part B Step Therapy Programs, effective 1 July 2026 [18] | Policy 2026D0088S, effective 1 December 2026 [19] | IP0748, effective 15 October 2026 [20] |
-| PA needed | No. The NCD covers IV iron for dialysis patients on an ESA. No LCD for J1439 was verified | Yes, for non-preferred products. Approval lasts 12 months [18] | Yes [19] | "Prior Authorization is required" [20] |
-| Step therapy | None | "Trial of at least 3 weeks of therapy, to at least two of the preferred intravenous iron therapies each, resulting in minimal clinical response"; or contraindication or intolerance to two; or "Continuation of prior therapy within the past 365 days" [18] | Oral iron failure first. Then "laboratory values demonstrating treatment failure to at least two" IV irons, taken "within 4 to 12 weeks following the last dose" [19] | For "IDA, Other", oral iron tried and, "According to the prescriber", ineffective or intolerable. No IV step for that indication [20] |
-| Labs | None stated | Not stated in the step policy | Iron deficiency defined as "Serum ferritin < 30 ng/mL or transferrin saturation (TSAT) < 20%", with other limits for CKD and heart failure [19] | None in the criteria |
-| Other | | A paid claim "within the past 365 days" counts as current therapy [18] | A prescriber attestation that Injectafer "would be expected to be superior" [19] | CKD: prescribed by or with a nephrologist or hematologist [20] |
+| | Original Medicare | UnitedHealthcare MA | UnitedHealthcare commercial | Cigna commercial | CareSource Ohio Medicaid |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| Source | NCD 110.10 [17] | Part B Step Therapy Programs, effective 1 July 2026 [18] | Policy 2026D0088S, effective 1 December 2026 [19] | IP0748, effective 15 October 2026 [20] | OH-MED-P-366685, effective 1 July 2024 [51] |
+| PA needed | No. The NCD covers IV iron for dialysis patients on an ESA. No LCD for J1439 was verified | Yes, for non-preferred products. Approval lasts 12 months [18] | Yes [19] | "Prior Authorization is required" [20] | "Prior Authorization Required". Approved for 3 months, then 6 more on reauthorization [51] |
+| Step therapy | None | "Trial of at least 3 weeks of therapy, to at least two of the preferred intravenous iron therapies each, resulting in minimal clinical response"; or contraindication or intolerance to two; or "Continuation of prior therapy within the past 365 days" [18] | Oral iron failure first. Then "laboratory values demonstrating treatment failure to at least two" IV irons, taken "within 4 to 12 weeks following the last dose" [19] | For "IDA, Other", oral iron tried and, "According to the prescriber", ineffective or intolerable. No IV step for that indication [20] | "Inadequate response to 30 days of oral iron", intolerance, or a reason oral iron is not appropriate; then "inadequate response to at least 1 preferred alternative" (Ferrlecit, Infed, Venofer) [51] |
+| Labs | None stated | Not stated in the step policy | Iron deficiency defined as "Serum ferritin < 30 ng/mL or transferrin saturation (TSAT) < 20%", with other limits for CKD and heart failure [19] | None in the criteria | Both "in the last 30 days": hemoglobin "<13 g/dL for male or <12 g/dL for female" (other limits in pregnancy and for children), and "Ferritin <100 ng/mL and/or TSAT (transferrin saturation) <20%" [51] |
+| Other | | A paid claim "within the past 365 days" counts as current therapy [18] | A prescriber attestation that Injectafer "would be expected to be superior" [19] | CKD: prescribed by or with a nephrologist or hematologist [20] | Prescribed by or with a nephrologist, gastroenterologist, OB/GYN, dietician, hematologist/oncologist or cardiologist. Reauthorization: "Chart notes/labs must show improvement" [51] |
 
 ### 4.4 Lab test: BRCA1 and BRCA2 hereditary cancer testing (CPT 81162, 81163, 81165)
 
@@ -299,5 +299,6 @@ Checked between 1 and 4 December 2026.
 48. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
 49. CMS, Article A58982 Billing and Coding: Erythropoiesis Stimulating Agents (Palmetto GBA), version 21. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=58982&ver=21
 50. CMS, Article A56462 Billing and Coding: Erythropoiesis Stimulating Agents (ESA) (CGS), version 38. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56462&ver=38
+51. CareSource, Ohio Medicaid pharmacy policy IV Iron Products, OH-MED-P-366685, effective 1 July 2024. https://www.caresource.com/documents/medicaid-oh-policy-pharmacy-iv-iron-products-20240708.pdf
 
 Prepared by NANDHU S K
