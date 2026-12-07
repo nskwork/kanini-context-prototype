@@ -1,6 +1,6 @@
 # Payer documentation today: why it differs
 
-Research only. No application code was written or changed. Status as of 4 December 2026. This document describes how payer documentation works today. Every regulatory, standards, payer and policy claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Points marked "KANINI analysis" are reasoning, not sourced fact. All patient details are synthetic.
+Research only. No application code was written or changed. Status as of 7 December 2026 (section 4.6 added). This document describes how payer documentation works today. Every regulatory, standards, payer and policy claim carries a source number from the list at the end. Anything that could not be read in a public source is marked "not verified". Points marked "KANINI analysis" are reasoning, not sourced fact. All patient details are synthetic.
 
 This document extends phase 1 (`PA_END_TO_END.md`) and sits beside `PA_DECISION_MAP.md`. It covers the Gather step: for one order and one payer, what evidence the payer wants, where that evidence sits in the chart, and what each channel carries today. Design proposals that were here are in `PA_PROPOSAL_NOTES.md`.
 
@@ -142,6 +142,23 @@ Source: payer text in sections 4.1 to 4.4. The split into structured and free te
 
 **The pattern.** Payers ask for exam findings in graded, near-structured terms (motor strength 0 to 5, reflexes 0 to 4+) [10]. Most notes do not record them that way (KANINI analysis; SME question 3).
 
+### 4.6 Drug, medical benefit: anemia drug for kidney disease (ESA), patient not on dialysis
+
+Original Medicare needs no prior authorization for this drug. The medical record still has to hold a set list, and each Medicare contractor writes its own list. The two contractors below cover Tennessee (Palmetto GBA, jurisdiction J) and Ohio and Kentucky (CGS, jurisdiction 15).
+
+| | Palmetto GBA: LCD L39237 and Article A58982 | CGS: LCD L34356 and Article A56462 |
+| :-- | :-- | :-- |
+| Source | LCD L39237 version 13 [21]; Article A58982 version 21, revision effective 1 October 2026 [49] | Article A56462 version 38, revision effective 27 September 2026 [50] |
+| Weight and dose | "weight in kilograms" and "the ESA units/kg dose" [21]; "The dosage and route of administration must be documented" [49] | "patient's weight in kilograms, ESA units administered per kilogram of body weight" [50] |
+| Blood pressure | "the most recent blood pressure" showing "reasonable control" [49] | Not listed |
+| Hemoglobin or hematocrit | "pretreatment Hb/HCT results" [21]; "date and results of HCT or Hb level prior to the administration of ESA therapy" [49] | "this includes Hgb/Hct" [50] |
+| Iron | "iron storage laboratory results" before treatment. To continue: "a transferrin saturation of at least 20% and a ferritin level at least > 100 ng/mL must be resulted" [21] | "documentation of adequate iron stores", with no test or level named [50] |
+| Other causes of anemia | "evidence of assessment ruling out other causative factors of anemia" [49] | Not listed in the documentation paragraph |
+| Doses above the usual | Justification for "any ESA doses that differ from FDA label instructions" [21] | Justification for "administration of ESAs exceeding usual doses" [50] |
+| On the claim | The most recent HCT or Hb: value code 48 or 49 on institutional claims, item 19 or loop 2400 MEA on professional claims. Claims without it "will be returned to the provider" [49] | The same reporting, value codes 48 and 49 and loop 2400 MEA [50] |
+
+**What it shows.** Two contractors applying the same national program ask for different records. Palmetto names iron thresholds for continuing therapy and asks for blood pressure; CGS asks for "adequate iron stores" without a number. A tool that knows only "Medicare" would miss one list or the other.
+
 ## 5. What each channel carries today
 
 This section describes the packages payers accept today and the standards they use.
@@ -280,5 +297,7 @@ Checked between 1 and 4 December 2026.
 46. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
 47. UnitedHealthcare, Prior authorization requirements for UnitedHealthcare commercial plans, effective 1 November 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/pa-requirements/commercial/UHC-Commercial-PA-Requirements-11-2026.pdf
 48. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
+49. CMS, Article A58982 Billing and Coding: Erythropoiesis Stimulating Agents (Palmetto GBA), version 21. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=58982&ver=21
+50. CMS, Article A56462 Billing and Coding: Erythropoiesis Stimulating Agents (ESA) (CGS), version 38. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56462&ver=38
 
 Prepared by NANDHU S K

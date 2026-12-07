@@ -84,7 +84,9 @@ INSERT INTO kc_meta.fact_type VALUES
  ('egfr','number','{"min":0,"max":200}','Most recent eGFR, mL/min/1.73 m2'),
  ('crcl_ml_min','number','{"min":0,"max":250}','Most recent creatinine clearance, mL/min'),
  ('serum_creatinine_mg_dl','number','{"min":0.1,"max":30}','Most recent serum creatinine, mg/dL'),
- ('creatinine_date','date',NULL,'Date of the most recent serum creatinine result');
+ ('creatinine_date','date',NULL,'Date of the most recent serum creatinine result'),
+ ('tsat_pct','number','{"min":1,"max":100}','Most recent transferrin saturation, percent'),
+ ('ferritin_ng_ml','number','{"min":1,"max":10000}','Most recent serum ferritin, ng/mL');
 
 -- Code systems -------------------------------------------------------------------------
 INSERT INTO kc_core.code_system VALUES
@@ -138,7 +140,15 @@ INSERT INTO kc_core.data_element (entity_id, name, code_system_id, code, value_t
  (kc_core.eid('data_element','ICD10CM|ckd-not-on-dialysis'),'Diagnosis: chronic kidney disease stage (listed codes)','ICD10CM',NULL,'coded',NULL,'us-core-condition-problems-health-concerns','diagnosis_codes'),
  (kc_core.eid('data_element','KCDE|iv-iron-preferred-trials'),'Trial of at least 3 weeks of at least two preferred IV iron therapies, each with minimal clinical response','KCDE','iv-iron-preferred-trials','attachment',NULL,'us-core-documentreference',NULL),
  (kc_core.eid('data_element','KCDE|iv-iron-preferred-intolerance'),'Contraindication, intolerance or adverse event to at least two preferred IV iron therapies','KCDE','iv-iron-preferred-intolerance','attachment',NULL,'us-core-documentreference',NULL),
- (kc_core.eid('data_element','KCDE|iv-iron-continuation-365d'),'Continuation of prior Injectafer or Monoferric therapy within the past 365 days','KCDE','iv-iron-continuation-365d','attachment',NULL,'us-core-documentreference',NULL);
+ (kc_core.eid('data_element','KCDE|iv-iron-continuation-365d'),'Continuation of prior Injectafer or Monoferric therapy within the past 365 days','KCDE','iv-iron-continuation-365d','attachment',NULL,'us-core-documentreference',NULL),
+ -- Medical record items the ESA billing articles and LCDs list (documentation_requirement rules).
+ (kc_core.eid('data_element','LOINC|29463-7'),'Body weight','LOINC','29463-7','quantity','kg','us-core-body-weight',NULL),
+ (kc_core.eid('data_element','LOINC|85354-9'),'Blood pressure (most recent)','LOINC','85354-9','quantity','mm[Hg]','us-core-blood-pressure',NULL),
+ (kc_core.eid('data_element','LOINC|2502-3'),'Transferrin saturation','LOINC','2502-3','quantity','%','us-core-observation-lab','tsat_pct'),
+ (kc_core.eid('data_element','LOINC|2276-4'),'Ferritin','LOINC','2276-4','quantity','ng/mL','us-core-observation-lab','ferritin_ng_ml'),
+ (kc_core.eid('data_element','KCDE|esa-dose-units-per-kg'),'ESA dose in units per kilogram of body weight','KCDE','esa-dose-units-per-kg','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|esa-dose-and-route'),'ESA dosage and route of administration','KCDE','esa-dose-and-route','attachment',NULL,'us-core-documentreference',NULL),
+ (kc_core.eid('data_element','KCDE|anemia-other-causes-assessed'),'Assessment ruling out other causes of anemia, or showing they were managed','KCDE','anemia-other-causes-assessed','attachment',NULL,'us-core-documentreference',NULL);
 
 -- Value sets defined by a filter: every HCPCS drug code (the federal Part B drug deadlines), and every item.
 INSERT INTO kc_core.value_set VALUES

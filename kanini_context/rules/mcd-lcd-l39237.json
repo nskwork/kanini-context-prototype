@@ -122,6 +122,114 @@
           "when": "initial"
         }
       ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/L39237-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "scope": {
+        "jurisdiction": null
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Medical record items; medical justification is also needed for any ESA dose that differs from the FDA label, and the treatment given when iron stores are low"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 20,
+        "section": "Documentation Requirements"
+      },
+      "quote": "The medical record should reference current patient weight in kilograms, the ESA units/kg dose, and medical justification for any ESA doses that differ from FDA label instructions. The record must also include pretreatment Hb/HCT results and iron storage laboratory results. In the case of low iron stores, the medical record should include documentation regarding the treatment that was given in terms of repletion. Iron stores, as evidenced by a transferrin saturation of at least 20% and a ferritin level at least > 100 ng/mL must be resulted in order to continue with ESA treatment.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|esa-dose-units-per-kg",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 4,
+          "logic": "all",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "gte",
+            "value": 20,
+            "unit": "%"
+          },
+          "when": "continuation"
+        },
+        {
+          "group": 4,
+          "logic": "all",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "gt",
+            "value": 100,
+            "unit": "ng/mL"
+          },
+          "when": "continuation"
+        }
+      ]
     }
   ],
   "review": {

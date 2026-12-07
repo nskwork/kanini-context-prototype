@@ -124,6 +124,89 @@
           }
         }
       ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/A56462-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Medical record items; medical justification is also needed for ESA doses above the usual dose. The article does not name the iron tests; transferrin saturation or ferritin is the usual evidence"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 6,
+        "section": "Documentation Requirements"
+      },
+      "quote": "Documentation the provider is to maintain in the patient’s medical record includes: patient’s weight in kilograms, ESA units administered per kilogram of body weight, and medical justification for administration of ESAs exceeding usual doses. Documentation supporting the indication for ESA administration must be made available upon the request of CGS; for all patients, this includes Hgb/Hct and documentation of adequate iron stores.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|esa-dose-units-per-kg",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "any",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "any",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        }
+      ]
     }
   ],
   "review": {

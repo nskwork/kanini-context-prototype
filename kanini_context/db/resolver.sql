@@ -13,7 +13,8 @@
 --   resolve_rules         step 6b: a "not required" stated by exhaustion holds only if every bound program was
 --                         screened (scope findings, section 3); the coverage aspect answers 'criteria_apply';
 --                         winning rules carry rule_key, version, citation, authority_kind and review_exception
---   get_documentation_form also lists a coverage policy's criteria items when no documentation rule answers
+--   get_documentation_form also lists a coverage policy's criteria items, alone when no documentation rule answers,
+--                            and together with the documentation rules' items when both answer
 --
 -- Prototype 1.0 changes from SQL v0.9:
 --   check_facts       number facts are range-checked ({"min","max"} in fact_type.allowed); dates must be real dates
@@ -560,6 +561,17 @@ BEGIN
   IF v_doc ->> 'status' <> 'resolved' AND v_crit ->> 'status' IN ('needs_facts','resolved') THEN
     IF v_crit ->> 'status' = 'needs_facts' THEN RETURN v_crit; END IF;
     v_doc := v_crit;
+  ELSIF v_doc ->> 'status' = 'resolved' AND v_crit ->> 'status' = 'resolved' THEN
+    -- Both answer: the form lists the policy's criteria items and the documentation rules' record items together,
+    -- with the sources of both (a medical record list such as A58982's does not repeat the LCD's lab tests).
+    v_doc := jsonb_set(v_doc, '{result,requirements}',
+               coalesce(v_doc -> 'result' -> 'requirements', '[]') || coalesce(v_crit -> 'result' -> 'requirements', '[]'))
+             || jsonb_build_object('sources', coalesce(nullif(v_doc -> 'sources','null'), '[]') || coalesce(nullif(v_crit -> 'sources','null'), '[]'),
+                                   'actionable', coalesce((v_doc ->> 'actionable')::boolean, false) AND coalesce((v_crit ->> 'actionable')::boolean, false),
+                                   'freshness', CASE WHEN 'stale' IN (v_doc ->> 'freshness', v_crit ->> 'freshness') THEN 'stale'
+                                                     WHEN 'out_of_sync' IN (v_doc ->> 'freshness', v_crit ->> 'freshness') THEN 'out_of_sync'
+                                                     WHEN 'aging' IN (v_doc ->> 'freshness', v_crit ->> 'freshness') THEN 'aging'
+                                                     ELSE v_doc ->> 'freshness' END);
   END IF;
   v_appr := kc_api.resolve_rules(p_coverage, 'approval_required', p_code, p_facts, p_as_of, p_recorded_as_of);
   v_rt   := p_facts ->> 'request_type';
@@ -585,7 +597,13 @@ BEGIN
          jsonb_array_elements(g -> 'items') it
     JOIN kc_core.data_element de ON de.entity_id = (it ->> 'element_id')::uuid
     LEFT JOIN kc_core.code_system cs ON cs.code_system_id = de.code_system_id
-   WHERE v_rt IS NULL OR it ->> 'when' IN ('both','always', v_rt);
+   WHERE (v_rt IS NULL OR it ->> 'when' IN ('both','always', v_rt))
+     -- "on file" adds nothing when another rule already tests the same element for this kind of request
+     AND NOT (it -> 'test' ->> 'op' = 'present' AND EXISTS (
+           SELECT 1 FROM jsonb_array_elements(coalesce(v_doc -> 'result' -> 'requirements', '[]')) rq2,
+                         jsonb_array_elements(rq2 -> 'groups') g2, jsonb_array_elements(g2 -> 'items') it2
+            WHERE it2 ->> 'element_id' = it ->> 'element_id' AND it2 -> 'test' ->> 'op' <> 'present'
+              AND (v_rt IS NULL OR it2 ->> 'when' IN ('both','always', v_rt))));
 
   -- The insurer's own questionnaire, if a winning rule points to one (relation documented_by).
   SELECT jsonb_agg(DISTINCT jsonb_build_object('canonical_url', ka.canonical_url, 'version', ka.version, 'format', ka.format))

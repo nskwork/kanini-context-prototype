@@ -156,8 +156,100 @@
           "when": "both"
         }
       ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/A58982-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Medical record items for any ESA claim; kept on file and sent when the contractor asks"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 8,
+        "section": "Documentation Requirements"
+      },
+      "quote": "The medical record must document the most recent blood pressure and demonstrate reasonable control not in significant excess of a baseline range for a given patient, weight in kilograms, date and results of HCT or Hb level prior to the administration of ESA therapy, evidence of assessment ruling out other causative factors of anemia or, if causative factors are present, that they have been managed and that it is still necessary to initiate ESA. The dosage and route of administration must be documented.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|85354-9",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "KCDE|anemia-other-causes-assessed",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "KCDE|esa-dose-and-route",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        }
+      ]
     }
   ],
+  "not_drafted": {
+    "reason": "On page 8 (claims reporting of Hb or HCT) but for ESRD on dialysis, outside the service 'ESA, CKD not on dialysis'",
+    "codes": [
+      "J0882",
+      "J0887",
+      "Q4081",
+      "Q5105"
+    ]
+  },
   "review": {
     "drafted_by": "AI-assisted draft from the saved copy, 2026-11-12",
     "reviewed_by": [

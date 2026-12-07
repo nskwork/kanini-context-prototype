@@ -522,7 +522,9 @@ BEGIN
                                             'not_checked', coalesce(to_jsonb(v_unchecked), '[]'::jsonb)),
     'evidence', CASE WHEN v_doc ->> 'status' = 'resolved' THEN
         (SELECT jsonb_agg(jsonb_build_object('citation', rq ->> 'citation', 'logic', rq -> 'logic',
-                   'documents', (SELECT jsonb_agg(i ->> 'element') FROM jsonb_array_elements(rq -> 'groups') gg, jsonb_array_elements(gg -> 'items') i)))
+                   -- each document once, for this kind of request (initial or continuation) when the facts say which
+                   'documents', (SELECT jsonb_agg(DISTINCT i ->> 'element') FROM jsonb_array_elements(rq -> 'groups') gg, jsonb_array_elements(gg -> 'items') i
+                                  WHERE p_facts ->> 'request_type' IS NULL OR i ->> 'when' IN ('both','always', p_facts ->> 'request_type'))))
            FROM jsonb_array_elements(v_doc -> 'result' -> 'requirements') rq) ELSE '[]'::jsonb END,
     'decision_clock', v_clock,
     'route', v_route,

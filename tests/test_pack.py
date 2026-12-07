@@ -220,6 +220,37 @@ def test_documentation_form_lists_the_lcd_items(kc):
     assert out["status"] == "resolved" and {"Hemoglobin", "Hematocrit", "eGFR (CKD-EPI 2021)"} <= names
 
 
+def _form(kc, state, request_type):
+    cov = {"program": "medicare_ffs", "payer": "cms", "plan": "original-medicare", "state": state}
+    return kc("get_documentation_form", coverage=cov, code="J0885", date=DOS,
+              facts={"dialysis_status": "none", "request_type": request_type})
+
+
+def test_documentation_form_adds_the_medical_record_items_per_contractor(kc):
+    """Same drug, two contractors: Palmetto (TN) and CGS (OH) list different medical record items."""
+    tn = {i["element"] for i in _form(kc, "TN", "initial")["items"]}
+    oh = {i["element"] for i in _form(kc, "OH", "initial")["items"]}
+    shared = {"Body weight", "ESA dose in units per kilogram of body weight", "Transferrin saturation", "Ferritin"}
+    assert shared <= tn and shared <= oh
+    assert {"Blood pressure (most recent)", "ESA dosage and route of administration",
+            "Assessment ruling out other causes of anemia, or showing they were managed"} <= tn - oh
+    assert "eGFR (CKD-EPI 2021)" in tn   # the LCD's criteria stay on the form beside the record items
+    cites = {s["citation"] for s in _form(kc, "TN", "initial")["sources"]}
+    assert {"LCD L39237", "Article A58982"} <= cites
+
+
+def test_documentation_form_drops_on_file_items_a_test_already_covers(kc):
+    items = _form(kc, "TN", "initial")["items"]
+    hgb = [i["test"]["op"] for i in items if i["element"] == "Hemoglobin"]
+    assert hgb == ["lt"]   # "Hemoglobin on file" from A58982 adds nothing beside L39237's "below 10"
+
+
+def test_documentation_form_continuation_asks_for_iron_stores(kc):
+    items = _form(kc, "TN", "continuation")["items"]
+    iron = {(i["element"], i["test"]["op"], i["test"].get("value")) for i in items if i["element"] in ("Transferrin saturation", "Ferritin")}
+    assert iron == {("Transferrin saturation", "gte", 20), ("Ferritin", "gt", 100)}
+
+
 def test_coverage_object_takes_no_patient_fields(kc):
     out = kc("resolve_rules", coverage={"program": "medicare_advantage", "plan": "uhc-ma", "state": "TN", "patient": "x"},
              rule_kind="approval_required", code="J1439", date=DOS)
