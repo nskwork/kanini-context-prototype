@@ -35,7 +35,9 @@ def normalise(text: str) -> str:
 def _columns(file_name: str) -> int:
     """Two-column printed pages (such as a printed CFR page) are read left column first, then right."""
     manifest = json.loads((ROOT / "sources" / "manifest.json").read_text(encoding="utf-8"))
-    return next((m.get("columns", 1) for m in manifest if m["file"] == file_name), 1)
+    # a new copy saved by check_sources (raw/incoming/) is printed like its source's saved copy
+    return next((m.get("columns", 1) for m in manifest
+                 if m["file"] == file_name or any((f.get("saved_as") or "").endswith(file_name) for f in m.get("change_flags", []))), 1)
 
 
 @lru_cache(maxsize=None)
@@ -44,6 +46,7 @@ def pages(file_name: str) -> list[str]:
     CACHE.mkdir(parents=True, exist_ok=True)
     cols = _columns(file_name)
     cache = CACHE / f"{file_name}.c{cols}.pages.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)   # a new copy under raw/incoming/ caches under text/incoming/
     src = RAW / file_name
     if cache.exists() and cache.stat().st_mtime >= src.stat().st_mtime:
         return json.loads(cache.read_text(encoding="utf-8"))

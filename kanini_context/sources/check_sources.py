@@ -36,7 +36,9 @@ bot protection (401, 403, 429, or a challenge page instead of the PDF) is report
 check never disguises itself or tries to get round a block (UnitedHealthcare's terms of use forbid it). Those
 sources go by the manual route the spec keeps for them: save the file from a browser, then place --record, or
 record a look with place --checked.
-The next release.build carries the checks and flags into the database (--then-build runs it).
+The next release.build carries the checks and flags into the database (--then-build runs it). With --then-draft, each
+changed source's rule file is then drafted again from its new copy (ingest/v3/update.py): unchanged rules carried over
+with no model call, changed ones drafted by the ingestion agent, everything for a person to review and approve.
 """
 from __future__ import annotations
 
@@ -736,6 +738,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--dry-run", action="store_true", help="read and report; write nothing")
     ap.add_argument("--due", action="store_true", help="only the sources due today by schedule.json")
     ap.add_argument("--then-build", action="store_true", help="after recording, rebuild the release")
+    ap.add_argument("--then-draft", action="store_true",
+                    help="after recording, draft the updated rule file of each changed source (ingest/v3/update.py) for a person to review")
     ap.add_argument("--resolve", nargs=2, metavar=("SOURCE_ID", "reviewed|dismissed"),
                     help="close the source's open change flags after looking at the new copy (needs --by and --note)")
     ap.add_argument("--by", default="", help="with --resolve: who looked at the new copy")
@@ -769,6 +773,10 @@ def main(argv: list[str]) -> int:
     if writes:
         MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Recorded {writes} check(s) in sources/manifest.json.")
+        if a.then_draft:   # each in its own process, so it reads the manifest just written
+            for r in results:
+                if r.outcome == "changed" and r.content is not None:
+                    subprocess.call([sys.executable, "-m", "kanini_context.ingest.v3.update", r.source_id])
         if a.then_build:
             return subprocess.call([sys.executable, "-m", "kanini_context.release.build"])
         print("Run python -m kanini_context.release.build to carry them into the release.")
