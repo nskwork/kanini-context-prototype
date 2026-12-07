@@ -191,6 +191,48 @@ In the diagram, green boxes are a decision or signature by a person and blue box
 
 On a phone request the caller is asked for the same items, plus the patient's condition, the proposed treatment plan, the place of treatment and, for an admission, the expected length of stay [129]. A portal request has the same fields, with the evidence uploaded; a fax request is the payer's form with the evidence attached, in an order some payers set [130]; an X12 278 carries the data, with documents in an X12 275 [93].
 
+**How each channel works today.** A request reaches the payer by one of seven channels. The payer decides which channels it accepts, and the same request takes a different form on each. The diagram shows what is sent on each channel and who receives it; the table below it adds how staff use the channel and whether a computer system can read what is sent.
+
+```mermaid
+flowchart LR
+    ST(["Hospital or office staff,<br/>or the prescriber"])
+    ST --> PH["Phone<br/>A live call to the plan's<br/>PA line, or an automated<br/>phone menu (IVR). Spoken:<br/>NPI, member ID,<br/>date of birth, setting,<br/>dates, days requested,<br/>CPT or HCPCS and<br/>ICD-10 codes"]
+    ST --> FX["Fax<br/>Cover sheet, the payer's<br/>own request form, then<br/>attachments and clinical<br/>notes, in the order<br/>the payer sets"]
+    ST --> PO["Portal: the payer's own,<br/>or one for several payers.<br/>Screens for the member,<br/>providers, diagnosis and<br/>service codes, clinical<br/>questions and file upload;<br/>a reference ID for status"]
+    ST --> CH["Clearinghouse<br/>X12 278 request;<br/>documents in an X12 275,<br/>linked by a control number"]
+    ST --> AP["FHIR PA API (PAS)<br/>One bundle: the request<br/>and the evidence it<br/>refers to. Required for<br/>ePA payers from<br/>1 January 2027"]
+    ST --> HH["Health information<br/>handler to esMD:<br/>X12 278 and X12 275"]
+    ST --> SC["NCPDP SCRIPT ePA<br/>from the prescriber's EHR"]
+    PH --> UM["Payer or its benefit<br/>manager: utilization<br/>management review"]
+    FX --> UM
+    PO --> UM
+    CH --> UM
+    AP --> UM
+    HH --> MAC["Original Medicare<br/>contractor"]
+    SC --> PBM["Drug plan or PBM"]
+    classDef payer fill:#0072B4,color:#fff,stroke:#0072B4
+    class UM,MAC,PBM payer
+```
+
+In the diagram, blue boxes are the payer side.
+
+| Channel | How staff use it today | What is sent or asked | Can a computer system read it? |
+| :-- | :-- | :-- | :-- |
+| Phone | Staff call the plan's PA or utilization management line. Some plans answer with an automated phone menu (IVR) in which the caller says each item; others with a person. Post-stabilization requests, admission notices, review updates and peer-to-peer talks are also phone calls on many plans (section 7) | One plan's inpatient menu asks, in order: caller type, billing NPI, subscriber ID, the patient's date of birth, the attending and facility NPI, new request or extension, the setting (hospital, rehabilitation, intermediate care or skilled nursing), elective or emergency, the admission date, the number of days requested, each CPT or HCPCS code and the ICD-10 code, then asks the caller to confirm and submit [161]. A call with a person covers the core data plus the patient's condition, the treatment plan, the place of treatment and the expected length of stay [129] | No: nothing is sent in a standard data format |
+| Fax | Staff fill in the payer's own PA form and fax it with the clinical records | One state Medicaid program sets the order: its cover sheet, then the request form, then attachments, then clinical notes [130]. Payer forms are updated often and may be barcoded [162] | No: paper or an image |
+| Portal | Staff sign in to the payer's portal, or to a multi-payer portal that serves several payers (section 4). They type the request into screens, upload records, and come back to check status or answer a request for more documents [163][164] | One plan's portal: outpatient or inpatient and the service dates; the member; the requesting and servicing provider and the facility; a primary diagnosis code and up to 11 more; place of service, service type and 1 to 20 service lines by CPT code; a contact for clinical questions; then the plan's clinical criteria, files of up to 25 MB, and submit. A reference ID is used to look up the decision [165]. Another plan's web form takes the member ID and date of birth, the facility NPI, the ordering provider, CPT codes with units, up to five ICD-10 codes, a description and up to 10 PDF or Word files of up to 10 MB [166] | Built for people: the data is typed into screens and files are uploaded, with no standard data format. |
+| X12 278 through a clearinghouse | The hospital's system sends the request through a clearinghouse; the payer's answer comes back as an X12 278 response | The core data in the 278; each document in an X12 275, linked to the request by an attachment control number [93] | Yes. 35 percent of medical PA requests were fully electronic in the 2024 CAQH Index (2023 data) and 40 percent in the 2025 Index [106][167] |
+| esMD (Original Medicare) | A health information handler, a company connected to esMD, sends the request to the contractor for the listed services [93] | X12 278 and X12 275. If the documents do not arrive within 2 business days a warning is sent, and after 4 business days the request is cancelled [93] | Yes |
+| FHIR PA API | The EHR sends the request straight to the payer's API, after the payer's coverage check (CRD) and questionnaire (DTR) | A FHIR bundle: the request, marked as a preauthorization, and every document it refers to. Files such as PDF go in as document references, and the questionnaire answers can be included [168] | Yes. Required for ePA payers from 1 January 2027 [17] |
+| NCPDP SCRIPT ePA | The prescriber starts ePA from the EHR, for pharmacy drugs. A web ePA portal, phone or fax are also used [7][8][9] | The drug, the diagnosis, drugs tried before and lab results (section 7, path 4) | Yes |
+
+**Do portals have APIs?** Some do and some do not, and the federal rule changes this only for ePA payers:
+- ePA payers (Medicare Advantage, Medicaid and CHIP, and marketplace plans) must offer a FHIR PA API from 1 January 2027 [17]. Before that date an API is the payer's own choice.
+- Some payers already offer one next to their portal: UnitedHealthcare lists online submission, phone, EDI and API [163].
+- Private payers outside the federal rule have no federal API requirement. Washington requires the insurers it regulates to run a PA API from 1 January 2027 [107][108].
+- Original Medicare has no production FHIR PA API: its lookup service (DRLS) is a prototype and its FHIR server for PA requests is a pilot [169][170].
+- Which payers in the client's market offer an API today is open question 14.
+
 **Deadlines at a glance.**
 
 | Payer | First decision | Extension | Appeal: time to file | Appeal: decision within |
@@ -841,6 +883,17 @@ The green box is a proposal, not yet a rule. "The ePA measure" is the electronic
 
 CMS requires the FHIR PA API and lists the CRD, DTR and PAS guides as recommended, not required [87].
 
+**Test environments available today.** CMS asks providers to start testing the new APIs now [171]. These environments are open today:
+
+| Environment | What can be tested | Who runs it | Limits |
+| :-- | :-- | :-- | :-- |
+| ONC Inferno Da Vinci PAS test kit | A PAS client (for example an EHR) or a PAS server (a payer system), against PAS 2.0.1 and 2.2.1 [172] | ONC, on its public Inferno site; the code is open source and can be run locally [172][173] | A draft for preliminary checks, rated low maturity; the public site is for demonstration only and must not hold PHI [172]. Neither suite tests the full scope of the guide [173]. Inferno test kits also exist for CRD and DTR [171] |
+| Da Vinci PAS reference implementation | A public reference server to send test requests to; the test kit has a preset for it, and a sample collection of requests for testing a client [173] | HL7 Da Vinci; also published as a container image that runs locally [174] | A reference build of the guide, not a payer |
+| CMS PCG-FHIR server | FHIR PA requests for Original Medicare through esMD [170] | CMS; review contractors and providers who want to test or pilot it contact the program [175] | A pilot [170] |
+| CMS DRLS | Looking up Original Medicare documentation requirements with CRD and DTR [169] | CMS, with pilot participants [169] | A prototype [169] |
+
+No public test environment from an individual payer or clearinghouse for PA was found; open question 15 asks about this.
+
 ---
 
 ## 11. Open questions
@@ -861,6 +914,7 @@ Public sources do not fully answer these. They need someone who works in hospita
 12. For imaging at a separate imaging center, and for lab tests, who must request PA at payers other than UnitedHealthcare: the ordering clinician or the performing organization?
 13. For each interaction that happens by phone today (post-stabilization requests, admission notices, review updates, peer-to-peer calls, status checks), what does the payer ask, and what does the hospital record?
 14. Which payers in the client's market accept X12 278 or an API for PA today, and for which services? Which still require fax or phone?
+15. Which payers and clearinghouses in the client's market offer a test environment for PA (FHIR PA API or X12 278), and how does a provider enrol in it?
 
 ---
 
@@ -1028,5 +1082,20 @@ Each source was read between 30 November and 7 December 2026.
 158. UnitedHealthcare, Medicare prescription drug coverage determinations and appeals: how to request. https://www.uhc.com/medicare/resources/prescription-drug-appeals.html
 159. UnitedHealthcare post-acute care provider forum slides (2026): request up to 48 hours before discharge, documents, portal. https://green-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-Post-Acute-Care-Provider-Forum.pdf
 160. UnitedHealthcare post-acute care provider forum slides (July 2024): prior authorization and continued-stay documents. https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-Post-Acute-Care-Provider-Forum.pdf
+161. Blue Cross and Blue Shield of Oklahoma, inpatient pre-certification caller guide (automated phone menu). https://www.bcbsok.com/docs/provider/ok/claims/ip-pre-caller-guide.pdf
+162. Independence Blue Cross, Prior Authorization Request Form (pharmacy). https://www.ibx.com/pdfs/resources/for-providers/forms/general-prior-authorization.pdf
+163. UnitedHealthcare, Prior authorization and notification. https://www.uhcprovider.com/en/prior-auth-advance-notification.html
+164. Indiana Health Coverage Programs, IHCP Works 2026: UnitedHealthcare Provider Portal. https://www.in.gov/medicaid/providers/files/IHCP-Works-2026-UHC-Provider-Portal.pdf
+165. EmblemHealth, portal training: create preauthorization requests. https://www.emblemhealth.com/providers/resources/portal-sign-in/portal-training-materials/create-preauthorization-requests
+166. Neighborhood Health Plan of Rhode Island, general authorization form. https://www.nhpri.org/providers/general-authorization-form/
+167. CAQH, 2025 CAQH Index Executive Report (PDF). https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf
+168. HL7, Da Vinci PAS 2.2.1, specification. https://hl7.org/fhir/us/davinci-pas/en/specification.html
+169. CMS, Documentation Requirement Lookup Service initiative. https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/documentation-requirement-lookup-service-initiative
+170. CMS, Provider Compliance Group FHIR (PCG-FHIR) server for esMD. https://www.cms.gov/data-research/computer-data-systems/electronic-submission-medical-documentation-esmd/provider-compliance-group-fast-healthcare-interoperability-resources-pcg-fhir
+171. CMS, Electronic Prior Authorization overview (last modified 10 November 2026). https://www.cms.gov/priorities/electronic-prior-authorization/overview
+172. ONC Inferno, Da Vinci Prior Authorization Support (PAS) Test Kit. https://inferno.healthit.gov/test-kits/davinci-pas/
+173. Inferno framework, Da Vinci PAS test kit repository (GitHub): suites, public reference implementation for server testing, sample collection for client testing, local install. https://github.com/inferno-framework/davinci-pas-test-kit
+174. HL7 Da Vinci, Prior Authorization Reference Implementation, container image hlseven/davinci-prior-auth. https://hub.docker.com/r/hlseven/davinci-prior-auth
+175. CMS, Interoperability frequently asked questions: general (Medicare FFS Prior Authorization API and PCG-FHIR server). https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/general
 
 Prepared by NANDHU S K
