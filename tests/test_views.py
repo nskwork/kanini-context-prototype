@@ -207,8 +207,11 @@ def test_every_text_file_is_read_and_written_as_utf8():
     files = subprocess.run(["git", "ls-files", "*.py"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     bad = []
     for f in files:
-        for n, line in enumerate((ROOT / f).read_text(encoding="utf-8").splitlines(), 1):
-            if re.search(r"\.(read_text|write_text)\(", line) and "encoding" not in line and "def " not in line:
+        lines = (ROOT / f).read_text(encoding="utf-8").splitlines()
+        for n, line in enumerate(lines, 1):
+            # a call that runs over several lines may name the encoding on one of the next three
+            if re.search(r"\.(read_text|write_text)\(", line) and "def " not in line \
+                    and not any("encoding" in x for x in lines[n - 1:n + 3]):
                 bad.append(f"{f}:{n}")
             if re.search(r"\.open\(\s*\"[aw]\"\s*\)", line):
                 bad.append(f"{f}:{n}")

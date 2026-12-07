@@ -432,6 +432,10 @@ python -m propel.baseline.run_all --runs 5                  # every test run in 
 | `python -m kanini_context.sources.check_sources --resolve SOURCE_ID dismissed --by NAME --note "what was checked"` | After a person has read the new copy: `dismissed` when no rule is affected (the answers come back), `reviewed` when the rules were updated from it. Then rebuild |
 | `python -m kanini_context.sources.check_sources --due --then-build` | What the scheduler runs each night: only the sources due by `kanini_context/sources/schedule.json`, then a rebuild |
 | `powershell -ExecutionPolicy Bypass -File kanini_context\sources\schedule_windows.ps1` | Registers that nightly run in Windows Task Scheduler (02:00; `-At 23:30` for another time). On Linux or macOS, a cron line: `0 2 * * * cd /path/to/repo && .venv/bin/python -m kanini_context.sources.check_sources --due --then-build` |
+| `python -m kanini_context.sources.check_sources --due --then-draft` | As the nightly run, then drafts the updated rule file of each changed source (below) for a person to review |
+| `python -m kanini_context.ingest.v3.update SOURCE_ID` | After a change: unchanged rules carried over with no model call; changed rules drafted by the v3 ingestion agent; a report of every field that differs, with the checks. Draft and report in `kanini_context/ingest/drafts/update-SOURCE_ID-DATE/`. `--no-model` for the carry-over only; `--file PATH` for a copy saved by hand |
+| `python -m kanini_context.ingest.v3.update SOURCE_ID --accept --by NAME` | After reading the draft: the new copy becomes the saved copy, the draft becomes the rule file (not approved yet), the change flag is marked reviewed. Then `curation.approve` and `release.build` |
+| `python -m kanini_context.ingest.v3.update --stats` | How many updates needed no model call |
 | `python -m kanini_context.sources.place --checked SOURCE_ID "note"` | Records a recheck made by hand (answers are held after 14 days without one) |
 | `python -m kanini_context.sources.place --record FOLDER` | Records a newly saved source copy (hash, size, date) |
 | `python -m kanini_context.release.sync` | Records a client sync on the demo day |

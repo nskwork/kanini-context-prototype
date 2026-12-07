@@ -73,13 +73,15 @@ def open_flag(m: dict) -> dict | None:
 def new_copy(sid: str, file: str | None) -> str:
     """The new copy, as a path under sources/raw (where pages() reads)."""
     if file:
-        p = Path(file).resolve()
-        if not p.is_relative_to(RAW):
-            dest = RAW / "incoming" / p.name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, dest)
-            p = dest
-        return p.relative_to(RAW).as_posix()
+        p = Path(file).absolute()
+        for base in (RAW, RAW.resolve()):   # sources/raw may be a link to the folder the copies are kept in
+            for q in (p, p.resolve()):
+                if q.is_relative_to(base):
+                    return q.relative_to(base).as_posix()
+        dest = RAW / "incoming" / p.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, dest)
+        return dest.relative_to(RAW).as_posix()
     f = open_flag(MANIFEST[sid])
     if not f:
         raise SystemExit(f"{sid} has no open change flag; run check_sources first, or give the new copy with --file")

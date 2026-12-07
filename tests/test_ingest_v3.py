@@ -89,7 +89,7 @@ def test_split_is_disjoint_and_pairs_siblings():
 
 
 def test_golden_refuses_held_out_without_final(tmp_path):
-    (tmp_path / "mcd-lcd-l34356.json").write_text(json.dumps({"source_id": "mcd-lcd-l34356", "rules": [], "review": {"status": "draft"}}))
+    (tmp_path / "mcd-lcd-l34356.json").write_text(json.dumps({"source_id": "mcd-lcd-l34356", "rules": [], "review": {"status": "draft"}}), encoding="utf-8")
     with pytest.raises(golden.HeldOutRefused):
         golden.score_candidates(tmp_path)
 
@@ -446,7 +446,7 @@ def test_runner_stops_cleanly_and_prints_the_resume_command(monkeypatch, tmp_pat
     rc = run.main(["--run-id", "t1", "cfr-42-422-572"])
     out = capsys.readouterr().out
     assert rc == 2 and "--resume" in out and "t1" in out
-    st = json.loads((tmp_path / "v3-t1" / "_state.json").read_text())
+    st = json.loads((tmp_path / "v3-t1" / "_state.json").read_text(encoding="utf-8"))
     assert st["stopped"].startswith("SpendStopped") and st["done"] == []
 
 
