@@ -26,26 +26,17 @@ How to read it:
 - [6. How a case is placed](#6-how-a-case-is-placed)
 - [7. The six paths in detail](#7-the-six-paths-in-detail)
   - [Path 1: Emergency and post-stabilization](#path-1-emergency-and-post-stabilization)
+  - [Path 2: Scheduled outpatient, clinic and infusion](#path-2-scheduled-outpatient-clinic-and-infusion)
+  - [Path 3: Split ownership](#path-3-split-ownership)
+  - [Path 4: Pharmacy-benefit drugs](#path-4-pharmacy-benefit-drugs)
+  - [Path 5: Elective inpatient admission with concurrent review](#path-5-elective-inpatient-admission-with-concurrent-review)
+  - [Path 6: Post-acute transition](#path-6-post-acute-transition)
 - [8. Gather: where payers differ most](#8-gather-where-payers-differ-most)
 - [9. Emergency care](#9-emergency-care)
 - [10. What changes and when, and test environments](#10-what-changes-and-when-and-test-environments)
   - [Test environments available today](#test-environments-available-today)
 - [11. Open questions](#11-open-questions)
 - [12. Sources](#12-sources)
-
-**Where to find what.**
-
-| Question | Where it is answered |
-| :-- | :-- |
-| Does an appointment, or a lab test, need PA? | Section 3, "Step 1 in detail" |
-| How is a request sent today (phone, fax, portal, electronic), and what is sent or asked on each? | Section 3, "How each channel works today"; for each step of each path, the "How it is done today" table in section 7 |
-| Do payer portals have APIs? | Section 3, "Do portals have APIs?" |
-| After an emergency, how is the one-hour request made? | Section 7, path 1, and section 9 |
-| How fast must the payer answer, and how long is there to appeal? | Section 3, "Deadlines at a glance" |
-| Which services need PA, by type? | Section 5 |
-| What evidence does each payer want? | Section 8 |
-| Where can systems be tested today? | Section 10, "Test environments available today" |
-| What is still unknown? | Section 11 |
 
 ---
 
