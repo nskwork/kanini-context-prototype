@@ -75,7 +75,8 @@ def test_documents_view(db):
     by = {r[0]: r for r in rows}
     lcd = by["mcd-lcd-l39237"]
     assert lcd[1] == "Medicare coverage policies" and lcd[2] == "Medicare coverage policy (LCD)" and len(lcd[3]) == 12 and lcd[5] >= 1
-    assert {r[1] for r in rows} <= {"Medicare coverage policies", "Payer documents", "Federal regulations", "CMS program lists"}
+    assert {r[1] for r in rows} <= {"Medicare coverage policies", "Payer documents", "Federal regulations", "CMS program lists",
+                               "State Medicaid rules"}
     assert all(r[4] in {"current", "aging", "stale", "never checked", "not saved"} for r in rows)
     assert all(r[6] for r in rows)
 

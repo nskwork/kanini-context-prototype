@@ -18,6 +18,12 @@
     "cms-asc-pa-demo":           {"kind": "cms_page",  "every": "weekly", "day": "sunday"},
     "cms-dmepos-ppa":            {"kind": "cms_page",  "every": "weekly", "day": "sunday"},
     "cms-irf-rcd":               {"kind": "cms_page",  "every": "weekly", "day": "sunday"},
-    "cms-pa-initiatives-index":  {"kind": "cms_page",  "every": "weekly", "day": "sunday"}
+    "cms-pa-initiatives-index":  {"kind": "cms_page",  "every": "weekly", "day": "sunday"},
+    "mcd-lcd-l38966":            {"kind": "mcd",       "every": "weekly", "day": "saturday"},
+    "caresource-oh-iv-iron":     {"kind": "payer_pdf", "every": "daily",
+                                  "index_url": "https://caresource.com/oh/providers/tools-resources/health-partner-policies/pharmacy-policies/medicaid"},
+    "ohio-updl":                 {"kind": "payer_pdf", "every": "daily",  "index_url": null},
+    "tenncare-criteria-pdl":     {"kind": "payer_pdf", "every": "daily",  "index_url": null},
+    "ohio-oac-5160-1-31":        {"kind": "cms_page",  "every": "weekly", "day": "sunday"}
   }
 }

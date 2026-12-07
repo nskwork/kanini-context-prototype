@@ -365,5 +365,60 @@
     "sha256": "b3f3b041adf4cfebf3934131fb135fad7eabd13c06c0ae6aa3c9cea1971133a7",
     "bytes": 173417,
     "retrieved_at": "2026-11-12T15:46:31-06:00"
+  },
+  {
+    "source_id": "mcd-lcd-l38966",
+    "file": "LCD-L38966-current.pdf",
+    "title": "LCD L38966, MolDX: Lab-Developed Tests for Inherited Cancer Syndromes in Patients with Cancer",
+    "publisher": "Palmetto GBA (Medicare Coverage Database)",
+    "source_class": "medicare_policy",
+    "access_method": "manual_upload",
+    "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=38966",
+    "license_class": "public",
+    "open_question": "Which version is in effect: the sister LCD L38972 has a revision effective 2026-02-05. Print the version shown as currently in effect"
+  },
+  {
+    "source_id": "caresource-oh-iv-iron",
+    "file": "CareSource-OH-Medicaid-IV-iron-OH-MED-P-366685.pdf",
+    "title": "CareSource Ohio Medicaid pharmacy policy: IV Iron Products (OH-MED-P-366685)",
+    "publisher": "CareSource",
+    "source_class": "payer_policy",
+    "access_method": "manual_upload",
+    "url": "https://www.caresource.com/documents/medicaid-oh-policy-pharmacy-iv-iron-products-20240708.pdf",
+    "license_class": "public",
+    "open_question": "The linked copy is effective 2024-07-01; check the Ohio Medicaid pharmacy policies page for a newer IV Iron Products version before saving"
+  },
+  {
+    "source_id": "ohio-updl",
+    "file": "Ohio-UPDL-2026-10-01.pdf",
+    "title": "Ohio Medicaid Unified Preferred Drug List, Medicaid fee-for-service and managed care plans",
+    "publisher": "Ohio Department of Medicaid",
+    "source_class": "payer_list",
+    "access_method": "manual_upload",
+    "url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/Unified_Preferred_Drug_List_Effective_October_2026.pdf",
+    "license_class": "public",
+    "open_question": "Effective 2026-10-01 per its cover; check for a January 2027 edition before saving"
+  },
+  {
+    "source_id": "ohio-oac-5160-1-31",
+    "file": "OAC-5160-1-31.pdf",
+    "title": "Ohio Administrative Code 5160-1-31, Prior authorization",
+    "publisher": "Ohio Department of Medicaid (Ohio Laws and Administrative Rules)",
+    "source_class": "state",
+    "access_method": "manual_upload",
+    "url": "https://codes.ohio.gov/oac/5160-1-31",
+    "license_class": "public",
+    "open_question": "Save the rule page as PDF; effective 2024-06-30 when last read"
+  },
+  {
+    "source_id": "tenncare-criteria-pdl",
+    "file": "TennCare-Criteria-PDL-current.pdf",
+    "title": "Clinical Criteria, Step Therapy, and Quantity Limits for TennCare Preferred Drug List (PDL)",
+    "publisher": "TennCare (OptumRx)",
+    "source_class": "payer_list",
+    "access_method": "manual_upload",
+    "url": "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Criteria-PDL.pdf",
+    "license_class": "public",
+    "open_question": "The copy found by search is dated 2024-09-01; save the current edition and note its date"
   }
 ]

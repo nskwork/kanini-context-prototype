@@ -1313,9 +1313,10 @@
   const ago = (iso) => (iso ? new Date(String(iso).length === 10 ? iso + "T00:00:00" : iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "–");
   const FRESH = { current: "ok", aging: "warn", stale: "bad", "never checked": "warn", "not saved": "mute" };
   const GROUPS = [["Medicare coverage policies", "Coverage policies and billing articles from the Medicare contractors"],
-    ["Payer documents", "A payer's prior authorization list and drug policy"],
+    ["Payer documents", "Payers' prior authorization lists and drug policies"],
     ["Federal regulations", "Decision deadlines for Medicare Advantage"],
-    ["CMS program lists", "Where Original Medicare requires prior authorization"]];
+    ["CMS program lists", "Where Original Medicare requires prior authorization"],
+    ["State Medicaid rules", "State rules on how Medicaid prior authorization is requested"]];
   async function renderSources() {
     if (!S.src) {
       const r = await fetch("/api/sources");
@@ -1366,7 +1367,7 @@
     const svg = [
       `<svg viewBox="0 0 1244 430" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker></defs>`,
       `<text x="0" y="16" class="ar">Detect a change</text><text x="0" y="${Y2 - 14}" class="ar">Update the rules</text>`,
-      box(X(0), Y1, "", "16 official sources", ["Medicare policy database", "Federal regulations", "Payer website (UHC)", "CMS program pages"], ""),
+      box(X(0), Y1, "", `${Object.keys((sch && sch.sources) || {}).length || 21} official sources`, ["Medicare policy database", "Federal regulations", "Payer and Medicaid websites", "CMS and state pages"], ""),
       box(X(1), Y1, "", "Nightly check", [`every night at ${(sch && sch.run_at) || "02:00"}`, "each source on its", "own schedule"], "new"),
       box(X(2), Y1, "1", "Quick version check", ["has the version number,", "date or file name", "changed?"], "new"),
       box(X(3), Y1, "2", "Exact content check", ["compare the content", "with the saved copy,", "character for character"], "built"),

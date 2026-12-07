@@ -45,6 +45,7 @@ FRESHNESS = {
     "federal":         ("1 day", "14 days", "45 days"),
     "payer_list":      ("7 days", "14 days", "45 days"),
     "payer_policy":    ("7 days", "14 days", "45 days"),
+    "state":           ("7 days", "14 days", "45 days"),
 }
 def _git_commit() -> str | None:
     """The commit that holds the approved rule files (spec 7.1: Git is where approval happens). None outside Git,

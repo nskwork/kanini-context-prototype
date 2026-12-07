@@ -197,11 +197,13 @@ SELECT s.source_id,
             WHEN s.source_class IN ('payer_list', 'payer_policy') THEN 'Payer documents'
             WHEN s.publisher LIKE 'Office of the Federal Register%' THEN 'Federal regulations'
             WHEN s.source_id LIKE 'cms-%' THEN 'CMS program lists'
+            WHEN s.source_class = 'state' THEN 'State Medicaid rules'
             ELSE initcap(replace(s.source_class, '_', ' ')) END AS document_group,
        coalesce(t.document_type, CASE
          WHEN s.source_id LIKE '%-codes' THEN 'CMS program code list'
          WHEN s.source_id = 'cms-pa-initiatives-index' THEN 'CMS index of prior authorization programs'
          WHEN s.source_id LIKE 'cms-%' THEN 'CMS prior authorization program'
+         WHEN s.source_class = 'state' THEN 'State Medicaid rule'
          ELSE initcap(replace(s.source_class, '_', ' ')) END) AS document_type,
        l.stated_effective                                  AS edition,
        s.url,
@@ -237,7 +239,7 @@ COMMENT ON VIEW kc_views.documents IS 'One row per source document: what it is, 
 COMMENT ON COLUMN kc_views.documents.source_id IS 'Short identifier of the document, as in the sources manifest.';
 COMMENT ON COLUMN kc_views.documents.title IS 'Title of the document.';
 COMMENT ON COLUMN kc_views.documents.publisher IS 'Who publishes it.';
-COMMENT ON COLUMN kc_views.documents.document_group IS 'Medicare coverage policies, Payer documents, Federal regulations or CMS program lists; any other kind of source shows its class.';
+COMMENT ON COLUMN kc_views.documents.document_group IS 'Medicare coverage policies, Payer documents, Federal regulations, CMS program lists or State Medicaid rules; any other kind of source shows its class.';
 COMMENT ON COLUMN kc_views.documents.document_type IS 'What kind of document it is, in plain words.';
 COMMENT ON COLUMN kc_views.documents.edition IS 'The edition or effective date stated in the saved copy.';
 COMMENT ON COLUMN kc_views.documents.url IS 'Where the original is published.';
