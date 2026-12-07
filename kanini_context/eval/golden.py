@@ -83,7 +83,12 @@ def _item_state(it: dict, facts: dict, as_of: dt.date, req_type: str) -> str:
     if v is None:
         return "unknown"
     if op in ("lt", "lte", "gt", "gte"):
-        a, b = float(v), float(t["value"])
+        lim = t["value"]
+        if isinstance(lim, dict):   # a limit per value of another fact, e.g. {"male": 13, "female": 12} by sex
+            lim = lim.get(str(facts.get(t.get("by"))))
+            if lim is None:
+                return "unknown"
+        a, b = float(v), float(lim)
         return "met" if {"lt": a < b, "lte": a <= b, "gt": a > b, "gte": a >= b}[op] else "not_met"
     if op == "present":
         if it.get("lookback"):
@@ -171,6 +176,8 @@ BASE_FACTS = {"encounter_type": "elective", "urgency": "standard", "request_type
 def _satisfying(rq: dict, as_of: dt.date):
     t = rq.get("test", {})
     op, v = t.get("op"), t.get("value")
+    if isinstance(v, dict):   # a limit per value of another fact: a value that meets every one of them
+        v = min(v.values()) if op in ("lt", "lte") else max(v.values())
     step = 0.1 if isinstance(v, (int, float)) and v < 20 else 1
     if op in ("lt", "lte"):
         return round(v - step, 2)
@@ -192,6 +199,9 @@ def patients(rules: list[dict], as_of: dt.date = AS_OF) -> list[dict]:
     reqs = [rq for r in rules for rq in r.get("requirements", [])]
     base = dict(BASE_FACTS)
     for rq in reqs:
+        by = rq.get("test", {}).get("by")
+        if by and isinstance(rq["test"].get("value"), dict):
+            base.setdefault(by, next(iter(rq["test"]["value"])))
         f = ELEMENT_FACT.get(rq.get("element"))
         if f and (val := _satisfying(rq, as_of)) is not None:
             if f == "diagnosis_codes":
@@ -205,6 +215,12 @@ def patients(rules: list[dict], as_of: dt.date = AS_OF) -> list[dict]:
             continue
         t, variants = rq.get("test", {}), []
         v = t.get("value")
+        by_values = {}
+        if isinstance(v, dict) and t.get("by"):   # each value of the other fact, around its own limit
+            for k, lim in v.items():
+                step = 0.1 if lim < 20 else 1
+                for x in (round(lim - step, 2), lim, round(lim + step, 2)):
+                    by_values.setdefault(k, []).append(x)
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             step = 0.1 if v < 20 else 1
             variants = [round(v - step, 2), v, round(v + step, 2)]
@@ -232,6 +248,15 @@ def patients(rules: list[dict], as_of: dt.date = AS_OF) -> list[dict]:
                 else:
                     p[f] = x
                 out.append(p)
+        for k, xs in by_values.items():
+            for x in xs + [None]:
+                p = {**base, t["by"]: k}
+                if x is None:
+                    p.pop(f, None)
+                else:
+                    p[f] = x
+                out.append(p)
+            out.append({kk: vv for kk, vv in {**base, f: xs[0]}.items() if kk != t["by"]})   # the other fact missing
     for k, vals in (("dialysis_status", ["none", "in_center", "home"]), ("encounter_type", ["elective", "urgent", "emergency"]),
                     ("urgency", ["standard", "expedited"]), ("request_type", ["initial", "continuation"]),
                     ("diagnosis_codes", [["C50.911"], ["D05.10"], ["D63.1", "N18.4"]])):
@@ -333,8 +358,14 @@ def compare_rule(a: dict, c: dict | None) -> list[dict]:
         row(f"payload.{k}", av, cv, _payload_field_ok(k, av, cv))
     pa, pc = _partition(a), _partition(c)
     creqs = {rq.get("element"): rq for rq in c.get("requirements", [])}
+    unused = list(c.get("requirements", []))
     for rq in a.get("requirements", []):
-        el, got = rq["element"], creqs.get(rq["element"])
+        # an element can be tested twice (e.g. on file at the start, a limit on continuation): match on when too
+        el = rq["element"]
+        got = next((x for x in unused if x.get("element") == el and x.get("when") == rq.get("when")), None) \
+            or next((x for x in unused if x.get("element") == el), None)
+        if got is not None:
+            unused.remove(got)
         name = f"requirement {el}"
         if got is None:
             row(name, "present", "missing")

@@ -22,6 +22,7 @@ GOOD_SECOND = {"connector": "or", "and_or_right": True, "comparators_right": Tru
 def good_draft() -> dict:
     d = copy.deepcopy(APPROVED)
     d.pop("review")
+    d["rules"] = d["rules"][:1]   # the coverage criteria only: the call counts below assume one rule (one second check)
     return d
 
 
