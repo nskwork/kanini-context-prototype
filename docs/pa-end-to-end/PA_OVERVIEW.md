@@ -44,7 +44,7 @@ How to read it:
 >
 > - Physicians complete an average of **40 PA requests a week**, taking about **13 hours** of physician and staff time; 40% of physicians employ staff who work only on PA [1].
 > - Electronic adoption for PA of medical services, as measured by the CAQH Index, was **40%** in 2025, up from 31% in 2023 [2].
-> - Medicare Advantage plans received nearly **53 million** PA requests in 2024. They denied **7.7%** in full or in part; 11.5% of the denials were appealed, and **80.7%** of the appeals were partly or fully overturned [3].
+> - Medicare Advantage plans made nearly **53 million** PA decisions in 2024. They denied **7.7%** in full or in part; 11.5% of the denials were appealed, and **80.7%** of the appeals were partly or fully overturned [3].
 
 ```mermaid
 flowchart LR
@@ -104,7 +104,7 @@ Each case is placed by three questions. Who pays sets the route: the channel for
 | :-- | :-- |
 | Hospital outpatient department, surgery center | Places where scheduled procedures are done without a hospital stay. A surgery center (ambulatory surgery center, ASC) is a separate facility |
 | DME | Durable medical equipment, such as a wheelchair or a home oxygen unit, supplied by a DME supplier |
-| Observation | A hospital outpatient status for monitoring a patient before deciding whether to admit. MOON is the notice Medicare patients receive when they are in observation |
+| Observation | A hospital outpatient status for monitoring a patient before deciding whether to admit. MOON is the notice Medicare patients receive when observation lasts more than 24 hours |
 | Inpatient admission, two-midnight benchmark | A formal hospital stay. Medicare's benchmark treats an admission as generally appropriate when the physician expects the patient to need hospital care across at least two midnights |
 | Utilization review, concurrent review | Checks that a hospital stay is still needed. Concurrent review is the payer's check during the stay; hospitals also run their own utilization review |
 | Case manager | Hospital staff who plan a patient's discharge and the care after it |
@@ -114,8 +114,8 @@ Each case is placed by three questions. Who pays sets the route: the channel for
 | Prudent layperson | The test for an emergency: whether a person with average knowledge of health would expect serious harm without immediate care, whatever the final diagnosis |
 | ESA | Erythropoiesis-stimulating agent: a drug that treats anemia, for example in chronic kidney disease (CKD). Epoetin alfa is one (code J0885) |
 | IV iron | Iron given through a vein. Injectafer (ferric carboxymaltose, code J1439) is one product |
-| HCPCS code, CPT code | Codes that identify what is billed on a claim: HCPCS for drugs and supplies, such as J0885; CPT for procedures and tests, such as 81162 for a BRCA gene test |
-| MolDX | A program run by some Medicare contractors for molecular and genetic lab tests: each test is registered, and coverage rules apply to it |
+| HCPCS code, CPT code | Codes that identify what is billed on a claim: CPT codes for procedures and tests, such as 81162 for a BRCA gene test; other HCPCS codes for drugs, supplies and some services, such as J0885 |
+| MolDX | A program run by some Medicare contractors for molecular and genetic lab tests: each test is registered, and coverage rules apply to it (partly verified) |
 | Hemoglobin (Hb), hematocrit (HCT), ferritin, TSAT, eGFR | Lab results: Hb and HCT measure anemia; ferritin and transferrin saturation (TSAT) measure iron stores; eGFR measures kidney function |
 | Step therapy | A payer rule that preferred, usually lower-cost, treatments must be tried before the requested one |
 
@@ -167,11 +167,11 @@ In the diagram, green boxes are a decision or signature by a person and blue box
 
 **When the payer asks for more information,** its deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
 
-**How the payer asks for more documents.** In a pended answer, the payer names the documents it still needs. Without them the request is cancelled: Original Medicare's esMD system warns after 2 business days without documents and cancels after 4 [93]. Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [94]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [95][96].
+**How the payer asks for more documents.** In an electronic answer that pends a request, the payer can name the documents it still needs, by code [127]. Deadlines to send them are short: Original Medicare's esMD system, for example, warns after 2 business days without documents and cancels the request after 4 [93]. Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [94]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [95][96].
 
 **Who may deny.** In Medicare Advantage, a denial on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. An algorithm or AI may assist the plan, but the decision must rest on "the individual patient's circumstances" [97]. Several states set similar rules for private insurers: California (SB 1120) and Maryland (HB 820) bar an AI tool from denying, delaying or modifying care, Nebraska (LB 77) bars it from being the sole basis, and Arizona requires the medical director to review each medical-necessity denial individually [98][99][100][101].
 
-**Why requests are denied, and the evidence that prevents it.** Each denial carries a reason code from a standard list (X12 code list 886), and from 2026 an ePA payer's denial must also give a specific reason in words [102][5].
+**Why requests are denied, and the evidence that prevents it.** In an electronic answer (X12 278 or the FHIR guides), a denial carries a reason code from a standard list, X12 code list 886, and from 2026 an ePA payer's denial must also give a specific reason in words [102][5].
 
 | Reason | Example codes | What prevents it |
 | :-- | :-- | :-- |
@@ -202,7 +202,7 @@ A **route** is the set of rules that comes with the payer: how a PA request is s
 **Route 3: Original Medicare.**
 - *What it is:* Medicare run by CMS itself, through regional contractors (MACs).
 - *When a case is on this route:* the patient has Original Medicare (Part A and Part B) and no Medicare Advantage plan.
-- *What it means:* most services need no PA. PA applies only to services on specific CMS program lists, such as certain hospital outpatient procedures, some equipment and scheduled non-emergency ambulance. Requests go to the contractor through esMD, and decisions take 7 calendar days, or 2 business days if expedited [19][6][20][21][11].
+- *What it means:* most services need no PA. PA applies only to services on specific CMS program lists, such as certain hospital outpatient procedures, some equipment and scheduled non-emergency ambulance. Requests go to the contractor through esMD. For the hospital outpatient list and equipment, decisions take 7 calendar days, or 2 business days if expedited [19][6][20][21][11].
 
 ```mermaid
 flowchart TD
@@ -211,7 +211,7 @@ flowchart TD
     Q --> C["Original Medicare"]
     A --> RA["Route: ePA payers<br/>Today: X12 278, portal or fax<br/>Decisions: 72 hours urgent,<br/>7 days standard, from 2026<br/>(exchange plans exempt)<br/>FHIR PA API from 1 January 2027"]
     B --> RB["Route: private payers<br/>Today: X12 278, portal, fax or phone<br/>ERISA plans: 72 hours urgent,<br/>15 days standard<br/>State law may add more<br/>No federal API rule"]
-    C --> RC["Route: Original Medicare<br/>PA only for listed services<br/>Today: esMD to the contractor;<br/>outpatient list also fax,<br/>mail or portal<br/>7 days standard,<br/>2 business days expedited"]
+    C --> RC["Route: Original Medicare<br/>PA only for listed services<br/>Today: esMD to the contractor;<br/>outpatient list also fax,<br/>mail or portal<br/>7 days standard,<br/>2 business days expedited<br/>(outpatient list, equipment)"]
     classDef route fill:#0072B4,color:#fff,stroke:#0072B4
     class RA,RB,RC route
 ```
@@ -221,7 +221,7 @@ flowchart TD
 | **Who** | Medicare Advantage; Medicaid and CHIP (fee-for-service and managed care); plans on the federal marketplace [17] | Employer and commercial plans | Original Medicare, through its contractors (MACs) |
 | **Channel today** | X12 278, portal or fax [5] | X12 278 through a clearinghouse, portal, fax or phone [5] | esMD to the contractor; for the hospital outpatient list also fax, mail or the contractor's portal [6][20][11] |
 | **From 2027** | FHIR PA API, from 1 January 2027 [17] | No federal change | No change |
-| **How fast the payer must answer** | 72 hours urgent, 7 calendar days standard, from 2026 (marketplace plans exempt) [17] | Employer plans under ERISA: 72 hours urgent, 15 days standard [18] | 7 calendar days standard, 2 business days expedited [6][20][11] |
+| **How fast the payer must answer** | 72 hours urgent, 7 calendar days standard, from 2026 (marketplace plans exempt) [17] | Employer plans under ERISA: 72 hours urgent, 15 days standard [18] | Hospital outpatient list and equipment: 7 calendar days standard, 2 business days expedited [6][20][11] |
 
 **Why Medicare and Medicaid appear on more than one route.** Medicare Advantage is run by private insurers under the federal rule, so it is an ePA payer, while Original Medicare is run by CMS itself and is not under the rule. State Medicaid and CHIP programs are under the rule whether the state pays providers itself or through managed care plans, and follow its deadlines from 2026 [17].
 
@@ -479,6 +479,9 @@ flowchart LR
 - Lab tests that need PA are mostly genetic and molecular tests. Aetna's Medicare PA list includes whole exome and whole genome sequencing [45]. Lab tests count as items and services under CMS-0057-F, so ePA payers' deadlines apply to them [5].
 - Original Medicare has no PA for lab tests. For molecular tests, some contractors run MolDX, which works through test registration and coverage rules rather than PA (partly verified).
 
+- Home health started from the community, without a hospital stay before it, belongs here. Under the Review Choice Demonstration, the home health agency chooses review before the claim or review after payment [54].
+- Main difficulty: key evidence for genetic tests, such as the "complete family history (usually three-generation pedigree)" that UnitedHealthcare asks for [55], usually sits in clinical notes rather than structured data, and the performing organization needs an approval that it did not request (KANINI analysis).
+
 **Lab test example: BRCA1 and BRCA2 genetic testing (CPT 81162, 81163, 81165).** The same test is treated differently by each payer:
 
 | Payer | PA needed? | Who can be tested | Evidence asked for |
@@ -486,8 +489,6 @@ flowchart LR
 | Original Medicare | No | A patient with breast or ovarian cancer and a risk factor, not tested before with the same test [89]. In one contractor's region (LCD L36715, Novitas), testing a person without cancer "is considered not reasonable and necessary" [90] | The personal or family history that meets the criteria [90] |
 | Aetna commercial | 81163 and 81165: yes. 81162: for Medicare Advantage members only [91] | People who meet the national cancer guideline (NCCN) criteria, once per lifetime; not people under 18 [92] | What shows the NCCN criteria are met; genetic counseling is not required for this test [92] |
 | UnitedHealthcare commercial | 81162 and 81163: yes, when "performed in an outpatient setting"; 81165 is not on the list [88] | People with cancer (for example breast cancer at 65 or younger), and people without cancer with a risk score of 5% or more [55] | "Complete family history (usually three-generation pedigree)", earlier test results, and how the result will change care [55] |
-- Home health started from the community, without a hospital stay before it, belongs here. Under the Review Choice Demonstration, the home health agency chooses review before the claim or review after payment [54].
-- Main difficulty: key evidence for genetic tests, such as the "complete family history (usually three-generation pedigree)" that UnitedHealthcare asks for [55], usually sits in clinical notes rather than structured data, and the performing organization needs an approval that it did not request (KANINI analysis).
 
 ### Path 4: Pharmacy-benefit drugs
 
@@ -604,7 +605,7 @@ flowchart LR
 
 ## 8. Gather: where payers differ most
 
-To approve a request, each payer asks for its own set of evidence, and the same service needs different evidence for different payers. Two examples show how far this goes.
+To approve a request, each payer asks for its own set of evidence, and the same service needs different evidence for different payers. The examples below show how far this goes.
 
 Why this matters: in the 2025 AMA survey, 35% of physicians said "PA criteria are rarely or never evidence-based" [4]. In a 2022 review of Medicare Advantage denials, OIG found that 13% met Medicare's coverage rules. Causes included criteria that Medicare does not have, such as "requiring an x-ray before approving more advanced imaging", and requests for documents already in the case file [117].
 
@@ -899,5 +900,6 @@ Each source was read between 30 November and 7 December 2026.
 124. Iowa HHS, Radiology Codes Requiring Prior Authorization, updated 4 February 2026. https://hhs.iowa.gov/media/11666/download
 125. UnitedHealthcare, Cardiovascular and Radiology Imaging Guidelines V1.0.2027 (commercial and exchange), effective 2 February 2027. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/r-c/COMM-Exchange-Rad-Card-Guidelines-02-2027.pdf
 126. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
+127. HL7, Da Vinci PAS, Request for Additional Information. https://hl7.org/fhir/us/davinci-pas/en/additionalinfo.html
 
 Prepared by NANDHU S K
