@@ -141,12 +141,14 @@
       <div class="seg t-tabs" role="tablist" id="t-tabs" aria-label="Details">
         <button type="button" role="tab" aria-selected="true" data-t="cases" aria-controls="tp-cases">Every case</button>
         <button type="button" role="tab" aria-selected="false" data-t="wrong" aria-controls="tp-wrong">What went wrong</button>
+        <button type="button" role="tab" aria-selected="false" data-t="docs" aria-controls="tp-docs">Which documents</button>
         <button type="button" role="tab" aria-selected="false" data-t="e1" aria-controls="tp-e1">Does better search fix it?</button>
         <button type="button" role="tab" aria-selected="false" data-t="e2" aria-controls="tp-e2">Stress tests for the AI</button>
         <button type="button" role="tab" aria-selected="false" data-t="limits" aria-controls="tp-limits">Limits</button>
       </div>
       <div class="panel t-pane" id="tp-cases" role="tabpanel"><div class="testing" id="testing" aria-label="Every case"></div></div>
       <div class="panel t-pane hidden" id="tp-wrong" role="tabpanel"><div id="t-wrong"></div></div>
+      <div class="panel t-pane hidden" id="tp-docs" role="tabpanel"><h2>Which documents</h2><div id="t-docs"></div></div>
       <div class="panel t-pane hidden" id="tp-e1" role="tabpanel"><h2>Does better search fix it?</h2><div id="t-e1"></div></div>
       <div class="panel t-pane hidden" id="tp-e2" role="tabpanel"><h2>Stress tests: charts built to trip up the AI</h2><div id="t-e2"></div></div>
       <div class="panel t-pane hidden" id="tp-limits" role="tabpanel"><h2>Limits</h2><ul class="limits" id="t-limits"></ul></div>

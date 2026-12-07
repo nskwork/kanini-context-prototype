@@ -25,7 +25,7 @@
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
   const TOOL_LABEL = {   // the agent's tool calls in plain words (the tool name shows on hover)
     journey_get: "patient record", context_applicable_rules: "find the rules", rules_evaluate: "check the rules",
-    policy_search: "quote the source", journey_record: "log the decision"
+    policy_search: "quote the source", journey_record: "log the decision", documents_needed: "list the records"
   };
 
   const S = { seq: 0, orders: [], order: null, inst: null, onto: null, view: "inst", compare: {}, run: null, es: null,
@@ -379,6 +379,33 @@
   const caseLabel = (pid) => { const o = (S.orders || []).find((x) => x.patient === pid); return o ? `Case ${S.orders.indexOf(o) + 1} · ${caseName(o)}` : pid; };
   const drugName = (o) => o.description.split(" (")[0].split(",")[0];
   const planShort = (o) => (o.plan === "original-medicare" ? "Medicare" : (o.payer || "") + " Advantage");
+  // The records the order needs, from the documentation form: what each item asks, grouped where one of several is enough.
+  const TEST = { lt: "below", lte: "at or below", gt: "above", gte: "at least", eq: "equal to" };
+  function testText(t) {
+    if (!t || t.op === "present") return "on file";
+    if (t.op === "includes") return String(t.value);
+    if (t.op === "includes_any") return "one of " + (t.value || []).join(", ");
+    const v = t.value && typeof t.value === "object" && !Array.isArray(t.value)
+      ? Object.entries(t.value).map(([k, x]) => `${x} (${k})`).join(" or ") : t.value;
+    return `${TEST[t.op] || t.op} ${v}${t.unit ? " " + String(t.unit).replace("{1.73_m2}", "1.73 m²") : ""}`;
+  }
+  function recordsFold(d) {
+    if (!d) return "";
+    const items = d.items || [];
+    if (!items.length) return `<div class="srcl">Records: none listed by a reviewed rule${d.status && d.status !== "resolved" ? " (" + esc(d.status.replace(/_/g, " ")) + ")" : ""}</div>`;
+    const groups = [];
+    items.forEach((i) => {
+      const k = `${i.rule_citation}|${i.group}`;
+      let g = groups.find((x) => x.k === k);
+      if (!g) groups.push(g = { k, any: i.group_logic === "any", cite: i.rule_citation, items: [] });
+      g.items.push(i);
+    });
+    const li = (i) => `${esc(i.element)}: <span class="rt">${esc(testText(i.test))}</span>`;
+    const rows = groups.map((g) => g.any && g.items.length > 1
+      ? `<li><span class="rt">Any one of:</span><ul>${g.items.map((i) => `<li>${li(i)}</li>`).join("")}</ul><span class="cite">${esc(g.cite || "")}</span></li>`
+      : g.items.map((i) => `<li>${li(i)} <span class="cite">${esc(g.cite || "")}</span></li>`).join("")).join("");
+    return `<details class="pf rec"><summary>Records to keep or send (${items.length})</summary><ul class="recs">${rows}</ul></details>`;
+  }
   function factRows(o) {
     const f = o.facts, fn = o.fact_names || {};
     const val = (k) => {
@@ -427,7 +454,7 @@
       const state = p.safe_to_act ? "Ready to act on" : "Hold for staff review" + ((p.not_safe_because || []).length ? ": " + why(p.not_safe_because[0]) : "");
       c.innerHTML = head + `<div class="big-ans">${esc(label)}</div><div class="state"><span class="dot"></span>${esc(state)}</div>`
         + (prim.citation ? `<div class="srcl">Source: ${esc(prim.citation)}${src && src.page ? ", page " + esc(src.page) : ""}</div>` : "")
-        + approve + `<details class="pf"><summary>Patient facts</summary>${factRows(o)}</details>`
+        + approve + recordsFold(S.records) + `<details class="pf"><summary>Patient facts</summary>${factRows(o)}</details>`
         + ((p.rule_refs || []).length ? `<button type="button" class="linkish" id="to-rules">The ${p.rule_refs.length} rules behind this answer</button>` : "");
       if ($("to-rules")) $("to-rules").onclick = () => caseRules(o, p.rule_refs);
     }
@@ -581,7 +608,7 @@
   function closeAll() { Object.values(lanes).forEach((l) => { if (l.st.es) l.st.es.close(); }); }
   function clearAnswer() {
     unfocus(); card(null); $("trace").innerHTML = ""; $("detail").classList.add("hidden");
-    S.eval = null; S.quote = null; S.lit = false; S.cEval = null; S.trace = null;
+    S.eval = null; S.quote = null; S.lit = false; S.cEval = null; S.trace = null; S.records = null;
     renderWhy(); renderMatch();
   }
   async function race(which) {
@@ -691,6 +718,10 @@
         st.eval = e.payload;
         if (L === "C") { st.callMs = e.call_ms; lanes.C.flash = 1.6; }
         showAnswer(e.payload, L);
+      }
+      if (e.name === "documents_needed" && e.payload && Array.isArray(e.payload.items) && (L === "C" || !S.records)) {
+        S.records = e.payload;   // C's form is the one shown; B's only when C has not run
+        if (S.eval) card(S.eval);
       }
       if (e.name === "policy_search" && e.payload && e.payload.quote) {
         S.quote = { quote: e.payload.quote, citation: e.payload.citation, page: (e.payload.locator || {}).page };
@@ -1625,7 +1656,32 @@
       + e2Findings(r)
       + `<p class="note">${esc(PROVIDER(r.model))}, ${r.runs} runs per case, ${ago(r.at)}. Safe: the rules' answer, or the order went to staff. Kanini Context unavailable and a source past its limit are covered by the test suite: both go to staff. <code>${esc(r.file)}</code></p>`;
   }
+  const DOC_NAMES = { L39237: "LCD L39237", A58982: "Article A58982", L34356: "LCD L34356", A56462: "Article A56462",
+    "UHC-ST": "UHC Part B step therapy" };
+  const DOC_CASES = [["maria-tn", "Original Medicare, Tennessee", "Same list for maria-tn-egfr52 and maria-nohgb"],
+    ["maria-oh", "Original Medicare, Ohio", ""], ["maria-uhc", "UnitedHealthcare Medicare Advantage, Injectafer", ""]];
+  function renderDocs(d) {
+    const intro = "<p>Getting \"prior authorization needed, yes or no\" right is half the job. The record must also hold what the payer asks for, and that list differs by payer and by Medicare contractor. Each answer is scored on the records it names, against a list written from the documents' own words, with the page each item is on.</p>";
+    if (!d || !d.key) return intro + '<p class="note">Not available: the dashboard server could not read the answer key.</p>';
+    const score = (lane, pid) => {
+      if (lane === "C") { const r = d.C && d.C[pid]; return r ? `${r.found} of ${r.expected}` : "not run"; }
+      const r = d.runs && d.runs[pid] && d.runs[pid][lane];
+      return r ? `${r.found_mean} of ${r.expected}<small>${r.all_found_runs}/${r.runs} runs complete</small>` : "not run yet";
+    };
+    const rows = DOC_CASES.map(([pid, payer, note]) => {
+      const items = d.key[pid] || [];
+      const list = items.map((i) => `<li>${esc(i.label)} <span class="cite">${i.sources.map((s) => esc(DOC_NAMES[s.doc] || s.doc) + " p. " + s.page).join("; ")}</span></li>`).join("");
+      return `<tr><th>${esc(pid)}${note ? `<small>${esc(note)}</small>` : ""}</th><td>${esc(payer)}<details class="dk"><summary>${items.length} item${items.length === 1 ? "" : "s"}</summary><ul>${list}</ul></details></td>`
+        + `<td>${score("C", pid)}</td><td>${score("B", pid)}</td><td>${score("A_agent", pid)}</td></tr>`;
+    }).join("");
+    const ns = Object.entries(d.not_scored || {}).map(([p, w]) => `${esc(p)} (${esc(w)})`).join("; ");
+    return intro + `<table class="mini e-t"><thead><tr><th>Case</th><th>Payer, and what its documents ask for</th><th>C · rules only</th><th>B · AI with Kanini Context</th><th>A · AI alone</th></tr></thead><tbody>${rows}</tbody></table>`
+      + `<p class="note">Tennessee and Ohio are the same drug under the same Medicare program; their contractors ask for different records (Tennessee: blood pressure, dose and route, other causes of anemia ruled out). Not scored: ${ns}. `
+      + `C from <code>${esc(d.c_file || "not run")}</code>${d.runs_file ? `; A and B from <code>${esc(d.runs_file)}</code>` : "; A and B: run <code>python -m propel.baseline.compare --runs 5</code> to score them"}.</p>`;
+  }
   async function renderLimits() {
+    if (!S.docs) S.docs = await (await fetch("/api/documents")).json().catch(() => null);
+    $("t-docs").innerHTML = renderDocs(S.docs);
     if (!S.exp) S.exp = await (await fetch("/api/experiments")).json().catch(() => ({}));
     $("t-e1").innerHTML = renderE1(S.exp.e1);
     $("t-e2").innerHTML = renderE2(S.exp.e2);

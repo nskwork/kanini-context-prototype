@@ -285,6 +285,25 @@ def experiments():
     return out
 
 
+@app.get("/api/documents")
+def documents_score():
+    """Which documents: the answer key (each item with its document and page), the newest C score, and the newest
+    A and B scores from a comparison run that listed records."""
+    from kanini_context.eval import documents as dm
+    files = sorted(RESULTS.glob("documents-*.json")) if RESULTS.exists() else []
+    c = json.loads(files[-1].read_text(encoding="utf-8")).get("C") if files else None
+    runs, rfile = None, ""
+    for f in sorted(RESULTS.glob("compare-*.json"), reverse=True) if RESULTS.exists() else []:
+        rep = json.loads(f.read_text(encoding="utf-8"))
+        if rep.get("documents"):
+            runs, rfile = rep["documents"], f.name
+            break
+    key = {pid: [{"id": i, "label": dm.ITEMS[i][0], "sources": [{"doc": d, "page": pg} for d, pg, _ in srcs]}
+                 for i, srcs in k.items()] for pid, k in dm.KEY.items()}
+    return {"key": key, "C": c, "c_file": files[-1].name if files else "", "runs": runs, "runs_file": rfile,
+            "not_scored": dm.NOT_SCORED}
+
+
 @app.get("/api/log")
 def log():
     if not LOG.exists():
@@ -580,6 +599,11 @@ async def run_workflow(run: Run):
         t = time.perf_counter()
         r = await asyncio.to_thread(_evaluate, args["plan"], args["state"], o["code"], args["date_of_service"], f)
         await run.emit("tool_result", name="rules_evaluate", payload=r, call_ms=round((time.perf_counter() - t) * 1000, 1))
+        # the records this order needs, from the same approved rules (the documentation form)
+        await run.emit("tool_call", name="documents_needed", args={**args, "facts": f}, turn=0)
+        t = time.perf_counter()
+        d = await asyncio.to_thread(_documents, args["plan"], args["state"], o["code"], args["date_of_service"], f)
+        await run.emit("tool_result", name="documents_needed", payload=d, call_ms=round((time.perf_counter() - t) * 1000, 1))
         await run.emit("done", llm_calls=0, tokens_in=0, tokens_out=0)
     except Exception as ex:   # the lane always ends: a database error is reported, never a lane left waiting
         await run.emit("error", message="the rules database did not answer: " + str(ex)[:300])
@@ -591,6 +615,15 @@ def _evaluate(plan: str, state: str, code: str, dos: str, facts: dict) -> dict:
     with db() as c:
         return c.execute("SELECT kc_api.evaluate_order(%s,%s,%s,%s::date,%s::jsonb)",
                          (plan, state, "HCPCS|" + code, dos, json.dumps(facts))).fetchone()[0]
+
+
+def _documents(plan: str, state: str, code: str, dos: str, facts: dict) -> dict:
+    with db() as c:
+        cov = c.execute("SELECT kc_api.coverage_for(%s, %s)", (plan, state)).fetchone()[0]
+        if cov is None:
+            return {"status": "plan_or_state_not_in_pack", "items": []}
+        return c.execute("SELECT kc_api.get_documentation_form(%s::jsonb, %s, %s::date, %s::jsonb)",
+                         (json.dumps(cov), "HCPCS|" + code, dos, json.dumps(facts))).fetchone()[0]
 
 
 async def run_documents(run: Run):
