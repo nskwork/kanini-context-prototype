@@ -221,6 +221,17 @@
   ],
   "review": {
     "drafted_by": "AI-assisted draft from the saved copy, 2026-12-07",
-    "reviewed_by": []
+    "reviewed_by": [
+      "NANDHU S K"
+    ],
+    "approvals": [
+      {
+        "by": "NANDHU S K",
+        "at": "2026-12-07"
+      }
+    ],
+    "reviewed_at": "2026-12-07",
+    "reviewed_sha": "638eedd04fa96a621306951559a43025d3a25eb3eb0a788aaa0e6af59da043dc",
+    "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage"
   }
 }
