@@ -4,6 +4,12 @@ Research on prior authorization (PA) for KANINI Software Solutions. Prepared by 
 
 The work has two phases. Phase 1 describes PA by payer route and proposes how to automate it. Phase 2 describes how PA is done today, by care setting and role, and how payers ask for evidence. Phase 2 is current state only; its design ideas are kept apart in `PA_PROPOSAL_NOTES.md`.
 
+## Start here
+
+| File | What it is | Status |
+| :-- | :-- | :-- |
+| `PA_OVERVIEW.md` | The simplest view, for presenting: the five steps, the three routes, the six paths, how a case is placed, where Gather hurts, emergencies, what changes and when. 12 diagrams. Combines the two research documents below and adds no new facts | As of 7 December 2026 |
+
 ## Phase 2: how PA is done today
 
 | File | What it is | Status |
