@@ -386,7 +386,16 @@
     "access_method": "manual_upload",
     "url": "https://www.caresource.com/documents/medicaid-oh-policy-pharmacy-iv-iron-products-20240708.pdf",
     "license_class": "public",
-    "open_question": "The linked copy is effective 2024-07-01; check the Ohio Medicaid pharmacy policies page for a newer IV Iron Products version before saving"
+    "sha256": "ab9c471b326dfe13c1bb470b99b1068880aaf46d79c12a834d67ff769c0d9168",
+    "bytes": 198396,
+    "retrieved_at": "2026-12-07T11:50:14-06:00",
+    "checks": [
+      {
+        "at": "2026-12-07T11:50:14-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
   },
   {
     "source_id": "ohio-updl",
@@ -397,7 +406,16 @@
     "access_method": "manual_upload",
     "url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/Unified_Preferred_Drug_List_Effective_October_2026.pdf",
     "license_class": "public",
-    "open_question": "Effective 2026-10-01 per its cover; check for a January 2027 edition before saving"
+    "sha256": "9ea5556d95b8e32920a5b1cee4c5a7d32d2e4b7f1ee4f51374e528dbb26409c0",
+    "bytes": 1201374,
+    "retrieved_at": "2026-12-07T11:50:14-06:00",
+    "checks": [
+      {
+        "at": "2026-12-07T11:50:14-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
   },
   {
     "source_id": "ohio-oac-5160-1-31",
@@ -408,7 +426,16 @@
     "access_method": "manual_upload",
     "url": "https://codes.ohio.gov/oac/5160-1-31",
     "license_class": "public",
-    "open_question": "Save the rule page as PDF; effective 2024-06-30 when last read"
+    "sha256": "b4243fdf2e4477dbcf3b2c72c2324470b9441903838201315e73a2c121746992",
+    "bytes": 84895,
+    "retrieved_at": "2026-12-07T11:50:14-06:00",
+    "checks": [
+      {
+        "at": "2026-12-07T11:50:14-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
   },
   {
     "source_id": "tenncare-criteria-pdl",
@@ -419,6 +446,15 @@
     "access_method": "manual_upload",
     "url": "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Criteria-PDL.pdf",
     "license_class": "public",
-    "open_question": "The copy found by search is dated 2024-09-01; save the current edition and note its date"
+    "sha256": "e3389d31ec19cd693db967e5b90d44847d304dba7fb4717af7541232569df907",
+    "bytes": 9426912,
+    "retrieved_at": "2026-12-07T11:50:14-06:00",
+    "checks": [
+      {
+        "at": "2026-12-07T11:50:14-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
   }
 ]
