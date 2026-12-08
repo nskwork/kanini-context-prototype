@@ -15,14 +15,13 @@ How to read it:
 
 - [1. Summary](#1-summary)
 - [2. Who pays: the three routes](#2-who-pays-the-three-routes)
-- [3. The five steps](#3-the-five-steps)
-  - [Step 1 in detail: is this an appointment, and is PA required?](#step-1-in-detail-is-this-an-appointment-and-is-pa-required)
-  - [What a request contains](#what-a-request-contains)
-  - [How each channel works today](#how-each-channel-works-today)
-  - [Do portals have APIs?](#do-portals-have-apis)
-  - [Deadlines at a glance](#deadlines-at-a-glance)
-  - [Requests for more information](#requests-for-more-information)
-  - [Denials and appeals](#denials-and-appeals)
+- [3. The five steps of every request](#3-the-five-steps-of-every-request)
+  - [Step 1. Check: does this service need PA?](#step-1-check-does-this-service-need-pa)
+  - [Step 2. Gather: what a request contains](#step-2-gather-what-a-request-contains)
+  - [Step 3. Submit: the channels and how each works](#step-3-submit-the-channels-and-how-each-works)
+  - [Do payer portals have APIs?](#do-payer-portals-have-apis)
+  - [Step 4. Response: deadlines, requests for more information and denials](#step-4-response-deadlines-requests-for-more-information-and-denials)
+  - [Step 5. Follow-up: confirmation, peer-to-peer and appeals](#step-5-follow-up-confirmation-peer-to-peer-and-appeals)
 - [4. Where the care happens: the six paths](#4-where-the-care-happens-the-six-paths)
 - [5. How a case is placed](#5-how-a-case-is-placed)
 - [6. The six paths in detail](#6-the-six-paths-in-detail)
@@ -54,7 +53,7 @@ How to read it:
 
 **Where payers differ most.** The same service needs different evidence for different payers, so the Gather step carries most of the variation (section 8; KANINI analysis).
 
-**Is PA needed for an appointment?** Booking a routine office visit with an in-network doctor does not by itself need PA in the payer lists found. PA depends on what the visit is for or leads to: a test, scan, procedure, drug, equipment or stay. Section 3, step 1 in detail, shows how staff check this at booking, including for lab tests.
+**Is PA needed for an appointment?** Booking a routine office visit with an in-network doctor does not by itself need PA in the payer lists found. PA depends on what the visit is for or leads to: a test, scan, procedure, drug, equipment or stay. Section 3, step 1, shows how staff check this at booking, including for lab tests.
 
 > **Today in numbers**
 >
@@ -147,7 +146,7 @@ flowchart TD
 
 ---
 
-## 3. The five steps
+## 3. The five steps of every request
 
 Every PA request goes through the same five steps, whatever the payer, the setting or the service:
 
@@ -208,7 +207,9 @@ In the two diagrams, green boxes are a decision or signature by a person and blu
 | 4. Response | Approved, denied, pended, more information needed, or partly approved. In Medicare Advantage, a decision against the patient on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. Original Medicare's decision letter carries a unique tracking number, which goes on the claim [11] | The payer |
 | 5. Follow-up | Confirm the approval before the service [12][13]; watch deadlines and status; answer requests; peer-to-peer call; appeal | Staff and the clinician |
 
-### Step 1 in detail: is this an appointment, and is PA required?
+Each step is described below, in order.
+
+### Step 1. Check: does this service need PA?
 
 PA is tied to the service, not to the appointment. Staff ask three questions when a visit is booked or a service is ordered: is the patient's coverage active, does the plan need a referral, and is this service on the payer's PA list for this code, setting and plan.
 
@@ -275,7 +276,7 @@ In the second diagram, blue boxes are answered by the payer's rules or the payer
 
 Procedures, drugs given in a clinic, equipment and post-acute stays are covered by type in section 4, "Which services need PA, by type".
 
-### What a request contains
+### Step 2. Gather: what a request contains
 
 Whatever the channel, a request carries much the same core data. One plan's list, typical of those found [127]:
 - the patient's name, member ID and date of birth;
@@ -285,7 +286,9 @@ Whatever the channel, a request carries much the same core data. One plan's list
 
 On a phone request, one plan asks the caller for the same items, plus the patient's condition, the proposed treatment plan, the place of treatment and, for an admission, the expected length of stay [128]. A portal request has the same fields, with the evidence uploaded; a fax request is the payer's form with the evidence attached, in an order some payers set [129]; an X12 278 carries the data, with documents in an X12 275 [92].
 
-### How each channel works today
+The clinical evidence each payer wants differs by payer and by service; section 8 shows examples.
+
+### Step 3. Submit: the channels and how each works
 
 A request reaches the payer by one of eight channels. The payer decides which channels it accepts, and the same request takes a different form on each. The diagram shows what is sent on each channel and who receives it; the table below it adds how staff use the channel and the form the data takes.
 
@@ -328,7 +331,7 @@ In the diagram, blue boxes are the payer side.
 | FHIR PA API | The EHR sends the request straight to the payer's API; where the payer uses the CRD and DTR guides, after its coverage check and questionnaire | A FHIR bundle: the request, marked as a preauthorization, and every document it refers to. Files such as PDF go in as document references, and the questionnaire answers can be included. The EHR sends the bundle to the payer's submit service (Claim/$submit). If the answer is pended, the payer notifies the EHR of the final answer through a subscription, and the EHR can also ask for the status (Claim/$inquire) [164]. The two systems prove who they are to each other with a standard machine-to-machine sign-in, such as SMART Backend Services or UDAP [168] | Structured electronic data (FHIR). The API is required for ePA payers from 1 January 2027; CMS recommends, but does not require, the PAS guide [17][86] |
 | NCPDP SCRIPT ePA | The prescriber starts ePA from the EHR, for pharmacy drugs. Depending on the drug plan, a web ePA portal, fax, mail or phone are also used [7][8][9] | The drug, the diagnosis, drugs tried before and lab results (section 6, path 4) | Structured electronic data (NCPDP SCRIPT) |
 
-### Do portals have APIs?
+### Do payer portals have APIs?
 
 Some do and some do not, and the federal rule changes this only for ePA payers:
 - ePA payers (Medicare Advantage, Medicaid and CHIP, and marketplace plans) must offer a FHIR PA API from 1 January 2027 [17]. Before that date an API is the payer's own choice.
@@ -337,7 +340,9 @@ Some do and some do not, and the federal rule changes this only for ePA payers:
 - Original Medicare has no production FHIR PA API: its lookup service (DRLS) is a prototype and its FHIR server for PA requests is a pilot [165][166].
 - Which payers in the client's market offer an API today is open question 14.
 
-### Deadlines at a glance
+### Step 4. Response: deadlines, requests for more information and denials
+
+**Deadlines at a glance.** How fast each payer type must decide, and how long there is to appeal.
 
 | Payer | First decision | Extension | Appeal: time to file | Appeal: decision within |
 | :-- | :-- | :-- | :-- | :-- |
@@ -350,13 +355,9 @@ Some do and some do not, and the federal rule changes this only for ePA payers:
 | Original Medicare listed programs | Outpatient list, equipment and surgery center demonstration: 7 calendar days, 2 business days expedited. Scheduled ambulance: 7 days, no expedited review. WISeR, home health and rehabilitation review choice and probationary equipment PA: see section 2 [6][138][21][141] | | A non-affirmed request (Original Medicare's term for a PA not approved) cannot be appealed: the provider corrects it and resubmits. Appeals start after a claim denial: 120 days to file a redetermination [11][139] | Redetermination by the contractor within 60 days [139] |
 | Washington state-regulated plans (an example of a state law) | Electronic requests: 3 calendar days excluding holidays, 1 expedited. Other requests: 5 calendar days, 2 expedited [106] | | | |
 
-### Requests for more information
+**When the payer asks for more information.** The decision deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
 
-**When the payer asks for more information,** its deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
-
-**How the payer asks for more documents.** In an electronic answer that pends a request, the payer can name the documents it still needs, by code [126]. Some electronic channels pair documents with the request on a short clock: Original Medicare's esMD system, for example, warns after 2 business days without documents and cancels the request after 4 [92]. Deadlines for answering a payer's request for more information are set by each payer and rule (for employer plans, at least 45 days; section 3, deadlines). Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [93]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [94][95].
-
-### Denials and appeals
+**How the payer asks for more documents.** In an electronic answer that pends a request, the payer can name the documents it still needs, by code [126]. Some electronic channels pair documents with the request on a short clock: Original Medicare's esMD system, for example, warns after 2 business days without documents and cancels the request after 4 [92]. Deadlines for answering a payer's request for more information are set by each payer and rule (for employer plans, at least 45 days; deadlines at a glance, above). Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [93]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [94][95].
 
 **Who may deny.** In Medicare Advantage, a denial on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. An algorithm or AI may assist the plan, but the decision must rest on "the individual patient's circumstances" [96]. Several states set similar rules for private insurers: California (SB 1120) and Maryland (HB 820) bar an AI tool from denying, delaying or modifying care, Nebraska (LB 77) bars it from being the sole basis, and Arizona requires the medical director to review each medical-necessity denial individually [97][98][99][100].
 
@@ -369,6 +370,12 @@ Some do and some do not, and the federal rule changes this only for ePA payers:
 | Conservative treatment not shown | 44 | A dated record of each treatment tried, how long, and its result (KANINI analysis; the code text names the failure [101]) |
 | Not covered, out of network, patient not eligible | 0M, 09, 53 | A benefit, network and eligibility check before submitting (KANINI analysis; code texts from [101]) |
 | No prior approval | 0N | Running the "is PA needed?" check before the service (KANINI analysis) |
+
+### Step 5. Follow-up: confirmation, peer-to-peer and appeals
+
+**Before the service.** Staff confirm the approval, the dates of service and the codes, and for Original Medicare the tracking number (UTN) that goes on the claim (section 6, paths 2 and 3).
+
+**After a denial.** The clinician can ask for a peer-to-peer call, a phone conversation with the plan's physician reviewer; when it can be asked for differs by plan (section 6, path 2). If the denial stands, the patient, or the provider for the patient, can appeal, using the time limits in step 4.
 
 **Appeals.** For employer plans under ERISA, internal appeals must be decided within 72 hours (urgent) or 30 days (before the service). After that, plans that are not grandfathered must offer an external review by an independent reviewer, whose decision binds the plan [103][104]. Medicare Advantage figures on appeals are in section 1.
 
@@ -598,7 +605,7 @@ flowchart LR
 | Decision | Payer | Portal status, X12 278 reply, fax letter or phone; Original Medicare sends a decision letter with a tracking number (UTN) [11] | Approved, partly approved, denied, pended or more information needed; a denial gives the reason (section 3) | 7 days or 72 hours (ePA payers except marketplace plans); 15 days or 72 hours (employer plans); 7 days or 2 business days (Original Medicare outpatient list); Part B drugs at Medicare Advantage 72 or 24 hours (section 3) |
 | Confirm before the service | Hospital or center access staff | A call to the payer [13], or the payer's portal or verification tools [149] | The approval, dates of service and codes | Before the service; an Original Medicare UTN is valid for 120 days [11] |
 | Peer-to-peer after a denial | Ordering clinician | A phone conversation with the plan's physician reviewer [150] | The clinical case | Windows vary: within 5 business days of the notice at one Medicaid plan, 14 business days at another, and, at the plans found, before an appeal is filed [151][152][153] |
-| Appeal | Clinician or staff, for the patient | A written request, unless the plan accepts verbal ones [131] | The reasons and the supporting records | Section 3, deadlines at a glance |
+| Appeal | Clinician or staff, for the patient | A written request, unless the plan accepts verbal ones [131] | The reasons and the supporting records | Section 3, step 4: deadlines at a glance |
 
 - Deadlines: 7 calendar days for a standard decision and 72 hours for an expedited one for ePA payers from 2026 [17][43]; 7 calendar days, or 2 business days if expedited, for Original Medicare's hospital outpatient list [6]. Under Original Medicare, the tracking number on the approval must be on the hospital's claim [184].
 - Lab tests done by the ordering organization's own lab, such as a hospital outpatient lab, stay on this path (KANINI analysis). Some payers tie lab PA to the setting: UnitedHealthcare commercial plans require PA for the BRCA gene tests 81162 and 81163 when "performed in an outpatient setting" [87].
