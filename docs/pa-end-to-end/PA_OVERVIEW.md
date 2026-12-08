@@ -532,7 +532,7 @@ flowchart LR
         L["Later or unrelated care:<br/>normal PA rules"]
         N["Notify the plan of the admission<br/>by its channel. UnitedHealthcare<br/>(commercial, Individual Exchange,<br/>Medicare Advantage): portal or X12 278 only,<br/>24 hours. Aetna: phone or EDI,<br/>2 business days"]
         Q["Medicare Advantage or<br/>Medicaid managed care:<br/>request approval, mostly<br/>by phone to the plan's line<br/>(federal rules name no<br/>channel; one plan also<br/>takes fax). Michigan<br/>Medicaid: clinical status<br/>and treatment plan"]
-        U["Continued-stay review:<br/>updates on dates the<br/>plan sets; the channel<br/>varies by plan"]
+        U["Continued-stay review:<br/>updates on dates the<br/>plan sets. One Medicaid<br/>plan: its reviewer contacts<br/>the hospital by phone, fax,<br/>email or on site"]
     end
     subgraph PY["Payer reviewer"]
         P["Answer within 1 hour<br/>(30 minutes for DMHC-licensed<br/>plans in California,<br/>not Medicare Advantage).<br/>No answer: the plan pays<br/>for care to maintain, improve<br/>or resolve the stable condition"]
@@ -731,7 +731,7 @@ flowchart LR
     end
     subgraph HS["Hospital staff"]
         NT["Confirm the PA; notify at<br/>admission by the plan's channel.<br/>UnitedHealthcare: portal or<br/>X12 278 only, 24 hours.<br/>Aetna: phone or EDI,<br/>2 business days"]
-        CU["Clinical updates on<br/>dates the plan sets;<br/>the channel varies<br/>by plan"]
+        CU["Clinical updates on<br/>dates the plan sets.<br/>One Medicaid plan: its<br/>reviewer contacts the<br/>hospital by phone, fax,<br/>email or on site"]
         UR["The hospital's own<br/>utilization review,<br/>for Medicare and<br/>Medicaid patients"]
     end
     subgraph PY["Payer reviewer"]
