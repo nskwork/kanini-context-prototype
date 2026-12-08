@@ -1,6 +1,6 @@
-# Demo run-through: Kanini Context for prior authorization
+# Demo run-through: KANINI Context for prior authorization
 
-Status as of 7 December 2026. Prepared by NANDHU S K.
+Status as of 8 December 2026. Prepared by NANDHU S K.
 
 A 20-minute run-through of the research and the prototype, in six parts. It opens with `PA_OVERVIEW.md` for the picture of PA today, then moves to the dashboard for the live part. Every figure below comes from a source document or a recorded test run, named beside it.
 
@@ -33,7 +33,7 @@ Show the IV iron diagram, then the ESA contractor diagram.
 
 - The same order needs a different set of records for each payer. For IV iron (Injectafer), Original Medicare needs no PA, UnitedHealthcare Medicare Advantage wants two preferred irons tried first, and CareSource Ohio Medicaid wants labs from the last 30 days [PD 17][PD 18][PD 51].
 - Even one payer differs by contractor. For the same anemia drug under Original Medicare, the Tennessee contractor asks for blood pressure and names iron levels for continuing treatment; the Ohio and Kentucky contractor asks for "adequate iron stores" with no number [PD 21][PD 49][PD 50].
-- So the hard step is Gather, and that is where Kanini Context works.
+- So the hard step is Gather, and that is where KANINI Context works.
 
 ### 3. One order, three ways (6 minutes): dashboard, "Check an order"
 
@@ -49,8 +49,8 @@ For each case: pick the case, press **Run all three**, and open **Records to kee
 
 Points to make:
 - C uses no AI: approved rules applied by plain code, the same answer every time, in about 0.03 seconds.
-- B is the same AI agent with Kanini Context. It states C's answer and lists the records from the same rules.
-- A is the same agent without Kanini Context, reading the documents itself. In the 17 November run it got the Ohio case wrong in 5 of 5 runs, reading the Tennessee policy, and said "PA required" for the UHC epoetin case in 5 of 5 runs, reading the plan's silence as a rule (`compare-20261117-1503`; README, "Why A gets orders wrong"). Live, A may land either way: the point is that it varies.
+- B is the same AI agent with KANINI Context. It states C's answer and lists the records from the same rules.
+- A is the same agent without KANINI Context, reading the documents itself. In the 17 November run it got the Ohio case wrong in 5 of 5 runs, reading the Tennessee policy, and said "PA required" for the UHC epoetin case in 5 of 5 runs, reading the plan's silence as a rule (`compare-20261117-1503`; README, "Why A gets orders wrong"). Live, A may land either way: the point is that it varies.
 - **Why is this right?** opens the trace: each step, the stored rows behind it, and the query.
 
 ### 4. Keeping it current (4 minutes): dashboard, "Policy sources"

@@ -6,7 +6,7 @@ This folder holds KANINI Software Solutions' context on prior authorization (PA)
 
 | Document | What it covers |
 | :-- | :-- |
-| [PA_OVERVIEW.md](PA_OVERVIEW.md) | The PA process today: the five steps of every request, the three kinds of payer, the six paths by care setting, how each channel works (phone, fax, portal, X12 278, esMD, FHIR API, NCPDP SCRIPT), whether an appointment or a lab test needs PA, deadlines and appeal levels, the evidence payers ask for, emergency care, upcoming changes, test environments and open questions |
+| [PA_OVERVIEW.md](PA_OVERVIEW.md) | The PA process today: the three kinds of payer, the five steps of every request (whether an appointment or a lab test needs PA, what a request contains, how each channel works: phone, fax, portal, mail, X12 278, esMD, FHIR API, NCPDP SCRIPT; deadlines, denials and appeal levels), the six paths by care setting, emergency care, the evidence payers ask for, upcoming changes, test environments, open questions and a glossary |
 | [PA_STANDARDS.md](PA_STANDARDS.md) | The standards and rules behind the electronic channels: the federal rule for ePA payers (CMS-0057-F), the FHIR guides CRD, DTR and PAS, X12 278 and 275 with their decision codes, esMD for Original Medicare, NCPDP SCRIPT for pharmacy drugs, EHR certification, proposed rules and state laws |
 
 Read the overview first. The standards document goes into the technical detail that the overview summarizes.
