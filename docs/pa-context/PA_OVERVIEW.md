@@ -9,33 +9,35 @@ How to read it:
 - A number in square brackets, such as [4], points to a source in the list at the end (section 12): a federal rule, a payer's own policy, a government report or a survey.
 - "KANINI analysis" marks a conclusion that KANINI Software Solutions drew from the sources, not a fact quoted from them.
 - "Partly verified" marks a point that the sources support only in part.
-- Terms such as Medicare Advantage, LCD or X12 278 are explained in section 2.
+- Terms such as Medicare Advantage, LCD or X12 278 are explained in section 11.
 
 ## Contents
 
 - [1. Summary](#1-summary)
-- [2. Terms used](#2-terms-used)
+- [2. Who pays: the three routes](#2-who-pays-the-three-routes)
 - [3. The five steps](#3-the-five-steps)
   - [Step 1 in detail: is this an appointment, and is PA required?](#step-1-in-detail-is-this-an-appointment-and-is-pa-required)
   - [What a request contains](#what-a-request-contains)
   - [How each channel works today](#how-each-channel-works-today)
   - [Do portals have APIs?](#do-portals-have-apis)
   - [Deadlines at a glance](#deadlines-at-a-glance)
-- [4. Who pays: the three routes](#4-who-pays-the-three-routes)
-- [5. Where the care happens: the six paths](#5-where-the-care-happens-the-six-paths)
-- [6. How a case is placed](#6-how-a-case-is-placed)
-- [7. The six paths in detail](#7-the-six-paths-in-detail)
+  - [Requests for more information](#requests-for-more-information)
+  - [Denials and appeals](#denials-and-appeals)
+- [4. Where the care happens: the six paths](#4-where-the-care-happens-the-six-paths)
+- [5. How a case is placed](#5-how-a-case-is-placed)
+- [6. The six paths in detail](#6-the-six-paths-in-detail)
   - [Path 1: Emergency and post-stabilization](#path-1-emergency-and-post-stabilization)
   - [Path 2: Scheduled outpatient, clinic and infusion](#path-2-scheduled-outpatient-clinic-and-infusion)
   - [Path 3: Split ownership](#path-3-split-ownership)
   - [Path 4: Pharmacy-benefit drugs](#path-4-pharmacy-benefit-drugs)
   - [Path 5: Elective inpatient admission with concurrent review](#path-5-elective-inpatient-admission-with-concurrent-review)
   - [Path 6: Post-acute transition](#path-6-post-acute-transition)
+- [7. Emergency care](#7-emergency-care)
 - [8. Gather: where payers differ most](#8-gather-where-payers-differ-most)
-- [9. Emergency care](#9-emergency-care)
-- [10. What changes and when, and test environments](#10-what-changes-and-when-and-test-environments)
+- [9. What changes and when, and test environments](#9-what-changes-and-when-and-test-environments)
   - [Test environments available today](#test-environments-available-today)
-- [11. Open questions](#11-open-questions)
+- [10. Open questions](#10-open-questions)
+- [11. Terms used](#11-terms-used)
 - [12. Sources](#12-sources)
 
 ---
@@ -47,8 +49,8 @@ How to read it:
 **Three ideas sort every case:**
 
 1. **Five steps.** Every PA request goes through the same five steps: Check whether PA is needed, Gather the evidence, Submit the request, receive the payer's Response, and Follow up.
-2. **Three routes.** Who pays decides how the request is sent and how fast the payer must answer. The three routes are ePA payers, private payers and Original Medicare (section 4).
-3. **Six paths.** Where the care happens decides the order of the steps and who does them. The six paths are emergency, scheduled outpatient, split ownership, pharmacy drugs, inpatient stay and post-acute move (section 5).
+2. **Three routes.** Who pays decides how the request is sent and how fast the payer must answer. The three routes are ePA payers, private payers and Original Medicare (section 2).
+3. **Six paths.** Where the care happens decides the order of the steps and who does them. The six paths are emergency, scheduled outpatient, split ownership, pharmacy drugs, inpatient stay and post-acute move (section 4).
 
 **Where payers differ most.** The same service needs different evidence for different payers, so the Gather step carries most of the variation (section 8; KANINI analysis).
 
@@ -74,89 +76,74 @@ Each case is placed by three questions. Who pays sets the route: the channel for
 
 ---
 
-## 2. Terms used
+## 2. Who pays: the three routes
 
-**Payers and plans**
+A **route** is the set of rules that comes with the payer: how a PA request is sent, and how fast the payer must answer. The route depends only on who pays for the patient's care, not on the service or the setting. A case is on exactly one route at a time.
 
-| Term | Meaning |
-| :-- | :-- |
-| Payer | The organization that pays for care: a government program or an insurance company. A plan is one of a payer's products |
-| Medicare | The federal health program for people aged 65 and over, and for some younger people with a disability or kidney failure |
-| Original Medicare | Medicare run directly by the federal government: Part A (hospital) and Part B (medical). Its claims are handled by regional contractors (see MAC) |
-| Medicare Advantage (MA) | Medicare benefits delivered by a private insurance company approved by Medicare, instead of Original Medicare |
-| Medicaid | Health coverage for people with low income, run by each state with federal funding. CHIP is the related Children's Health Insurance Program |
-| Fee-for-service and managed care | Two ways a state runs Medicaid: the state pays providers itself (fee-for-service), or it pays a private health plan to cover its members (managed care) |
-| Exchange plans | Plans that people buy on the federal health insurance marketplace (the federally facilitated exchanges) |
-| Employer and commercial plans | Insurance through an employer, or bought privately. ERISA is the federal law that sets claim deadlines for most employer plans |
-| CMS | The Centers for Medicare & Medicaid Services, the federal agency that runs Medicare and oversees Medicaid |
-| MAC | Medicare Administrative Contractor: a company that handles Original Medicare claims for a region. Palmetto GBA covers Tennessee; CGS covers Ohio and Kentucky |
-| NCD, LCD and billing article | Coverage rules for Original Medicare. A National Coverage Determination applies everywhere; a Local Coverage Determination applies in one contractor's region. The contractor's billing article adds coding and documentation rules |
-| PBM | Pharmacy benefit manager: a company that runs a plan's pharmacy drug benefit, including PA for pharmacy drugs |
-| Benefit manager | A company a plan hires to review requests in one area, such as imaging or lab tests (a lab benefit manager) |
-| HMO | Health maintenance organization: a plan that covers care from its own network and usually needs a referral from the primary care doctor before a specialist visit |
-| Referral | A written order from the primary care doctor for the patient to see a specialist or get certain services. It is a separate approval from PA |
-| Part D | Medicare's pharmacy drug coverage, offered by private drug plans |
-| Formulary | A plan's list of covered drugs (or, at some plans, lab tests), with its rules such as PA or step therapy |
-| Grandfathered plan | An employer or individual plan that existed before March 2010 and has not changed enough to lose that status; some newer federal rules do not apply to it |
-| Jurisdiction J | The Medicare contractor region for Alabama, Georgia and Tennessee |
-| WISeR | A CMS model in six states, 2026 to 2031, that adds PA or review for selected Original Medicare services |
-| UTN | Unique tracking number: the number on an Original Medicare PA decision, which goes on the claim |
-| Pre-claim review | Original Medicare review of records before the claim is sent, used in review choice programs |
-| Redetermination, reconsideration | The first and second levels of an Original Medicare or Part D appeal. In Medicare Advantage, the first level is the plan's reconsideration |
-| OIG | The Office of Inspector General of the Department of Health and Human Services, which audits Medicare and Medicaid |
+**Route 1: ePA payers.**
+- *What it is:* the payers covered by the federal rule CMS-0057-F. The rule sets their decision deadlines and requires them to accept electronic PA requests, which is where the name comes from.
+- *When a case is on this route:* the patient is covered by a Medicare Advantage plan, by Medicaid or CHIP (fee-for-service or managed care), or by a plan bought on the federal marketplace [17].
+- *What it means:* since 2026 (for Medicaid and CHIP managed care, from the first rating period starting on or after 1 January 2026) the payer must decide within 72 hours for an urgent request and 7 calendar days for a standard one (marketplace plans are exempt from these deadlines). From 1 January 2027 it must offer a FHIR PA API (for Medicaid and CHIP managed care and marketplace plans, from the rating period or plan year starting on or after that date) [17].
 
-**Requests and channels**
+**Route 2: private payers.**
+- *What it is:* employer and commercial insurance outside the federal rule.
+- *When a case is on this route:* the patient is covered through an employer, or by insurance bought privately rather than on the federal marketplace.
+- *What it means:* each payer sets its own PA lists, forms and portals. Deadlines come from ERISA for employer plans (72 hours urgent, 15 days standard) and from state law [18]. No federal rule requires an API.
 
-| Term | Meaning |
-| :-- | :-- |
-| X12 270/271 | The standard electronic eligibility check: the 270 asks a payer whether the patient's coverage is active and what it covers, and the 271 is the answer. Original Medicare's version is called HETS |
-| NPI | National Provider Identifier: the 10-digit number that identifies each clinician and facility in US health care |
-| EDI | Electronic data interchange: standard electronic transactions, such as X12, between providers and payers |
-| Clearinghouse | A company that routes electronic transactions between providers and payers |
-| CAQH Index | A yearly industry report on how much administrative work, including PA, is done electronically |
-| HL7, Da Vinci | HL7 is the standards body that publishes FHIR; Da Vinci is its project that wrote the CRD, DTR and PAS guides |
-| ONC | The federal Office of the National Coordinator for Health Information Technology, which runs the Inferno test kits |
-| DRLS, PCG-FHIR | CMS test systems for Original Medicare: the Documentation Requirement Lookup Service and the Provider Compliance Group FHIR server |
-| Licensed criteria | Clinical guidelines that payers license from a vendor; they are not free to read |
-| Claim/$submit, Claim/$inquire | The two requests in the FHIR PA API: one sends a PA request, the other asks for the status of one already sent |
-| SMART Backend Services, UDAP | Two standard ways for one computer system to sign in to another without a person, used to secure FHIR APIs |
-| PHI | Protected health information: data that identifies a patient and their care |
-| ePA | Electronic prior authorization: a request sent and answered system to system, rather than by fax, phone or a typed web form |
-| Portal | A payer's website where staff type in a request and upload documents |
-| X12 278 | The standard electronic transaction for PA requests and answers, usually sent through a clearinghouse (a company that routes transactions to payers). X12 275 carries attached documents |
-| esMD | Electronic Submission of Medical Documentation: the CMS system for sending Original Medicare PA requests to the contractor |
-| FHIR and API | FHIR is a current standard for exchanging health data; an API is a connection that lets two systems exchange it directly. The "FHIR PA API" is the payer's connection for PA requests that the federal rule requires |
-| CRD, DTR and PAS | Three FHIR guides that together make PA electronic: Coverage Requirements Discovery (is PA needed?), Documentation Templates and Rules (what must be sent?) and Prior Authorization Support (send the request, receive the decision) |
-| NCPDP SCRIPT | The standard used for electronic prescriptions, which also carries ePA for pharmacy drugs |
-| CMS-0057-F | The federal rule announced in January 2024 and published in February 2024 that sets PA deadlines for ePA payers and requires the FHIR PA API. CMS-0062-P is a proposed rule that would extend this to drugs |
-| Medical or pharmacy benefit | A drug given by a clinician, such as an infusion, is usually paid under the medical benefit; a drug the patient picks up at a pharmacy is paid under the pharmacy benefit |
-| EHR | Electronic health record: the clinic's or hospital's record system |
-| Pended | The payer has received the request but not decided, usually because it needs more information |
-| Peer-to-peer | A call between the treating clinician and the payer's physician reviewer, usually after a denial, before a formal appeal |
+**Route 3: Original Medicare.**
+- *What it is:* Medicare run by CMS itself, through regional contractors (MACs).
+- *When a case is on this route:* the patient has Original Medicare (Part A and Part B) and no Medicare Advantage plan.
+- *What it means:* most services need no PA. PA applies only to services on specific CMS program lists, such as certain hospital outpatient procedures, some equipment and scheduled non-emergency ambulance. Requests go to the contractor by esMD, mail, fax or the contractor's portal [11]. For the hospital outpatient list and equipment, decisions take 7 calendar days, or 2 business days if expedited [19][6][20][21][11].
 
-**Care settings and clinical terms**
+**Medicaid run by the state.** In Medicaid fee-for-service, each state agency runs its own PA. For example, Texas Medicaid fee-for-service takes PA requests through its portal, by fax and by mail [206][195], and California's Medi-Cal uses Treatment Authorization Requests through its own electronic system, reviewed by state staff [196]. In Medicaid managed care, each plan runs its own PA under the federal rules [197].
 
-| Term | Meaning |
-| :-- | :-- |
-| Hospital outpatient department, surgery center | Places where scheduled procedures are done without a hospital stay. A surgery center (ambulatory surgery center, ASC) is a separate facility |
-| DME | Durable medical equipment, such as a wheelchair or a home oxygen unit, supplied by a DME supplier |
-| Observation | A hospital outpatient status for monitoring a patient before deciding whether to admit. MOON is the notice Medicare patients receive when observation lasts more than 24 hours |
-| Inpatient admission, two-midnight benchmark | A formal hospital stay. Medicare's benchmark treats an admission as generally appropriate when the physician expects the patient to need hospital care across at least two midnights |
-| Utilization review, concurrent review | Checks that a hospital stay is still needed. Concurrent review is the payer's check during the stay; hospitals also run their own utilization review |
-| Case manager | Hospital staff who plan a patient's discharge and the care after it |
-| Post-acute care | Care after a hospital stay: a skilled nursing facility (SNF), an inpatient rehabilitation facility (IRF), a long-term care hospital (LTCH) or home health |
-| EMTALA | The federal law that requires hospitals to screen and stabilize anyone who arrives with an emergency |
-| Post-stabilization care | Care given after an emergency condition has been stabilized, to keep the patient stable |
-| Prudent layperson | The test for an emergency: whether a person with average knowledge of health would expect serious harm without immediate care, whatever the final diagnosis |
-| ESA | Erythropoiesis-stimulating agent: a drug that treats anemia, for example in chronic kidney disease (CKD). Epoetin alfa is one (code J0885) |
-| IV iron | Iron given through a vein. Injectafer (ferric carboxymaltose, code J1439) is one product |
-| HCPCS code, CPT code | Codes that identify what is billed on a claim: CPT codes for procedures and tests, such as 81162 for a BRCA gene test; other HCPCS codes for drugs, supplies and some services, such as J0885 |
-| MolDX | A program run by some Medicare contractors for molecular and genetic lab tests: each test is registered, and coverage rules apply to it (partly verified) |
-| Hemoglobin (Hb), hematocrit (HCT), ferritin, TSAT, eGFR | Lab results: Hb and HCT measure anemia; ferritin and transferrin saturation (TSAT) measure iron stores; eGFR measures kidney function |
-| MRA, SPECT | Two more kinds of scan: magnetic resonance angiography (of blood vessels) and single-photon emission computed tomography |
-| IDA | Iron deficiency anemia |
-| Site of care | Where a service is given, such as a hospital outpatient department, a surgery center or an office; some payers review it as part of PA |
-| Step therapy | A payer rule that preferred, usually lower-cost, treatments must be tried before the requested one |
+**Outside the three routes.** Some coverage does not fit these routes and is not covered by this document: TRICARE, VA community care, workers' compensation, and auto or no-fault insurance. Plans that delegate PA to a medical group or a specialty benefit manager stay on their route, but the delegate's own PA list and channel apply.
+
+| Original Medicare program | What it covers | Where | Decision time | How long an approval lasts |
+| :-- | :-- | :-- | :-- | :-- |
+| Hospital outpatient PA | Eight categories of procedure, such as blepharoplasty, botulinum toxin, cervical fusion and facet joint interventions | Nationwide | 7 calendar days; 2 business days expedited | The tracking number (UTN) is valid for 120 days [6][11] |
+| Durable medical equipment list | Listed items, such as power mobility devices and orthoses | Nationwide | 7 calendar days; 2 business days expedited [138] | |
+| Scheduled non-emergency ambulance | Repeated scheduled trips, by the fourth round trip in 30 days | Nationwide | 7 calendar days; no expedited review [21] | |
+| Surgery center demonstration | Five of the outpatient list's categories: blepharoplasty, botulinum toxin, panniculectomy, rhinoplasty and vein ablation. Voluntary: a center that does not request PA has its claims reviewed before payment | Ten states | 7 calendar days; expedited within 2 business days where possible | 120 days [140][141] |
+| WISeR model | Selected services, such as skin substitutes and knee arthroscopy | Six states, 2026 to 2031 | Typically 3 calendar days, 2 expedited; requests to the participant (phone, fax, email or its portal) or to the contractor (mail, fax, esMD or its portal) | 120 days [41][142] |
+| Home health review choice | The agency chooses: records reviewed before the claim (pre-claim review), or review after payment | Six states, California from 2027 | 10 business days; 20 for a resubmission [200] | One UTN for each 30-day billing period [54][143] |
+| Probationary equipment PA | Newly enrolled equipment suppliers, from 15 October 2026: 40 codes (38 orthoses, 2 bone growth stimulators), for one year | Nationwide | By the 5th business day, no more than 7 calendar days; 2 business days expedited | 60 calendar days [203] |
+| Rehabilitation facility review choice | Inpatient rehabilitation stays | Four states; from 1 January 2027 all of Jurisdiction J, the Medicare contractor region for Alabama, Georgia and Tennessee [183] | 2 business days, told by phone, with the letter within 10 business days; no expedited review [144] | [66][144] |
+
+Every program above takes requests and documents by esMD, mail, fax or the contractor's portal [11][198][199][141][200][144]. WISeR requests can also go to the model participant directly, by phone, fax, email or its web portal [142].
+
+```mermaid
+flowchart TD
+    Q{"Who pays?"} --> A["Medicare Advantage,<br/>Medicaid and CHIP,<br/>exchange plans"]
+    Q --> B["Employer and<br/>commercial plans"]
+    Q --> C["Original Medicare"]
+    A --> RA["Route: ePA payers<br/>Today: X12 278, portal,<br/>fax, phone or mail<br/>Decisions: 72 hours urgent,<br/>7 days standard, from 2026<br/>(exchange plans exempt)<br/>FHIR PA API from 1 January 2027"]
+    B --> RB["Route: private payers<br/>Today: X12 278, portal, fax or phone<br/>ERISA plans: 72 hours urgent,<br/>15 days standard<br/>State law may add more<br/>No federal API rule"]
+    C --> RC["Route: Original Medicare<br/>PA only for listed services<br/>Today: esMD, mail, fax<br/>or the contractor's portal<br/>7 days standard,<br/>2 business days expedited<br/>(outpatient list, equipment)"]
+    classDef route fill:#0072B4,color:#fff,stroke:#0072B4
+    class RA,RB,RC route
+```
+
+| | ePA payers | Private payers | Original Medicare |
+| :-- | :-- | :-- | :-- |
+| **Who** | Medicare Advantage; Medicaid and CHIP (fee-for-service and managed care); plans on the federal marketplace [17] | Employer and commercial plans | Original Medicare, through its contractors (MACs) |
+| **Channel today** | X12 278, portal, fax, phone or mail [5]; requests after an emergency by phone (section 6, path 1) | X12 278 through a clearinghouse, portal, fax or phone [5] | esMD, mail, fax or the contractor's portal [11][198][199] |
+| **From 2027** | FHIR PA API, from 1 January 2027 [17] | No federal change | No change |
+| **How fast the payer must answer** | 72 hours urgent, 7 calendar days standard, from 2026 (marketplace plans exempt) [17] | Employer plans under ERISA: 72 hours urgent, 15 days standard [18] | Hospital outpatient list and equipment: 7 calendar days standard, 2 business days expedited [6][20][11] |
+
+**Why Medicare and Medicaid appear on more than one route.** Medicare Advantage is run by private insurers under the federal rule, so it is an ePA payer, while Original Medicare is run by CMS itself and is not under the rule. State Medicaid and CHIP programs are under the rule whether the state pays providers itself or through managed care plans, and follow its deadlines from 2026 [17].
+
+**Drugs.** Drugs are outside the federal rule on every route [5]. Pharmacy drugs use their own electronic standard, NCPDP SCRIPT [7].
+
+**Private payers in more detail.** Across medical plans, the CAQH Index finds requests travel three ways: fully electronic (X12 278), partly electronic (portals and automated phone menus) and fully manual (phone, mail, fax, email). A request takes staff about 24 minutes by phone, fax or email and 16 minutes on a portal, and providers most often use a portal [105]. Some payers share one multi-payer portal, and some hand a specialty such as imaging to a benefit manager with its own portal and rules (section 6, path 3) [51][52]. State laws add their own rules for the plans they regulate, for example:
+
+| State | Rule | Source |
+| :-- | :-- | :-- |
+| Washington | Insurers must run a PA API from 1 January 2027, and answer electronic requests within 3 calendar days excluding holidays (1 if expedited) [106] and other requests within 5 (2 if expedited) | [106][107] |
+| Texas | "Gold carding": a physician whose PA requests were approved at least 90% of the time over the evaluation period is exempt from PA; Medicaid and CHIP plans are not included | [108][109] |
+| Arkansas, West Virginia, Wyoming | Similar exemptions at a 90% approval rate, each with its own conditions | [110][111][112] |
+| Vermont | No PA for items and services ordered by a primary care provider, except drugs and out-of-network care, from 1 January 2025. Since a 2025 amendment, this means a provider contracted and enrolled with the plan as a primary care provider; plans had to apply it by 1 January 2026 | [113][204][205] |
+| California | Only a licensed physician or health professional may decide medical necessity; an AI tool may not replace that decision | [97] |
 
 ---
 
@@ -262,7 +249,7 @@ flowchart TD
     class Q,OK payer
 ```
 
-In the second diagram, blue boxes are answered by the payer's rules or the payer's decision. A payer's PA list can depend on the diagnosis as well as the service code: one Medicaid plan, for example, needs no PA for most services only when the diagnosis is a covered one [180]. For Original Medicare, when no PA applies but the provider expects Medicare may not pay because the service is not reasonable and necessary for this patient, the provider gives an Advance Beneficiary Notice before the service [208]. Some payers hand a specialty, such as imaging or lab tests, to a benefit manager with its own list (section 7, path 3), and some say which provider must request the PA, such as the ordering office for imaging at one large insurer [12].
+In the second diagram, blue boxes are answered by the payer's rules or the payer's decision. A payer's PA list can depend on the diagnosis as well as the service code: one Medicaid plan, for example, needs no PA for most services only when the diagnosis is a covered one [180]. For Original Medicare, when no PA applies but the provider expects Medicare may not pay because the service is not reasonable and necessary for this patient, the provider gives an Advance Beneficiary Notice before the service [208]. Some payers hand a specialty, such as imaging or lab tests, to a benefit manager with its own list (section 6, path 3), and some say which provider must request the PA, such as the ordering office for imaging at one large insurer [12].
 
 **The coverage check comes first.** Scheduling or patient access staff confirm that the plan is active and find which plan and network apply, by an X12 270 eligibility inquiry and 271 response, on the payer's portal or by phone. Original Medicare answers these in real time through its eligibility system, HETS, which also answers eligibility for specific services [172]; its answer is not a guarantee of payment [173]. Hospitals do this before the patient arrives: one health system verifies eligibility and authorization requirements when the appointment is scheduled and may reschedule the appointment if a required PA cannot be obtained [174]; another calls patients at least five days before the appointment [175].
 
@@ -280,41 +267,13 @@ In the second diagram, blue boxes are answered by the payer's rules or the payer
 | Routine lab tests | Usually no | Arizona Priority Care: in-office tests such as blood draws, urinalysis and glucose, and in-network laboratory services, need no authorization [178]. Kaiser Permanente Colorado: no for tests on its lab formulary, yes for tests not on it [179]. Advanced Health: no for most lab codes in network, but vitamin D testing needs PA [180]. Original Medicare: no PA for lab tests (path 3) | 2 in the organization's own lab, 3 at an outside lab |
 | Genetic and molecular tests | Usually yes | UnitedHealthcare commercial: PA for genetic and molecular testing in an outpatient setting, including BRCA [87]. Kaiser Permanente Colorado: yes [179]. Advanced Health: all genetic testing [180]. Original Medicare: no PA (path 3) | 3, or 2 in the organization's own lab |
 | X-ray and ultrasound | Usually no | Kaiser Permanente Colorado: no [179]. Arizona Priority Care: plain film X-ray and ultrasound need no authorization [178]. Advanced Health: ultrasounds for medical reasons need no PA [180] | 2, or 3 at a separate center |
-| CT, MRI, PET | Often yes, varies by payer | UnitedHealthcare commercial: certain CT, MRI, MRA and PET scans [87]. Kaiser Permanente Colorado: MRI, CT, PET and SPECT [179]. Advanced Health: MRI and PET [180]. Arizona Priority Care lists CT among services that need no authorization [178]. Original Medicare: no PA (section 5) | 2, or 3 at a separate center |
+| CT, MRI, PET | Often yes, varies by payer | UnitedHealthcare commercial: certain CT, MRI, MRA and PET scans [87]. Kaiser Permanente Colorado: MRI, CT, PET and SPECT [179]. Advanced Health: MRI and PET [180]. Arizona Priority Care lists CT among services that need no authorization [178]. Original Medicare: no PA (section 4) | 2, or 3 at a separate center |
 | Physical, occupational or speech therapy | The evaluation usually no; visits past a limit may | Advanced Health: no PA for evaluations; in network with a covered diagnosis, no PA for up to 30 habilitative and 30 rehabilitative visits a year for each modality or condition, and PA from the 31st visit [180] | 2 |
-| Elective admission, inpatient or outpatient | Yes | Arizona Priority Care: always [178]; other payers, section 5 | 2 or 5 |
-| Emergency care; urgent care | Emergency screening and stabilization: never (section 9). Urgent care: varies by payer | UnitedHealthcare commercial: PA is not required for emergency or urgent care [87] | 1 |
+| Elective admission, inpatient or outpatient | Yes | Arizona Priority Care: always [178]; other payers, section 4 | 2 or 5 |
+| Emergency care; urgent care | Emergency screening and stabilization: never (section 7). Urgent care: varies by payer | UnitedHealthcare commercial: PA is not required for emergency or urgent care [87] | 1 |
 | Pharmacy drug | Depends on the drug plan's formulary | Flagged in the EHR or when the pharmacy claim rejects (path 4) | 4 |
 
-Procedures, drugs given in a clinic, equipment and post-acute stays are covered by type in section 5, "Which services need PA, by type".
-
-**When the payer asks for more information,** its deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
-
-**How the payer asks for more documents.** In an electronic answer that pends a request, the payer can name the documents it still needs, by code [126]. Some electronic channels pair documents with the request on a short clock: Original Medicare's esMD system, for example, warns after 2 business days without documents and cancels the request after 4 [92]. Deadlines for answering a payer's request for more information are set by each payer and rule (for employer plans, at least 45 days; section 3, deadlines). Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [93]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [94][95].
-
-**Who may deny.** In Medicare Advantage, a denial on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. An algorithm or AI may assist the plan, but the decision must rest on "the individual patient's circumstances" [96]. Several states set similar rules for private insurers: California (SB 1120) and Maryland (HB 820) bar an AI tool from denying, delaying or modifying care, Nebraska (LB 77) bars it from being the sole basis, and Arizona requires the medical director to review each medical-necessity denial individually [97][98][99][100].
-
-**Why requests are denied, and the evidence that prevents it.** In an electronic answer (X12 278 or the FHIR guides), a denial carries a reason code from a standard list, X12 code list 886, and from 2026 an ePA payer's denial must also give a specific reason in words [101][5].
-
-| Reason | Example codes | What prevents it |
-| :-- | :-- | :-- |
-| Medical necessity not met | 0F, 0G, 0R, 36 | Notes that answer the payer's criteria, signed, and the payer's questionnaire completed. One state Medicaid program tells providers to "document all relevant clinical aspects" [102] |
-| Information missing or not received | 0U (pended), 0P, 35 | A complete package at first submission, answered before the deadline: legible, current records and a signed order [102][92] |
-| Conservative treatment not shown | 44 | A dated record of each treatment tried, how long, and its result (KANINI analysis; the code text names the failure [101]) |
-| Not covered, out of network, patient not eligible | 0M, 09, 53 | A benefit, network and eligibility check before submitting (KANINI analysis; code texts from [101]) |
-| No prior approval | 0N | Running the "is PA needed?" check before the service (KANINI analysis) |
-
-**Appeals.** For employer plans under ERISA, internal appeals must be decided within 72 hours (urgent) or 30 days (before the service). After that, plans that are not grandfathered must offer an external review by an independent reviewer, whose decision binds the plan [103][104]. Medicare Advantage figures on appeals are in section 1.
-
-**Appeal levels by payer type.**
-
-| Payer | Levels after a denial |
-| :-- | :-- |
-| Original Medicare | A non-affirmed PA is resubmitted, not appealed; appeal rights start once the claim is denied [11]. Then five levels: contractor redetermination, Qualified Independent Contractor reconsideration, Office of Medicare Hearings and Appeals, Medicare Appeals Council, federal district court [190]. If a service is expected to be denied as not reasonable and necessary, the provider gives the patient an Advance Beneficiary Notice before the service [141][142] |
-| Medicare Advantage | The plan's reconsideration, an Independent Review Entity, an administrative law judge, the Medicare Appeals Council, federal court [191] |
-| Medicaid managed care | One internal plan appeal (60 days to file; decided in 30 days or 72 hours), then a state fair hearing, requested within 90 to 120 days of the plan's appeal resolution notice. A provider may appeal for the patient only with the patient's written consent and where state law allows [133][134][192] |
-| Medicaid, all | A state must grant a fair hearing on a PA decision, including a cut to services under a current approval [193][194] |
-| Employer plans (ERISA) | Internal appeal, then external review for plans that are not grandfathered (above) |
+Procedures, drugs given in a clinic, equipment and post-acute stays are covered by type in section 4, "Which services need PA, by type".
 
 ### What a request contains
 
@@ -360,14 +319,14 @@ In the diagram, blue boxes are the payer side.
 
 | Channel | How staff use it today | What is sent or asked | Form the data takes |
 | :-- | :-- | :-- | :-- |
-| Phone | Staff call the plan's PA or utilization management line. Some plans answer with an automated phone menu (IVR) in which the caller says each item; others with a person. Post-stabilization requests, admission notices, review updates and peer-to-peer talks are also phone calls on many plans (section 7) | One plan's inpatient menu (not used for its Medicare Advantage members) asks, among other steps and in this order: caller type, billing NPI, subscriber ID, the patient's date of birth, the attending and facility NPI, new request or extension, the setting (hospital, rehabilitation, intermediate care or skilled nursing), elective or emergency, the admission date, the number of days requested, each CPT or HCPCS code and the ICD-10 code, then asks the caller to confirm and submit. Callers may say or key in each item [157]. A call with a person covers the core data plus the patient's condition, the treatment plan, the place of treatment and the expected length of stay [128] | Spoken; no standard data format |
+| Phone | Staff call the plan's PA or utilization management line. Some plans answer with an automated phone menu (IVR) in which the caller says each item; others with a person. Post-stabilization requests, admission notices, review updates and peer-to-peer talks are also phone calls on many plans (section 6) | One plan's inpatient menu (not used for its Medicare Advantage members) asks, among other steps and in this order: caller type, billing NPI, subscriber ID, the patient's date of birth, the attending and facility NPI, new request or extension, the setting (hospital, rehabilitation, intermediate care or skilled nursing), elective or emergency, the admission date, the number of days requested, each CPT or HCPCS code and the ICD-10 code, then asks the caller to confirm and submit. Callers may say or key in each item [157]. A call with a person covers the core data plus the patient's condition, the treatment plan, the place of treatment and the expected length of stay [128] | Spoken; no standard data format |
 | Mail | Staff mail the payer's form with the clinical records. Original Medicare's programs, some state programs and some drug plans list it [11][181][155] | The same as fax | Paper |
 | Fax | Staff fill in the payer's own PA form and fax it with the clinical records | One state Medicaid program sets the order: its cover sheet, then the request form, then attachments, then clinical notes [129]. One pharmacy benefit manager's drug PA form notes that its forms are updated often and may be barcoded [158]. Texas requires state-regulated plans, and its Medicaid and CHIP plans, to accept one standard PA request form for health care services, sent by fax or mail [181][182] | Paper or an image |
-| Portal | Staff sign in to the payer's portal, or to a multi-payer portal that serves several payers (section 4). They type the request into screens, upload records, and come back to check status or answer a request for more documents [159][160] | One plan's portal: outpatient or inpatient and the service dates; the member; the requesting and servicing provider and the facility; a primary diagnosis code and up to 11 more; place of service, service type and 1 to 20 service lines by CPT code; a contact for clinical questions; then the plan's clinical criteria, files of up to 25 MB, and submit. A reference ID is used to look up the decision [161]. Another plan's web form takes the member ID and date of birth, the facility NPI, the ordering provider, CPT codes with units, up to five ICD-10 codes, a description and up to 10 PDF or Word files of up to 10 MB [162] | Typed into web screens, with files uploaded; no standard data format |
+| Portal | Staff sign in to the payer's portal, or to a multi-payer portal that serves several payers (section 2). They type the request into screens, upload records, and come back to check status or answer a request for more documents [159][160] | One plan's portal: outpatient or inpatient and the service dates; the member; the requesting and servicing provider and the facility; a primary diagnosis code and up to 11 more; place of service, service type and 1 to 20 service lines by CPT code; a contact for clinical questions; then the plan's clinical criteria, files of up to 25 MB, and submit. A reference ID is used to look up the decision [161]. Another plan's web form takes the member ID and date of birth, the facility NPI, the ordering provider, CPT codes with units, up to five ICD-10 codes, a description and up to 10 PDF or Word files of up to 10 MB [162] | Typed into web screens, with files uploaded; no standard data format |
 | X12 278 through a clearinghouse | The hospital's system sends the request through a clearinghouse; the payer's answer comes back as an X12 278 response | The request details travel in one standard electronic message (X12 278); each document travels in a companion message (X12 275), tagged with a matching attachment control number so the payer can pair them [92] | Structured electronic data (X12). 35 percent of medical PA requests were fully electronic in the 2024 CAQH Index (2023 data) and 40 percent in the 2025 Index [105][163] |
 | esMD (Original Medicare) | A health information handler, a company connected to esMD, sends the request to the contractor for the listed services [92] | X12 278 and X12 275. If the documents do not arrive within 2 business days a warning is sent, and after 4 business days the request is cancelled [92] | Structured electronic data (X12) |
 | FHIR PA API | The EHR sends the request straight to the payer's API; where the payer uses the CRD and DTR guides, after its coverage check and questionnaire | A FHIR bundle: the request, marked as a preauthorization, and every document it refers to. Files such as PDF go in as document references, and the questionnaire answers can be included. The EHR sends the bundle to the payer's submit service (Claim/$submit). If the answer is pended, the payer notifies the EHR of the final answer through a subscription, and the EHR can also ask for the status (Claim/$inquire) [164]. The two systems prove who they are to each other with a standard machine-to-machine sign-in, such as SMART Backend Services or UDAP [168] | Structured electronic data (FHIR). The API is required for ePA payers from 1 January 2027; CMS recommends, but does not require, the PAS guide [17][86] |
-| NCPDP SCRIPT ePA | The prescriber starts ePA from the EHR, for pharmacy drugs. Depending on the drug plan, a web ePA portal, fax, mail or phone are also used [7][8][9] | The drug, the diagnosis, drugs tried before and lab results (section 7, path 4) | Structured electronic data (NCPDP SCRIPT) |
+| NCPDP SCRIPT ePA | The prescriber starts ePA from the EHR, for pharmacy drugs. Depending on the drug plan, a web ePA portal, fax, mail or phone are also used [7][8][9] | The drug, the diagnosis, drugs tried before and lab results (section 6, path 4) | Structured electronic data (NCPDP SCRIPT) |
 
 ### Do portals have APIs?
 
@@ -388,83 +347,44 @@ Some do and some do not, and the federal rule changes this only for ePA payers:
 | Medicaid outpatient drugs | An answer by telephone or other telecommunication within 24 hours; a 72-hour supply in an emergency [135] | | | |
 | Medicare Part D drugs | 72 hours standard, 24 hours expedited [136] | | 65 days from the date of the notice (60 days from receipt) [137][202] | 7 days standard, 72 hours expedited [137] |
 | Employer plans (ERISA) | 15 days standard, 72 hours urgent [18] | One 15-day extension [16] | At least 180 days [18] | 30 days before the service, 72 hours urgent [103] |
-| Original Medicare listed programs | Outpatient list, equipment and surgery center demonstration: 7 calendar days, 2 business days expedited. Scheduled ambulance: 7 days, no expedited review. WISeR, home health and rehabilitation review choice and probationary equipment PA: see section 4 [6][138][21][141] | | A non-affirmed request (Original Medicare's term for a PA not approved) cannot be appealed: the provider corrects it and resubmits. Appeals start after a claim denial: 120 days to file a redetermination [11][139] | Redetermination by the contractor within 60 days [139] |
+| Original Medicare listed programs | Outpatient list, equipment and surgery center demonstration: 7 calendar days, 2 business days expedited. Scheduled ambulance: 7 days, no expedited review. WISeR, home health and rehabilitation review choice and probationary equipment PA: see section 2 [6][138][21][141] | | A non-affirmed request (Original Medicare's term for a PA not approved) cannot be appealed: the provider corrects it and resubmits. Appeals start after a claim denial: 120 days to file a redetermination [11][139] | Redetermination by the contractor within 60 days [139] |
 | Washington state-regulated plans (an example of a state law) | Electronic requests: 3 calendar days excluding holidays, 1 expedited. Other requests: 5 calendar days, 2 expedited [106] | | | |
 
----
+### Requests for more information
 
-## 4. Who pays: the three routes
+**When the payer asks for more information,** its deadline can be extended. Medicaid managed care plans may extend a standard decision by up to 14 calendar days. Medicare Advantage plans may extend by up to 14 calendar days only in set cases, such as when the patient asks. Employer plans may take one 15-day extension and must give at least 45 days to supply what is missing [14][15][16].
 
-A **route** is the set of rules that comes with the payer: how a PA request is sent, and how fast the payer must answer. The route depends only on who pays for the patient's care, not on the service or the setting. A case is on exactly one route at a time.
+**How the payer asks for more documents.** In an electronic answer that pends a request, the payer can name the documents it still needs, by code [126]. Some electronic channels pair documents with the request on a short clock: Original Medicare's esMD system, for example, warns after 2 business days without documents and cancels the request after 4 [92]. Deadlines for answering a payer's request for more information are set by each payer and rule (for employer plans, at least 45 days; section 3, deadlines). Electronic attachments for PA have no single federal standard today: the 2026 federal attachments rule covers claims only and says "we are not adopting an attachments standard for prior authorization at this time" [93]. Payers use X12 275 attachments, portal uploads, fax, or for ePA payers the FHIR guides [94][95].
 
-**Route 1: ePA payers.**
-- *What it is:* the payers covered by the federal rule CMS-0057-F. The rule sets their decision deadlines and requires them to accept electronic PA requests, which is where the name comes from.
-- *When a case is on this route:* the patient is covered by a Medicare Advantage plan, by Medicaid or CHIP (fee-for-service or managed care), or by a plan bought on the federal marketplace [17].
-- *What it means:* since 2026 (for Medicaid and CHIP managed care, from the first rating period starting on or after 1 January 2026) the payer must decide within 72 hours for an urgent request and 7 calendar days for a standard one (marketplace plans are exempt from these deadlines). From 1 January 2027 it must offer a FHIR PA API (for Medicaid and CHIP managed care and marketplace plans, from the rating period or plan year starting on or after that date) [17].
+### Denials and appeals
 
-**Route 2: private payers.**
-- *What it is:* employer and commercial insurance outside the federal rule.
-- *When a case is on this route:* the patient is covered through an employer, or by insurance bought privately rather than on the federal marketplace.
-- *What it means:* each payer sets its own PA lists, forms and portals. Deadlines come from ERISA for employer plans (72 hours urgent, 15 days standard) and from state law [18]. No federal rule requires an API.
+**Who may deny.** In Medicare Advantage, a denial on medical necessity must be reviewed by a physician or other appropriate health care professional before it is issued [10]. An algorithm or AI may assist the plan, but the decision must rest on "the individual patient's circumstances" [96]. Several states set similar rules for private insurers: California (SB 1120) and Maryland (HB 820) bar an AI tool from denying, delaying or modifying care, Nebraska (LB 77) bars it from being the sole basis, and Arizona requires the medical director to review each medical-necessity denial individually [97][98][99][100].
 
-**Route 3: Original Medicare.**
-- *What it is:* Medicare run by CMS itself, through regional contractors (MACs).
-- *When a case is on this route:* the patient has Original Medicare (Part A and Part B) and no Medicare Advantage plan.
-- *What it means:* most services need no PA. PA applies only to services on specific CMS program lists, such as certain hospital outpatient procedures, some equipment and scheduled non-emergency ambulance. Requests go to the contractor by esMD, mail, fax or the contractor's portal [11]. For the hospital outpatient list and equipment, decisions take 7 calendar days, or 2 business days if expedited [19][6][20][21][11].
+**Why requests are denied, and the evidence that prevents it.** In an electronic answer (X12 278 or the FHIR guides), a denial carries a reason code from a standard list, X12 code list 886, and from 2026 an ePA payer's denial must also give a specific reason in words [101][5].
 
-**Medicaid run by the state.** In Medicaid fee-for-service, each state agency runs its own PA. For example, Texas Medicaid fee-for-service takes PA requests through its portal, by fax and by mail [206][195], and California's Medi-Cal uses Treatment Authorization Requests through its own electronic system, reviewed by state staff [196]. In Medicaid managed care, each plan runs its own PA under the federal rules [197].
-
-**Outside the three routes.** Some coverage does not fit these routes and is not covered by this document: TRICARE, VA community care, workers' compensation, and auto or no-fault insurance. Plans that delegate PA to a medical group or a specialty benefit manager stay on their route, but the delegate's own PA list and channel apply.
-
-| Original Medicare program | What it covers | Where | Decision time | How long an approval lasts |
-| :-- | :-- | :-- | :-- | :-- |
-| Hospital outpatient PA | Eight categories of procedure, such as blepharoplasty, botulinum toxin, cervical fusion and facet joint interventions | Nationwide | 7 calendar days; 2 business days expedited | The tracking number (UTN) is valid for 120 days [6][11] |
-| Durable medical equipment list | Listed items, such as power mobility devices and orthoses | Nationwide | 7 calendar days; 2 business days expedited [138] | |
-| Scheduled non-emergency ambulance | Repeated scheduled trips, by the fourth round trip in 30 days | Nationwide | 7 calendar days; no expedited review [21] | |
-| Surgery center demonstration | Five of the outpatient list's categories: blepharoplasty, botulinum toxin, panniculectomy, rhinoplasty and vein ablation. Voluntary: a center that does not request PA has its claims reviewed before payment | Ten states | 7 calendar days; expedited within 2 business days where possible | 120 days [140][141] |
-| WISeR model | Selected services, such as skin substitutes and knee arthroscopy | Six states, 2026 to 2031 | Typically 3 calendar days, 2 expedited; requests to the participant (phone, fax, email or its portal) or to the contractor (mail, fax, esMD or its portal) | 120 days [41][142] |
-| Home health review choice | The agency chooses: records reviewed before the claim (pre-claim review), or review after payment | Six states, California from 2027 | 10 business days; 20 for a resubmission [200] | One UTN for each 30-day billing period [54][143] |
-| Probationary equipment PA | Newly enrolled equipment suppliers, from 15 October 2026: 40 codes (38 orthoses, 2 bone growth stimulators), for one year | Nationwide | By the 5th business day, no more than 7 calendar days; 2 business days expedited | 60 calendar days [203] |
-| Rehabilitation facility review choice | Inpatient rehabilitation stays | Four states; from 1 January 2027 all of Jurisdiction J, the Medicare contractor region for Alabama, Georgia and Tennessee [183] | 2 business days, told by phone, with the letter within 10 business days; no expedited review [144] | [66][144] |
-
-Every program above takes requests and documents by esMD, mail, fax or the contractor's portal [11][198][199][141][200][144]. WISeR requests can also go to the model participant directly, by phone, fax, email or its web portal [142].
-
-```mermaid
-flowchart TD
-    Q{"Who pays?"} --> A["Medicare Advantage,<br/>Medicaid and CHIP,<br/>exchange plans"]
-    Q --> B["Employer and<br/>commercial plans"]
-    Q --> C["Original Medicare"]
-    A --> RA["Route: ePA payers<br/>Today: X12 278, portal,<br/>fax, phone or mail<br/>Decisions: 72 hours urgent,<br/>7 days standard, from 2026<br/>(exchange plans exempt)<br/>FHIR PA API from 1 January 2027"]
-    B --> RB["Route: private payers<br/>Today: X12 278, portal, fax or phone<br/>ERISA plans: 72 hours urgent,<br/>15 days standard<br/>State law may add more<br/>No federal API rule"]
-    C --> RC["Route: Original Medicare<br/>PA only for listed services<br/>Today: esMD, mail, fax<br/>or the contractor's portal<br/>7 days standard,<br/>2 business days expedited<br/>(outpatient list, equipment)"]
-    classDef route fill:#0072B4,color:#fff,stroke:#0072B4
-    class RA,RB,RC route
-```
-
-| | ePA payers | Private payers | Original Medicare |
-| :-- | :-- | :-- | :-- |
-| **Who** | Medicare Advantage; Medicaid and CHIP (fee-for-service and managed care); plans on the federal marketplace [17] | Employer and commercial plans | Original Medicare, through its contractors (MACs) |
-| **Channel today** | X12 278, portal, fax, phone or mail [5]; requests after an emergency by phone (section 7, path 1) | X12 278 through a clearinghouse, portal, fax or phone [5] | esMD, mail, fax or the contractor's portal [11][198][199] |
-| **From 2027** | FHIR PA API, from 1 January 2027 [17] | No federal change | No change |
-| **How fast the payer must answer** | 72 hours urgent, 7 calendar days standard, from 2026 (marketplace plans exempt) [17] | Employer plans under ERISA: 72 hours urgent, 15 days standard [18] | Hospital outpatient list and equipment: 7 calendar days standard, 2 business days expedited [6][20][11] |
-
-**Why Medicare and Medicaid appear on more than one route.** Medicare Advantage is run by private insurers under the federal rule, so it is an ePA payer, while Original Medicare is run by CMS itself and is not under the rule. State Medicaid and CHIP programs are under the rule whether the state pays providers itself or through managed care plans, and follow its deadlines from 2026 [17].
-
-**Drugs.** Drugs are outside the federal rule on every route [5]. Pharmacy drugs use their own electronic standard, NCPDP SCRIPT [7].
-
-**Private payers in more detail.** Across medical plans, the CAQH Index finds requests travel three ways: fully electronic (X12 278), partly electronic (portals and automated phone menus) and fully manual (phone, mail, fax, email). A request takes staff about 24 minutes by phone, fax or email and 16 minutes on a portal, and providers most often use a portal [105]. Some payers share one multi-payer portal, and some hand a specialty such as imaging to a benefit manager with its own portal and rules (section 7, path 3) [51][52]. State laws add their own rules for the plans they regulate, for example:
-
-| State | Rule | Source |
+| Reason | Example codes | What prevents it |
 | :-- | :-- | :-- |
-| Washington | Insurers must run a PA API from 1 January 2027, and answer electronic requests within 3 calendar days excluding holidays (1 if expedited) [106] and other requests within 5 (2 if expedited) | [106][107] |
-| Texas | "Gold carding": a physician whose PA requests were approved at least 90% of the time over the evaluation period is exempt from PA; Medicaid and CHIP plans are not included | [108][109] |
-| Arkansas, West Virginia, Wyoming | Similar exemptions at a 90% approval rate, each with its own conditions | [110][111][112] |
-| Vermont | No PA for items and services ordered by a primary care provider, except drugs and out-of-network care, from 1 January 2025. Since a 2025 amendment, this means a provider contracted and enrolled with the plan as a primary care provider; plans had to apply it by 1 January 2026 | [113][204][205] |
-| California | Only a licensed physician or health professional may decide medical necessity; an AI tool may not replace that decision | [97] |
+| Medical necessity not met | 0F, 0G, 0R, 36 | Notes that answer the payer's criteria, signed, and the payer's questionnaire completed. One state Medicaid program tells providers to "document all relevant clinical aspects" [102] |
+| Information missing or not received | 0U (pended), 0P, 35 | A complete package at first submission, answered before the deadline: legible, current records and a signed order [102][92] |
+| Conservative treatment not shown | 44 | A dated record of each treatment tried, how long, and its result (KANINI analysis; the code text names the failure [101]) |
+| Not covered, out of network, patient not eligible | 0M, 09, 53 | A benefit, network and eligibility check before submitting (KANINI analysis; code texts from [101]) |
+| No prior approval | 0N | Running the "is PA needed?" check before the service (KANINI analysis) |
+
+**Appeals.** For employer plans under ERISA, internal appeals must be decided within 72 hours (urgent) or 30 days (before the service). After that, plans that are not grandfathered must offer an external review by an independent reviewer, whose decision binds the plan [103][104]. Medicare Advantage figures on appeals are in section 1.
+
+**Appeal levels by payer type.**
+
+| Payer | Levels after a denial |
+| :-- | :-- |
+| Original Medicare | A non-affirmed PA is resubmitted, not appealed; appeal rights start once the claim is denied [11]. Then five levels: contractor redetermination, Qualified Independent Contractor reconsideration, Office of Medicare Hearings and Appeals, Medicare Appeals Council, federal district court [190]. If a service is expected to be denied as not reasonable and necessary, the provider gives the patient an Advance Beneficiary Notice before the service [141][142] |
+| Medicare Advantage | The plan's reconsideration, an Independent Review Entity, an administrative law judge, the Medicare Appeals Council, federal court [191] |
+| Medicaid managed care | One internal plan appeal (60 days to file; decided in 30 days or 72 hours), then a state fair hearing, requested within 90 to 120 days of the plan's appeal resolution notice. A provider may appeal for the patient only with the patient's written consent and where state law allows [133][134][192] |
+| Medicaid, all | A state must grant a fair hearing on a PA decision, including a cut to services under a current approval [193][194] |
+| Employer plans (ERISA) | Internal appeal, then external review for plans that are not grandfathered (above) |
 
 ---
 
-## 5. Where the care happens: the six paths
+## 4. Where the care happens: the six paths
 
 A **path** describes how a PA request flows in one kind of care setting: when the request happens, which steps come first, and which people do them. The path depends on where and how the care is given, not on who pays.
 
@@ -529,7 +449,7 @@ Sources: emergency rules [22][23][24][25]; the pharmacy claim reject [26]; who m
 
 ---
 
-## 6. How a case is placed
+## 5. How a case is placed
 
 Three questions place any case. Each answers a different part, so the answers combine rather than compete.
 
@@ -586,7 +506,7 @@ flowchart LR
 
 ---
 
-## 7. The six paths in detail
+## 6. The six paths in detail
 
 Each path below starts with what it is and when it applies, then a swimlane diagram: one lane for each role that does the work today, and one for the payer. Green boxes are a decision or signature by a person; blue boxes are the payer. Key facts follow each diagram.
 
@@ -891,6 +811,38 @@ flowchart LR
 
 ---
 
+## 7. Emergency care
+
+The common statement that emergencies need no PA is correct at its core but too broad: screening and stabilizing need no PA, but several other rules still apply around them.
+
+**What holds.**
+
+| Payer type | Rule | Source |
+| :-- | :-- | :-- |
+| All, as a hospital duty under EMTALA | The hospital may not seek authorization for screening or stabilizing until screening is done and stabilizing treatment has started. It may ask about insurance at registration if that causes no delay | [79][22] |
+| Medicare Advantage | The plan pays regardless of prior authorization, using the prudent layperson test, whatever the final diagnosis | [80][23] |
+| Medicaid managed care | Coverage without regard to prior authorization. The plan may not refuse to cover emergency services because it was not notified within 10 calendar days | [81][24] |
+| Private plans, including older "grandfathered" plans | No PA, even out of network | [82][25][83] |
+| Original Medicare | No PA program covers emergency services | [19][41] |
+
+Emergency services include inpatient care needed to stabilize the patient: Medicare Advantage covers inpatient and outpatient services needed to stabilize, and private plan rules cover stabilizing care in any department of the hospital. The treating physician decides when the patient is stable, and that decision binds the plan [23][24][25].
+
+**What still applies.**
+
+| Rule | Detail | Source |
+| :-- | :-- | :-- |
+| Contact with the plan | Once screening is done and stabilizing treatment has started, the hospital may seek authorization from the plan, as long as care is not delayed | [39] |
+| Notice of admission | Notice is not PA: it tells the plan about the admission without asking for approval. UnitedHealthcare (commercial, exchange and Medicare Advantage): within 24 hours, or the next business day, from when the coverage is known if the emergency leaves the patient unable to give coverage details, with no payment cut for that delay. Aetna: within two business days for admissions through the emergency department | [57][207][42] |
+| Care after stabilization: Medicare Advantage and Medicaid managed care | Approval in advance applies. While waiting up to 1 hour for the answer, care to keep the patient stable is covered. If the plan does not answer within 1 hour, cannot be reached, or disagrees with the treating physician when no plan physician is available, it pays for care to maintain, improve or resolve the stabilized condition [23]. This duty ends when a plan physician takes over, the patient is transferred, the plan and the physician agree, or the patient is discharged | [23][24] |
+| Channel for the one-hour request | Mostly by phone to the plan's line in the state rules and plan pages found; one plan also takes fax for the clinical notes. Federal rules name no channel, and no rule or plan page found names an API for it. What is asked and how the time is recorded: section 6, path 1, and open question 11 | [36][145][146][148] |
+| Care after stabilization: private plans | Out-of-network care stays emergency care, with no PA, until the patient can travel by non-emergency transport, notice and consent are given, and the patient is able to consent. Notice and consent never apply to unforeseen urgent needs | [25][40] |
+| Later and unrelated care | Elective follow-up after discharge and non-emergency transport follow normal PA rules (KANINI analysis); the plan is not responsible for an unrelated non-emergency problem | [36] |
+| Review after the claim | Plans may review claims afterwards under the prudent layperson test, but not by diagnosis lists or codes alone | [24][25] |
+
+**"Urgent" means two different things.** An expedited ("urgent") PA request is for a service that still needs PA, decided faster: within 72 hours for Medicare Advantage, Medicaid managed care and employer plans [84][14][18]. Medicare Advantage "urgently needed services" need no PA, but they are defined by the circumstances: the patient is outside the plan's service area, or the plan's network is temporarily unavailable. A visit to an in-network urgent care center inside the plan's area is not one by that fact alone [23].
+
+---
+
 ## 8. Gather: where payers differ most
 
 To approve a request, each payer asks for its own set of evidence, and the same service needs different evidence for different payers. The examples below show how far this goes.
@@ -977,39 +929,7 @@ flowchart LR
 
 ---
 
-## 9. Emergency care
-
-The common statement that emergencies need no PA is correct at its core but too broad: screening and stabilizing need no PA, but several other rules still apply around them.
-
-**What holds.**
-
-| Payer type | Rule | Source |
-| :-- | :-- | :-- |
-| All, as a hospital duty under EMTALA | The hospital may not seek authorization for screening or stabilizing until screening is done and stabilizing treatment has started. It may ask about insurance at registration if that causes no delay | [79][22] |
-| Medicare Advantage | The plan pays regardless of prior authorization, using the prudent layperson test, whatever the final diagnosis | [80][23] |
-| Medicaid managed care | Coverage without regard to prior authorization. The plan may not refuse to cover emergency services because it was not notified within 10 calendar days | [81][24] |
-| Private plans, including older "grandfathered" plans | No PA, even out of network | [82][25][83] |
-| Original Medicare | No PA program covers emergency services | [19][41] |
-
-Emergency services include inpatient care needed to stabilize the patient: Medicare Advantage covers inpatient and outpatient services needed to stabilize, and private plan rules cover stabilizing care in any department of the hospital. The treating physician decides when the patient is stable, and that decision binds the plan [23][24][25].
-
-**What still applies.**
-
-| Rule | Detail | Source |
-| :-- | :-- | :-- |
-| Contact with the plan | Once screening is done and stabilizing treatment has started, the hospital may seek authorization from the plan, as long as care is not delayed | [39] |
-| Notice of admission | Notice is not PA: it tells the plan about the admission without asking for approval. UnitedHealthcare (commercial, exchange and Medicare Advantage): within 24 hours, or the next business day, from when the coverage is known if the emergency leaves the patient unable to give coverage details, with no payment cut for that delay. Aetna: within two business days for admissions through the emergency department | [57][207][42] |
-| Care after stabilization: Medicare Advantage and Medicaid managed care | Approval in advance applies. While waiting up to 1 hour for the answer, care to keep the patient stable is covered. If the plan does not answer within 1 hour, cannot be reached, or disagrees with the treating physician when no plan physician is available, it pays for care to maintain, improve or resolve the stabilized condition [23]. This duty ends when a plan physician takes over, the patient is transferred, the plan and the physician agree, or the patient is discharged | [23][24] |
-| Channel for the one-hour request | Mostly by phone to the plan's line in the state rules and plan pages found; one plan also takes fax for the clinical notes. Federal rules name no channel, and no rule or plan page found names an API for it. What is asked and how the time is recorded: section 7, path 1, and open question 11 | [36][145][146][148] |
-| Care after stabilization: private plans | Out-of-network care stays emergency care, with no PA, until the patient can travel by non-emergency transport, notice and consent are given, and the patient is able to consent. Notice and consent never apply to unforeseen urgent needs | [25][40] |
-| Later and unrelated care | Elective follow-up after discharge and non-emergency transport follow normal PA rules (KANINI analysis); the plan is not responsible for an unrelated non-emergency problem | [36] |
-| Review after the claim | Plans may review claims afterwards under the prudent layperson test, but not by diagnosis lists or codes alone | [24][25] |
-
-**"Urgent" means two different things.** An expedited ("urgent") PA request is for a service that still needs PA, decided faster: within 72 hours for Medicare Advantage, Medicaid managed care and employer plans [84][14][18]. Medicare Advantage "urgently needed services" need no PA, but they are defined by the circumstances: the patient is outside the plan's service area, or the plan's network is temporarily unavailable. A visit to an in-network urgent care center inside the plan's area is not one by that fact alone [23].
-
----
-
-## 10. What changes and when, and test environments
+## 9. What changes and when, and test environments
 
 Federal rules are moving PA for ePA payers from fax, phone and portals to standard electronic exchange. The timeline below shows the dates that are set, and one that is only proposed.
 
@@ -1057,7 +977,7 @@ No public test environment from an individual payer, clearinghouse or pharmacy e
 
 ---
 
-## 11. Open questions
+## 10. Open questions
 
 Public sources do not fully answer these. They need someone who works in hospital revenue cycle and PA today:
 
@@ -1085,6 +1005,92 @@ Public sources do not fully answer these. They need someone who works in hospita
 22. Which payers accept which file types and sizes in their portals?
 23. When a payer's questionnaire and its published policy disagree, which one do staff follow?
 24. Who holds the client's licensed criteria (the clinical guidelines payers license), and who on staff reads them today?
+
+---
+
+## 11. Terms used
+
+**Payers and plans**
+
+| Term | Meaning |
+| :-- | :-- |
+| Payer | The organization that pays for care: a government program or an insurance company. A plan is one of a payer's products |
+| Medicare | The federal health program for people aged 65 and over, and for some younger people with a disability or kidney failure |
+| Original Medicare | Medicare run directly by the federal government: Part A (hospital) and Part B (medical). Its claims are handled by regional contractors (see MAC) |
+| Medicare Advantage (MA) | Medicare benefits delivered by a private insurance company approved by Medicare, instead of Original Medicare |
+| Medicaid | Health coverage for people with low income, run by each state with federal funding. CHIP is the related Children's Health Insurance Program |
+| Fee-for-service and managed care | Two ways a state runs Medicaid: the state pays providers itself (fee-for-service), or it pays a private health plan to cover its members (managed care) |
+| Exchange plans | Plans that people buy on the federal health insurance marketplace (the federally facilitated exchanges) |
+| Employer and commercial plans | Insurance through an employer, or bought privately. ERISA is the federal law that sets claim deadlines for most employer plans |
+| CMS | The Centers for Medicare & Medicaid Services, the federal agency that runs Medicare and oversees Medicaid |
+| MAC | Medicare Administrative Contractor: a company that handles Original Medicare claims for a region. Palmetto GBA covers Tennessee; CGS covers Ohio and Kentucky |
+| NCD, LCD and billing article | Coverage rules for Original Medicare. A National Coverage Determination applies everywhere; a Local Coverage Determination applies in one contractor's region. The contractor's billing article adds coding and documentation rules |
+| PBM | Pharmacy benefit manager: a company that runs a plan's pharmacy drug benefit, including PA for pharmacy drugs |
+| Benefit manager | A company a plan hires to review requests in one area, such as imaging or lab tests (a lab benefit manager) |
+| HMO | Health maintenance organization: a plan that covers care from its own network and usually needs a referral from the primary care doctor before a specialist visit |
+| Referral | A written order from the primary care doctor for the patient to see a specialist or get certain services. It is a separate approval from PA |
+| Part D | Medicare's pharmacy drug coverage, offered by private drug plans |
+| Formulary | A plan's list of covered drugs (or, at some plans, lab tests), with its rules such as PA or step therapy |
+| Grandfathered plan | An employer or individual plan that existed before March 2010 and has not changed enough to lose that status; some newer federal rules do not apply to it |
+| Jurisdiction J | The Medicare contractor region for Alabama, Georgia and Tennessee |
+| WISeR | A CMS model in six states, 2026 to 2031, that adds PA or review for selected Original Medicare services |
+| UTN | Unique tracking number: the number on an Original Medicare PA decision, which goes on the claim |
+| Pre-claim review | Original Medicare review of records before the claim is sent, used in review choice programs |
+| Redetermination, reconsideration | The first and second levels of an Original Medicare or Part D appeal. In Medicare Advantage, the first level is the plan's reconsideration |
+| OIG | The Office of Inspector General of the Department of Health and Human Services, which audits Medicare and Medicaid |
+
+**Requests and channels**
+
+| Term | Meaning |
+| :-- | :-- |
+| X12 270/271 | The standard electronic eligibility check: the 270 asks a payer whether the patient's coverage is active and what it covers, and the 271 is the answer. Original Medicare's version is called HETS |
+| NPI | National Provider Identifier: the 10-digit number that identifies each clinician and facility in US health care |
+| EDI | Electronic data interchange: standard electronic transactions, such as X12, between providers and payers |
+| Clearinghouse | A company that routes electronic transactions between providers and payers |
+| CAQH Index | A yearly industry report on how much administrative work, including PA, is done electronically |
+| HL7, Da Vinci | HL7 is the standards body that publishes FHIR; Da Vinci is its project that wrote the CRD, DTR and PAS guides |
+| ONC | The federal Office of the National Coordinator for Health Information Technology, which runs the Inferno test kits |
+| DRLS, PCG-FHIR | CMS test systems for Original Medicare: the Documentation Requirement Lookup Service and the Provider Compliance Group FHIR server |
+| Licensed criteria | Clinical guidelines that payers license from a vendor; they are not free to read |
+| Claim/$submit, Claim/$inquire | The two requests in the FHIR PA API: one sends a PA request, the other asks for the status of one already sent |
+| SMART Backend Services, UDAP | Two standard ways for one computer system to sign in to another without a person, used to secure FHIR APIs |
+| PHI | Protected health information: data that identifies a patient and their care |
+| ePA | Electronic prior authorization: a request sent and answered system to system, rather than by fax, phone or a typed web form |
+| Portal | A payer's website where staff type in a request and upload documents |
+| X12 278 | The standard electronic transaction for PA requests and answers, usually sent through a clearinghouse (a company that routes transactions to payers). X12 275 carries attached documents |
+| esMD | Electronic Submission of Medical Documentation: the CMS system for sending Original Medicare PA requests to the contractor |
+| FHIR and API | FHIR is a current standard for exchanging health data; an API is a connection that lets two systems exchange it directly. The "FHIR PA API" is the payer's connection for PA requests that the federal rule requires |
+| CRD, DTR and PAS | Three FHIR guides that together make PA electronic: Coverage Requirements Discovery (is PA needed?), Documentation Templates and Rules (what must be sent?) and Prior Authorization Support (send the request, receive the decision) |
+| NCPDP SCRIPT | The standard used for electronic prescriptions, which also carries ePA for pharmacy drugs |
+| CMS-0057-F | The federal rule announced in January 2024 and published in February 2024 that sets PA deadlines for ePA payers and requires the FHIR PA API. CMS-0062-P is a proposed rule that would extend this to drugs |
+| Medical or pharmacy benefit | A drug given by a clinician, such as an infusion, is usually paid under the medical benefit; a drug the patient picks up at a pharmacy is paid under the pharmacy benefit |
+| EHR | Electronic health record: the clinic's or hospital's record system |
+| Pended | The payer has received the request but not decided, usually because it needs more information |
+| Peer-to-peer | A call between the treating clinician and the payer's physician reviewer, usually after a denial, before a formal appeal |
+
+**Care settings and clinical terms**
+
+| Term | Meaning |
+| :-- | :-- |
+| Hospital outpatient department, surgery center | Places where scheduled procedures are done without a hospital stay. A surgery center (ambulatory surgery center, ASC) is a separate facility |
+| DME | Durable medical equipment, such as a wheelchair or a home oxygen unit, supplied by a DME supplier |
+| Observation | A hospital outpatient status for monitoring a patient before deciding whether to admit. MOON is the notice Medicare patients receive when observation lasts more than 24 hours |
+| Inpatient admission, two-midnight benchmark | A formal hospital stay. Medicare's benchmark treats an admission as generally appropriate when the physician expects the patient to need hospital care across at least two midnights |
+| Utilization review, concurrent review | Checks that a hospital stay is still needed. Concurrent review is the payer's check during the stay; hospitals also run their own utilization review |
+| Case manager | Hospital staff who plan a patient's discharge and the care after it |
+| Post-acute care | Care after a hospital stay: a skilled nursing facility (SNF), an inpatient rehabilitation facility (IRF), a long-term care hospital (LTCH) or home health |
+| EMTALA | The federal law that requires hospitals to screen and stabilize anyone who arrives with an emergency |
+| Post-stabilization care | Care given after an emergency condition has been stabilized, to keep the patient stable |
+| Prudent layperson | The test for an emergency: whether a person with average knowledge of health would expect serious harm without immediate care, whatever the final diagnosis |
+| ESA | Erythropoiesis-stimulating agent: a drug that treats anemia, for example in chronic kidney disease (CKD). Epoetin alfa is one (code J0885) |
+| IV iron | Iron given through a vein. Injectafer (ferric carboxymaltose, code J1439) is one product |
+| HCPCS code, CPT code | Codes that identify what is billed on a claim: CPT codes for procedures and tests, such as 81162 for a BRCA gene test; other HCPCS codes for drugs, supplies and some services, such as J0885 |
+| MolDX | A program run by some Medicare contractors for molecular and genetic lab tests: each test is registered, and coverage rules apply to it (partly verified) |
+| Hemoglobin (Hb), hematocrit (HCT), ferritin, TSAT, eGFR | Lab results: Hb and HCT measure anemia; ferritin and transferrin saturation (TSAT) measure iron stores; eGFR measures kidney function |
+| MRA, SPECT | Two more kinds of scan: magnetic resonance angiography (of blood vessels) and single-photon emission computed tomography |
+| IDA | Iron deficiency anemia |
+| Site of care | Where a service is given, such as a hospital outpatient department, a surgery center or an office; some payers review it as part of PA |
+| Step therapy | A payer rule that preferred, usually lower-cost, treatments must be tried before the requested one |
 
 ---
 
@@ -1297,7 +1303,7 @@ Each source was read between 30 November and 7 December 2026.
 203. CMS, DMEPOS probationary prior authorization FAQs (PDF). https://www.cms.gov/files/document/dmepos-ppa-faqs.pdf
 204. Vermont Department of Financial Regulation, Act 111 implementation FAQ. https://dfr.vermont.gov/sites/finreg/files/regbul/Act_111_Implementation_FAQ.pdf
 205. Vermont H.31 (Act 3 of 2025), as enacted: definition of primary care provider for the PA exemption. https://legiscan.com/VT/text/H0031/id/3159310/Vermont-2025-H0031-Chaptered.pdf
-206. Texas Medicaid Provider Procedures Manual, section 5, prior authorization (November 2026). https://www.tmhp.com/sites/default/files/microsites/provider-manuals/tmppm/html/TMPPM/1_05_Prior_Authorization/1_05_Prior_Authorization.htm
+206. Texas Medicaid Provider Procedures Manual, section 4, prior authorization (November 2026). https://www.tmhp.com/sites/default/files/microsites/provider-manuals/tmppm/html/TMPPM/1_05_Prior_Authorization/1_05_Prior_Authorization.htm
 207. UnitedHealthcare, 2026 Care Provider Administrative Guide for Commercial, Individual Exchange and Medicare Advantage plans (notice). https://www.uhcprovider.com/en/resource-library/news/2026/admin-guide-2026.html
 208. CMS, MLN006266, Medicare Advance Written Notices of Non-coverage (ABN booklet). https://www.cms.gov/files/document/mln006266-medicare-advance-written-notices-non-coverage.pdf
 

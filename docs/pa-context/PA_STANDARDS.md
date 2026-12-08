@@ -207,7 +207,7 @@ X12 code list 886 can be read in public, but X12 claims copyright on it, so docu
 
 **FHIR for Original Medicare.** CMS is building a prototype Documentation Requirement Lookup Service (DRLS) using CRD and DTR with pilot participants [9], and invites providers to pilot its PCG-FHIR server for PA requests through esMD [10]. Original Medicare is not an ePA payer, and no production FHIR PA API for it was found.
 
-**Test environments.** esMD has a validation environment for health information handlers and a test environment for its FHIR API. These and the public FHIR test kits are listed in `PA_OVERVIEW.md`, section 10.
+**Test environments.** esMD has a validation environment for health information handlers and a test environment for its FHIR API. These and the public FHIR test kits are listed in `PA_OVERVIEW.md`, section 9.
 
 ## 7. Pharmacy drugs: NCPDP SCRIPT ePA
 

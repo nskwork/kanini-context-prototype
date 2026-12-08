@@ -20,8 +20,8 @@ Read the overview first. The standards document goes into the technical detail t
 
 ## Status
 
-- Claims are cited to numbered sources in each document's own list. "KANINI analysis" marks KANINI's own conclusions and "partly verified" marks points the sources support only in part. The overview lists unknowns as open questions in section 11; the standards document lists them under "Not verified" in section 12.
-- Both documents were checked against their sources and against each other on 8 December 2026. They have not yet been reviewed by a revenue-cycle subject-matter expert; the open questions in section 11 of the overview are for that review.
+- Claims are cited to numbered sources in each document's own list. "KANINI analysis" marks KANINI's own conclusions and "partly verified" marks points the sources support only in part. The overview lists unknowns as open questions in section 10; the standards document lists them under "Not verified" in section 12.
+- Both documents were checked against their sources and against each other on 8 December 2026. They have not yet been reviewed by a revenue-cycle subject-matter expert; the open questions in section 10 of the overview are for that review.
 - Rules and payer policies change often. Each document gives the date it was checked.
 
 Prepared by NANDHU S K.
