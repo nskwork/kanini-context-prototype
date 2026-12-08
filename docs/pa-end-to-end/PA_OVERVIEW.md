@@ -116,8 +116,8 @@ flowchart TD
     Q{"Who pays?"} --> A["Medicare Advantage,<br/>Medicaid and CHIP,<br/>marketplace plans"]
     Q --> B["Employer and<br/>commercial plans"]
     Q --> C["Original Medicare"]
-    A --> RA["Route: ePA payers<br/>Today: X12 278, portal,<br/>fax, phone or mail<br/>Decisions: 72 hours urgent,<br/>7 days standard, from 2026<br/>(marketplace plans exempt)<br/>FHIR PA API from 1 January 2027"]
-    B --> RB["Route: private payers<br/>Today: X12 278, portal, fax or phone<br/>ERISA plans: 72 hours urgent,<br/>15 days standard<br/>State law may add more<br/>No federal API rule"]
+    A --> RA["Route: ePA payers<br/>Today, by plan: mainly<br/>X12 278, portal, fax,<br/>phone or mail<br/>Decisions: 72 hours urgent,<br/>7 days standard, from 2026<br/>(marketplace plans exempt)<br/>FHIR PA API from 1 January 2027"]
+    B --> RB["Route: private payers<br/>Today, by plan: mainly<br/>X12 278, portal, fax or phone<br/>ERISA plans: 72 hours urgent,<br/>15 days standard<br/>State law may add more<br/>No federal API rule"]
     C --> RC["Route: Original Medicare<br/>PA only for listed services<br/>Today: esMD, mail, fax<br/>or the contractor's portal<br/>7 days standard,<br/>2 business days expedited<br/>(outpatient list, equipment)"]
     classDef route fill:#E8F1F8,color:#231F20,stroke:#0072B4
     class RA,RB,RC route
@@ -182,14 +182,14 @@ Steps 4 and 5 continue from the payer's review:
 
 ```mermaid
 flowchart TD
-    DC["4. Response<br/>by portal, X12 278 reply,<br/>fax letter or phone"]
+    DC["4. Response<br/>by the plan's channel,<br/>such as portal, X12 278<br/>reply, letter or phone"]
     DC -- Approved --> AP["Hospital, center or lab<br/>staff confirm the PA,<br/>dates of service and codes<br/>before the service"]
     AP --> GO2(["Give the service. For a stay:<br/>notify at admission, then<br/>continued-stay review"])
     DC -- "Partly approved" --> PT["A person accepts the<br/>partial approval or<br/>challenges it"]
     PT -- Accept --> AP
     PT -- Challenge --> P2P
     DC -- "Pended or more<br/>information" --> COL(["Back to 2. Gather:<br/>send what the<br/>payer asks for"])
-    DC -- Denied --> P2P["5. Follow-up<br/>Peer-to-peer: a phone call<br/>with the plan's physician"]
+    DC -- Denied --> P2P["5. Follow-up<br/>Peer-to-peer: a call<br/>with the plan's physician"]
     P2P --> APL["Appeal: a written request,<br/>within set deadlines"]
     classDef person fill:#C5DD6F,color:#231F20,stroke:#C5DD6F
     classDef payer fill:#0072B4,color:#fff,stroke:#0072B4
@@ -295,7 +295,7 @@ A request reaches the payer by one of eight channels. The payer decides which ch
 ```mermaid
 flowchart TD
     ST(["Hospital or office staff,<br/>or the prescriber"])
-    ST --> PH["Phone<br/>A live call to the plan's<br/>PA line, or an automated<br/>phone menu (IVR). Spoken:<br/>NPI, member ID,<br/>date of birth, setting,<br/>dates, days requested,<br/>CPT or HCPCS and<br/>ICD-10 codes"]
+    ST --> PH["Phone<br/>A live call to the plan's<br/>PA line, or an automated<br/>phone menu (IVR). Spoken, at one plan:<br/>NPI, member ID,<br/>date of birth, setting,<br/>dates, days requested,<br/>CPT or HCPCS and<br/>ICD-10 codes"]
     ST --> FX["Fax<br/>Cover sheet, the payer's<br/>own request form, then<br/>attachments and clinical<br/>notes, in the order<br/>the payer sets"]
     ST --> PO["Portal: the payer's own,<br/>or one for several payers.<br/>Screens for the member,<br/>providers, diagnosis and<br/>service codes, clinical<br/>questions and file upload;<br/>a reference ID for status"]
     ST --> ML["Mail<br/>The payer's form and<br/>the records, on paper"]
@@ -515,7 +515,7 @@ flowchart LR
 
 ## 6. The six paths in detail
 
-Each path below starts with what it is and when it applies, then a swimlane diagram: one lane for each role that does the work today, and one for the payer. Green boxes are a decision or signature by a person; blue boxes are the payer. Key facts follow each diagram.
+Each path below starts with what it is and when it applies, then a swimlane diagram: one lane for each role that does the work today, and one for the payer. Green boxes are a decision or signature by a person; blue boxes are the payer. Where a box names a payer, a state or "one plan", it is an example from the sources used: other plans may use other channels and deadlines, and not every plan's channels could be checked. Key facts follow each diagram.
 
 ### Path 1: Emergency and post-stabilization
 
@@ -530,9 +530,9 @@ flowchart LR
     subgraph HS["Hospital staff"]
         AD{"Admitted?"}
         L["Later or unrelated care:<br/>normal PA rules"]
-        N["Notify the plan of the admission<br/>by its channel. UnitedHealthcare<br/>(commercial, Individual Exchange,<br/>Medicare Advantage): portal or X12 278 only,<br/>24 hours. Aetna: phone or EDI,<br/>2 business days"]
+        N["Notify the plan of the admission<br/>by its channel. Examples (other<br/>plans differ): UnitedHealthcare<br/>(commercial, Individual Exchange,<br/>Medicare Advantage): portal or X12 278 only,<br/>24 hours. Aetna: phone or EDI,<br/>2 business days"]
         Q["Medicare Advantage or<br/>Medicaid managed care:<br/>request approval, mostly<br/>by phone to the plan's line<br/>(federal rules name no<br/>channel; one plan also<br/>takes fax). Michigan<br/>Medicaid: clinical status<br/>and treatment plan"]
-        U["Continued-stay review:<br/>updates on dates the plan sets.<br/>One Louisiana Medicaid plan:<br/>its reviewer contacts the hospital<br/>by phone, fax, email or on site.<br/>UnitedHealthcare: new clinical<br/>information by fax or portal;<br/>a request to reconsider<br/>by phone only"]
+        U["Continued-stay review:<br/>updates on dates the plan sets.<br/>Examples (other plans differ):<br/>one Louisiana Medicaid plan:<br/>its reviewer contacts the hospital<br/>by phone, fax, email or on site.<br/>UnitedHealthcare: new clinical<br/>information by fax or portal;<br/>a request to reconsider<br/>by phone only"]
     end
     subgraph PY["Payer reviewer"]
         P["Answer within 1 hour<br/>(30 minutes for DMHC-licensed<br/>plans in California,<br/>not Medicare Advantage).<br/>No answer: the plan pays<br/>for care to maintain, improve<br/>or resolve the stable condition"]
@@ -573,12 +573,12 @@ flowchart LR
     subgraph CL["Ordering clinician"]
         O["Orders or books<br/>the service"]
         S["Signs the<br/>clinical answers"]
-        PP["Peer-to-peer by phone,<br/>then a written appeal"]
+        PP["Peer-to-peer call,<br/>then a written appeal"]
     end
     subgraph OS["Physician office staff"]
         L["Look up: the payer's PA list<br/>or portal tool, or phone;<br/>eligibility by X12 270/271"]
         C["Collect this payer's<br/>documents: notes, labs,<br/>treatments tried"]
-        SB["Submit: portal, fax,<br/>X12 278 or phone;<br/>esMD for Original<br/>Medicare's listed services"]
+        SB["Submit by the plan's channel,<br/>such as portal, fax,<br/>X12 278 or phone;<br/>esMD for Original<br/>Medicare's listed services"]
     end
     subgraph HA["Hospital or center access staff"]
         CF["Call the payer, or check<br/>its portal, to confirm the PA,<br/>dates and codes before<br/>the service"]
@@ -587,7 +587,7 @@ flowchart LR
         R{"Review and decide:<br/>7 days standard,<br/>72 hours expedited<br/>(ePA payers except<br/>marketplace plans);<br/>Original Medicare list:<br/>7 days or 2 business days"}
     end
     O --> L --> C --> S --> SB --> R
-    R -- "Approved: portal,<br/>X12 278 reply or letter" --> CF
+    R -- "Approved: by the plan's<br/>channel, such as portal,<br/>X12 278 reply or letter" --> CF
     R -- "More information" --> C
     R -- Denied --> PP
     classDef person fill:#C5DD6F,color:#231F20,stroke:#C5DD6F
@@ -679,7 +679,7 @@ flowchart LR
 flowchart LR
     subgraph PR["Prescriber and office staff"]
         RX["Prescribes; checks<br/>formulary and benefit<br/>rules in the EHR"]
-        PA["Start PA: SCRIPT ePA<br/>in the EHR, web ePA<br/>portal, phone or fax"]
+        PA["Start PA by a channel<br/>the plan takes: SCRIPT<br/>ePA in the EHR, web ePA<br/>portal, phone or fax"]
         S["Prescriber signs"]
         AP["Appeal (Part D:<br/>decision in 7 days,<br/>72 hours expedited)"]
     end
@@ -724,19 +724,19 @@ flowchart LR
 flowchart LR
     subgraph PH["Admitting physician"]
         PL["Decides on admission;<br/>Medicare Advantage plans<br/>should defer to this"]
-        PP["Peer-to-peer by phone<br/>before discharge,<br/>then appeal"]
+        PP["Peer-to-peer call<br/>before discharge,<br/>then appeal"]
     end
     subgraph OS["Physician office staff"]
-        RQ["Request PA before<br/>admission: portal,<br/>X12 278, phone or fax"]
+        RQ["Request PA before<br/>admission by the plan's<br/>channel, such as portal,<br/>X12 278, phone or fax"]
     end
     subgraph HS["Hospital staff"]
-        NT["Confirm the PA; notify at<br/>admission by the plan's channel.<br/>UnitedHealthcare: portal or<br/>X12 278 only, 24 hours.<br/>Aetna: phone or EDI,<br/>2 business days"]
-        CU["Clinical updates on dates<br/>the plan sets. One Louisiana<br/>Medicaid plan: its reviewer<br/>contacts the hospital by phone,<br/>fax, email or on site.<br/>UnitedHealthcare: new clinical<br/>information by fax or portal;<br/>a request to reconsider<br/>by phone only"]
+        NT["Confirm the PA; notify at<br/>admission by the plan's channel.<br/>Examples (other plans differ):<br/>UnitedHealthcare: portal or<br/>X12 278 only, 24 hours.<br/>Aetna: phone or EDI,<br/>2 business days"]
+        CU["Clinical updates on dates<br/>the plan sets. Examples (other<br/>plans differ): one Louisiana<br/>Medicaid plan: its reviewer<br/>contacts the hospital by phone,<br/>fax, email or on site.<br/>UnitedHealthcare: new clinical<br/>information by fax or portal;<br/>a request to reconsider<br/>by phone only"]
         UR["The hospital's own<br/>utilization review,<br/>for Medicare and<br/>Medicaid patients"]
     end
     subgraph PY["Payer reviewer"]
         R0["PA decision before<br/>admission: 7 days or<br/>72 hours (ePA payers)"]
-        R1["Decision on the stay after<br/>notice. UnitedHealthcare:<br/>1 business day after complete<br/>information (partly verified).<br/>Medicare Advantage:<br/>two-midnight benchmark"]
+        R1["Decision on the stay after<br/>notice. Example, UnitedHealthcare:<br/>1 business day after complete<br/>information (partly verified).<br/>Medicare Advantage:<br/>two-midnight benchmark"]
         R2{"Continued-stay<br/>decision"}
     end
     PL --> RQ --> R0 --> NT --> R1 --> CU --> R2
@@ -784,7 +784,7 @@ flowchart LR
         AL["Appeal or<br/>another setting"]
     end
     subgraph RF["Receiving facility"]
-        AC["Accepts the patient;<br/>sends continued-stay<br/>updates through the portal"]
+        AC["Accepts the patient;<br/>sends continued-stay<br/>updates (UnitedHealthcare:<br/>through its portal)"]
         OM["Original Medicare: no PA,<br/>except review choice states:<br/>the rehab facility or home<br/>health agency submits by esMD,<br/>mail, fax or the portal"]
     end
     subgraph PY["Payer reviewer"]
