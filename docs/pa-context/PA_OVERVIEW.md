@@ -532,7 +532,7 @@ flowchart LR
         L["Later or unrelated care:<br/>normal PA rules"]
         N["Notify the plan of the admission<br/>by its channel. UnitedHealthcare<br/>(commercial, Individual Exchange,<br/>Medicare Advantage): portal or X12 278 only,<br/>24 hours. Aetna: phone or EDI,<br/>2 business days"]
         Q["Medicare Advantage or<br/>Medicaid managed care:<br/>request approval, mostly<br/>by phone to the plan's line<br/>(federal rules name no<br/>channel; one plan also<br/>takes fax). Michigan<br/>Medicaid: clinical status<br/>and treatment plan"]
-        U["Continued-stay review:<br/>updates on dates the<br/>plan sets. One Medicaid<br/>plan: its reviewer contacts<br/>the hospital by phone, fax,<br/>email or on site"]
+        U["Continued-stay review:<br/>updates on dates the plan sets.<br/>One Louisiana Medicaid plan:<br/>its reviewer contacts the hospital<br/>by phone, fax, email or on site.<br/>UnitedHealthcare: new clinical<br/>information by fax or portal;<br/>a request to reconsider<br/>by phone only"]
     end
     subgraph PY["Payer reviewer"]
         P["Answer within 1 hour<br/>(30 minutes for DMHC-licensed<br/>plans in California,<br/>not Medicare Advantage).<br/>No answer: the plan pays<br/>for care to maintain, improve<br/>or resolve the stable condition"]
@@ -556,11 +556,11 @@ flowchart LR
 | Screening and stabilizing | Treating clinician | No request: no PA on any route [110] | Nothing | None |
 | Notice of the admission | Hospital staff | Varies by payer. UnitedHealthcare commercial, Individual Exchange and Medicare Advantage: its portal tool or an X12 278 notification only, not phone or fax except where state law requires [117]. Aetna: phone or EDI through its portal [132]. One UnitedHealthcare Medicaid plan: X12 278, portal, phone or fax [133] | That the patient was admitted; at one plan, clinical information at the call or within 24 hours [125] | UnitedHealthcare: 24 hours on weekdays, and by 5 p.m. the next business day for weekend and holiday admissions [117]; two business days (Aetna); 48 hours (one UnitedHealthcare Medicaid plan, 2025) [134][132][133] |
 | Approval of care after stabilization (Medicare Advantage, Medicaid managed care) | Hospital staff with the treating physician | Mostly a phone call to the plan's line. Federal rules name no channel [129]. Michigan Medicaid requires non-contracted hospitals to make and document these requests by telephone [135]; California requires its DMHC-licensed plans to give hospitals one 24-hour phone number [136]; one plan runs a 24/7 line [137], and another takes the request by phone or by fax for the clinical notes [138]. No rule or plan page found names an API for this request | The patient's clinical status on arrival and the initial treatment plan (Michigan) [135] | 1 hour from the request, or the plan pays [111]; 30 minutes for DMHC-licensed plans in California, not Medicare Advantage [136] |
-| Review during the stay | Hospital utilization review or case management, with the plan's reviewer | Varies by plan; at one Medicaid plan, the plan's reviewer contacts the hospital by phone, fax, email or on site, on dates the plan sets [139] | Clinical updates | The next review date set by the plan |
+| Review during the stay | Hospital utilization review or case management, with the plan's reviewer | Varies by plan. At one Louisiana Medicaid plan, the plan's reviewer contacts the hospital by phone, fax, email or on site, on dates the plan sets [139]. At UnitedHealthcare, new clinical information goes by fax or its portal, unless its nurse reviews the hospital's EHR directly, and a request to reconsider a review with new information is made by phone only; the process may not be available in all states or markets [140] | Clinical updates | The next review date set by the plan |
 
-- No payer type may require PA for emergency screening and stabilization, including inpatient care needed to stabilize [110][111][112][113]. Once screening is done and stabilizing treatment has started, the hospital may contact the plan, as long as care is not delayed [140].
+- No payer type may require PA for emergency screening and stabilization, including inpatient care needed to stabilize [110][111][112][113]. Once screening is done and stabilizing treatment has started, the hospital may contact the plan, as long as care is not delayed [141].
 - The one-hour rule applies to Medicare Advantage and Medicaid managed care. The plan also pays when it cannot be reached, or when it and the treating physician disagree and no plan physician is available [111][112].
-- Private plans: care after stabilization from an out-of-network hospital stays emergency care, with no PA, until notice and consent conditions are met [113][141].
+- Private plans: care after stabilization from an out-of-network hospital stays emergency care, with no PA, until notice and consent conditions are met [113][142].
 - Original Medicare has no PA program that covers emergency services [10][20].
 - Main difficulty: notice deadlines and post-stabilization rules differ by payer and by kind of payer [117][132].
 
@@ -603,17 +603,17 @@ flowchart LR
 | Is PA needed? | Office staff | The payer's PA list or portal lookup tool, or a phone call; eligibility by X12 270/271 or portal [1][52] | Plan, service codes, site of care | Before the service is booked |
 | Request | Office staff | Portal (the most common), X12 278 through a clearinghouse, phone or fax [4]; for Original Medicare's outpatient list, esMD, fax, mail or the contractor's portal [9] | The core data (section 3, step 2) with notes, results and treatments tried; the payer's questionnaire where it has one | |
 | Decision | Payer | Portal status, X12 278 reply, fax letter or phone; Original Medicare sends a decision letter with a tracking number (UTN) [9] | Approved, partly approved, denied, pended or more information needed; a denial gives the reason (section 3, step 4) | 7 days or 72 hours (ePA payers except marketplace plans); 15 days or 72 hours (employer plans); 7 days or 2 business days (Original Medicare outpatient list); Part B drugs at Medicare Advantage 72 or 24 hours (section 3) |
-| Confirm before the service | Hospital or center access staff | A call to the payer [49], or the payer's portal or verification tools [142] | The approval, dates of service and codes | Before the service; an Original Medicare UTN is valid for 120 days [9] |
-| Peer-to-peer after a denial | Ordering clinician | A phone conversation with the plan's physician reviewer [143] | The clinical case | Windows vary: within 5 business days of the notice at one Medicaid plan, 14 business days at another, and, at the plans found, before an appeal is filed [144][145][146] |
+| Confirm before the service | Hospital or center access staff | A call to the payer [49], or the payer's portal or verification tools [143] | The approval, dates of service and codes | Before the service; an Original Medicare UTN is valid for 120 days [9] |
+| Peer-to-peer after a denial | Ordering clinician | A phone conversation with the plan's physician reviewer [144] | The clinical case | Windows vary: within 5 business days of the notice at one Medicaid plan, 14 business days at another, and, at the plans found, before an appeal is filed [145][146][147] |
 | Appeal | Clinician or staff, for the patient | A written request, unless the plan accepts verbal ones [81] | The reasons and the supporting records | Section 3, step 4: deadlines at a glance |
 
-- Deadlines: 7 calendar days for a standard decision and 72 hours for an expedited one for ePA payers from 2026 [7][147]; 7 calendar days, or 2 business days if expedited, for Original Medicare's hospital outpatient list [11]. Under Original Medicare, the tracking number on the approval must be on the hospital's claim [148].
+- Deadlines: 7 calendar days for a standard decision and 72 hours for an expedited one for ePA payers from 2026 [7][148]; 7 calendar days, or 2 business days if expedited, for Original Medicare's hospital outpatient list [11]. Under Original Medicare, the tracking number on the approval must be on the hospital's claim [149].
 - Lab tests done by the ordering organization's own lab, such as a hospital outpatient lab, stay on this path (KANINI analysis). Some payers tie lab PA to the setting: UnitedHealthcare commercial plans require PA for the BRCA gene tests 81162 and 81163 when "performed in an outpatient setting" [59].
-- Who submits: usually the ordering physician's office; at one health system, plans require the physician to start requests for services the hospital schedules [149]. Some payers expect the hospital or the rendering provider to request or confirm the PA (path 3).
+- Who submits: usually the ordering physician's office; at one health system, plans require the physician to start requests for services the hospital schedules [150]. Some payers expect the hospital or the rendering provider to request or confirm the PA (path 3).
 - The same procedure can need PA in one setting and not in another; Aetna reviews some procedures only when they are done in a hospital outpatient department [119].
-- Original Medicare's hospital outpatient PA list has eight categories of service, such as eyelid surgery (blepharoplasty), cervical fusion with disc removal and facet joint interventions; eight more botulinum toxin codes are added to the existing botulinum toxin category from 1 July 2027 [11][150]. A voluntary surgery center demonstration in ten states (a center that does not request PA has its claims reviewed before payment) and the WISeR model in six states add PA or review for selected services [18][121].
-- Drugs given by a clinician are outside CMS-0057-F [30]. The proposed rule CMS-0062-P would bring them onto the FHIR PA API from 1 October 2027, but its drug provisions are not yet final; only its health IT standards part was finalized [151][152].
-- Main difficulties: 63% of physicians say it is hard to know whether PA is needed for drugs and 62% for medical services [1]. Physicians surveyed by the AMA in 2024 said the phone was the most common way they completed PA [153], while the CAQH Index, which counts requests, finds that providers most often use a portal [4]. If the surgeon treats more than was approved, the new codes are not on the approval and the claim is at risk [126].
+- Original Medicare's hospital outpatient PA list has eight categories of service, such as eyelid surgery (blepharoplasty), cervical fusion with disc removal and facet joint interventions; eight more botulinum toxin codes are added to the existing botulinum toxin category from 1 July 2027 [11][151]. A voluntary surgery center demonstration in ten states (a center that does not request PA has its claims reviewed before payment) and the WISeR model in six states add PA or review for selected services [18][121].
+- Drugs given by a clinician are outside CMS-0057-F [30]. The proposed rule CMS-0062-P would bring them onto the FHIR PA API from 1 October 2027, but its drug provisions are not yet final; only its health IT standards part was finalized [152][153].
+- Main difficulties: 63% of physicians say it is hard to know whether PA is needed for drugs and 62% for medical services [1]. Physicians surveyed by the AMA in 2024 said the phone was the most common way they completed PA [154], while the CAQH Index, which counts requests, finds that providers most often use a portal [4]. If the surgeon treats more than was approved, the new codes are not on the approval and the claim is at risk [126].
 
 ### Path 3: Split ownership
 
@@ -652,24 +652,24 @@ flowchart LR
 | :-- | :-- | :-- | :-- | :-- |
 | Equipment under Original Medicare | DME supplier | esMD, mail, fax or the contractor's portal [28] | The order and the records showing need | 7 calendar days; 2 business days expedited [12] |
 | Scheduled non-emergency ambulance under Original Medicare | Ambulance supplier | esMD, mail, fax or the contractor's portal [29] | Records showing that ambulance transport is needed | 7 calendar days; no expedited review [13] |
-| Imaging or lab test at a private or Medicare Advantage plan | Ordering office, or the lab or center, by payer | The plan's portal, or the portal of its imaging or lab benefit manager, or phone; some benefit manager portals give real-time decisions [154][32][33] | The core data (section 3, step 2); for genetic tests, the family history | The payer's deadline for its route (section 3) |
+| Imaging or lab test at a private or Medicare Advantage plan | Ordering office, or the lab or center, by payer | The plan's portal, or the portal of its imaging or lab benefit manager, or phone; some benefit manager portals give real-time decisions [155][32][33] | The core data (section 3, step 2); for genetic tests, the family history | The payer's deadline for its route (section 3) |
 | Confirm before the service | Imaging center or lab | With the plan; the source names no channel [48] | That the approval exists for this patient, test and date | Before the scan or test |
 | Home health without a hospital stay (Original Medicare, review choice states) | Home health agency | esMD, mail, fax or the contractor's portal [22] | Records for each 30-day period | 10 business days [23][22] |
 
 - Who submits differs: the supplier for Medicare DME [115]; ambulance suppliers under Medicare's ambulance program [13]; the ordering office for imaging at UnitedHealthcare, where the imaging center must confirm the PA before the scan [48]. For many genetic tests no public rule says who submits (open questions 6 and 12).
-- Some plans hand lab and imaging review to benefit managers [32][33]. UnitedHealthcare requires labs to register their tests in its genetic test registry [155].
+- Some plans hand lab and imaging review to benefit managers [32][33]. UnitedHealthcare requires labs to register their tests in its genetic test registry [156].
 - Lab tests that need PA are mostly genetic and molecular tests. Aetna's Medicare PA list includes whole exome and whole genome sequencing [119]. Lab tests count as items and services under CMS-0057-F, so ePA payers' deadlines apply to them [30].
 - Original Medicare has no PA for lab tests. For molecular tests, some contractors run MolDX, which works through test registration and coverage rules rather than PA (partly verified).
 - Home health started from the community, without a hospital stay before it, belongs here. Under the Review Choice Demonstration, the home health agency chooses review before the claim or review after payment [23].
-- Main difficulty: key evidence for genetic tests, such as the "complete family history (usually three-generation pedigree)" that UnitedHealthcare asks for [156], usually sits in clinical notes rather than structured data, and the performing organization needs an approval that it did not request (KANINI analysis).
+- Main difficulty: key evidence for genetic tests, such as the "complete family history (usually three-generation pedigree)" that UnitedHealthcare asks for [157], usually sits in clinical notes rather than structured data, and the performing organization needs an approval that it did not request (KANINI analysis).
 
 **Lab test example: BRCA1 and BRCA2 genetic testing (CPT 81162, 81163, 81165).** The same test is treated differently by each payer:
 
 | Payer | PA needed? | Who can be tested | Evidence asked for |
 | :-- | :-- | :-- | :-- |
-| Original Medicare | No | A patient with breast or ovarian cancer and a risk factor, not tested before with the same test [157]. In one contractor's region (LCD L36715, Novitas), testing a person without cancer "is considered not reasonable and necessary" [158] | The personal or family history that meets the criteria [158] |
-| Aetna commercial | 81163 and 81165: yes. 81162: for Medicare Advantage members only [159] | People who meet the national cancer guideline (NCCN) criteria, once per lifetime; not people under 18 [160] | What shows the NCCN criteria are met; genetic counseling is not required for this test [160] |
-| UnitedHealthcare commercial | 81162 and 81163: yes, when "performed in an outpatient setting"; 81165 is not on the list [59] | People with cancer (for example breast cancer at 65 or younger), and people without cancer with a risk score of 5% or more [156] | "Complete family history (usually three-generation pedigree)", earlier test results, and how the result will change care [156] |
+| Original Medicare | No | A patient with breast or ovarian cancer and a risk factor, not tested before with the same test [158]. In one contractor's region (LCD L36715, Novitas), testing a person without cancer "is considered not reasonable and necessary" [159] | The personal or family history that meets the criteria [159] |
+| Aetna commercial | 81163 and 81165: yes. 81162: for Medicare Advantage members only [160] | People who meet the national cancer guideline (NCCN) criteria, once per lifetime; not people under 18 [161] | What shows the NCCN criteria are met; genetic counseling is not required for this test [161] |
+| UnitedHealthcare commercial | 81162 and 81163: yes, when "performed in an outpatient setting"; 81165 is not on the list [59] | People with cancer (for example breast cancer at 65 or younger), and people without cancer with a risk score of 5% or more [157] | "Complete family history (usually three-generation pedigree)", earlier test results, and how the result will change care [157] |
 
 ### Path 4: Pharmacy-benefit drugs
 
@@ -712,8 +712,8 @@ flowchart LR
 | Appeal | Prescriber or patient | SCRIPT appeal transaction [31], or a written request | The reasons for the appeal and the prescriber's supporting statement | Part D redetermination: 7 days, 72 hours expedited [91] |
 
 - In the NCPDP SCRIPT standard, the prescriber prepares and submits the request and the payer decides; appeals also run in SCRIPT [31]. In one CMS program, a rejected pharmacy claim (reject code 75, "Prior Authorization Required") tells the pharmacy to start PA with the prescriber by ePA or fax [114].
-- Medicare Part D plans (Medicare's pharmacy drug coverage) have had to support ePA since 2022 [161].
-- CMS-0057-F excludes all drugs [30]. The proposed rule CMS-0062-P would require SCRIPT ePA for pharmacy drugs at Medicaid, CHIP and federal marketplace plans from 1 October 2027 (Part D already requires it); its drug provisions are not yet final [151][152].
+- Medicare Part D plans (Medicare's pharmacy drug coverage) have had to support ePA since 2022 [162].
+- CMS-0057-F excludes all drugs [30]. The proposed rule CMS-0062-P would require SCRIPT ePA for pharmacy drugs at Medicaid, CHIP and federal marketplace plans from 1 October 2027 (Part D already requires it); its drug provisions are not yet final [152][153].
 - Main difficulties: only 24% of physicians say their EHR offers ePA for drugs, and 27% say the drug PA information in it is "rarely or never accurate" [1].
 
 ### Path 5: Elective inpatient admission with concurrent review
@@ -731,7 +731,7 @@ flowchart LR
     end
     subgraph HS["Hospital staff"]
         NT["Confirm the PA; notify at<br/>admission by the plan's channel.<br/>UnitedHealthcare: portal or<br/>X12 278 only, 24 hours.<br/>Aetna: phone or EDI,<br/>2 business days"]
-        CU["Clinical updates on<br/>dates the plan sets.<br/>One Medicaid plan: its<br/>reviewer contacts the<br/>hospital by phone, fax,<br/>email or on site"]
+        CU["Clinical updates on dates<br/>the plan sets. One Louisiana<br/>Medicaid plan: its reviewer<br/>contacts the hospital by phone,<br/>fax, email or on site.<br/>UnitedHealthcare: new clinical<br/>information by fax or portal;<br/>a request to reconsider<br/>by phone only"]
         UR["The hospital's own<br/>utilization review,<br/>for Medicare and<br/>Medicaid patients"]
     end
     subgraph PY["Payer reviewer"]
@@ -756,16 +756,16 @@ flowchart LR
 | PA before admission | Physician office or hospital access staff | Portal, X12 278, phone or fax (section 3, step 3) | The core data, plus the type of admission and the expected length of stay [63] | 7 days or 72 hours (ePA payers except marketplace plans); 15 days or 72 hours (employer plans) |
 | Notice at admission | Hospital staff | Varies by payer: UnitedHealthcare portal or X12 278 only [117]; Aetna phone or EDI [132]; one Medicaid plan: X12 278, portal, phone or fax [133] | That the patient was admitted; clinical information at one plan [125] | 24 hours (UnitedHealthcare), two business days (Aetna) [134][132] |
 | Decision on the stay | Payer | Portal, X12 278 reply, fax or phone | Inpatient approved, or denied; a denial can lead to observation status or a peer-to-peer call | UnitedHealthcare (commercial, Individual Exchange and Medicare Advantage): 1 business day after complete clinical information [134] (partly verified) |
-| Review during the stay | Hospital utilization review or case management, with the plan's reviewer | Varies by plan; at one Medicaid plan, the plan's reviewer contacts the hospital by phone, fax, email or on site, on review dates it sets [139] | Clinical updates | Each review date |
-| Peer-to-peer on a denied stay | Admitting physician | A phone conversation with the plan's physician | The clinical case | Before discharge, at one plan [146] |
-| Appeal of a decision during the stay | Physician or hospital, for the patient | Written request, or expedited by phone where the plan accepts it | The reasons and the clinical records | Medicare Advantage expedited reconsideration: 72 hours [82]; appealable from 2026 [162] |
-| Observation notice | Hospital staff | The written MOON notice to the patient | That the patient is an outpatient under observation, not admitted, and what that means for the patient's costs | When observation passes 24 hours, no later than 36 hours [163] |
+| Review during the stay | Hospital utilization review or case management, with the plan's reviewer | Varies by plan. At one Louisiana Medicaid plan, the plan's reviewer contacts the hospital by phone, fax, email or on site, on review dates it sets [139]. At UnitedHealthcare, new clinical information goes by fax or its portal, unless its nurse reviews the hospital's EHR directly, and a request to reconsider a review with new information is made by phone only; the process may not be available in all states or markets [140] | Clinical updates | Each review date |
+| Peer-to-peer on a denied stay | Admitting physician | A phone conversation with the plan's physician | The clinical case | Before discharge, at one plan [147] |
+| Appeal of a decision during the stay | Physician or hospital, for the patient | Written request, or expedited by phone where the plan accepts it | The reasons and the clinical records | Medicare Advantage expedited reconsideration: 72 hours [82]; appealable from 2026 [163] |
+| Observation notice | Hospital staff | The written MOON notice to the patient | That the patient is an outpatient under observation, not admitted, and what that means for the patient's costs | When observation passes 24 hours, no later than 36 hours [164] |
 
 - Aetna lists "Inpatient stays (except hospice)" as needing PA [119]; Original Medicare has no PA for admissions (inferred from the CMS program list) [10].
-- After notice, UnitedHealthcare decides within 1 business day of receiving complete clinical information, for its commercial, Individual Exchange and Medicare Advantage plans [134][164] (partly verified: the 2026 guide's text was read only in a quoted copy). Late notice reduces payment under some contracts [117].
-- Medicare Advantage plans must follow Medicare's inpatient admission criteria (42 CFR 412.3), including the two-midnight benchmark [99]. From 2026 they may reopen an approved admission only for obvious error or fraud, and decisions during a stay can be appealed [162]. An approval given before or during the stay cannot later be withdrawn for lack of medical necessity [165].
-- At one Medicaid managed care plan, the plan sets each next review date, and it never falls after the expected discharge date [166][139]. Under Original Medicare no payer review during the stay was found; the hospital runs its own utilization review through a committee of two or more practitioners [167].
-- Observation is an outpatient status, not an admission. Medicare patients receive the MOON notice when observation runs more than 24 hours, no later than 36 hours after it starts [127][163].
+- After notice, UnitedHealthcare decides within 1 business day of receiving complete clinical information, for its commercial, Individual Exchange and Medicare Advantage plans [134][165] (partly verified: the 2026 guide's text was read only in a quoted copy). Late notice reduces payment under some contracts [117].
+- Medicare Advantage plans must follow Medicare's inpatient admission criteria (42 CFR 412.3), including the two-midnight benchmark [99]. From 2026 they may reopen an approved admission only for obvious error or fraud, and decisions during a stay can be appealed [163]. An approval given before or during the stay cannot later be withdrawn for lack of medical necessity [166].
+- At one Medicaid managed care plan, the plan sets each next review date, and it never falls after the expected discharge date [167][139]. Under Original Medicare no payer review during the stay was found; the hospital runs its own utilization review through a committee of two or more practitioners [168].
+- Observation is an outpatient status, not an admission. Medicare patients receive the MOON notice when observation runs more than 24 hours, no later than 36 hours after it starts [127][164].
 - An outpatient case that ends in an admission follows path 2 up to the procedure and this path afterwards; payers treat it as an admission that needs notice [124][133][125].
 
 ### Path 6: Post-acute transition
@@ -805,14 +805,14 @@ flowchart LR
 
 | Interaction | Who | Channel today | What is sent or asked | Deadline |
 | :-- | :-- | :-- | :-- | :-- |
-| Request for a skilled nursing facility (UnitedHealthcare Medicare Advantage) | The discharging hospital or the receiving facility [168] | The plan's portal, phone or fax [168] | History and physical, recent physician progress notes, physical, occupational and speech therapy evaluations and notes, and case management notes [169] | Submitted up to 48 hours before discharge [169]; the plan decides within its Medicare Advantage deadline (section 3) |
-| Continued stay at the facility | Receiving facility | The same portal, as continued-stay requests [169] | Therapy and medical notes | On the plan's review dates |
-| Nursing facility stays under two state programs | The nursing facility | The state program's channel [131][170] | Level-of-care information | Per program |
+| Request for a skilled nursing facility (UnitedHealthcare Medicare Advantage) | The discharging hospital or the receiving facility [169] | The plan's portal, phone or fax [169] | History and physical, recent physician progress notes, physical, occupational and speech therapy evaluations and notes, and case management notes [170] | Submitted up to 48 hours before discharge [170]; the plan decides within its Medicare Advantage deadline (section 3) |
+| Continued stay at the facility | Receiving facility | The same portal, as continued-stay requests [170] | Therapy and medical notes | On the plan's review dates |
+| Nursing facility stays under two state programs | The nursing facility | The state program's channel [131][171] | Level-of-care information | Per program |
 | Original Medicare | Rehabilitation facility or home health agency, in review choice states | esMD, mail, fax or the contractor's portal [26][22] | Records for the stay or the 30-day period | Rehabilitation facility: 2 business days; home health: 10 business days [26][22] |
 
 - Original Medicare has no PA for skilled nursing facility or long-term care hospital stays; rehabilitation facilities and home health use review before the claim in listed states [27][23]. Medicare Advantage plans may require PA, for example UnitedHealthcare in certain plans [122].
-- Who submits depends on the payer: at UnitedHealthcare Medicare Advantage, the discharging hospital or the nursing facility, by the plan's portal, phone or fax [168]; in two state programs, the nursing facility [131][170].
-- If the physician orders a setting and the patient meets Medicare's criteria for it, a Medicare Advantage plan cannot deny admission to it or redirect the care to another setting. A prediction of the length of stay alone must not be used to end post-acute services [99]. Patients new to a plan get a 90-day transition period [171].
+- Who submits depends on the payer: at UnitedHealthcare Medicare Advantage, the discharging hospital or the nursing facility, by the plan's portal, phone or fax [169]; in two state programs, the nursing facility [131][171].
+- If the physician orders a setting and the patient meets Medicare's criteria for it, a Medicare Advantage plan cannot deny admission to it or redirect the care to another setting. A prediction of the length of stay alone must not be used to end post-acute services [99]. Patients new to a plan get a 90-day transition period [172].
 - In an OIG review of 19 Medicare Advantage plans, 12% of requests for skilled nursing facility admission were denied in June 2024; 18% of the denials were appealed, and 95% of those were overturned. Requests for nursing home residents were denied 40% of the time, against 11% for other patients [118].
 - Long-term custodial care paid by Medicaid is not this path: the state decides the level of care [130].
 
@@ -826,10 +826,10 @@ The common statement that emergencies need no PA is correct at its core but too 
 
 | Payer type | Rule | Source |
 | :-- | :-- | :-- |
-| All, as a hospital duty under EMTALA | The hospital may not seek authorization for screening or stabilizing until screening is done and stabilizing treatment has started. It may ask about insurance at registration if that causes no delay | [172][110] |
-| Medicare Advantage | The plan pays regardless of prior authorization, using the prudent layperson test, whatever the final diagnosis | [173][111] |
-| Medicaid managed care | Coverage without regard to prior authorization. The plan may not refuse to cover emergency services because it was not notified within 10 calendar days | [174][112] |
-| Private plans, including older "grandfathered" plans | No PA, even out of network | [175][113][176] |
+| All, as a hospital duty under EMTALA | The hospital may not seek authorization for screening or stabilizing until screening is done and stabilizing treatment has started. It may ask about insurance at registration if that causes no delay | [173][110] |
+| Medicare Advantage | The plan pays regardless of prior authorization, using the prudent layperson test, whatever the final diagnosis | [174][111] |
+| Medicaid managed care | Coverage without regard to prior authorization. The plan may not refuse to cover emergency services because it was not notified within 10 calendar days | [175][112] |
+| Private plans, including older "grandfathered" plans | No PA, even out of network | [176][113][177] |
 | Original Medicare | No PA program covers emergency services | [10][20] |
 
 Emergency services include inpatient care needed to stabilize the patient: Medicare Advantage covers inpatient and outpatient services needed to stabilize, and private plan rules cover stabilizing care in any department of the hospital. The treating physician decides when the patient is stable, and that decision binds the plan [111][112][113].
@@ -838,11 +838,11 @@ Emergency services include inpatient care needed to stabilize the patient: Medic
 
 | Rule | Detail | Source |
 | :-- | :-- | :-- |
-| Contact with the plan | Once screening is done and stabilizing treatment has started, the hospital may seek authorization from the plan, as long as care is not delayed | [140] |
-| Notice of admission | Notice is not PA: it tells the plan about the admission without asking for approval. UnitedHealthcare (commercial, Individual Exchange and Medicare Advantage): within 24 hours on weekdays, and by 5 p.m. the next business day for weekend and holiday admissions [117]; when coverage details are not known at admission, the time runs from when they are known [117]. Aetna: within two business days for admissions through the emergency department | [134][164][132] |
+| Contact with the plan | Once screening is done and stabilizing treatment has started, the hospital may seek authorization from the plan, as long as care is not delayed | [141] |
+| Notice of admission | Notice is not PA: it tells the plan about the admission without asking for approval. UnitedHealthcare (commercial, Individual Exchange and Medicare Advantage): within 24 hours on weekdays, and by 5 p.m. the next business day for weekend and holiday admissions [117]; when coverage details are not known at admission, the time runs from when they are known [117]. Aetna: within two business days for admissions through the emergency department | [134][165][132] |
 | Care after stabilization: Medicare Advantage and Medicaid managed care | Approval in advance applies. While waiting up to 1 hour for the answer, care to keep the patient stable is covered. If the plan does not answer within 1 hour, cannot be reached, or disagrees with the treating physician when no plan physician is available, it pays for care to maintain, improve or resolve the stabilized condition [111]. This duty ends when a plan physician takes over, the patient is transferred, the plan and the physician agree, or the patient is discharged | [111][112] |
 | Channel for the one-hour request | Mostly by phone to the plan's line in the state rules and plan pages found; one plan also takes fax for the clinical notes. Federal rules name no channel, and no rule or plan page found names an API for it. What is asked and how the time is recorded: section 6, path 1, and open question 11 | [129][135][136][138] |
-| Care after stabilization: private plans | Out-of-network care stays emergency care, with no PA, until the patient can travel by non-emergency transport, notice and consent are given, and the patient is able to consent. Notice and consent never apply to unforeseen urgent needs | [113][141] |
+| Care after stabilization: private plans | Out-of-network care stays emergency care, with no PA, until the patient can travel by non-emergency transport, notice and consent are given, and the patient is able to consent. Notice and consent never apply to unforeseen urgent needs | [113][142] |
 | Later and unrelated care | Elective follow-up after discharge and non-emergency transport follow normal PA rules (KANINI analysis); the plan is not responsible for an unrelated non-emergency problem | [129] |
 | Review after the claim | Plans may review claims afterwards under the prudent layperson test, but not by diagnosis lists or codes alone | [112][113] |
 
@@ -854,17 +854,17 @@ Emergency services include inpatient care needed to stabilize the patient: Medic
 
 To approve a request, each payer asks for its own set of evidence, and the same service needs different evidence for different payers. The examples below show how far this goes.
 
-Why this matters: in the 2025 AMA survey, 35% of physicians said "PA criteria are rarely or never evidence-based" [1]. In a 2022 review of Medicare Advantage denials, OIG found that 13% met Medicare's coverage rules. Causes included criteria that Medicare does not have, such as "requiring an x-ray before approving more advanced imaging", and requests for documents already in the case file [177].
+Why this matters: in the 2025 AMA survey, 35% of physicians said "PA criteria are rarely or never evidence-based" [1]. In a 2022 review of Medicare Advantage denials, OIG found that 13% met Medicare's coverage rules. Causes included criteria that Medicare does not have, such as "requiring an x-ray before approving more advanced imaging", and requests for documents already in the case file [178].
 
 **Where payers publish what they want.**
 
 | Where | Example | Who can read it |
 | :-- | :-- | :-- |
-| Medicare coverage rules (NCDs, LCDs, billing articles) | NCD 220.2 for MRI; LCD L37848 for lumbar fusion [178][179] | Public |
+| Medicare coverage rules (NCDs, LCDs, billing articles) | NCD 220.2 for MRI; LCD L37848 for lumbar fusion [179][180] | Public |
 | Medicare Advantage plans' own criteria | Plans must publish them; they "cannot be behind a paywall or require a subscription" [99] | Public, by rule |
-| Commercial medical policies and PA code lists | Aetna's spine surgery policy; UnitedHealthcare's radiology code list [180][181] | Public |
-| Records checklists | UnitedHealthcare's list of medical records used for reviews [182] | Public |
-| Licensed criteria sets | UnitedHealthcare's commercial spinal fusion policy refers to one [183] | Only under a license |
+| Commercial medical policies and PA code lists | Aetna's spine surgery policy; UnitedHealthcare's radiology code list [181][182] | Public |
+| Records checklists | UnitedHealthcare's list of medical records used for reviews [183] | Public |
+| Licensed criteria sets | UnitedHealthcare's commercial spinal fusion policy refers to one [184] | Only under a license |
 | Benefit managers' guidelines | Imaging and lab benefit managers | Varies; some forbid automated use |
 | The payer's questionnaire at request time | The questionnaires of the FHIR guide DTR | Only when a request is made |
 
@@ -872,24 +872,24 @@ Why this matters: in the 2025 AMA survey, 35% of physicians said "PA criteria ar
 
 | | Original Medicare | UnitedHealthcare commercial (guidelines effective 2 February 2027) | Iowa Medicaid |
 | :-- | :-- | :-- | :-- |
-| PA needed | No [178] | Yes; an approval is "valid for 45 calendar days" [181] | Yes [184] |
-| Conservative care first | Not required [178] | "A documented failure of a 6-week trial of provider-directed treatment", unless a red flag such as cancer, fracture or infection is present [185] | No MRI-specific criteria published; approval rests on "diagnosis, symptoms, history of illness, course of treatment, and treatment plan" [186] |
-| Exam | General reasonable and necessary standard | An in-person neurological exam documenting motor strength, sensation, reflexes or nerve tension signs, with grades [185] | Not verified |
-| Records | Not applicable | "Submission of legible medical records"; without enough detail the request "cannot be approved" [185] | Not verified |
+| PA needed | No [179] | Yes; an approval is "valid for 45 calendar days" [182] | Yes [185] |
+| Conservative care first | Not required [179] | "A documented failure of a 6-week trial of provider-directed treatment", unless a red flag such as cancer, fracture or infection is present [186] | No MRI-specific criteria published; approval rests on "diagnosis, symptoms, history of illness, course of treatment, and treatment plan" [187] |
+| Exam | General reasonable and necessary standard | An in-person neurological exam documenting motor strength, sensation, reflexes or nerve tension signs, with grades [186] | Not verified |
+| Records | Not applicable | "Submission of legible medical records"; without enough detail the request "cannot be approved" [186] | Not verified |
 
-The UnitedHealthcare column quotes its guidelines effective 2 February 2027, published in advance. The versions in force today (effective 1 October and 21 December 2026) are listed on its site but were not compared with these quotes [187].
+The UnitedHealthcare column quotes its guidelines effective 2 February 2027, published in advance. The versions in force today (effective 1 October and 21 December 2026) are listed on its site but were not compared with these quotes [188].
 
-OIG found a Medicare Advantage plan denying an MRI because the patient "had not completed 6 weeks of provider-directed treatment", although Medicare does not require it [177].
+OIG found a Medicare Advantage plan denying an MRI because the patient "had not completed 6 weeks of provider-directed treatment", although Medicare does not require it [178].
 
 **One surgery, three payers: lumbar spinal fusion (CPT 22630, 22633).**
 
 | | Original Medicare (Palmetto GBA) | Aetna commercial | UnitedHealthcare commercial |
 | :-- | :-- | :-- | :-- |
-| PA needed | No routine PA | Yes [159] | Yes, "for all states" [59] |
-| Criteria | One of four indications, such as instability or nerve compression needing disc removal [179] | A slipped vertebra (spondylolisthesis) of grade II to V, or instability of at least 4 mm or 10 degrees, after 6 weeks of conservative care; fusion for degenerative disc disease is treated as experimental [180] | A licensed criteria set [183] |
-| Conservative care | The record must show which treatments were tried; no length is set [179] | Within the past year, including in-person physical therapy, shown by the therapy notes or claims history [180] | Treatments tried, failed or not suitable, with dates, length and reason for stopping [182] |
-| Imaging | Imaging showing instability [179] | Advanced imaging within the past year; a surgeon who disagrees with the radiologist needs a written addendum to the report [180] | A radiologist's report on a validated scale; images through the portal, "faxes will not be accepted" [182] |
-| Labs | None | Diabetic patients: HbA1c (a blood test of long-term blood sugar) below 8% within 3 months before surgery. Recent nicotine users: a lab result of 10 ng/mL or less within 6 weeks before surgery [180] | Smoking status and the date the patient stopped [182] |
+| PA needed | No routine PA | Yes [160] | Yes, "for all states" [59] |
+| Criteria | One of four indications, such as instability or nerve compression needing disc removal [180] | A slipped vertebra (spondylolisthesis) of grade II to V, or instability of at least 4 mm or 10 degrees, after 6 weeks of conservative care; fusion for degenerative disc disease is treated as experimental [181] | A licensed criteria set [184] |
+| Conservative care | The record must show which treatments were tried; no length is set [180] | Within the past year, including in-person physical therapy, shown by the therapy notes or claims history [181] | Treatments tried, failed or not suitable, with dates, length and reason for stopping [183] |
+| Imaging | Imaging showing instability [180] | Advanced imaging within the past year; a surgeon who disagrees with the radiologist needs a written addendum to the report [181] | A radiologist's report on a validated scale; images through the portal, "faxes will not be accepted" [183] |
+| Labs | None | Diabetic patients: HbA1c (a blood test of long-term blood sugar) below 8% within 3 months before surgery. Recent nicotine users: a lab result of 10 ng/mL or less within 6 weeks before surgery [181] | Smoking status and the date the patient stopped [183] |
 
 **One drug, five payers.** Injectafer is an IV iron product for iron deficiency anemia. Each payer below asks for something different before it pays for it.
 
@@ -906,11 +906,11 @@ flowchart LR
 
 | Payer | PA needed? | What must be tried first | Labs | Other conditions |
 | :-- | :-- | :-- | :-- | :-- |
-| Original Medicare | No. The national coverage determination covers IV iron for dialysis patients on an ESA [188] | None | None stated | No local coverage determination for this code was found [188] |
-| UHC Medicare Advantage | Yes, for non-preferred irons; an approval lasts 12 months [189] | At least 3 weeks each of two preferred IV irons with minimal response, or intolerance or a medical reason against two of them, or continuing therapy from the past 365 days [189] | Not stated in the step therapy policy | A paid claim in the past 365 days counts as current therapy [189] |
-| UHC commercial | Yes [190] | Oral iron fails first; then lab results, taken 4 to 12 weeks after the last dose, showing that two IV irons failed [190] | Iron deficiency: ferritin under 30 ng/mL or TSAT under 20%, with other limits for kidney disease and heart failure [190] | The prescriber states the drug "would be expected to be superior" [190] |
-| Cigna commercial | Yes [191] | For the indication "IDA, Other": oral iron tried and, according to the prescriber, ineffective or not tolerated; no IV step [191] | None in the criteria | Kidney disease: prescribed by or with a nephrologist or hematologist [191] |
-| CareSource Ohio Medicaid | Yes; approved for 3 months, then 6 more on reauthorization [192] | 30 days of oral iron with inadequate response, intolerance, or a reason it is not appropriate; then one preferred IV iron (Ferrlecit, Infed or Venofer) [192] | In the last 30 days: hemoglobin under 13 g/dL (men) or 12 g/dL (women), with other limits in pregnancy and for children; and ferritin under 100 ng/mL or TSAT under 20% [192] | Prescribed by or with one of six named specialties. Reauthorization: notes or labs must show improvement [192] |
+| Original Medicare | No. The national coverage determination covers IV iron for dialysis patients on an ESA [189] | None | None stated | No local coverage determination for this code was found [189] |
+| UHC Medicare Advantage | Yes, for non-preferred irons; an approval lasts 12 months [190] | At least 3 weeks each of two preferred IV irons with minimal response, or intolerance or a medical reason against two of them, or continuing therapy from the past 365 days [190] | Not stated in the step therapy policy | A paid claim in the past 365 days counts as current therapy [190] |
+| UHC commercial | Yes [191] | Oral iron fails first; then lab results, taken 4 to 12 weeks after the last dose, showing that two IV irons failed [191] | Iron deficiency: ferritin under 30 ng/mL or TSAT under 20%, with other limits for kidney disease and heart failure [191] | The prescriber states the drug "would be expected to be superior" [191] |
+| Cigna commercial | Yes [192] | For the indication "IDA, Other": oral iron tried and, according to the prescriber, ineffective or not tolerated; no IV step [192] | None in the criteria | Kidney disease: prescribed by or with a nephrologist or hematologist [192] |
+| CareSource Ohio Medicaid | Yes; approved for 3 months, then 6 more on reauthorization [193] | 30 days of oral iron with inadequate response, intolerance, or a reason it is not appropriate; then one preferred IV iron (Ferrlecit, Infed or Venofer) [193] | In the last 30 days: hemoglobin under 13 g/dL (men) or 12 g/dL (women), with other limits in pregnancy and for children; and ferritin under 100 ng/mL or TSAT under 20% [193] | Prescribed by or with one of six named specialties. Reauthorization: notes or labs must show improvement [193] |
 
 **One payer, two regions.** Even within Original Medicare the lists differ. Original Medicare needs no PA for the anemia drug for kidney disease (an ESA) when the patient is not on dialysis, but the medical record must hold a set list of evidence, and each Medicare contractor writes its own list. Palmetto GBA covers Tennessee and CGS covers Ohio and Kentucky.
 
@@ -924,13 +924,13 @@ flowchart LR
 
 | Record item | Palmetto GBA (Tennessee) | CGS (Ohio and Kentucky) |
 | :-- | :-- | :-- |
-| Weight and dose | Weight in kilograms and the dose in units per kilogram; dose and route documented [193][194] | Weight in kilograms and units per kilogram [195] |
-| Blood pressure | The most recent reading, showing reasonable control [194] | Not listed |
-| Hemoglobin or hematocrit | The result before treatment, with its date [193][194] | Listed [195] |
-| Iron | Iron lab results before treatment. To continue treatment: TSAT at least 20% and ferritin above 100 ng/mL [193] | "Adequate iron stores", with no test or level named [195] |
-| Other causes of anemia | An assessment ruling them out [194] | Not listed |
-| Doses above the usual | A justification [193] | A justification [195] |
-| On the claim | The most recent HCT or Hb result, in set fields of the claim; claims without it are returned [194] | The same reporting [195] |
+| Weight and dose | Weight in kilograms and the dose in units per kilogram; dose and route documented [194][195] | Weight in kilograms and units per kilogram [196] |
+| Blood pressure | The most recent reading, showing reasonable control [195] | Not listed |
+| Hemoglobin or hematocrit | The result before treatment, with its date [194][195] | Listed [196] |
+| Iron | Iron lab results before treatment. To continue treatment: TSAT at least 20% and ferritin above 100 ng/mL [194] | "Adequate iron stores", with no test or level named [196] |
+| Other causes of anemia | An assessment ruling them out [195] | Not listed |
+| Doses above the usual | A justification [194] | A justification [196] |
+| On the claim | The most recent HCT or Hb result, in set fields of the claim; claims without it are returned [195] | The same reporting [196] |
 
 **Where the evidence sits.** Some evidence is structured and easy to find in the EHR, such as lab results and drug records. Some is written in free-text clinical notes, such as a failed treatment, a family history or a graded examination, and staff find it by reading the notes (KANINI analysis).
 
@@ -950,12 +950,12 @@ flowchart LR
     class Y27b prop
 ```
 
-The dashed box is a proposal, not yet a rule. "The ePA measure" is the electronic prior authorization measure in Medicare's scoring of hospitals and clinicians on their use of health IT: optional with bonus points in 2027, required from 2028 [196].
+The dashed box is a proposal, not yet a rule. "The ePA measure" is the electronic prior authorization measure in Medicare's scoring of hospitals and clinicians on their use of health IT: optional with bonus points in 2027, required from 2028 [197].
 
 - CMS-0057-F does not cover drugs [30].
 - Marketplace plans are exempt from the 2026 decision deadlines [30].
 - Medicaid and CHIP managed care plans apply the deadlines from their first contract period (rating period) starting on or after 1 January 2026, and the API from the first one starting on or after 1 January 2027. Marketplace plans apply the API from the first plan year starting on or after 1 January 2027 [30].
-- Sources: the 2026 and 2027 dates [7]; the outpatient list [150]; drugs, a proposed rule only (CMS-0062-P) [151][152].
+- Sources: the 2026 and 2027 dates [7]; the outpatient list [151]; drugs, a proposed rule only (CMS-0062-P) [152][153].
 
 **What the API is designed to change for medical services.** Where both the payer and the EHR use them, the three FHIR guides move the first three steps into the EHR. CMS requires the API but only recommends the guides, so the change depends on adoption by each payer and EHR [76]:
 
@@ -968,16 +968,16 @@ The dashed box is a proposal, not yet a rule. "The ePA measure" is the electroni
 
 ### Test environments available today
 
-CMS asks providers to start testing the new APIs now [197]. These environments are open today:
+CMS asks providers to start testing the new APIs now [198]. These environments are open today:
 
 | Environment | What can be tested | Who runs it | Limits |
 | :-- | :-- | :-- | :-- |
-| ONC Inferno Da Vinci PAS test kit | A PAS client (for example an EHR) or a PAS server (a payer system), against PAS 2.0.1 and 2.2.1 [75] | ONC, on its public Inferno site; the code is open source and can be run locally [75][198] | A draft for preliminary checks, rated low maturity; the public site is for demonstration only and must not hold PHI [75]. Neither suite tests the full scope of the guide [198]. Inferno test kits also exist for CRD and DTR [197] |
-| Da Vinci PAS reference implementation | A public reference server to send test requests to; the test kit has a preset for it, and a sample collection of requests for testing a client [198] | HL7 Da Vinci; also published as a container image that runs locally [199] | A reference build of the guide, not a payer |
-| CMS PCG-FHIR server | FHIR PA requests for Original Medicare through esMD [78] | CMS; review contractors and providers who want to test or pilot it contact the program [200] | A pilot [78] |
+| ONC Inferno Da Vinci PAS test kit | A PAS client (for example an EHR) or a PAS server (a payer system), against PAS 2.0.1 and 2.2.1 [75] | ONC, on its public Inferno site; the code is open source and can be run locally [75][199] | A draft for preliminary checks, rated low maturity; the public site is for demonstration only and must not hold PHI [75]. Neither suite tests the full scope of the guide [199]. Inferno test kits also exist for CRD and DTR [198] |
+| Da Vinci PAS reference implementation | A public reference server to send test requests to; the test kit has a preset for it, and a sample collection of requests for testing a client [199] | HL7 Da Vinci; also published as a container image that runs locally [200] | A reference build of the guide, not a payer |
+| CMS PCG-FHIR server | FHIR PA requests for Original Medicare through esMD [78] | CMS; review contractors and providers who want to test or pilot it contact the program [201] | A pilot [78] |
 | CMS DRLS | Looking up Original Medicare documentation requirements with CRD and DTR [77] | CMS, with pilot participants [77] | A prototype [77] |
-| esMD validation environment (X12) | X12 278 and X12 275 requests to Original Medicare contractors, before going live | CMS; for health information handlers, as part of esMD onboarding [201] | Open to health information handlers, not to individual hospitals |
-| esMD FHIR test environment (user acceptance testing, UAT) | FHIR submissions to esMD; it mirrors the production environment | CMS; access is requested through the esMD Service Desk [202] | For health information handlers and providers onboarding to esMD FHIR |
+| esMD validation environment (X12) | X12 278 and X12 275 requests to Original Medicare contractors, before going live | CMS; for health information handlers, as part of esMD onboarding [202] | Open to health information handlers, not to individual hospitals |
+| esMD FHIR test environment (user acceptance testing, UAT) | FHIR submissions to esMD; it mirrors the production environment | CMS; access is requested through the esMD Service Desk [203] | For health information handlers and providers onboarding to esMD FHIR |
 
 No public test environment from an individual payer, clearinghouse or pharmacy ePA network was found; open question 15 asks about this.
 
@@ -1243,68 +1243,69 @@ Each source was read between 30 November and 7 December 2026.
 137. L.A. Care Health Plan, Admissions, Discharges and Transfer Requests. https://lacare.org/node/82036
 138. Inland Empire Health Plan, Post-Stabilization Care (non-contracted provider resources). https://providerservices.iehp.org/en/resources/provider-resources/non-contracted-provider-resources
 139. Louisiana Healthcare Connections, Continued Stay and Discharge Planning Review, policy LA.UM.31, revised 7 May 2026, posted by the Louisiana Department of Health. https://ldh.la.gov/assets/medicaid/MCPP/06-04-26/110_LHCC_LA.UM.31_Continued_Stay_and_Discharge_Planning_Committee.pdf
-140. CMS, State Operations Manual, Appendix V, Rev. 191, 19 July 2019. https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_v_emerg.pdf
-141. 45 CFR 149.410. https://www.ecfr.gov/current/title-45/section-149.410
-142. Relias Media, Hospital Access Management, article 135876, "Avoidable no-authorization denials cut by 60%" (read at clinician.com; the page shows no date). https://www.clinician.com/articles/135876-avoidable-no-authorization-denials-cut-by-60-avoid-postponing-procedure-at-your-hospital
-143. University of Utah Health Plans, provider policy and forms: peer-to-peer review is a phone conversation with a plan physician reviewer. https://uhealthplan.utah.edu/providers/policy-forms
-144. Molina Healthcare of South Carolina, Peer to Peer. https://www.molinahealthcare.com/providers/sc/medicaid/contacts/Peer-to-Peer.aspx
-145. UnitedHealthcare Community Plan of Florida, peer-to-peer review bulletin (2026). https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/commplan/fl/bulletins/FL_UHCCP-peer-to-peer-review-bulletin.pdf
-146. Wellcare of California, bulletin 24-342, guidelines for requesting a peer-to-peer review. https://ilc.wellcare.com/california/providers/bulletins/peer-to-peer-review
-147. CMS, FAQ: Improving prior authorization processes. https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/improving-prior-authorization-processes
-148. CGS Administrators (Medicare contractor), OPD prior authorization process: the UTN must be submitted on the hospital outpatient claim. https://cgsmedicare.com/parta/mr/process.html
-149. HFMA, How Texas Health Resources improved patient access and preservice revenue, 17 June 2019, updated 30 November 2022. https://www.hfma.org/revenue-cycle/patient-access/how-texas-health-resources-improved-patient-access-and-preservic/
-150. Federal Register via GovInfo, CY 2027 OPPS and ASC payment system final rule, FR Doc 2026-22739 (6 November 2026), amending 42 CFR 419.83. https://www.govinfo.gov/content/pkg/FR-2026-11-06/html/2026-22739.htm
-151. CMS, briefing slides: 2026 Interoperability Standards and Prior Authorization for Drugs Proposed Rule (CMS-0062-P). https://www.cms.gov/files/document/cms-0062-p-briefing-slides.pdf
-152. Federal Register via GovInfo, FY 2027 IPPS and LTCH final rule (CMS-1849-F and CMS-0062-F), 91 FR 49570 (4 August 2026). https://www.govinfo.gov/content/pkg/FR-2026-08-04/html/2026-15833.htm
-153. American Medical Association, Have payers changed tune on prior auth? AMA survey says: Nope (5 August 2024). https://www.ama-assn.org/practice-management/prior-authorization/have-payers-changed-tune-prior-auth-ama-survey-says-nope
-154. Blue Cross and Blue Shield of Oklahoma, prior authorization: how to submit, including a benefit manager's portal with real-time determinations. https://www.bcbsok.com/provider/clinical/precertification_req
-155. UnitedHealthcare, Genetic and Molecular Lab Testing prior authorization and notification. https://www.uhcprovider.com/en/prior-auth-advance-notification/genetic-molecular-lab.html
-156. UnitedHealthcare, Genetic Testing for Hereditary Cancer, 2026T0009VV, effective 1 October 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/genetic-testing-hereditary-cancer.pdf
-157. CMS, NCD 90.2 Next Generation Sequencing. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=372
-158. CMS, LCD L36715 BRCA1 and BRCA2 Genetic Testing (Novitas). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36715
-159. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
-160. Aetna, Clinical Policy Bulletin 0227, Breast and Ovarian Cancer Susceptibility Gene Testing. https://www.aetna.com/cpb/medical/data/200_299/0227.html
-161. CMS, E-Prescribing adopted standards and transactions (read in summary only). https://www.cms.gov/Medicare/E-Health/Eprescribing/Adopted-Standard-and-Transactions
-162. CMS, fact sheet: Contract Year 2026 Policy and Technical Changes to the Medicare Advantage Program (CMS-4208-F), 4 April 2025. https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final
-163. CMS, fact sheet: Medicare Outpatient Observation Notice (MOON), 8 December 2016. https://cms.gov/newsroom/fact-sheets/medicare-outpatient-observation-notice-moon
-164. UnitedHealthcare, 2026 Care Provider Administrative Guide for Commercial, Individual Exchange and Medicare Advantage plans (notice). https://www.uhcprovider.com/en/resource-library/news/2026/admin-guide-2026.html
-165. 42 CFR 422.138 (eCFR.io, edition of 1 July 2026). https://ecfr.io/Title-42/Section-422.138
-166. Louisiana Healthcare Connections, Concurrent Review, policy LA.UM.36 (formerly LA.UM.01.07), revised 4 March 2026, posted by the Louisiana Department of Health. https://ldh.la.gov/assets/medicaid/MCPP/05_22_26/2026-LHCC-991_LA.UM.36_Concurrent_Review_Committee.pdf
-167. 42 CFR 482.30, Condition of participation: Utilization review (LII). https://www.law.cornell.edu/cfr/text/42/482.30
-168. UnitedHealthcare, Skilled nursing facility prior authorization and inpatient admission process, quick reference guide PCA-3-24-02281 (December 2024). https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-PA-Inpatient-Admission-Process.pdf
-169. UnitedHealthcare post-acute care provider forum slides (2026): request up to 48 hours before discharge, documents, portal. https://green-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-Post-Acute-Care-Provider-Forum.pdf
-170. Ohio Department of Medicaid, MyCare Ohio Prior Authorization and Level of Care for Medicare Nursing Facility Stays, October 2018. https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/Providers/ProviderTypes/Managed%20Care/PolicyGuidance/MCOP-NF-FAQ.pdf
-171. CMS, fact sheet: 2024 Medicare Advantage and Part D Final Rule (CMS-4201-F). https://www.cms.gov/newsroom/fact-sheets/2024-medicare-advantage-and-part-d-final-rule-cms-4201-f
-172. 42 USC 1395dd (EMTALA). https://www.law.cornell.edu/uscode/text/42/1395dd
-173. 42 USC 1395w-22. https://www.law.cornell.edu/uscode/text/42/1395w-22
-174. 42 USC 1396u-2. https://www.law.cornell.edu/uscode/text/42/1396u-2
-175. 42 USC 300gg-111. https://www.law.cornell.edu/uscode/text/42/300gg-111
-176. 45 CFR 149.20. https://www.ecfr.gov/current/title-45/section-149.20
-177. HHS OIG, Some Medicare Advantage Organization Denials of Prior Authorization Requests Raise Concerns About Beneficiary Access to Medically Necessary Care, OEI-09-18-00260, April 2022. https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf
-178. CMS, NCD 220.2 Magnetic Resonance Imaging. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=177
-179. CMS, LCD L37848 Lumbar Spinal Fusion (Palmetto GBA). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=37848
-180. Aetna, Clinical Policy Bulletin 0743, Spinal Surgery: Laminectomy and Fusion. https://www.aetna.com/cpb/medical/data/700_799/0743.html
-181. UnitedHealthcare, commercial radiology prior notification and authorization CPT code list. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/radiology/COMM-Radiology-Prior-Notification-Authorization-CPT-Code-List.pdf
-182. UnitedHealthcare, Medical Records Documentation Used for Reviews, MRDUR01.26, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/protocols/Medical-Record-Requirements-for-Pre-Service.pdf
-183. UnitedHealthcare, Spinal Fusion and Decompression, 2026T0639K, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/spinal-fusion-decompression.pdf
-184. Iowa HHS, Radiology Codes Requiring Prior Authorization, updated 4 February 2026. https://hhs.iowa.gov/media/11666/download
-185. UnitedHealthcare, Cardiovascular and Radiology Imaging Guidelines V1.0.2027 (commercial and exchange), effective 2 February 2027. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/r-c/COMM-Exchange-Rad-Card-Guidelines-02-2027.pdf
-186. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
-187. UnitedHealthcare, Radiology prior authorization: list of commercial and exchange imaging guideline versions (2026 and 2027). https://www.uhcprovider.com/en/prior-auth-advance-notification/radiology-prior-authorization.html
-188. CMS, NCD 110.10 Intravenous Iron Therapy. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=156
-189. UnitedHealthcare, Medicare Part B Step Therapy Programs, IAP.001.30, effective 1 July 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/mamp/medicare-part-b-step-therapy-programs-07012026.pdf
-190. UnitedHealthcare, Intravenous Iron Replacement Therapy (Injectafer and Monoferric), 2026D0088S, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/iv-iron-replacement-therapy.pdf
-191. Cigna, Drug Coverage Policy IP0748, Ferric Carboxymaltose, effective 15 October 2026. https://static.cigna.com/assets/chcp/pdf/coveragePolicies/pharmacy/ip_0748_coveragepositioncriteria_injectafer.pdf
-192. CareSource, Ohio Medicaid pharmacy policy IV Iron Products, OH-MED-P-366685, effective 1 July 2024. https://www.caresource.com/documents/medicaid-oh-policy-pharmacy-iv-iron-products-20240708.pdf
-193. CMS, LCD L39237 Erythropoiesis Stimulating Agents (Palmetto GBA). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=39237
-194. CMS, Article A58982 Billing and Coding: Erythropoiesis Stimulating Agents (Palmetto GBA), version 21. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=58982&ver=21
-195. CMS, Article A56462 Billing and Coding: Erythropoiesis Stimulating Agents (ESA) (CGS), version 38. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56462&ver=38
-196. CMS, Electronic prior authorization: industry commitments, finalized and proposed rulemaking (snapshot PDF). https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf
-197. CMS, Electronic Prior Authorization overview (last modified 10 November 2026). https://www.cms.gov/priorities/electronic-prior-authorization/overview
-198. Inferno framework, Da Vinci PAS test kit repository (GitHub): suites, public reference implementation for server testing, sample collection for client testing, local install. https://github.com/inferno-framework/davinci-pas-test-kit
-199. HL7 Da Vinci, Prior Authorization Reference Implementation, container image hlseven/davinci-prior-auth. https://hub.docker.com/r/hlseven/davinci-prior-auth
-200. CMS, Interoperability frequently asked questions: general (Medicare FFS Prior Authorization API and PCG-FHIR server). https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/general
-201. CMS, esMD Health Information Handler implementation guide (30 September 2025): onboarding and gateway environment testing. https://www.cms.gov/files/document/hih-implementation-guide-9-30-2025.pdf
-202. CMS, esMD FHIR implementation guide: onboarding process and UAT test environment. https://esmdguide-fhir.cms.hhs.gov/OnboardingProcess.html
+140. UnitedHealthcare, Consideration of New Information (CONI), January 2025. https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/commplan/md/news/UHC-Consideration-New-Information.pdf
+141. CMS, State Operations Manual, Appendix V, Rev. 191, 19 July 2019. https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/som107ap_v_emerg.pdf
+142. 45 CFR 149.410. https://www.ecfr.gov/current/title-45/section-149.410
+143. Relias Media, Hospital Access Management, article 135876, "Avoidable no-authorization denials cut by 60%" (read at clinician.com; the page shows no date). https://www.clinician.com/articles/135876-avoidable-no-authorization-denials-cut-by-60-avoid-postponing-procedure-at-your-hospital
+144. University of Utah Health Plans, provider policy and forms: peer-to-peer review is a phone conversation with a plan physician reviewer. https://uhealthplan.utah.edu/providers/policy-forms
+145. Molina Healthcare of South Carolina, Peer to Peer. https://www.molinahealthcare.com/providers/sc/medicaid/contacts/Peer-to-Peer.aspx
+146. UnitedHealthcare Community Plan of Florida, peer-to-peer review bulletin (2026). https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/commplan/fl/bulletins/FL_UHCCP-peer-to-peer-review-bulletin.pdf
+147. Wellcare of California, bulletin 24-342, guidelines for requesting a peer-to-peer review. https://ilc.wellcare.com/california/providers/bulletins/peer-to-peer-review
+148. CMS, FAQ: Improving prior authorization processes. https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/improving-prior-authorization-processes
+149. CGS Administrators (Medicare contractor), OPD prior authorization process: the UTN must be submitted on the hospital outpatient claim. https://cgsmedicare.com/parta/mr/process.html
+150. HFMA, How Texas Health Resources improved patient access and preservice revenue, 17 June 2019, updated 30 November 2022. https://www.hfma.org/revenue-cycle/patient-access/how-texas-health-resources-improved-patient-access-and-preservic/
+151. Federal Register via GovInfo, CY 2027 OPPS and ASC payment system final rule, FR Doc 2026-22739 (6 November 2026), amending 42 CFR 419.83. https://www.govinfo.gov/content/pkg/FR-2026-11-06/html/2026-22739.htm
+152. CMS, briefing slides: 2026 Interoperability Standards and Prior Authorization for Drugs Proposed Rule (CMS-0062-P). https://www.cms.gov/files/document/cms-0062-p-briefing-slides.pdf
+153. Federal Register via GovInfo, FY 2027 IPPS and LTCH final rule (CMS-1849-F and CMS-0062-F), 91 FR 49570 (4 August 2026). https://www.govinfo.gov/content/pkg/FR-2026-08-04/html/2026-15833.htm
+154. American Medical Association, Have payers changed tune on prior auth? AMA survey says: Nope (5 August 2024). https://www.ama-assn.org/practice-management/prior-authorization/have-payers-changed-tune-prior-auth-ama-survey-says-nope
+155. Blue Cross and Blue Shield of Oklahoma, prior authorization: how to submit, including a benefit manager's portal with real-time determinations. https://www.bcbsok.com/provider/clinical/precertification_req
+156. UnitedHealthcare, Genetic and Molecular Lab Testing prior authorization and notification. https://www.uhcprovider.com/en/prior-auth-advance-notification/genetic-molecular-lab.html
+157. UnitedHealthcare, Genetic Testing for Hereditary Cancer, 2026T0009VV, effective 1 October 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/genetic-testing-hereditary-cancer.pdf
+158. CMS, NCD 90.2 Next Generation Sequencing. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=372
+159. CMS, LCD L36715 BRCA1 and BRCA2 Genetic Testing (Novitas). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36715
+160. Aetna, Participating provider precertification list, updated 1 December 2026. https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/2026_Precert_List.pdf
+161. Aetna, Clinical Policy Bulletin 0227, Breast and Ovarian Cancer Susceptibility Gene Testing. https://www.aetna.com/cpb/medical/data/200_299/0227.html
+162. CMS, E-Prescribing adopted standards and transactions (read in summary only). https://www.cms.gov/Medicare/E-Health/Eprescribing/Adopted-Standard-and-Transactions
+163. CMS, fact sheet: Contract Year 2026 Policy and Technical Changes to the Medicare Advantage Program (CMS-4208-F), 4 April 2025. https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final
+164. CMS, fact sheet: Medicare Outpatient Observation Notice (MOON), 8 December 2016. https://cms.gov/newsroom/fact-sheets/medicare-outpatient-observation-notice-moon
+165. UnitedHealthcare, 2026 Care Provider Administrative Guide for Commercial, Individual Exchange and Medicare Advantage plans (notice). https://www.uhcprovider.com/en/resource-library/news/2026/admin-guide-2026.html
+166. 42 CFR 422.138 (eCFR.io, edition of 1 July 2026). https://ecfr.io/Title-42/Section-422.138
+167. Louisiana Healthcare Connections, Concurrent Review, policy LA.UM.36 (formerly LA.UM.01.07), revised 4 March 2026, posted by the Louisiana Department of Health. https://ldh.la.gov/assets/medicaid/MCPP/05_22_26/2026-LHCC-991_LA.UM.36_Concurrent_Review_Committee.pdf
+168. 42 CFR 482.30, Condition of participation: Utilization review (LII). https://www.law.cornell.edu/cfr/text/42/482.30
+169. UnitedHealthcare, Skilled nursing facility prior authorization and inpatient admission process, quick reference guide PCA-3-24-02281 (December 2024). https://ams-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-PA-Inpatient-Admission-Process.pdf
+170. UnitedHealthcare post-acute care provider forum slides (2026): request up to 48 hours before discharge, documents, portal. https://green-gateway.uhcprovider.com/content/dam/provider/docs/public/resources/skilled-nursing-facilities/SNF-Post-Acute-Care-Provider-Forum.pdf
+171. Ohio Department of Medicaid, MyCare Ohio Prior Authorization and Level of Care for Medicare Nursing Facility Stays, October 2018. https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/Providers/ProviderTypes/Managed%20Care/PolicyGuidance/MCOP-NF-FAQ.pdf
+172. CMS, fact sheet: 2024 Medicare Advantage and Part D Final Rule (CMS-4201-F). https://www.cms.gov/newsroom/fact-sheets/2024-medicare-advantage-and-part-d-final-rule-cms-4201-f
+173. 42 USC 1395dd (EMTALA). https://www.law.cornell.edu/uscode/text/42/1395dd
+174. 42 USC 1395w-22. https://www.law.cornell.edu/uscode/text/42/1395w-22
+175. 42 USC 1396u-2. https://www.law.cornell.edu/uscode/text/42/1396u-2
+176. 42 USC 300gg-111. https://www.law.cornell.edu/uscode/text/42/300gg-111
+177. 45 CFR 149.20. https://www.ecfr.gov/current/title-45/section-149.20
+178. HHS OIG, Some Medicare Advantage Organization Denials of Prior Authorization Requests Raise Concerns About Beneficiary Access to Medically Necessary Care, OEI-09-18-00260, April 2022. https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf
+179. CMS, NCD 220.2 Magnetic Resonance Imaging. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=177
+180. CMS, LCD L37848 Lumbar Spinal Fusion (Palmetto GBA). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=37848
+181. Aetna, Clinical Policy Bulletin 0743, Spinal Surgery: Laminectomy and Fusion. https://www.aetna.com/cpb/medical/data/700_799/0743.html
+182. UnitedHealthcare, commercial radiology prior notification and authorization CPT code list. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/radiology/COMM-Radiology-Prior-Notification-Authorization-CPT-Code-List.pdf
+183. UnitedHealthcare, Medical Records Documentation Used for Reviews, MRDUR01.26, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/protocols/Medical-Record-Requirements-for-Pre-Service.pdf
+184. UnitedHealthcare, Spinal Fusion and Decompression, 2026T0639K, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/spinal-fusion-decompression.pdf
+185. Iowa HHS, Radiology Codes Requiring Prior Authorization, updated 4 February 2026. https://hhs.iowa.gov/media/11666/download
+186. UnitedHealthcare, Cardiovascular and Radiology Imaging Guidelines V1.0.2027 (commercial and exchange), effective 2 February 2027. https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/r-c/COMM-Exchange-Rad-Card-Guidelines-02-2027.pdf
+187. Iowa Administrative Code, 441 IAC 78.28. https://www.legis.iowa.gov/docs/iac/rule/05-27-2026.441.78.28.pdf
+188. UnitedHealthcare, Radiology prior authorization: list of commercial and exchange imaging guideline versions (2026 and 2027). https://www.uhcprovider.com/en/prior-auth-advance-notification/radiology-prior-authorization.html
+189. CMS, NCD 110.10 Intravenous Iron Therapy. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=156
+190. UnitedHealthcare, Medicare Part B Step Therapy Programs, IAP.001.30, effective 1 July 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/mamp/medicare-part-b-step-therapy-programs-07012026.pdf
+191. UnitedHealthcare, Intravenous Iron Replacement Therapy (Injectafer and Monoferric), 2026D0088S, effective 1 December 2026. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/iv-iron-replacement-therapy.pdf
+192. Cigna, Drug Coverage Policy IP0748, Ferric Carboxymaltose, effective 15 October 2026. https://static.cigna.com/assets/chcp/pdf/coveragePolicies/pharmacy/ip_0748_coveragepositioncriteria_injectafer.pdf
+193. CareSource, Ohio Medicaid pharmacy policy IV Iron Products, OH-MED-P-366685, effective 1 July 2024. https://www.caresource.com/documents/medicaid-oh-policy-pharmacy-iv-iron-products-20240708.pdf
+194. CMS, LCD L39237 Erythropoiesis Stimulating Agents (Palmetto GBA). https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=39237
+195. CMS, Article A58982 Billing and Coding: Erythropoiesis Stimulating Agents (Palmetto GBA), version 21. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=58982&ver=21
+196. CMS, Article A56462 Billing and Coding: Erythropoiesis Stimulating Agents (ESA) (CGS), version 38. https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56462&ver=38
+197. CMS, Electronic prior authorization: industry commitments, finalized and proposed rulemaking (snapshot PDF). https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf
+198. CMS, Electronic Prior Authorization overview (last modified 10 November 2026). https://www.cms.gov/priorities/electronic-prior-authorization/overview
+199. Inferno framework, Da Vinci PAS test kit repository (GitHub): suites, public reference implementation for server testing, sample collection for client testing, local install. https://github.com/inferno-framework/davinci-pas-test-kit
+200. HL7 Da Vinci, Prior Authorization Reference Implementation, container image hlseven/davinci-prior-auth. https://hub.docker.com/r/hlseven/davinci-prior-auth
+201. CMS, Interoperability frequently asked questions: general (Medicare FFS Prior Authorization API and PCG-FHIR server). https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/general
+202. CMS, esMD Health Information Handler implementation guide (30 September 2025): onboarding and gateway environment testing. https://www.cms.gov/files/document/hih-implementation-guide-9-30-2025.pdf
+203. CMS, esMD FHIR implementation guide: onboarding process and UAT test environment. https://esmdguide-fhir.cms.hhs.gov/OnboardingProcess.html
 
 Prepared by NANDHU S K
