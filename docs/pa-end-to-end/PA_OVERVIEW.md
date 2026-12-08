@@ -227,14 +227,18 @@ PA is tied to the service, not to the appointment. Staff ask three questions whe
 
 ```mermaid
 flowchart LR
-    IN(["How the need<br/>arrives"]) --> A1["Appointment booked:<br/>office visit or<br/>consultation"]
+    IN(["How the need<br/>arrives"]) --> A0["Referral received<br/>from another doctor"]
+    IN --> A1["Appointment booked:<br/>office visit or<br/>consultation"]
     IN --> A2["Order placed: lab test,<br/>imaging, procedure,<br/>infusion, therapy,<br/>equipment"]
-    IN --> A3["Planned admission,<br/>or discharge to<br/>post-acute care"]
+    IN --> A3["Planned admission"]
+    IN --> A6["Discharge to<br/>post-acute care"]
     IN --> A4["Prescription for a<br/>pharmacy drug"]
     IN --> A5["Emergency arrival"]
-    A5 --> E1(["No PA for screening<br/>and stabilizing (path 1)"])
-    A4 --> RX(["The drug plan's formulary:<br/>flagged in the EHR or when<br/>the pharmacy claim rejects<br/>(path 4)"])
-    A1 --> EL["Eligibility and benefits<br/>check at booking:<br/>X12 270/271 or portal.<br/>Is the plan active?<br/>Which plan? In network?"]
+    A5 --> E1(["No PA for screening and<br/>stabilizing. After that:<br/>admission notice, and approval<br/>of care after stabilization<br/>(path 1)"])
+    A4 --> RX(["The drug plan's formulary:<br/>flagged in the EHR, or when<br/>the pharmacy claim rejects<br/>(path 4)"])
+    A6 --> PAC(["The case manager checks<br/>the payer's PA for the<br/>receiving setting (path 6)"])
+    A0 --> EL["Scheduling or patient access<br/>staff check eligibility and<br/>benefits when booking:<br/>X12 270/271, the payer's<br/>portal or phone. Is the plan<br/>active? Which plan? Is the<br/>provider in network?"]
+    A1 --> EL
     A2 --> EL
     A3 --> EL
     EL --> NX(["Referral and<br/>PA list check:<br/>next diagram"])
@@ -244,12 +248,13 @@ Then the referral and PA list check:
 
 ```mermaid
 flowchart TD
-    EL(["Coverage<br/>checked"]) --> RF{"HMO-type plan<br/>and a specialist<br/>visit?"}
+    EL(["Coverage<br/>checked"]) --> RF["Does the plan need a<br/>referral for this visit?<br/>Mainly HMO-type plans,<br/>for specialists"]
     RF -- Yes --> RR["Referral from the<br/>primary care doctor:<br/>a separate approval,<br/>not PA"]
     RR --> Q
-    RF -- No --> Q["Is the service on this<br/>payer's PA list for this<br/>code, setting, plan and<br/>network? Checked by list,<br/>portal tool or phone"]
-    Q -- "No: for example a routine<br/>office visit, most routine<br/>lab tests, X-ray" --> GO(["Book and give<br/>the service"])
-    Q -- "Yes: for example a genetic<br/>test, MRI, listed procedure,<br/>out-of-network care" --> PA["Request PA:<br/>steps 2 to 5, on the<br/>path for the setting"]
+    RF -- No --> Q["Is the service on the PA list<br/>of this payer, or of its benefit<br/>manager, for this code, diagnosis,<br/>setting, plan and network?<br/>Who must request it: the ordering<br/>or the performing provider?<br/>Checked by list, portal tool<br/>or phone"]
+    Q -- "No: for example a routine<br/>office visit, most routine<br/>lab tests, X-ray" --> NC["No PA, but coverage<br/>rules still apply. Original<br/>Medicare: if payment may be<br/>denied as not reasonable and<br/>necessary, give the patient an<br/>Advance Beneficiary Notice first"]
+    NC --> GO(["Book and give<br/>the service"])
+    Q -- "Yes: for example a genetic<br/>test, MRI, listed procedure,<br/>out-of-network care" --> PA["Request PA, expedited<br/>if the patient's health<br/>requires it: steps 2 to 5,<br/>on the path for the setting"]
     PA --> OK["Approved before<br/>the date?"]
     OK -- Yes --> GO
     OK -- No --> RS["The appointment<br/>may be rescheduled"]
@@ -257,9 +262,9 @@ flowchart TD
     class Q,OK payer
 ```
 
-In the second diagram, blue boxes are answered by the payer's rules or the payer's decision.
+In the second diagram, blue boxes are answered by the payer's rules or the payer's decision. A payer's PA list can depend on the diagnosis as well as the service code: one Medicaid plan, for example, needs no PA for most services only when the diagnosis is a covered one [180]. For Original Medicare, when no PA applies but the provider expects Medicare may not pay because the service is not reasonable and necessary for this patient, the provider gives an Advance Beneficiary Notice before the service [208]. Some payers hand a specialty, such as imaging or lab tests, to a benefit manager with its own list (section 7, path 3), and some say which provider must request the PA, such as the ordering office for imaging at one large insurer [12].
 
-**The coverage check comes first.** Staff confirm that the plan is active and find which plan and network apply, by an X12 270 eligibility inquiry and 271 response, or on the payer's portal. Original Medicare answers these in real time through its eligibility system, HETS, which also answers eligibility for specific services [172]; its answer is not a guarantee of payment [173]. Hospitals do this before the patient arrives: one health system verifies eligibility and authorization requirements when the appointment is scheduled and may reschedule the appointment if a required PA cannot be obtained [174]; another calls patients at least five days before the appointment [175].
+**The coverage check comes first.** Scheduling or patient access staff confirm that the plan is active and find which plan and network apply, by an X12 270 eligibility inquiry and 271 response, on the payer's portal or by phone. Original Medicare answers these in real time through its eligibility system, HETS, which also answers eligibility for specific services [172]; its answer is not a guarantee of payment [173]. Hospitals do this before the patient arrives: one health system verifies eligibility and authorization requirements when the appointment is scheduled and may reschedule the appointment if a required PA cannot be obtained [174]; another calls patients at least five days before the appointment [175].
 
 **From 2027, inside the EHR.** At ePA payers that adopt the CRD guide, the PA check can run inside the EHR at set points, including when an appointment is booked (the appointment-book hook) and when an order is selected or signed [189]. Until a payer offers this, staff check by list, portal tool or phone as above.
 
@@ -1294,5 +1299,6 @@ Each source was read between 30 November and 7 December 2026.
 205. Vermont H.31 (Act 3 of 2025), as enacted: definition of primary care provider for the PA exemption. https://legiscan.com/VT/text/H0031/id/3159310/Vermont-2025-H0031-Chaptered.pdf
 206. Texas Medicaid Provider Procedures Manual, section 5, prior authorization (November 2026). https://www.tmhp.com/sites/default/files/microsites/provider-manuals/tmppm/html/TMPPM/1_05_Prior_Authorization/1_05_Prior_Authorization.htm
 207. UnitedHealthcare, 2026 Care Provider Administrative Guide for Commercial, Individual Exchange and Medicare Advantage plans (notice). https://www.uhcprovider.com/en/resource-library/news/2026/admin-guide-2026.html
+208. CMS, MLN006266, Medicare Advance Written Notices of Non-coverage (ABN booklet). https://www.cms.gov/files/document/mln006266-medicare-advance-written-notices-non-coverage.pdf
 
 Prepared by NANDHU S K
