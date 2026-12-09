@@ -1,6 +1,6 @@
 # Electronic prior authorization today: standards and rules
 
-Status as of 8 December 2026. Prepared by NANDHU S K.
+Status as of 9 December 2026. Prepared by NANDHU S K.
 
 This document describes the electronic standards and the federal and state rules that shape how a prior authorization (PA) request travels today, and which rule changes are already scheduled or only proposed. It is the technical companion to `PA_OVERVIEW.md`, which describes the PA process itself. It describes current practice and published rules only, and makes no design proposals. Every rule below is labelled as in force, final but not yet in effect, or proposed.
 
@@ -149,11 +149,11 @@ In the diagram, blue boxes are the payer side.
 | DTR | The payer supplies FHIR questionnaires with CQL logic. The EHR fills in what it can from the chart, and the clinician completes the rest | A SMART on FHIR app, or the same function built into the EHR [24] | 2.2.0, published 27 March 2026 [24] |
 | PAS | Sends the request as a FHIR bundle and returns the decision | The FHIR operation `Claim/$submit` for requests, changes and cancellations. Subscriptions are required for pended answers. `Claim/$inquire` is for checking status by hand and should not be used to poll for a final answer [25] | 2.2.1, published 27 March 2026 [25] |
 
-**What the PAS request contains.** A bundle whose first entry is a Claim marked as a preauthorization. Every supporting item in the bundle must be referenced by the Claim. Files that are not FHIR data, such as PDF, CDA or image files, go in as document references, and the completed DTR questionnaire can be included [25][26][27].
+**What the PAS request contains.** A bundle whose first entry is a Claim marked as a preauthorization. The bundle must also hold every resource the Claim refers to and any supporting information, and the Claim must point to each supporting-information resource [25]. Files that are not FHIR data, such as PDF, CDA or image files, go in as document references, and the completed DTR questionnaire can be included [25][26][27].
 
 **When the payer asks for more.** The pended answer names the documents wanted, by X12 attachment code or LOINC code, or with LOINC 102089-0 for a payer questionnaire. A separate task is created for each kind of request (X12 attachment code, LOINC code or questionnaire), and the provider sends the material with the CDex operation `$submit-attachment` to the address in the task [28][29][30]. The Claim `$submit` operation is used to cancel or change a request, or to add items and supporting information the provider chooses to send; requests from the payer for more information are answered through CDex [25][28].
 
-**A "satisfied" answer.** CRD can answer that PA is already satisfied and give an authorization number. No separate PAS request is then needed [31].
+**A "satisfied" answer.** CRD can answer that PA is already satisfied and give an authorization number. The extension carries the code and the authorization number [31]; that no separate PAS request is then needed is KANINI analysis.
 
 **Finding the payer's API.** A payer can publish the addresses of its CRD, DTR and PAS services at a `.well-known/davinci-configuration` address, which can be returned in the X12 271 eligibility response [32].
 
@@ -199,11 +199,11 @@ X12 code list 886 can be read in public, but X12 claims copyright on it, so docu
 
 ## 6. Original Medicare: esMD and the FHIR pilots
 
-**Channels.** Every Original Medicare PA and pre-claim review program takes requests by mail, fax, esMD or the contractor's portal; for example, the hospital outpatient program [8], equipment [51] and scheduled ambulance [52]. WISeR requests can also go to the model participant directly [53]. esMD is the electronic alternative to mail and fax for PA requests and documents in the outpatient, repetitive ambulance, home health review choice and equipment programs [54]. No program lists FHIR as a channel [53].
+**Channels.** Every Original Medicare PA and pre-claim review program whose guide was read takes requests by mail, fax, esMD or the contractor's portal (the probationary equipment FAQ does not say how requests are sent [51]); for example, the hospital outpatient program [8], equipment [52] and scheduled ambulance [53]. WISeR requests can also go to the model participant directly [54]. esMD is the electronic alternative to mail and fax for PA requests and documents in the outpatient, repetitive ambulance, home health review choice and equipment programs [55]. None of these program guides lists FHIR as a channel [8][52][53][54][56][57].
 
 **X12 278 through esMD.** esMD accepts X12 278 requests from health information handlers over CAQH CORE connectivity [44]. The request is matched to its documents by attachment control number and NPI. Documents come in an X12 275, or by XDR on the SOAP path. On success the request is pended with code 0U. After 2 business days without documents a warning is sent (0P), and after 4 business days the request is cancelled (0P) [44].
 
-**Decisions.** The decision letter carries a UTN, which must be on the claim [8]. How long it lasts depends on the program: 120 days for the outpatient program, the surgery center demonstration and WISeR; 60 days for probationary equipment PA; one UTN for each 30-day billing period in home health [8][55][53][56][57].
+**Decisions.** The decision letter carries a UTN, which must be on the claim [8]. How long it lasts depends on the program: 120 days for the outpatient program, the surgery center demonstration and WISeR; 60 days for probationary equipment PA; one UTN for each 30-day billing period in home health [8][56][54][51][57].
 
 **FHIR for Original Medicare.** CMS is building a prototype Documentation Requirement Lookup Service (DRLS) using CRD and DTR with pilot participants [9], and invites providers to pilot its PCG-FHIR server for PA requests through esMD [10]. Original Medicare is not an ePA payer, and no production FHIR PA API for it was found.
 
@@ -212,33 +212,33 @@ X12 code list 886 can be read in public, but X12 claims copyright on it, so docu
 ## 7. Pharmacy drugs: NCPDP SCRIPT ePA
 
 - **Transactions.** Drugs under the pharmacy benefit use NCPDP SCRIPT ePA transactions, such as PAInitiationRequest, PARequest, PAResponse and PAAppealRequest, exchanged between the prescriber's EHR and the drug plan [7].
-- **Medicare Part D.** Part D has required support for SCRIPT ePA since 2022, and must use SCRIPT version 2023011 alone from 1 January 2028 [7][58].
-- **EHRs.** HTI-4 requires NCPDP SCRIPT ePA transactions for e-prescribing certification [59].
-- **Medicaid outpatient drugs.** Section 1927(d)(5) of the Social Security Act requires an answer by telephone or other telecommunication device within 24 hours of a PA request, and at least a 72-hour supply in an emergency [60][61].
+- **Medicare Part D.** Part D sponsors have had to use SCRIPT (version 2017071) for ePA since 1 January 2022, under a final rule of 31 December 2020 [58], and must use SCRIPT version 2023011 alone from 1 January 2028 [7][59].
+- **EHRs.** HTI-4 requires NCPDP SCRIPT ePA transactions for e-prescribing certification [60].
+- **Medicaid outpatient drugs.** Section 1927(d)(5) of the Social Security Act requires an answer by telephone or other telecommunication device within 24 hours of a PA request, and at least a 72-hour supply in an emergency [61][62].
 - **Drugs given in a clinic** (for example infused drugs) are billed under the medical benefit and go through the medical PA channels, not SCRIPT. CMS-0057-F does not cover PA for any drugs [4].
 
 ## 8. EHR certification and provider incentives
 
-- **HTI-4,** in effect from 1 October 2025, added certification criteria for the provider side of CRD (g)(31), DTR (g)(32) and PAS (g)(33), with workflow triggers (j)(20) and subscriptions (j)(21) [59]. It also adds a Real-Time Prescription Benefit criterion, (b)(4), to the Base EHR definition from 1 January 2028 [59].
-- **Hospitals:** the CMS ePA measure is an optional bonus measure for CY 2027 and required from CY 2028 [62][63].
-- **MIPS clinicians:** the ePA measure is optional, with 10 bonus points, in CY 2027, and required from CY 2028, using modules certified to (g)(31) to (g)(33) [63]. The CY 2027 Physician Fee Schedule final rule adds an Electronic Prior Authorization for Prescription Drugs measure, required from the CY 2028 performance period [64][65].
+- **HTI-4,** in effect from 1 October 2025, added certification criteria for the provider side of CRD (g)(31), DTR (g)(32) and PAS (g)(33), with workflow triggers (j)(20) and subscriptions (j)(21) [60]. It also adds a Real-Time Prescription Benefit criterion, (b)(4), to the Base EHR definition from 1 January 2028 [60].
+- **Hospitals:** the CMS ePA measure is an optional bonus measure for CY 2027 and required from CY 2028 [63][64].
+- **MIPS clinicians:** the ePA measure is optional, with 10 bonus points, in CY 2027, needing at least one module certified to (g)(31) to (g)(33), and required from CY 2028, needing all three [64]. The CY 2027 Physician Fee Schedule final rule adds an Electronic Prior Authorization for Prescription Drugs measure, required from the CY 2028 performance period [65][66].
 
 ## 9. Rules proposed but not final
 
-**CMS-0062-P,** released 10 April 2026, comment period closed 15 June 2026. CMS's page still describes it as a proposed rule [66][6]. Only its health IT standards part has been finalized (section 4) [41]. It proposes:
+**CMS-0062-P,** released 10 April 2026, comment period closed 15 June 2026. CMS's page still describes it as a proposed rule [67][6]. Only its health IT standards part has been finalized (section 4) [41]. It proposes:
 
-- drugs under the medical benefit in the PA APIs [66];
-- NCPDP SCRIPT, Formulary and Benefit, and Real-Time Prescription Benefit standards for pharmacy drugs at Medicaid, CHIP and QHP issuers on the FFEs [66][5];
-- decision times for drugs: in Medicaid fee-for-service, Medicaid managed care and CHIP managed care, within the existing time limits for covered outpatient drugs (24 hours) or for items and services (7 calendar days standard, 72 hours expedited); in CHIP fee-for-service, within 24 hours for prescription drugs with federal matching funds; for QHP issuers on the FFEs, 72 hours standard and 24 hours expedited [66][5];
-- 7-day and 72-hour decision times for non-drug requests at QHP issuers on the FFEs [66];
+- drugs under the medical benefit in the PA APIs [67];
+- NCPDP SCRIPT, Formulary and Benefit, and Real-Time Prescription Benefit standards for pharmacy drugs at Medicaid, CHIP and QHP issuers on the FFEs [67][5];
+- decision times for drugs: in Medicaid fee-for-service, Medicaid managed care and CHIP managed care, within 24 hours, in line with existing time limits; in CHIP fee-for-service, within 24 hours for prescription drugs with federal matching funds; for QHP issuers on the FFEs, 72 hours standard and 24 hours expedited [67][5];
+- 7-day and 72-hour decision times for non-drug requests at QHP issuers on the FFEs [67];
 - making CRD, DTR and PAS required for ePA payers, not only recommended [5];
-- adopting FHIR with CRD, DTR and PAS "in place of" X12 278 as the HIPAA standard for dental, professional and institutional PA (not retail pharmacy), FHIR in place of X12 270/271 for eligibility checks tied to PA, and CDex for attachments. Covered entities would have 24 months after the effective date of a final rule, or 36 months for small health plans. Because HIPAA standards bind all covered entities, this would reach commercial plans too [5];
+- adopting FHIR with CRD, DTR and PAS "in place of" X12 278 as the HIPAA standard for dental, professional and institutional PA (not retail pharmacy), FHIR in place of X12 270/271 for eligibility checks tied to PA, and CDex for attachments. Covered entities would have 24 months after the effective date of a final rule, or 36 months for small health plans [5]. Because HIPAA standards bind all covered entities, this would reach commercial plans too (KANINI analysis);
 - adding small-group QHP issuers on the federal SHOP exchanges as ePA payers, and requiring ePA payers to report their API addresses to CMS for central publication [5];
-- most provisions from 1 October 2027 [66].
+- most provisions from 1 October 2027 [67].
 
-**CY 2028 Medicare Advantage and Part D proposed rule (CMS-4214-P2, 20 November 2026).** It would require Medicare Advantage provider contracts to say that in-network providers submit PA requests and documentation through the plan's FHIR Prior Authorization API, and would require plans to test each year that providers can use it [67].
+**CY 2028 Medicare Advantage and Part D proposed rule (released 20 November 2026).** It would require Medicare Advantage plans to write into their contracts that in-network providers submit PA requests through the plan's FHIR Prior Authorization API, beginning 1 January 2028, and would require plans to check each year that providers can use it [68][69].
 
-**Already final for Medicare Advantage.** The CY 2026 final rule (CMS-4208-F) made decisions during a stay (concurrent review) appealable organization determinations, required notice to providers, and barred plans from reopening an approved inpatient admission except for obvious error or fraud [68].
+**Already final for Medicare Advantage.** The CY 2026 final rule (CMS-4208-F) made decisions during a stay (concurrent review) appealable organization determinations, required notice to providers, and barred plans from reopening an approved inpatient admission except for obvious error or fraud [70].
 
 ## 10. State laws
 
@@ -246,29 +246,29 @@ State laws apply to the plans each state regulates, not to self-funded employer 
 
 | State | What it requires | Dates |
 | :-- | :-- | :-- |
-| Washington (RCW 48.43.830; WAC 284-43-2050) | A PA API consistent with the CMS rules for medical services, enforced even if the federal rules are delayed, and an interoperable electronic process or API for prescription drug PA. Decisions on electronic requests within 3 calendar days, excluding holidays, or 1 calendar day if expedited; on other requests within 5 and 2 calendar days [11][69] | API and drug process from 1 January 2027 [11][69] |
-| Texas (HB 3459, 2021; HB 3812, 2025) | Gold carding: a physician whose PA requests were approved at least 90 percent of the time is exempt. HB 3812 lengthened the evaluation period from six months to one year. Medicaid and CHIP plans are not included [12][70]. Texas also requires state-regulated plans, and its Medicaid and CHIP plans, to accept one standard PA request form for health care services, sent by fax or mail [71][72] | HB 3812 effective 1 September 2025 [70] |
-| California (SB 1120, 2024) | AI tools used in utilization review may not supplant provider decision making; medical necessity decisions are made only by a licensed physician or licensed health care professional [13][73] | 1 January 2025 [73] |
+| Washington (RCW 48.43.830; WAC 284-43-2050) | A PA API consistent with the CMS rules for medical services, enforced even if the federal rules are delayed, and an interoperable electronic process or API for prescription drug PA. Decisions on electronic requests within 3 calendar days, excluding holidays, or 1 calendar day if expedited; on other requests within 5 and 2 calendar days [11][71] | API and drug process from 1 January 2027 [11][71] |
+| Texas (HB 3459, 2021; HB 3812, 2025) | Gold carding: a physician whose PA requests were approved at least 90 percent of the time is exempt. HB 3812 lengthened the evaluation period from six months to one year. Medicaid and CHIP plans are not included [12][72]. Texas also requires state-regulated plans, and its Medicaid and CHIP plans, to accept one standard PA request form for health care services, sent by fax or mail [73][74] | HB 3812 effective 1 September 2025 [72] |
+| California (SB 1120, 2024) | AI tools used in utilization review may not supplant provider decision making; medical necessity decisions are made only by a licensed physician or licensed health care professional [13][75] | 1 January 2025 [75] |
 
-**Gold carding elsewhere.** Arkansas (from 1 January 2024) and West Virginia (in its HMO article, with an average of 30 procedures a year) use a 90 percent approval threshold [74][75]. Wyoming, from 1 January 2026, exempts a provider for 12 months, excluding pharmacy and prescription drugs, when at least 90 percent of requests for a service were approved and at least five were made in the past 12 months [76][77]. Louisiana leaves gold carding to the issuer, excluding pharmacy, and Michigan has programs developed with participating providers [78][79]. Vermont bars PA for items and services ordered by a primary care provider, except prescription drugs and out-of-network care, from 1 January 2025; a 2025 amendment limits this to providers contracted and enrolled with the plan as primary care providers, applied by 1 January 2026 [80][81][82].
+**Gold carding elsewhere.** Arkansas (from 1 January 2024) and West Virginia (in its HMO article, with an average of 30 procedures a year) use a 90 percent approval threshold [76][77]. Wyoming, from 1 January 2026, exempts a provider for 12 months, excluding pharmacy and prescription drugs, when at least 90 percent of requests for a service were approved and at least five were made in the past 12 months [78][79]. Louisiana leaves gold carding to the issuer, excluding pharmacy, and Michigan has programs developed with participating providers [80][81]. Vermont bars PA for items and services ordered by a primary care provider, except prescription drugs and out-of-network care, from 1 January 2025; a 2025 amendment limits this to providers contracted and enrolled with the plan as primary care providers, applied by 1 January 2026 [82][83][84].
 
 ## 11. Adoption today
 
-- **How PA is sent.** The CAQH Index groups PA into three modes: fully electronic (X12 278), partly electronic (web portals and automated phone menus) and fully manual (phone, mail, fax, email) [83]. In the 2024 Index (2023 data), medical plans received 35 percent fully electronic, 43 percent partly electronic and 22 percent fully manual [83]. The fully electronic share was 31 percent in the 2023 Index, 35 percent in the 2024 Index and 40 percent in the 2025 Index [83][84].
-- **Cost and time.** The 2024 Index puts the industry cost per PA at $16.29 manual, $8.98 partly electronic and $5.43 fully electronic, and staff time at 24 minutes by phone, fax or email against 16 minutes on a portal [83].
-- **FHIR readiness.** In the 2025 CAQH Index, 63 percent of medical plans were still developing their FHIR PA APIs and 20 percent of providers had begun implementation [84][85]. A WEDI survey fielded in February 2026 found 10 percent of payers had not started the API work, down from 33 percent in October 2025; 47 percent of responding providers expected to meet the 1 January 2027 date, down from 69 percent [86].
-- **Industry pledge.** In June 2025, signing plans pledged to standardize ePA on FHIR, reduce the services under PA, answer at least 80 percent of electronic PA approvals (with all needed clinical documentation) in real time in 2027, and have medical professionals review clinical denials [63][87]. The pledge covers commercial coverage as well as Medicare Advantage and Medicaid managed care, and is not law [87].
-- **No official count of live APIs.** No CMS source counts payers with a live PA API. CMS-0062-P's proposed address reporting would create one [5].
+- **How PA is sent.** The CAQH Index groups PA into three modes: fully electronic (X12 278), partly electronic (web portals and automated phone menus) and fully manual (phone, mail, fax, email) [85]. In the 2024 Index (2023 data), medical plans received 35 percent fully electronic, 43 percent partly electronic and 22 percent fully manual [85]. The fully electronic share was 31 percent in the 2023 Index, 35 percent in the 2024 Index and 40 percent in the 2025 Index [85][86].
+- **Cost and time.** The 2024 Index puts the industry cost per PA at $16.29 manual, $8.98 partly electronic and $5.43 fully electronic, and staff time at 24 minutes by phone, fax or email against 16 minutes on a portal [85].
+- **FHIR readiness.** In the 2025 CAQH Index, 63 percent of medical plans were still developing their FHIR PA APIs and 20 percent of providers had begun implementation [86][87]. A WEDI survey fielded in February 2026 found 10 percent of payers had not started the API work, down from 33 percent in October 2025 (a quote on the same page gives 43 percent); 47 percent of responding providers said they were somewhat or very likely to meet the 1 January 2027 date, down from 69 percent in an earlier survey [88].
+- **Industry pledge.** In June 2025, signing plans pledged to standardize ePA on FHIR, reduce the services under PA, answer at least 80 percent of electronic PA approvals (with all needed clinical documentation) in real time in 2027, and have medical professionals review clinical denials [64][89]. The pledge covers commercial coverage as well as Medicare Advantage and Medicaid managed care, and is not law [89].
+- **No official count of live APIs.** No CMS source found counts payers with a live PA API. CMS-0062-P's proposed address reporting would create one [5].
 
 ## 12. Not verified
 
-- **California SB 1120:** the insurance department guidance confirms the Insurance Code change. The Health and Safety Code change and the 1 January 2025 date rest on the State Senate press release because the bill text itself could not be read [13][73].
-- **Illinois and West Virginia:** Illinois' Prior Authorization Reform Act could not be read, and West Virginia's sections outside the HMO article could not be reached.
+- **California SB 1120:** the insurance department guidance confirms the Insurance Code change. The Health and Safety Code change and the 1 January 2025 date rest on the State Senate press release because the bill text itself could not be read [13][75].
+- **West Virginia:** sections outside the HMO article could not be reached.
 - **Regulation text** was read from Cornell LII and GovInfo editions rather than eCFR or the Federal Register website.
 
 ## 13. Sources
 
-Each source was read for this document or for the research it draws on. Web pages were read between 30 November and 8 December 2026.
+Each source was read for this document or for the research it draws on. Web pages were read between 30 November and 9 December 2026.
 
 1. CMS, Prior Authorization API workflow (PDF). https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf
 2. HL7, Da Vinci PAS 2.2.1, home page (HIPAA and X12 278). https://hl7.org/fhir/us/davinci-pas/2.2.1/en/index.html
@@ -320,40 +320,42 @@ Each source was read for this document or for the research it draws on. Web page
 48. Wisconsin ForwardHealth, 278 companion guide, P-00293, version 1.1, September 2025. https://dhs.wisconsin.gov/publications/p0/p00293.pdf
 49. Federal Register via GovInfo, CMS-0053-P, Adoption of Standards for Health Care Attachments Transactions and Electronic Signatures (proposed), 87 FR 78438 (21 December 2022). https://www.govinfo.gov/content/pkg/FR-2022-12-21/pdf/2022-27437.pdf
 50. Federal Register via GovInfo, CMS-0053-F, Adoption of Standards for Health Care Claims Attachments Transactions and Electronic Signatures (final), 91 FR 14350 (24 March 2026). https://www.govinfo.gov/content/pkg/FR-2026-03-24/pdf/2026-05676.pdf
-51. CMS, DMEPOS prior authorization operational guide (2 September 2026), section 4.1.1: mail, fax, esMD or the DME MAC portal. https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/dmepos-pa-operational-guide-09.02.2026.pdf
-52. CMS, MLN6805343, Repetitive Scheduled Non-Emergent Ambulance Transport Prior Authorization Model: mail, fax, esMD or the MAC portal. https://www.cms.gov/files/document/mln6805343-repetitive-scheduled-non-emergent-ambulance-transport-prior-authorization-model.pdf
-53. CMS Innovation Center, WISeR provider and supplier guide (PDF, version 7.0). https://www.cms.gov/priorities/innovation/files/wiser-provider-supplier-guide.pdf
-54. CMS, esMD. https://www.cms.gov/esMD
-55. CMS, ASC prior authorization demonstration operational guide (PDF, 3 March 2026). https://www.cms.gov/files/document/op-guide-asc.pdf
-56. CMS, DMEPOS probationary prior authorization FAQs (PDF). https://www.cms.gov/files/document/dmepos-ppa-faqs.pdf
+51. CMS, DMEPOS probationary prior authorization FAQs (PDF). https://www.cms.gov/files/document/dmepos-ppa-faqs.pdf
+52. CMS, DMEPOS prior authorization operational guide (2 September 2026), section 4.1.1: mail, fax, esMD or the DME MAC portal. https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/dmepos-pa-operational-guide-09.02.2026.pdf
+53. CMS, MLN6805343, Repetitive Scheduled Non-Emergent Ambulance Transport Prior Authorization Model: mail, fax, esMD or the MAC portal. https://www.cms.gov/files/document/mln6805343-repetitive-scheduled-non-emergent-ambulance-transport-prior-authorization-model.pdf
+54. CMS Innovation Center, WISeR provider and supplier guide (PDF, version 7.0). https://www.cms.gov/priorities/innovation/files/wiser-provider-supplier-guide.pdf
+55. CMS, esMD. https://www.cms.gov/esMD
+56. CMS, ASC prior authorization demonstration operational guide (PDF, 3 March 2026). https://www.cms.gov/files/document/op-guide-asc.pdf
 57. CMS, Review Choice Demonstration for home health, operational guide (PDF). https://www.cms.gov/research-statistics-data-and-systems/monitoring-programs/medicare-ffs-compliance-programs/review-choice-demonstration/downloads/rcd-operational-guide.pdf
-58. CMS, E-Prescribing. https://www.cms.gov/EPrescribing/
-59. ASTP/ONC, HTI-4 overview and key dates. https://healthit.gov/resources/hti-4-overview-and-key-dates-for-certification-program/
-60. 42 U.S.C. 1396r-8 (Social Security Act section 1927) (LII). https://www.law.cornell.edu/uscode/text/42/1396r-8
-61. Medicaid.gov, Alabama state plan amendment AL-19-0009 (cites section 1927(d)(5)). https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf
-62. CMS, Electronic Prior Authorization overview (last modified 10 November 2026). https://www.cms.gov/priorities/electronic-prior-authorization/overview
-63. CMS, Electronic prior authorization: industry commitments, finalized and proposed rulemaking (snapshot PDF). https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf
-64. CMS Quality Payment Program, CY 2027 final rule fact sheet. https://qpp.cms.gov/content-management/resources/document/2102bc02-f514-4a1f-b318-925bbb6dbe56/download/file
-65. Federal Register via GovInfo, CY 2027 Physician Fee Schedule final rule (CMS-1848-F), 91 FR 70992 (9 November 2026). https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm
-66. CMS, Fact sheet: 2026 CMS Interoperability Standards and Prior Authorization for Drugs Proposed Rule (CMS-0062-P). https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule
-67. CMS, Fact sheet: CY 2028 MA and Part D proposed rule (CMS-4214-P2, 20 November 2026). https://www.cms.gov/newsroom/fact-sheets/contract-year-2028-policy-technical-changes-medicare-advantage-program-medicare-prescription-drug
-68. CMS, Fact sheet: CY 2026 MA and Part D final rule (CMS-4208-F). https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final
-69. Washington Administrative Code, WAC 284-43-2050. https://app.leg.wa.gov/wac/default.aspx?cite=284-43-2050
-70. Texas Legislature, HB 3812 (89R) bill analysis. https://capitol.texas.gov/tlodocs/89R/analysis/html/HB03812E.htm
-71. Texas Department of Insurance, Texas Standard Prior Authorization Request Form for Health Care Services (NOFR001). https://www.tdi.texas.gov/forms/lhlifehealth/nofr001.pdf
-72. Texas Standard Prior Authorization Request Form for Health Care Services, instructions (copy hosted by Cigna). https://www.cigna.com/static/www-cigna-com/docs/tx-standard-prior-auth-form.pdf
-73. California State Senate, District 13 press release on SB 1120 (9 December 2024). https://sd13.senate.ca.gov/news/press-release/december-9-2024/landmark-law-prohibits-health-insurance-companies-using-ai-to
-74. Arkansas General Assembly, Act 575 of 2023 (HB 1271). https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=575.pdf&ddBienniumSession=2023%2F2023R
-75. West Virginia Code 33-25A-8s. https://code.wvlegislature.gov/33-25A-8S/
-76. Wyoming Department of Insurance, Prior authorization. https://doi.wyo.gov/companies/prior-auth
-77. Wyoming Legislature, Wyoming Statutes Title 26 (W.S. 26-55-112). https://wyoleg.gov/statutes/compress/title26.pdf
-78. Louisiana Revised Statutes 22:1020.61. https://www.legis.la.gov/Legis/LawPrint.aspx?d=1296611
-79. Michigan Compiled Laws 500.2212e. https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-500-2212e
-80. Vermont Statutes, 18 V.S.A. 9418b. https://legislature.vermont.gov/statutes/section/18/221/09418b
-81. Vermont Department of Financial Regulation, Act 111 implementation FAQ. https://dfr.vermont.gov/sites/finreg/files/regbul/Act_111_Implementation_FAQ.pdf
-82. Vermont H.31 (Act 3 of 2025), as enacted: definition of primary care provider for the PA exemption. https://legiscan.com/VT/text/H0031/id/3159310/Vermont-2025-H0031-Chaptered.pdf
-83. CAQH, 2024 CAQH Index Report (PDF). https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf
-84. CAQH, 2025 CAQH Index Executive Report (PDF). https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf
-85. CAQH, 2025 CAQH Index, FHIR and Interoperability Chartbook Module (PDF). https://www.caqh.org/hubfs/CAQH_IndexReport_2025_FHIR%20Report.pdf
-86. WEDI, survey on implementing the CMS Interoperability and Prior Authorization final rule (10 March 2026). https://www.wedi.org/2026/03/11/wedi-survey-shows-progress-in-implementing-cms-interoperability-and-prior-authorization-final-rule/
-87. AHIP, Letter to NCOIL on the prior authorization industry initiative (14 July 2025). https://ncoil.org/wp-content/uploads/2025/07/AHIP-Letter-to-NCOIL-on-PA-Industry-Initiative-1.pdf
+58. CMS, E-Prescribing adopted standards and transactions (Electronic Prior Authorization for Medicare Part D final rule, CMS-4189-F). https://www.cms.gov/Medicare/E-Health/Eprescribing/Adopted-Standard-and-Transactions
+59. CMS, E-Prescribing. https://www.cms.gov/EPrescribing/
+60. ASTP/ONC, HTI-4 overview and key dates. https://healthit.gov/resources/hti-4-overview-and-key-dates-for-certification-program/
+61. 42 U.S.C. 1396r-8 (Social Security Act section 1927) (LII). https://www.law.cornell.edu/uscode/text/42/1396r-8
+62. Medicaid.gov, Alabama state plan amendment AL-19-0009 (cites section 1927(d)(5)). https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AL/AL-19-0009_0.pdf
+63. CMS, Electronic Prior Authorization overview (last modified 10 November 2026). https://www.cms.gov/priorities/electronic-prior-authorization/overview
+64. CMS, Electronic prior authorization: industry commitments, finalized and proposed rulemaking (snapshot PDF). https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf
+65. CMS Quality Payment Program, CY 2027 final rule fact sheet. https://qpp.cms.gov/content-management/resources/document/2102bc02-f514-4a1f-b318-925bbb6dbe56/download/file
+66. Federal Register via GovInfo, CY 2027 Physician Fee Schedule final rule (CMS-1848-F), 91 FR 70992 (9 November 2026). https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm
+67. CMS, Fact sheet: 2026 CMS Interoperability Standards and Prior Authorization for Drugs Proposed Rule (CMS-0062-P). https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule
+68. CMS, Fact sheet: CY 2028 MA and Part D proposed rule (20 November 2026). https://www.cms.gov/newsroom/fact-sheets/contract-year-2028-policy-technical-changes-medicare-advantage-program-medicare-prescription-drug
+69. Medical Economics, Medicare Advantage plans would have to require electronic prior authorization from in-network physicians under CMS proposal (1 December 2026). https://www.medicaleconomics.com/view/medicare-advantage-plans-electronic-prior-authorization-in-network-physicians-cms-2028-proposal
+70. CMS, Fact sheet: CY 2026 MA and Part D final rule (CMS-4208-F). https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final
+71. Washington Administrative Code, WAC 284-43-2050. https://app.leg.wa.gov/wac/default.aspx?cite=284-43-2050
+72. Texas Legislature, HB 3812 (89R) bill analysis. https://capitol.texas.gov/tlodocs/89R/analysis/html/HB03812E.htm
+73. Texas Department of Insurance, Texas Standard Prior Authorization Request Form for Health Care Services (NOFR001). https://www.tdi.texas.gov/forms/lhlifehealth/nofr001.pdf
+74. Texas Standard Prior Authorization Request Form for Health Care Services, instructions (copy hosted by Cigna). https://www.cigna.com/static/www-cigna-com/docs/tx-standard-prior-auth-form.pdf
+75. California State Senate, District 13 press release on SB 1120 (9 December 2024). https://sd13.senate.ca.gov/news/press-release/december-9-2024/landmark-law-prohibits-health-insurance-companies-using-ai-to
+76. Arkansas General Assembly, Act 575 of 2023 (HB 1271). https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=575.pdf&ddBienniumSession=2023%2F2023R
+77. West Virginia Code 33-25A-8s. https://code.wvlegislature.gov/33-25A-8S/
+78. Wyoming Department of Insurance, Prior authorization. https://doi.wyo.gov/companies/prior-auth
+79. Wyoming Legislature, Wyoming Statutes Title 26 (W.S. 26-55-112). https://wyoleg.gov/statutes/compress/title26.pdf
+80. Louisiana Revised Statutes 22:1020.61. https://www.legis.la.gov/Legis/LawPrint.aspx?d=1296611
+81. Michigan Compiled Laws 500.2212e. https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-500-2212e
+82. Vermont Statutes, 18 V.S.A. 9418b. https://legislature.vermont.gov/statutes/section/18/221/09418b
+83. Vermont Department of Financial Regulation, Act 111 implementation FAQ. https://dfr.vermont.gov/sites/finreg/files/regbul/Act_111_Implementation_FAQ.pdf
+84. Vermont H.31 (Act 3 of 2025), as enacted: definition of primary care provider for the PA exemption. https://legiscan.com/VT/text/H0031/id/3159310/Vermont-2025-H0031-Chaptered.pdf
+85. CAQH, 2024 CAQH Index Report (PDF). https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf
+86. CAQH, 2025 CAQH Index Executive Report (PDF). https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf
+87. CAQH, 2025 CAQH Index, FHIR and Interoperability Chartbook Module (PDF). https://www.caqh.org/hubfs/CAQH_IndexReport_2025_FHIR%20Report.pdf
+88. WEDI, survey on implementing the CMS Interoperability and Prior Authorization final rule (10 March 2026). https://www.wedi.org/2026/03/11/wedi-survey-shows-progress-in-implementing-cms-interoperability-and-prior-authorization-final-rule/
+89. AHIP, Letter to NCOIL on the prior authorization industry initiative (14 July 2025). https://ncoil.org/wp-content/uploads/2025/07/AHIP-Letter-to-NCOIL-on-PA-Industry-Initiative-1.pdf
