@@ -634,3 +634,19 @@ test_agent_live (1). Six of them name the cause in their message: an answer is h
 freshness limit (sources last confirmed 2026-11-12, limit 14 days). The four decision-log tests (test_10, test_10b,
 test_23, test_23_live) find no logged decision; not traced further, most likely the same held answers. None is in
 code this work changed. A source recheck by the approver clears the freshness limit.
+
+## Held-out run (14 December 2026)
+
+Before any call the code matched the freeze (93149fd29d5c2a80, every frozen file unchanged). No structured source
+needed fetching: L34356 (v35) and A56462 (v38) were saved on 10 December 2026 with matching fingerprints, and the
+UHC step therapy policy has only its PDF. Three runs (held-1 to held-3) with fresh cache nonces, Sonnet checker,
+$2.88 in all. Every draft records the frozen code. Each run scored once with golden.py --final.
+
+Result: 0 unflagged errors, but 14 of 14 drafted rules flagged, so no rule was clear and no upper bound can be
+given. Flag precision 14 of 14. Rule recall 9 of 12: A56462's medical record rule (approved 7 December, after v3's
+held-out run) was missed in every run and is pointed at only by completeness flags on its subject. Field accuracy
+69%, 68% and 66%; 80%, 79% and 76% without that rule. L34356 96% of fields over the three runs, 0 errors on its
+disputed fields. The UHC J1439 rule is wrong in kind, page, condition and items in every run, as in v3. The two
+readers disagree on 9 UHC pages in each run. Full tables and the v3 comparison: INGEST_V4.md section 3.
+
+No code was changed after the results were seen.

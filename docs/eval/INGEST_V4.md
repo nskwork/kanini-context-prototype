@@ -1,10 +1,19 @@
 # Ingestion agent v4: the whole document in view, code checks, and a checker that must prove its point
 
-Interim report, 11 December 2026. Development results only. For internal review.
+Report, 14 December 2026. Development and held-out results. For internal review.
 
 ## 1. Result in three lines
 
-**Held-out set** (3 documents; 3 runs each, scored once): not yet run. See section 3.
+**Held-out set** (3 documents, 4 approved rules and 3 program entries; final code `93149fd29d5c2a80`; 3 runs,
+scored once on 14 December 2026):
+
+1. **Errors that pass every check: 0** in each run. But no drafted rule was clear: 14 of 14 were flagged. So the zero
+   says nothing about rules the checks let through, and no upper bound can be given (0 clear rules).
+2. **Field accuracy:** 69%, 68% and 66% (63 of 91, 92 and 95 fields). Without the A56462 rule approved after v3's
+   held-out run: 80%, 79% and 76%.
+3. **Flag rate 100%, flag precision 100%:** every drafted rule was flagged, and every flagged rule had a real error.
+   Rule recall: 3 of 4 in each run. A56462's medical record rule was missed every time; only completeness flags on
+   its subject point at it.
 
 **Development set** (6 targets, 9 approved rules and 9 program entries; final code `93149fd29d5c2a80`, two runs):
 
@@ -84,11 +93,86 @@ document's own text.
 
 ### Held-out set (scored once)
 
-Not yet run. Three runs on each of the three held-out documents, with the final code `93149fd29d5c2a80`.
+Three runs on each of the three held-out documents with the final code `93149fd29d5c2a80`, each with a fresh cache
+nonce, scored once with `--final` on 14 December 2026. Checker: Sonnet 5.5. L34356 and A56462 are read from the
+saved Medicare Coverage Database rows (versions 35 and 38, saved 10 December 2026); the UHC policy from its PDF.
 
 | Run | Document | Fields right | Rules drafted | Flagged | Unflagged errors | Missed | Extra |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 1 | A56462 | 10 of 28 | 1 | 1 | 0 | 1 | 0 |
+| 1 | L34356 | 46 of 47 | 1 | 1 | 0 | 0 | 0 |
+| 1 | UHC step therapy | 7 of 16 | 2 | 2 | 0 | 0 | 1 |
+| 2 | A56462 | 10 of 28 | 1 | 1 | 0 | 1 | 0 |
+| 2 | L34356 | 46 of 48 | 2 | 2 | 0 | 0 | 1 |
+| 2 | UHC step therapy | 7 of 16 | 2 | 2 | 0 | 0 | 1 |
+| 3 | A56462 | 11 of 31 | 1 | 1 | 0 | 1 | 0 |
+| 3 | L34356 | 45 of 48 | 2 | 2 | 0 | 0 | 1 |
+| 3 | UHC step therapy | 7 of 16 | 2 | 2 | 0 | 0 | 1 |
+
+| Measure | Run 1 | Run 2 | Run 3 | Total |
+|---|---|---|---|---|
+| Unflagged errors (of clear rules) | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 |
+| 95% upper bound on unflagged errors | none (no clear rule) | none | none | none |
+| Flag rate | 4 of 4 | 5 of 5 | 5 of 5 | 14 of 14 (100%) |
+| Flag precision (flagged rules with a real error) | 4 of 4 | 5 of 5 | 5 of 5 | 14 of 14 (100%) |
+| Rule recall | 3 of 4 | 3 of 4 | 3 of 4 | 9 of 12 (75%) |
+| Program entries missed | 0 of 3 | 0 of 3 | 0 of 3 | 0 of 9 |
+| Field accuracy | 63 of 91 (69%) | 63 of 92 (68%) | 63 of 95 (66%) | 189 of 278 (68%) |
+| Missed rules / extra rules | 1 / 1 | 1 / 2 | 1 / 2 | 3 / 5 |
+| Two-reader page flags | 9 | 9 | 9 | 27 (the same 9 UHC pages) |
+| Cost | $1.17 | $0.84 | $0.87 | $2.88 |
+
+An unflagged error counts as in section 1. The missed A56462 record rule is not counted as unflagged, because
+completeness flags name its subject (in-scope passages no kept rule cites). The 95% upper bound is the exact
+one-sided bound on the share of clear rules with an error; with no clear rule it cannot be given.
+
+**L34356's disputed fields** (initial against continuation for the kidney-function tests, `split.json`), scored
+separately as in v3: 0 errors on them in each run (v3: 0, 3 and 3).
+
+**What went wrong, every run (all flagged):**
+
+- **A56462 diagnosis rule:** drafted as a documentation requirement instead of coverage criteria, cited at page 6
+  instead of 9, without D63.1 and the CKD-not-on-dialysis codes; "all" read as "any" in runs 1 and 2; three
+  kidney-function tests added in run 3.
+- **A56462 medical record rule:** missed in every run (12 fields).
+- **UHC step therapy:** the J1439 rule was drafted as approval required instead of a documentation requirement, at
+  page 2 instead of 8, without its condition (not on dialysis) and without its three items (preferred trials,
+  intolerance, continuation within 365 days). The kind check flagged the kind in every run. Part of the items went
+  to a second rule on IV iron at page 8, which the scorer counts as extra; there the checker named left-out items
+  (the trial in every run, intolerance in run 2) and the quote check failed in every run. Wrong authority key in
+  every run.
+- **L34356:** right apart from the not-modelled notes; one creatinine unit wrong in run 3; one extra rule in runs 2
+  and 3.
+
+The two readers disagree on 9 UHC pages (1, 5, 7, 8, 9, 12, 19, 22 and 23), mostly over a list marker at a line
+end. The MCD documents come from saved rows, so they get no reader check.
+
+Results files (`propel/baseline/results/`): `golden-candidates-v4-heldout-1-20261214-0942`, `-2-` and `-3-`.
+Drafts: `kanini_context/ingest/drafts/v4-held-1` to `v4-held-3` (not committed).
+
+### v3 and v4 on the same three documents
+
+v3: three Opus runs on 3 December 2026, as reported in INGEST_V3.md, scored against the approved files of that
+date. A56462's medical record rule was approved on 7 December 2026, after v3's run, so v4 is scored on one more rule
+(12 more fields). The like-for-like figures leave it out.
+
+| Measure | v3 (3 runs) | v4 (3 runs) |
+|---|---|---|
+| Unflagged errors | 0 | 0 |
+| Flag rate | 30 of 30 (100%) | 14 of 14 (100%) |
+| Flag precision | 30 of 30 (100%) | 14 of 14 (100%) |
+| Rule recall | 9 of 9 | 9 of 12; 9 of 9 on the rules v3 was scored on |
+| Extra rules | 21 | 5 |
+| Field accuracy | 158 of 240 (66%) | 189 of 278 (68%); like for like 189 of 242 (78%) |
+| L34356 fields | 92 of 117 (79%) | 137 of 143 (96%) |
+| A56462 fields | 30 of 48 (63%) | 31 of 87 (36%); like for like 31 of 51 (61%) |
+| UHC step therapy fields | 36 of 75 (48%) | 21 of 48 (44%) |
+| Errors on L34356's disputed fields | 6 | 0 |
+| Two-reader page flags | not checked | 9 per run |
+| Cost per pass | $2.00 | $0.84 to $1.17 |
+
+v4 drafts fewer extra rules and gets L34356 nearly right. It is no better on the UHC rule and A56462's diagnosis
+rule, and it misses A56462's record rule. Neither version leaves any held-out rule clear.
 
 ### Development set
 
@@ -187,9 +271,10 @@ From `kanini_context/ingest/v4/spend.json`. OpenRouter uses the cost OpenRouter 
 | Rounds 1 to 3 | $1.88 to $1.93 each |
 | Stability runs 1 to 7 | $2.61 to $3.11 each; final code $2.72 and $3.07 |
 | One calibration run (48 or 52 planted copies and 9 clean rules) | $0.75 to $0.84 |
+| Held-out runs 1 to 3 (3 documents) | $1.17, $0.84 and $0.87 |
 
 By part, over all calls: marking $10.35, drafting $13.96 (Opus, with the document cached), checker $6.32 (Sonnet).
-Total for v4 so far: OpenRouter $30.63. This week: $31.46 of the $45 stop.
+Total for v4: OpenRouter $33.51. The held-out runs were the week's first use: $2.88 of the $45 stop.
 
 ## 7. Freezes
 
@@ -207,6 +292,14 @@ The code was frozen after development round 3 and frozen again, logged each time
 | `93149fd29d5c2a80` | Background-source check. Final for the held-out run |
 
 ## 8. Limits, stated plainly
+
+- **The held-out result does not show the checks can clear a rule.** Every held-out rule was flagged, as in v3. Zero
+  unflagged errors holds only because nothing was clear. The flag rate target (20 to 30%) is not met on either set.
+- **A missed rule counts as flagged when a completeness flag names its subject.** A56462's record rule was missed in
+  every held-out run. The flags name in-scope passages no kept rule cites, not the missing rule itself.
+- **The UHC step therapy rule is wrong in the same way in every run** (kind, page, condition, items), on v3 and v4
+  alike. v4 splits it into a prior authorization rule and an IV iron rule that holds part of the items. The flags
+  point at both, but the approver has to put the rule back together.
 
 - **Held-out text was printed once.** During a database test on 11 December 2026, an answer's source list printed a
   quote from the approved file of the UHC step therapy policy, a held-out source. It was not looked for and not used.

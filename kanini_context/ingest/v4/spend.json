@@ -1,39 +1,39 @@
 {
   "about": "Running spend of the v4 ingestion runs (OpenRouter only), across runs: the cost OpenRouter reports per response (usage.cost), else the listed price.",
-  "openrouter_usd": 30.628199,
+  "openrouter_usd": 33.509163,
   "azure_usd": 0.0,
   "by_model": {
     "openrouter:anthropic/claude-opus-5.5": {
-      "calls": 367,
-      "in": 6078662,
-      "out": 654919,
-      "usd": 24.305495
+      "calls": 411,
+      "in": 6983042,
+      "out": 748852,
+      "usd": 27.042699
     },
     "openrouter:anthropic/claude-sonnet-5.5": {
-      "calls": 468,
-      "in": 1331987,
-      "out": 365873,
-      "usd": 6.322704
+      "calls": 482,
+      "in": 1361372,
+      "out": 374372,
+      "usd": 6.466464
     }
   },
   "by_part": {
     "openrouter:anthropic/claude-opus-5.5:mark": {
-      "calls": 81,
-      "in": 1089667,
-      "out": 250895,
-      "usd": 10.350273
+      "calls": 90,
+      "in": 1308292,
+      "out": 302654,
+      "usd": 11.825164
     },
     "openrouter:anthropic/claude-opus-5.5:draft": {
-      "calls": 286,
-      "in": 4988995,
-      "out": 404024,
-      "usd": 13.955222
+      "calls": 321,
+      "in": 5674750,
+      "out": 446198,
+      "usd": 15.217535
     },
     "openrouter:anthropic/claude-sonnet-5.5:break": {
-      "calls": 468,
-      "in": 1331987,
-      "out": 365873,
-      "usd": 6.322704
+      "calls": 482,
+      "in": 1361372,
+      "out": 374372,
+      "usd": 6.466464
     }
   },
   "by_run": {
@@ -144,17 +144,35 @@
       "in": 184943,
       "out": 46895,
       "usd": 0.838836
+    },
+    "held-1": {
+      "calls": 20,
+      "in": 327970,
+      "out": 33290,
+      "usd": 1.17217
+    },
+    "held-2": {
+      "calls": 19,
+      "in": 299471,
+      "out": 33904,
+      "usd": 0.843253
+    },
+    "held-3": {
+      "calls": 19,
+      "in": 306324,
+      "out": 35238,
+      "usd": 0.865541
     }
   },
-  "calls": 835,
-  "updated": "2026-12-11T12:22:48",
+  "calls": 893,
+  "updated": "2026-12-14T09:42:21",
   "cache_tokens": {
     "anthropic/claude-opus-5.5:mark": {
-      "cached_in": 0,
-      "cache_write_in": 973705
+      "cached_in": 131754,
+      "cache_write_in": 1039582
     },
     "anthropic/claude-opus-5.5:draft": {
-      "cached_in": 3842828,
+      "cached_in": 4454455,
       "cache_write_in": 521489
     },
     "anthropic/claude-sonnet-5.5:break": {
