@@ -1,5 +1,7 @@
 # Ingestion agent v4: development log
 
+Paused after the held-out run on 14 December 2026; next step if resumed: table extraction (UHC J1439), tested on a new held-out set with approved files written first.
+
 Prepared by NANDHU S K.
 
 Development set only (kanini_context/eval/split.json). At most three rounds. Held-out documents are not opened while
