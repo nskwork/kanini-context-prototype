@@ -34,7 +34,7 @@ from pathlib import Path
 
 import jsonschema
 
-from .pdftext import RAW, locate_text, normalise, pages
+from .pdftext import RAW, locate_text, normalise, pages, pdftotext_pages
 from kanini_context.ingest import scope as scope_list   # the scope list and the whole-document scan (drafts only)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,6 +134,12 @@ def check_quote(rep: Report, file_name: str, locator: dict, quote: str, what: st
     """The quote must be in the located text. Returns the located text (normalised)."""
     located = normalise(locate_text(file_name, locator))
     if normalise(quote) in located:
+        return located
+    # the second reader: a quote passes if it is on the located page as pdftotext reads it (pdfplumber can drop or
+    # misplace a word, as on page 10 of the saved A58982 article)
+    second = pdftotext_pages(file_name)
+    pg = locator.get("page")
+    if second and pg and 0 < pg <= len(second) and normalise(quote) in normalise(second[pg - 1]):
         return located
     elsewhere = [i + 1 for i, t in enumerate(pages(file_name)) if normalise(quote) in normalise(t)]
     hint = f" (found on page {elsewhere})" if elsewhere else " (not found anywhere in the document)"

@@ -37,6 +37,12 @@ def changed_copy(monkeypatch):
         return [pdftext.normalise(t).replace(OLD, NEW) for t in real(FILE)] if f == name else real(f)
     for mod in (pdftext, checks, metadata, up):
         monkeypatch.setattr(mod, "pages", fake)
+    real2 = pdftext.pdftotext_pages   # the second PDF reader sees the same changed text
+
+    def fake2(f):
+        return [pdftext.normalise(t).replace(OLD, NEW) for t in real2(FILE)] if f == name else real2(f)
+    for mod in (pdftext, checks):
+        monkeypatch.setattr(mod, "pdftotext_pages", fake2)
     yield name
     (pdftext.RAW / name).unlink()
 

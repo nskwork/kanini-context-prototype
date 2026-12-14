@@ -26,6 +26,28 @@ _DASHES = dict.fromkeys(map(ord, "‐‑‒–—−"), "-")
 _QUOTES = {ord("‘"): "'", ord("’"): "'", ord("“"): '"', ord("”"): '"', ord(" "): " "}
 
 
+def pdftotext_pages(file_name: str) -> list[str]:
+    """Every page as a second reader, pdftotext (Poppler or Xpdf, its default reading-order mode), reads it. Used to
+    catch words the first reader (pdfplumber) loses. An empty list when pdftotext is not installed. Cached on disk."""
+    import shutil
+    import subprocess
+    exe = shutil.which("pdftotext")
+    src = RAW / file_name
+    if not exe or not src.exists():
+        return []
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache = CACHE / f"{file_name}.pdftotext.pages.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    if cache.exists() and cache.stat().st_mtime >= src.stat().st_mtime:
+        return json.loads(cache.read_text(encoding="utf-8"))
+    out = subprocess.run([exe, "-enc", "UTF-8", str(src), "-"], capture_output=True).stdout.decode("utf-8", "replace")
+    pp = out.split("\f")
+    if pp and not pp[-1].strip():
+        pp = pp[:-1]
+    cache.write_text(json.dumps(pp, ensure_ascii=False), encoding="utf-8")
+    return pp
+
+
 def normalise(text: str) -> str:
     text = text.translate(_DASHES).translate(_QUOTES)
     text = text.replace("≤", "<=").replace("≥", ">=")

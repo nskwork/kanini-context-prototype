@@ -111,6 +111,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--by", required=True, action="append", help="the approver's name; give it twice for two people approving together")
     ap.add_argument("--yes", action="store_true", help="approve without asking (only after reading the files)")
     args = ap.parse_args(argv)
+    import shutil
+    if not shutil.which("pdftotext"):
+        # the quote check reads every PDF page with two readers; with one reader a quote that pdfplumber misreads fails
+        # (or a misread passes unseen), so approval stops here instead of checking with one reader
+        print("second reader not available: pdftotext is not on PATH, so the quote check would read PDFs with one "
+              "reader only. Nothing was approved. Add the folder that holds pdftotext.exe (for Git for Windows: "
+              "C:\\Program Files\\Git\\ucrt64\\bin) to PATH and run again.")
+        return 2
     approved = 0
     for p in args.files or sorted(RULES.glob("*.json")):
         rep = check_file(p)

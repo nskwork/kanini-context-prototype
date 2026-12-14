@@ -116,7 +116,7 @@
       },
       "payload": {
         "required": true,
-        "submit_via": "Prior Authorization and Notification tool, Specialty Pharmacy"
+        "submit_via": "Prior Authorization and Notification tool, phone"
       },
       "basis": "stated",
       "not_stated": [
@@ -164,7 +164,7 @@
       ],
       "payload": {
         "required": true,
-        "submit_via": "Prior Authorization and Notification tool"
+        "submit_via": "Prior Authorization and Notification tool, phone"
       },
       "basis": "interpreted",
       "mapping_confidence": 0.85,
@@ -255,13 +255,13 @@
       "NANDHU S K"
     ],
     "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
-    "reviewed_at": "2026-11-17",
+    "reviewed_at": "2026-12-11",
     "approvals": [
       {
         "by": "NANDHU S K",
-        "at": "2026-11-17"
+        "at": "2026-12-11"
       }
     ],
-    "reviewed_sha": "187dd11d9e133974a0e414b152c8ea1da9d06b940fd6cf3331d3d46fdc37e45e"
+    "reviewed_sha": "b3e28ba0a7d9401828ce68ad14f3399a82578385b5a16ec0ff65c38f5f46e0a9"
   }
 }

@@ -1,0 +1,119 @@
+{
+ "frozen_at": "2026-12-11T11:42:56",
+ "after_round": "dev-r3",
+ "code": {
+  "code_hash": "93149fd29d5c2a80",
+  "git_commit": "ad5cb31d1eaeec547dd35d0f2dbba3bf75a12c7a",
+  "v4_uncommitted_changes": true
+ },
+ "files": {
+  "kanini_context/ingest/v4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kanini_context/ingest/v4/breaker.py": "5ad336065b8c0b28b9e3e31e7966b4a13006058241b38f19aa7231903501dec8",
+  "kanini_context/ingest/v4/checks.py": "d0ab3726118a1ea741d9ece04fced09594b1fd5af9ac39e58e29f8c864f7525f",
+  "kanini_context/ingest/v4/client.py": "a28bd4a7f8233c983b8dfbcaf9727d6d43339135804cd77d628aec3081347f54",
+  "kanini_context/ingest/v4/draft.py": "124cbc0b2e639f3dc6198d3b96c335c20a83ea3ee3e443412944ca3041af9046",
+  "kanini_context/ingest/v4/leakguard.py": "14a908a2bd215e8d6d25693747fdec845352f4c5298bd8271879e6342495ff28",
+  "kanini_context/ingest/v4/mark.py": "8779187dedb7be2cc7fec5331f711367a9baaaa99865804a5af058f2acdb9e6e",
+  "kanini_context/ingest/v4/readers.py": "b962da0bc0d2c6555cdf9c5cfe59a4e9f1d2d837f5685e50d92b07f0007bd838",
+  "kanini_context/ingest/v4/review.py": "4f9e4285a542a1514988570e9a6b63d4d2287139e8a72ff2f8f534669b6de8be",
+  "kanini_context/ingest/v4/run.py": "7a60c08e576643fdaa8046977c0f54450cf2c3f3741bcb67e6fc7aa0cc10fc63",
+  "kanini_context/ingest/v4/sources.py": "2cf3779656c8488760c3672589e21f26b32d49f69834f58dabebedff475aa496",
+  "kanini_context/ingest/v4/tree.py": "b6f2ebea08a130fb2f94fa4402ed18a1e8901871cb9a40b178e62c8820fb44e4",
+  "kanini_context/ingest/scope.json": "45b8b576cb2183ba332699deb5925b7d749b440fdac3cd914ab8c9720a50da12",
+  "kanini_context/ingest/compiler.py": "caa95b58c88b897f7a34f99f92dcd17a22d99a03568cbd7e8959bb0cbf16dc08",
+  "kanini_context/ingest/metadata.py": "8cae35df0a8e9fa0624d86e5f9bf18e17d2183e3784a9670663da3bbe5efec70",
+  "kanini_context/ingest/leak.py": "b7d35d52a124845b2680a720cffa6f872b3b04f7ca8c580e17907860fd67d9be",
+  "kanini_context/ingest/v3/phrases.py": "fad4b375072781d981a59377fb64a14250c5b058d05f478969314986e2597a5a",
+  "kanini_context/ingest/v3/fill.py": "dbda910574a21a2e14a577422ac374471d52c8d12497c2362d42bd9dd9bbcc3b",
+  "kanini_context/ingest/v3/segment.py": "173a4cc7c5a7b1ed44aa025a9532ba10251de82c66d874217d55f6e6ebdd0e58",
+  "kanini_context/ingest/v3/checks.py": "d0089b26781e9d8b3314337aef26b2aa2b13227aeb33c7488ef0c2afb26a9927",
+  "kanini_context/curation/checks.py": "5cb8e82eeea5253ed70c98a7c60468043d96f09be67408a40501bd4df3c3fc84",
+  "kanini_context/curation/pdftext.py": "986d133a39540abd8e3a8a619cacc4d91a6868fd225cf98b65472be43a782295",
+  "kanini_context/eval/golden.py": "df8fca66bb41d2fe37949aaf6f546b9ed4c9da2f0e1c803e6931042e012e8a81",
+  "kanini_context/eval/plant.py": "67618415302395dd62ee08d6f25b50071f3e6ea78404ed2f9c5e2d92efbb82b0"
+ },
+ "tree_version": "v4-tree-5",
+ "models": {
+  "extractor": {
+   "id": "anthropic/claude-opus-5.5",
+   "routes": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "temperature": 0,
+   "thinking": false
+  },
+  "checker": {
+   "id": "anthropic/claude-sonnet-5.5",
+   "routes": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "temperature": 0,
+   "thinking": false,
+   "why": "every GPT-6.2 route failed the zero data retention filter on this key (10 December 2026)"
+  },
+  "provider_preferences": {
+   "data_collection": "deny",
+   "zdr": true,
+   "only": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "order": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "allow_fallbacks": true
+  }
+ },
+ "parser": "pdftext",
+ "week_stop_usd": 45.0,
+ "note": "Final freeze before the held-out run: a rule whose cited passages are all background or evidence (not marked as a rule source, under an evidence or bibliography heading, or worded as a study or guideline summary) is flagged; planted kind background_source.",
+ "previous_code_hash": "19df7a520b7c5e7f",
+ "previous_frozen_at": "2026-12-11T10:48:16",
+ "refrozen": [
+  {
+   "from": "3b548b423f13972f",
+   "to": "0f23b1422d0e4a0f",
+   "at": "2026-12-10T13:25:14",
+   "note": "Re-freeze before any held-out run, approved by the owner: duplicate-test check (new planted kind duplicate_tests); calibration guard allows only the one development rule under check."
+  },
+  {
+   "from": "0f23b1422d0e4a0f",
+   "to": "0f23b1422d0e4a0f",
+   "at": "2026-12-10T14:24:16",
+   "note": "Calibration tool fix (plant.py only): the checker is shown the whole list or section that holds the matched passage, or the approved rule's page and section when the quote matches no node (recorded as a fallback). Pipeline files and their hash unchanged."
+  },
+  {
+   "from": "0f23b1422d0e4a0f",
+   "to": "0ce81315faab55a7",
+   "at": "2026-12-10T14:42:45",
+   "note": "Re-freeze before any held-out run: a table that runs over several pages keeps its later pages (every attachment of a row kept as a cell node placed on its own page; tree v4-tree-3); a page with text and no node is flagged. Pipeline hash changes, so the earlier stability runs no longer describe the frozen code."
+  },
+  {
+   "from": "0ce81315faab55a7",
+   "to": "39b42d08e77dfcd8",
+   "at": "2026-12-11T09:58:29",
+   "note": "Re-freeze before any held-out run: every PDF page read by two readers (pdfplumber and pdftotext); where their letters differ in running text the tree takes pdftotext's words, and every page where they disagree is flagged; the curation quote check accepts a quote on the page as pdftotext reads it. Tree v4-tree-4."
+  },
+  {
+   "from": "39b42d08e77dfcd8",
+   "to": "39b42d08e77dfcd8",
+   "at": "2026-12-11T10:18:52",
+   "note": "Scorer only (golden.py): a sample value made for a present test of an element ('on file') no longer crashes a numeric test of the same element; it counts as unknown. Found scoring dev-stab4. Pipeline code hash unchanged."
+  },
+  {
+   "from": "39b42d08e77dfcd8",
+   "to": "19df7a520b7c5e7f",
+   "at": "2026-12-11T10:48:16",
+   "note": "Table cell boundaries (UHC PA list, a development document): a how-to-obtain paragraph after a code list is a cell of its own in the same row; a cell no longer begins with words copied from, or the end of a sentence of, the cell before. Tree v4-tree-5."
+  },
+  {
+   "from": "19df7a520b7c5e7f",
+   "to": "93149fd29d5c2a80",
+   "at": "2026-12-11T11:42:56",
+   "note": "Final freeze before the held-out run: a rule whose cited passages are all background or evidence (not marked as a rule source, under an evidence or bibliography heading, or worded as a study or guideline summary) is flagged; planted kind background_source."
+  }
+ ]
+}

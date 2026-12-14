@@ -88,7 +88,10 @@ def _item_state(it: dict, facts: dict, as_of: dt.date, req_type: str) -> str:
             lim = lim.get(str(facts.get(t.get("by"))))
             if lim is None:
                 return "unknown"
-        a, b = float(v), float(lim)
+        try:
+            a, b = float(v), float(lim)
+        except (TypeError, ValueError):   # a sample value made for another test of the same element ("on file")
+            return "unknown"
         return "met" if {"lt": a < b, "lte": a <= b, "gt": a > b, "gte": a >= b}[op] else "not_met"
     if op == "present":
         if it.get("lookback"):
@@ -742,7 +745,14 @@ def pipeline_version() -> dict:
                                     capture_output=True, text=True).stdout.strip())
     except Exception:
         commit, dirty = None, None
-    return {"code_hash": h.hexdigest()[:16], "git_commit": commit, "v3_uncommitted_changes": dirty}
+    out = {"code_hash": h.hexdigest()[:16], "git_commit": commit, "v3_uncommitted_changes": dirty}
+    try:   # the v4 pipeline's own hash (its code and the shared files it reads)
+        from kanini_context.ingest.v4.run import code_version
+        v4 = code_version()
+        out["v4_code_hash"], out["v4_uncommitted_changes"] = v4["code_hash"], v4["v4_uncommitted_changes"]
+    except Exception:
+        pass
+    return out
 
 
 def disputed(sid: str, errors: list[dict]) -> list[dict]:
@@ -838,7 +848,7 @@ def score_candidates(folder: Path, final: bool = False) -> list[dict]:
         if "errors" in res:
             res["gold_disputed_errors"] = disputed(p.stem, res["errors"]) or disputed(sid, res["errors"])
         rv = cand.get("review") or {}
-        if rv.get("pipeline") == "v3":
+        if rv.get("pipeline") in ("v3", "v4"):
             # v3: "passes everything" also needs both cross-checks and no flag on the rule; errors on flagged rules
             # reach the approver with a flag, so they are not counted in the safety number
             res.update(v3_safety(cand, res, approved))
