@@ -39,7 +39,17 @@
         "page": 23,
         "found_in": "Related Local Coverage Documents"
       }
-    ]
+    ],
+    "structured": {
+      "file": "structured/2026-12-10/mcd-lcd-l39237-v13.json",
+      "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_lcd.zip",
+      "sha256": "b84fc3ca40d25e50f918b51b3f193b1781fd2c2e2055bb8837c037b6f0e3dfb2",
+      "bytes": 86694,
+      "fetched_at": "2026-12-10T10:12:53-06:00",
+      "format": "mcd_csv_rows",
+      "version": "13",
+      "download_sha256": "7358e837128445d5edd1340abb45f3abd86dc61bde73d88d28f3cbc1ed8c3a19"
+    }
   },
   {
     "source_id": "mcd-article-a58982",
@@ -82,7 +92,17 @@
         "page": 97,
         "found_in": "Related National Coverage Documents"
       }
-    ]
+    ],
+    "structured": {
+      "file": "structured/2026-12-10/mcd-article-a58982-v21.json",
+      "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_article.zip",
+      "sha256": "c834134c5437ac39e90463abff03b77ca0acd0221a22bc2b23d6d2932c4f2bc6",
+      "bytes": 441105,
+      "fetched_at": "2026-12-10T10:12:56-06:00",
+      "format": "mcd_csv_rows",
+      "version": "21",
+      "download_sha256": "1983fc5740efbf3dd092f937462487d85e996466cb5238cbb335d9b96ff15406"
+    }
   },
   {
     "source_id": "mcd-lcd-l34356",
@@ -124,7 +144,17 @@
         "page": 26,
         "found_in": "Related Local Coverage Documents"
       }
-    ]
+    ],
+    "structured": {
+      "file": "structured/2026-12-10/mcd-lcd-l34356-v35.json",
+      "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_lcd.zip",
+      "sha256": "e5dae095cc7941b014026e8b64cf9443fd74b05e8aad42113a7da783c242231e",
+      "bytes": 34981,
+      "fetched_at": "2026-12-10T10:12:54-06:00",
+      "format": "mcd_csv_rows",
+      "version": "35",
+      "download_sha256": "7358e837128445d5edd1340abb45f3abd86dc61bde73d88d28f3cbc1ed8c3a19"
+    }
   },
   {
     "source_id": "mcd-article-a56462",
@@ -160,7 +190,17 @@
         "page": 71,
         "found_in": "Related Local Coverage Documents"
       }
-    ]
+    ],
+    "structured": {
+      "file": "structured/2026-12-10/mcd-article-a56462-v38.json",
+      "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_article.zip",
+      "sha256": "88e4bc7f8c2581fdb85e1383ab36109652030826e9e1be8d70caf6f685285118",
+      "bytes": 480859,
+      "fetched_at": "2026-12-10T10:12:59-06:00",
+      "format": "mcd_csv_rows",
+      "version": "38",
+      "download_sha256": "1983fc5740efbf3dd092f937462487d85e996466cb5238cbb335d9b96ff15406"
+    }
   },
   {
     "source_id": "uhc-ma-pa-list",
@@ -235,7 +275,16 @@
       }
     ],
     "sha256": "6023ce79ec41befabd83022617bc9af402485f568f90743e649369334798d3db",
-    "bytes": 62210
+    "bytes": 62210,
+    "structured": {
+      "file": "structured/2026-12-10/ecfr-42-422.568-2026-11-09.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-09/title-42.xml?part=422&section=422.568",
+      "sha256": "53dc0369eade0f4fdf49c05e5236cfc68b6bfc6e1d81702a3b096a71c89e8dff",
+      "bytes": 7772,
+      "fetched_at": "2026-12-10T10:12:47-06:00",
+      "format": "ecfr_xml",
+      "version": "eCFR as of 2026-11-09"
+    }
   },
   {
     "source_id": "cfr-42-422-572",
@@ -258,7 +307,16 @@
     ],
     "open_question": "replace with an eCFR export (up to date as of a stated date), as for 422.568",
     "sha256": "163e839e8da8ab938c7d78fade6910743a7b886f27f139130af25e73e4ca2182",
-    "bytes": 199533
+    "bytes": 199533,
+    "structured": {
+      "file": "structured/2026-12-10/ecfr-42-422.572-2026-11-12.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-12/title-42.xml?part=422&section=422.572",
+      "sha256": "6823ccf5ed7d9fd57521de071552b9b4bb953214c4bea7c3f78d6dc157a33070",
+      "bytes": 4595,
+      "fetched_at": "2026-12-10T10:12:52-06:00",
+      "format": "ecfr_xml",
+      "version": "eCFR as of 2026-11-12"
+    }
   },
   {
     "source_id": "cms-wiser-factsheet",
