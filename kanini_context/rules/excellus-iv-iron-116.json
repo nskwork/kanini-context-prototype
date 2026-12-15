@@ -1,0 +1,276 @@
+{
+  "source_id": "excellus-iv-iron-116",
+  "authority": {
+    "key": "EXCELLUS-PHARMACY-116",
+    "kind": "payer_policy",
+    "issuer": "excellus",
+    "layer": "T3",
+    "citation": "Excellus PHARMACY-116",
+    "title": "Excellus BCBS Pharmacy Management Drug Policy: Intravenous Iron Replacement Products (PHARMACY-116)"
+  },
+  "edition": {
+    "label": "PHARMACY-116, last review 2026-09-14",
+    "valid_from_basis": "stated",
+    "valid_from": "2026-09-14",
+    "locator": {
+      "page": 1,
+      "section": "Policy header"
+    },
+    "quote": "LAST REVIEW DATE: 09/14/2026"
+  },
+  "bindings": [
+    {
+      "plan": "excellus-ma",
+      "program": "medicare_advantage",
+      "jurisdiction": "NY",
+      "item_scope": "drugs",
+      "note": "Excellus BCBS Medicare Advantage and D-SNP plans. For Medicare Advantage, an applicable NCD or LCD sets the criteria where one exists, and step therapy may be added (Policy Guidelines 4). The commercial, exchange, Essential Plan, Child Health Plus and Medicaid/HARP lines are outside the pack"
+    }
+  ],
+  "rules": [
+    {
+      "rule_key": "kc:rule/J1439/excellus-ma-pa",
+      "rule_kind": "approval_required",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicare_advantage",
+        "payer": "excellus"
+      },
+      "conditions": [],
+      "payload": {
+        "required": true,
+        "applies_to": "initial"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 4,
+        "section": "Policy",
+        "item": "Injectafer and generic ferric carboxymaltose"
+      },
+      "quote": "Prior Authorization applies to new starts only for the Medicare Advantage and D-SNP lines of business.",
+      "extracted_by": "llm_assisted"
+    },
+    {
+      "rule_key": "kc:rule/J1439/excellus-ma-ndd-ckd",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicare_advantage",
+        "payer": "excellus"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "indication": "Iron deficiency anemia with non-dialysis dependent chronic kidney disease, adults (criterion 1.b.ii)",
+        "not_modelled": [
+          "Serum ferritin of 100 ng/mL or less, or 300 ng/mL or less with TSAT 30% or less, is written as ferritin 300 or less and (ferritin 100 or less or TSAT 30% or less), which means the same",
+          "Adults only; age is not a registered fact",
+          "Not for any non-FDA approved indication; initial approval 6 months, recertification 1 year"
+        ]
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 5,
+        "section": "Policy",
+        "item": "1.b.ii"
+      },
+      "quote": "ii. With a diagnosis of non-dialysis dependent chronic kidney disease (NDD-CKD) in adult patients defined as: 1. Hemoglobin ≤ 11.5 g/dL AND 2. Serum ferritin a. ≤ 100 ng/mL OR b. ≤ 300 ng/mL and TSAT ≤ 30%",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "lte",
+            "value": 11.5,
+            "unit": "g/dL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "all",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "lte",
+            "value": 300,
+            "unit": "ng/mL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 3,
+          "logic": "any",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "lte",
+            "value": 100,
+            "unit": "ng/mL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 3,
+          "logic": "any",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "lte",
+            "value": 30,
+            "unit": "%"
+          },
+          "when": "initial"
+        }
+      ]
+    },
+    {
+      "rule_key": "kc:rule/J1439/excellus-ma-ida",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicare_advantage",
+        "payer": "excellus"
+      },
+      "conditions": [],
+      "payload": {
+        "logic": "all",
+        "indication": "Iron deficiency anemia without chronic kidney disease, adults (criterion 1.b.i, without acute or chronic inflammatory conditions)",
+        "not_modelled": [
+          "The policy states no length of oral iron trial; the registered element for an unsatisfactory response says 30 days",
+          "With acute or chronic inflammatory conditions the limits are ferritin under 100 ng/mL, or 100 to 300 ng/mL with TSAT under 20%; inflammation is not a registered fact",
+          "Limits for patients 12 years of age or younger (ferritin under 15 µg/L with age-specific hemoglobin limits); age is not a registered fact",
+          "Not for any non-FDA approved indication; initial approval 6 months, recertification 1 year"
+        ]
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 5,
+        "section": "Policy",
+        "item": "1.b.i.2.c"
+      },
+      "quote": "c. For adults and pediatric patients > 12 years of age without acute or chronic inflammatory conditions: i. Serum ferritin < 30 ng/mL OR ii. Transferrin saturation (TSAT) < 20%",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "any",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "lt",
+            "value": 30,
+            "unit": "ng/mL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 1,
+          "logic": "any",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "lt",
+            "value": 20,
+            "unit": "%"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "KCDE|oral-iron-30d-inadequate",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "KCDE|oral-iron-intolerance",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "KCDE|oral-iron-not-appropriate",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        }
+      ],
+      "quote_continued": {
+        "page": 4,
+        "section": "Policy",
+        "item": "1.b.i.1",
+        "quote": "1. Must have an unsatisfactory response, intolerance, or contraindication to oral iron administration"
+      }
+    },
+    {
+      "rule_key": "kc:rule/J1439/excellus-ma-records",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "code": "HCPCS|J1439"
+      },
+      "scope": {
+        "program": "medicare_advantage",
+        "payer": "excellus"
+      },
+      "conditions": [],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Recertification: documentation of positive response to treatment (tested). Not modelled as tests: every request needs a medical reason why Feraheme (ferumoxytol) cannot be used, except patients under 18 and adults with NYHA class II or III heart failure with LVEF under 45%; clinical documentation must be submitted for each request (Policy Guidelines 5)"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 5,
+        "section": "Policy",
+        "item": "5"
+      },
+      "quote": "Recertifications will be approved for 1 year at a time and will require documentation of positive response to treatment.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|iron-labs-improved",
+          "test": {
+            "op": "present"
+          },
+          "when": "continuation"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "drafted_by": "AI-assisted draft from the saved copy, 2026-12-15",
+    "reviewed_by": [
+      "NANDHU S K"
+    ],
+    "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
+    "approvals": [
+      {
+        "by": "NANDHU S K",
+        "at": "2026-12-15"
+      }
+    ],
+    "reviewed_at": "2026-12-15",
+    "reviewed_sha": "288d093bcab186e7b102859130e8d7434262da807c25530d5f7110d729aa4790"
+  }
+}

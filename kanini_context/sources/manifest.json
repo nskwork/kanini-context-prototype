@@ -522,7 +522,16 @@
     "access_method": "manual_upload",
     "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=38966",
     "license_class": "public",
-    "open_question": "Which version is in effect: the sister LCD L38972 has a revision effective 2026-02-05. Print the version shown as currently in effect"
+    "sha256": "19ad1b9a0f6a54b9c7514f2eb28ad07cc77cf1de5d02d0d5315ce94f2fe15aa3",
+    "bytes": 168052,
+    "retrieved_at": "2026-12-15T12:30:58-06:00",
+    "checks": [
+      {
+        "at": "2026-12-15T12:30:58-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
   },
   {
     "source_id": "caresource-oh-iv-iron",
@@ -607,5 +616,68 @@
       }
     ],
     "edition": "2026-12-01"
+  },
+  {
+    "source_id": "mcd-lcd-l40334",
+    "file": "LCD-L40334-v3.pdf",
+    "title": "LCD L40334 Erythropoiesis Stimulating Agents (Wellpoint Federal, A/B Jurisdictions 6 and K)",
+    "publisher": "Wellpoint Federal (Medicare Coverage Database)",
+    "source_class": "medicare_policy",
+    "access_method": "manual_upload",
+    "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=40334&ver=3",
+    "license_class": "public",
+    "edition": "Revision effective 2026-07-15 (version 3)",
+    "sha256": "9a941027eebce8d3eb486e864303b683e4235156e95e303300cbbc0639f1be6b",
+    "bytes": 248087,
+    "retrieved_at": "2026-12-15T12:30:58-06:00",
+    "checks": [
+      {
+        "at": "2026-12-15T12:30:58-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
+  },
+  {
+    "source_id": "chpw-epoetin-pm136",
+    "file": "chpw-epoetin-pm136.pdf",
+    "title": "Community Health Plan of Washington: Epoetin Products Clinical Coverage Criteria (PM136)",
+    "publisher": "Community Health Plan of Washington",
+    "source_class": "payer_policy",
+    "access_method": "manual_upload",
+    "url": "",
+    "license_class": "public",
+    "edition": "Last approval 2026-05-15",
+    "sha256": "742db99e9e0192efc59286d940b1c3131041cc778fee8100f3727377e8461bc6",
+    "bytes": 350452,
+    "retrieved_at": "2026-12-15T12:30:58-06:00",
+    "checks": [
+      {
+        "at": "2026-12-15T12:30:58-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
+  },
+  {
+    "source_id": "excellus-iv-iron-116",
+    "file": "excellus-iv-iron-pharmacy-116.pdf",
+    "title": "Excellus BCBS Pharmacy Management Drug Policy: Intravenous Iron Replacement Products (PHARMACY-116)",
+    "publisher": "Excellus BlueCross BlueShield",
+    "source_class": "payer_policy",
+    "access_method": "manual_upload",
+    "url": "",
+    "license_class": "public",
+    "edition": "Last review 2026-09-14",
+    "sha256": "629de34e3e8abc5d345d5f850eae5792f904bf753a158ed325e64fdb30709c81",
+    "bytes": 302876,
+    "retrieved_at": "2026-12-15T12:30:58-06:00",
+    "checks": [
+      {
+        "at": "2026-12-15T12:30:58-06:00",
+        "ok": true,
+        "note": "saved copy recorded"
+      }
+    ]
   }
 ]

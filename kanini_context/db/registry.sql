@@ -175,3 +175,26 @@ INSERT INTO kc_client.sync_limit VALUES
  ('payer_list','48 hours','7 days'), ('payer_policy','48 hours','7 days'),
  ('federal','14 days','30 days'), ('medicare_policy','14 days','30 days'),
  ('state','14 days','30 days'), ('code_set','14 days','30 days'), ('interface','48 hours','7 days');
+
+-- Held-out set (15 December 2026): payers, plans and places named by the three held-out rule files.
+INSERT INTO kc_core.payer (entity_id, legal_name, short_name) VALUES
+ (kc_core.eid('payer','chpw'),'Community Health Plan of Washington','CHPW'),
+ (kc_core.eid('payer','excellus'),'Excellus BlueCross BlueShield','Excellus BCBS');
+INSERT INTO kc_core.jurisdiction VALUES
+ (kc_core.eid('jurisdiction','J6'),'mac_ab','J6','Medicare A/B Jurisdiction 6','Wellpoint Federal'),
+ (kc_core.eid('jurisdiction','JK'),'mac_ab','JK','Medicare A/B Jurisdiction K','Wellpoint Federal');
+INSERT INTO kc_core.jurisdiction
+SELECT kc_core.eid('jurisdiction', s), 'state', s, n, NULL FROM (VALUES
+ ('MN','Minnesota'),('WI','Wisconsin'),('CT','Connecticut'),('ME','Maine'),('MA','Massachusetts'),
+ ('NH','New Hampshire'),('RI','Rhode Island'),('VT','Vermont')) t(s, n);
+-- Which state sits in which A/B region: from the Contractor Information table of L40334.
+INSERT INTO kc_core.edge (relation_type, from_id, to_id, valid)
+SELECT 'within', kc_core.eid('jurisdiction', s), kc_core.eid('jurisdiction', r), '[2026-04-01,)' FROM (VALUES
+ ('IL','J6'),('MN','J6'),('WI','J6'),('CT','JK'),('NY','JK'),('ME','JK'),('MA','JK'),('NH','JK'),('RI','JK'),('VT','JK')) t(s, r);
+-- Plans. Each start is set to the edition date of the policy the pack holds, not the plan's own start.
+INSERT INTO kc_core.plan (entity_id, payer_id, program_id, external_id, plan_type, valid) VALUES
+ (kc_core.eid('plan','chpw-ma'), kc_core.eid('payer','chpw'), kc_core.prog('medicare_advantage'),
+  NULL, 'CHPW Medicare Advantage and Special Needs Plans', '[2026-05-15,)'),
+ (kc_core.eid('plan','excellus-ma'), kc_core.eid('payer','excellus'), kc_core.prog('medicare_advantage'),
+  NULL, 'Excellus BCBS Medicare Advantage and D-SNP', '[2026-09-14,)');
+

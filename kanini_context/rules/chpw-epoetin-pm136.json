@@ -1,0 +1,159 @@
+{
+  "source_id": "chpw-epoetin-pm136",
+  "authority": {
+    "key": "CHPW-PM136",
+    "kind": "payer_policy",
+    "issuer": "chpw",
+    "layer": "T3",
+    "citation": "CHPW PM136",
+    "title": "Community Health Plan of Washington: Epoetin Products Clinical Coverage Criteria (PM136)"
+  },
+  "edition": {
+    "label": "PM136, last approval 2026-05-15",
+    "valid_from_basis": "stated",
+    "valid_from": "2026-05-15",
+    "locator": {
+      "page": 1,
+      "section": "Policy header, Last Approval"
+    },
+    "quote": "05/15/2026"
+  },
+  "bindings": [
+    {
+      "plan": "chpw-ma",
+      "program": "medicare_advantage",
+      "jurisdiction": "WA",
+      "item_scope": "drugs",
+      "note": "CHPW's Medicare Advantage and Special Needs Plans; the policy's Cascade Select and Medicare criteria apply to them. The Medicaid (Apple Health) and Cascade Select lines are outside the pack"
+    }
+  ],
+  "rules": [
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/chpw-ma",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "scope": {
+        "program": "medicare_advantage",
+        "payer": "chpw"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "indication": "Anemia in patients with chronic kidney disease who are not on dialysis (Cascade Select and Medicare criteria 2)",
+        "not_modelled": [
+          "The policy covers epoetin alfa products (Epogen, Procrit, Retacrit) and Mircera; Aranesp is listed only as a preferred product",
+          "Patients under 18 (Epogen, Procrit, Retacrit only): initial hemoglobin limit is 11.0 g/dL or less; age is not a registered fact",
+          "Initial and continuation: the patient is currently receiving iron therapy, or has adequate iron stores according to the prescriber",
+          "Non-preferred products (Epogen, Mircera): tried one of Aranesp, Procrit or Retacrit and cannot continue it because of an inactive-ingredient difference, or for Medicare patients, current use or use within the past 365 days",
+          "Approved for 1 year; epoetin dosing equivalent to 60,000 units or less a month; Mircera dosing limits"
+        ]
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 4,
+        "section": "Cascade Select and Medicare Criteria",
+        "item": "2. Anemia in Patients with Chronic Kidney Disease (CKD) who are not on dialysis"
+      },
+      "quote": "A) Initial Therapy. Approve if the patient meets the following criteria (i, ii, and iii): i. The patient meets one of the following (a or b): a) For Epogen, Procrit, Retacrit, and Mircera. The patient is ≥ 18 years of age with a hemoglobin < 10.0 g/dL",
+      "quote_continued": {
+        "page": 4,
+        "section": "Cascade Select and Medicare Criteria",
+        "item": "2. B) Patient is currently receiving an erythropoiesis-stimulating agent (ESA)",
+        "quote": "i. Patient has a hemoglobin ≤ 12.0 g/dL; AND"
+      },
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "lt",
+            "value": 10,
+            "unit": "g/dL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "all",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "lte",
+            "value": 12,
+            "unit": "g/dL"
+          },
+          "when": "continuation"
+        }
+      ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/chpw-ma-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "scope": {
+        "program": "medicare_advantage",
+        "payer": "chpw"
+      },
+      "conditions": [],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Documentation for every epoetin alfa review. Not modelled as tests: diagnosis, labs and diagnostics, current and past medication list, duration requested, initial or extended approval, age, and the specialist when one is indicated (notes from history, physical examination and relevant specialty consultation)"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 1,
+        "section": "Required Clinical Documentation for Review"
+      },
+      "quote": "Documentation required to determine medical necessity for Epoetin alfa History and/or physical examination notes and relevant specialty consultation notes that address the problem and need for the service: -Diagnosis -Labs/Diagnostics -Medication list (current and past) - Dosing and duration requested -Weight -Initial/Extended approval -Age -Prescribed by or in consultation with a specialist, when indicated.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|esa-dose-and-route",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "drafted_by": "AI-assisted draft from the saved copy, 2026-12-15",
+    "reviewed_by": [
+      "NANDHU S K"
+    ],
+    "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
+    "approvals": [
+      {
+        "by": "NANDHU S K",
+        "at": "2026-12-15"
+      }
+    ],
+    "reviewed_at": "2026-12-15",
+    "reviewed_sha": "3138d00ae0f661da29a6916248ed3aa6950ce640f731b93d24d3b26d897ebbf2"
+  }
+}

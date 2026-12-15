@@ -1,0 +1,266 @@
+{
+  "source_id": "mcd-lcd-l40334",
+  "authority": {
+    "key": "LCD-L40334",
+    "kind": "lcd",
+    "issuer": "cms",
+    "layer": "T1",
+    "citation": "LCD L40334",
+    "title": "Erythropoiesis Stimulating Agents (Wellpoint Federal, A/B Jurisdictions 6 and K)"
+  },
+  "edition": {
+    "label": "Revision effective 2026-07-15 (version 3)",
+    "valid_from_basis": "stated",
+    "valid_from": "2026-07-15",
+    "locator": {
+      "page": 3,
+      "section": "Revision Effective Date"
+    },
+    "quote": "For services performed on or after 07/15/2026"
+  },
+  "bindings": [
+    {
+      "program": "medicare_ffs",
+      "jurisdiction": "J6",
+      "item_scope": "drugs"
+    },
+    {
+      "program": "medicare_ffs",
+      "jurisdiction": "JK",
+      "item_scope": "drugs"
+    },
+    {
+      "program": "medicare_advantage",
+      "jurisdiction": "J6",
+      "item_scope": "drugs",
+      "note": "Medicare Advantage plans follow Medicare coverage determinations where they exist (42 CFR 422.101(b))"
+    },
+    {
+      "program": "medicare_advantage",
+      "jurisdiction": "JK",
+      "item_scope": "drugs",
+      "note": "Medicare Advantage plans follow Medicare coverage determinations where they exist (42 CFR 422.101(b))"
+    }
+  ],
+  "rules": [
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/L40334",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "scope": {
+        "jurisdiction": null
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "indication": "Anemia of CKD, patient not on dialysis (Coverage Criteria B)",
+        "not_modelled": [
+          "Use of an ESA that is FDA-approved for this indication (met by the ordered product)",
+          "Iron stores to be regularly monitored before initiating and periodically during ESA therapy; details in the billing and coding article"
+        ]
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 8,
+        "section": "Coverage Indications, Limitations, and/or Medical Necessity",
+        "item": "Coverage Criteria B"
+      },
+      "quote": "B. For CKD patients NOT on dialysis Anemia of CKD with a Hb < 10 g/dL or a HCT < 30% at initiation of therapy Most recent creatinine within the past month prior to initiation or next dosing of ESA Glomerular filtration rate (GFR) less than 60 mL/min/1.73 m",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "lt",
+            "value": 10,
+            "unit": "g/dL"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 1,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "lt",
+            "value": 30,
+            "unit": "%"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 2,
+          "logic": "all",
+          "element": "LOINC|2160-0|date",
+          "test": {
+            "op": "present"
+          },
+          "lookback": "1 month",
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "LOINC|98979-8",
+          "test": {
+            "op": "lt",
+            "value": 60,
+            "unit": "mL/min/{1.73_m2}"
+          },
+          "when": "both"
+        }
+      ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/L40334-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "scope": {
+        "jurisdiction": null
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Medical record items; medical justification is also needed for any ESA dose that differs from the FDA label, and the treatment given when iron stores are low. Not modelled as tests: any delayed reductions or reductions of less than 25% must be justified within the medical record; for CKD patients, the most specific stage of disease per ICD-10-CM must accompany the stable baseline eGFR (the eGFR is a test); documentation to support maintaining a Hb/HCT higher than the FDA target levels must be available upon request (page 7); the causes of anemia to be considered, documented and corrected before starting or continuing ESA therapy (page 6). The dialysis schedule and home dialysis records apply to dialysis patients, who are outside this rule"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 22,
+        "section": "Associated Information",
+        "item": "For patients receiving any ESA"
+      },
+      "quote": "The medical record should reference current patient weight in kilograms, the ESA units/kg dose, and medical justification for any ESA doses that differ from FDA label instructions. The record must also include pretreatment Hb/HCT results and iron storage laboratory results. In the case of low iron stores, the medical record should include documentation regarding the treatment that was given in terms of repletion. Iron stores, as evidenced by a transferrin saturation of at least 20% and a ferritin level at least > 100 ng/mL must be resulted in order to continue with ESA treatment.",
+      "quote_continued": {
+        "page": 23,
+        "section": "Associated Information",
+        "item": "For Non-dialysis Patients",
+        "quote": "For CKD patients: documentation must include stable baseline eGFR with the accompanying accurate, most specific stage of disease per ICD-10-CM."
+      },
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|esa-dose-units-per-kg",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "present"
+          },
+          "when": "initial"
+        },
+        {
+          "group": 4,
+          "logic": "all",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "gte",
+            "value": 20,
+            "unit": "%"
+          },
+          "when": "continuation"
+        },
+        {
+          "group": 4,
+          "logic": "all",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "gt",
+            "value": 100,
+            "unit": "ng/mL"
+          },
+          "when": "continuation"
+        },
+        {
+          "group": 5,
+          "logic": "all",
+          "element": "LOINC|98979-8",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "drafted_by": "AI-assisted draft from the saved copy, 2026-12-15",
+    "reviewed_by": [
+      "NANDHU S K"
+    ],
+    "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
+    "approvals": [
+      {
+        "by": "NANDHU S K",
+        "at": "2026-12-15"
+      }
+    ],
+    "reviewed_at": "2026-12-15",
+    "reviewed_sha": "54996bc2065e67e45d02d085918f554561d6fd782f1c65a57c212d5f8453f125"
+  }
+}
