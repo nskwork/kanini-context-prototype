@@ -170,7 +170,7 @@ def test_planted_copies_carry_one_mistake_each():
         b = base[x["base_key"]]
         diff = [k for k in set(b) | set(x["rule"]) if k != "rule_key" and b.get(k) != x["rule"].get(k)]
         assert diff, x["kind"]
-        allowed = {"quote", "locator", "quote_continued"} if x["kind"] == "wrong_passage" else None
+        allowed = {"quote", "locator", "quote_continued"} if x["kind"] in ("wrong_passage", "background_source") else None
         assert (set(diff) <= allowed) if allowed else len(diff) <= 2, (x["kind"], diff)   # one field (or the quote)
 
 
@@ -651,7 +651,7 @@ def test_evidence_headings_and_marks_count_as_background():
 def test_planted_background_source_is_caught():
     from kanini_context.eval import plant
     ps = [x for x in plant.planted() if x["kind"] == "background_source"]
-    assert len(ps) == 4, [(x["base_key"], x["what"]) for x in ps]
+    assert len(ps) == 6, [(x["base_key"], x["what"]) for x in ps]   # nine development targets (v5 split); v4 had 4
     for x in ps:
         t = tr.build(x["source_id"])
         assert c4.background_check(t, {"source_nodes": plant.cited_nodes(t, x["rule"])}, use_marks=False)

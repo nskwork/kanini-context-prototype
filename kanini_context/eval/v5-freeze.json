@@ -1,0 +1,121 @@
+{
+ "frozen_at": "2026-12-15T10:02:29",
+ "after_round": "dev-r3-guide7",
+ "code": {
+  "code_hash": "58188777c44a0352",
+  "git_commit": "a2ee73b664dbe5fcf445e695c59918fa5bc2a155",
+  "v5_uncommitted_changes": true
+ },
+ "switches": {
+  "repair": false,
+  "completeness": true,
+  "flat_items": true,
+  "examples": true,
+  "template": true
+ },
+ "not_built": {
+  "page_images": "2 wrong fields at 1 site in the Phase 0 diagnosis",
+  "split_passes": "0 wrong fields: errors cluster by structure, not by field group"
+ },
+ "files": {
+  "kanini_context/ingest/v5/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kanini_context/ingest/v5/checker.py": "e33d2ded30d062fbe45758778279f37d8f379b776f4d0bf02c05b9511df6978a",
+  "kanini_context/ingest/v5/checks5.py": "1401074de05b7b702f556178baea12b18d29306309070290d73b9dc352d3ae86",
+  "kanini_context/ingest/v5/client.py": "c6cedf93870ba638bb1455b5d345b713c67269894d560eca7e280b5a29b08228",
+  "kanini_context/ingest/v5/config.py": "68f93c1e230ad81c8af769fc572b9c23f233b7ffbe6364e28ce886d31c25f981",
+  "kanini_context/ingest/v5/draft.py": "572bc8a858dc6556e6936a03cc40dc121cde8ce45dfa517650bd2c9840fabe74",
+  "kanini_context/ingest/v5/estimate.py": "57a6a9f5702e9a2fe3ca3a5dacefa4c12edff6338a66a141bf22cf2f96ef07b0",
+  "kanini_context/ingest/v5/examples.py": "13859fda0e332268382e30be6ddfb6db8a17608ab4a9d71f03a34e4f02b3cb5a",
+  "kanini_context/ingest/v5/guides.py": "aa02db994c4cd041c17b72964212a834520a006668463f209e699c3dce164393",
+  "kanini_context/ingest/v5/repair.py": "16e74e77cfdff574ad2531a9b8236d7b0c3c248b84861de25304861ae855a380",
+  "kanini_context/ingest/v5/run.py": "c174a4ed0b24c45518664e10122f82ec0afb80258f3e6843ae735daffbc46bea",
+  "kanini_context/ingest/v5/example_library.json": "7a519e781b074a02a3b76e9a99ec87b12231da9b7a019411efa751f27bcc8ae3",
+  "kanini_context/ingest/v4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "kanini_context/ingest/v4/breaker.py": "5ad336065b8c0b28b9e3e31e7966b4a13006058241b38f19aa7231903501dec8",
+  "kanini_context/ingest/v4/checks.py": "d0ab3726118a1ea741d9ece04fced09594b1fd5af9ac39e58e29f8c864f7525f",
+  "kanini_context/ingest/v4/client.py": "a28bd4a7f8233c983b8dfbcaf9727d6d43339135804cd77d628aec3081347f54",
+  "kanini_context/ingest/v4/draft.py": "124cbc0b2e639f3dc6198d3b96c335c20a83ea3ee3e443412944ca3041af9046",
+  "kanini_context/ingest/v4/leakguard.py": "14a908a2bd215e8d6d25693747fdec845352f4c5298bd8271879e6342495ff28",
+  "kanini_context/ingest/v4/mark.py": "8779187dedb7be2cc7fec5331f711367a9baaaa99865804a5af058f2acdb9e6e",
+  "kanini_context/ingest/v4/readers.py": "b962da0bc0d2c6555cdf9c5cfe59a4e9f1d2d837f5685e50d92b07f0007bd838",
+  "kanini_context/ingest/v4/review.py": "4f9e4285a542a1514988570e9a6b63d4d2287139e8a72ff2f8f534669b6de8be",
+  "kanini_context/ingest/v4/run.py": "7a60c08e576643fdaa8046977c0f54450cf2c3f3741bcb67e6fc7aa0cc10fc63",
+  "kanini_context/ingest/v4/sources.py": "2cf3779656c8488760c3672589e21f26b32d49f69834f58dabebedff475aa496",
+  "kanini_context/ingest/v4/tree.py": "b6f2ebea08a130fb2f94fa4402ed18a1e8901871cb9a40b178e62c8820fb44e4",
+  "kanini_context/ingest/scope.json": "45b8b576cb2183ba332699deb5925b7d749b440fdac3cd914ab8c9720a50da12",
+  "kanini_context/ingest/compiler.py": "caa95b58c88b897f7a34f99f92dcd17a22d99a03568cbd7e8959bb0cbf16dc08",
+  "kanini_context/ingest/metadata.py": "8cae35df0a8e9fa0624d86e5f9bf18e17d2183e3784a9670663da3bbe5efec70",
+  "kanini_context/ingest/leak.py": "b7d35d52a124845b2680a720cffa6f872b3b04f7ca8c580e17907860fd67d9be",
+  "kanini_context/ingest/v3/phrases.py": "fad4b375072781d981a59377fb64a14250c5b058d05f478969314986e2597a5a",
+  "kanini_context/ingest/v3/fill.py": "dbda910574a21a2e14a577422ac374471d52c8d12497c2362d42bd9dd9bbcc3b",
+  "kanini_context/ingest/v3/segment.py": "173a4cc7c5a7b1ed44aa025a9532ba10251de82c66d874217d55f6e6ebdd0e58",
+  "kanini_context/ingest/v3/checks.py": "d0089b26781e9d8b3314337aef26b2aa2b13227aeb33c7488ef0c2afb26a9927",
+  "kanini_context/ingest/v3/client.py": "39023a59309bab3579af21252ef36f8866293797fb49fc128195dbe0cbdb0e1b",
+  "kanini_context/ingest/v3/run.py": "9312c70e4e11251b83da3906d139a5177d05fa42b26434005d12dd4fc7703880",
+  "kanini_context/curation/checks.py": "5cb8e82eeea5253ed70c98a7c60468043d96f09be67408a40501bd4df3c3fc84",
+  "kanini_context/curation/pdftext.py": "986d133a39540abd8e3a8a619cacc4d91a6868fd225cf98b65472be43a782295",
+  "kanini_context/eval/golden.py": "01098109e87f3c730b0f8acf296050584ce74c129c49e680797b0001690bc811",
+  "kanini_context/eval/plant.py": "90ac06e2996c09f3dea1f35e6068571bae500b273b0570d6fa37e1ba2a8444a4"
+ },
+ "tree_version": "v4-tree-5",
+ "models": {
+  "extractor": {
+   "id": "anthropic/claude-opus-5.5",
+   "routes": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "temperature": 0
+  },
+  "checker": {
+   "id": "anthropic/claude-sonnet-5.5",
+   "routes": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "temperature": 0
+  },
+  "provider_preferences": {
+   "data_collection": "deny",
+   "zdr": true,
+   "only": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "order": [
+    "amazon-bedrock",
+    "google-vertex"
+   ],
+   "allow_fallbacks": true
+  }
+ },
+ "parser": "pdftext",
+ "week_stop_usd": 45.0,
+ "note": "Re-frozen 15 December 2026 with one change, on the project owner's instruction: guide line 7 for the extractor and the checker (guides.py; both read guides.text). Source: the project owner's decision on A56462 sec_text/p_45. Previous code 775cc3fd2fd0bad0. The drafting and checker prompts changed, so their cached answers no longer apply.",
+ "refrozen": [
+  {
+   "from": "ec85e650bc2e0a76",
+   "to": "29e49b10bebc42c5",
+   "at": "2026-12-15T09:05:47",
+   "note": "Re-frozen 15 December 2026 with one config change: the repair switch is off (ablation on ec85e650bc2e0a76: no effect on any score, about 31 calls a run). No other change. The dev-r3 freeze file is kept as v5-freeze-dev-r3.json."
+  },
+  {
+   "from": "29e49b10bebc42c5",
+   "to": "71ff97a976053cda",
+   "at": "2026-12-15T09:06:31",
+   "note": "Re-frozen 15 December 2026, recording only: each drafting call records the examples it showed (rule key, document, a hash of the example text the call saw) and a hash of its prompt, in the draft's review and in each targeted draft record. Prompts and every decision are unchanged. Previous code 29e49b10bebc42c5 (repair off), before that ec85e650bc2e0a76."
+  },
+  {
+   "from": "71ff97a976053cda",
+   "to": "775cc3fd2fd0bad0",
+   "at": "2026-12-15T09:56:52",
+   "note": "Re-frozen 15 December 2026 with three general changes, on the project owner's instruction: (1) the guide line 5 check flags a rule whose cited passage introduces a list of conditions to consider or rule out, whether or not the items are cited; (2) a new threshold check flags a test with no value on a lab element when the cited passage states a number with a unit for that element (sentences reporting risk, literature or evidence are skipped); (3) the checker gets the six field guide lines the extractor gets (checker.py). Previous code 71ff97a976053cda. The checker prompt changed, so the next run's checker calls are not cached."
+  },
+  {
+   "from": "775cc3fd2fd0bad0",
+   "to": "58188777c44a0352",
+   "at": "2026-12-15T10:02:29",
+   "note": "Re-frozen 15 December 2026 with one change, on the project owner's instruction: guide line 7 for the extractor and the checker (guides.py; both read guides.text). Source: the project owner's decision on A56462 sec_text/p_45. Previous code 775cc3fd2fd0bad0. The drafting and checker prompts changed, so their cached answers no longer apply."
+  }
+ ]
+}

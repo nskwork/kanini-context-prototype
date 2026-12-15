@@ -1,0 +1,5735 @@
+[
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-HOPD",
+"field": "authority.key",
+"expected": "CMS-PA-HOPD",
+"got": "CMS-PAPHOS",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-HOPD",
+"field": "edition.valid_from",
+"expected": "2025-09-16",
+"got": "2020-07-01",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-RSNAT",
+"field": "authority.key",
+"expected": "CMS-PA-RSNAT",
+"got": "CMS-RPAM",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-RSNAT",
+"field": "edition.valid_from",
+"expected": "2025-09-16",
+"got": "2021-12-01",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-DMEPOS",
+"field": "authority.key",
+"expected": "CMS-PA-DMEPOS",
+"got": "CMS-NPAPACPD",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-HH",
+"field": "authority.key",
+"expected": "CMS-RCD-HH",
+"got": "CMS-HHSHR",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-HH",
+"field": "edition.valid_from",
+"expected": "2025-09-16",
+"got": "2019-06-01",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-HH",
+"field": "bindings",
+"expected": [
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'IL', None, 'all')",
+"('medicare_ffs', 'NC', None, 'all')",
+"('medicare_ffs', 'OH', None, 'all')",
+"('medicare_ffs', 'OK', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"got": [
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'IL', None, 'all')",
+"('medicare_ffs', 'NC', None, 'all')",
+"('medicare_ffs', 'OH', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"ftype": "patient group (places and plans)",
+"cause": "misread",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF",
+"field": "entry found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-WISER",
+"field": "entry found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-ASC",
+"field": "authority.key",
+"expected": "CMS-PA-ASC",
+"got": "CMS-ASC",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-ASC",
+"field": "bindings",
+"expected": [
+"('medicare_ffs', 'AZ', None, 'all')",
+"('medicare_ffs', 'CA', None, 'all')",
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'GA', None, 'all')",
+"('medicare_ffs', 'MD', None, 'all')",
+"('medicare_ffs', 'NY', None, 'all')",
+"('medicare_ffs', 'OH', None, 'all')",
+"('medicare_ffs', 'PA', None, 'all')",
+"('medicare_ffs', 'TN', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"got": [
+"('medicare_ffs', 'CA', None, 'all')",
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'GA', None, 'all')",
+"('medicare_ffs', 'MD', None, 'all')",
+"('medicare_ffs', 'NY', None, 'all')",
+"('medicare_ffs', 'PA', None, 'all')",
+"('medicare_ffs', 'TN', None, 'all')"
+],
+"ftype": "patient group (places and plans)",
+"cause": "missing",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PPA-DMEPOS",
+"field": "authority.key",
+"expected": "CMS-PPA-DMEPOS",
+"got": "CMS-DMEPOS",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF-EXP",
+"field": "authority.key",
+"expected": "CMS-RCD-IRF-EXP",
+"got": "CMS-IRF",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF-EXP",
+"field": "edition.valid_from",
+"expected": "2026-03-02",
+"got": "2027-01-01",
+"ftype": "program key or edition",
+"cause": "misread",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF-EXP",
+"field": "bindings",
+"expected": [
+"('medicare_ffs', 'AL', None, 'all')",
+"('medicare_ffs', 'CA', None, 'all')",
+"('medicare_ffs', 'GA', None, 'all')",
+"('medicare_ffs', 'TN', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"got": [
+"('medicare_ffs', 'US', None, 'all')"
+],
+"ftype": "patient group (places and plans)",
+"cause": "misread",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-0",
+"entry": null,
+"field": "locator.page",
+"expected": 10,
+"got": 7,
+"ftype": "page",
+"cause": "misplaced onto another rule or record",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-0",
+"entry": null,
+"field": "requirement ICD10CM|D63.1",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-0",
+"entry": null,
+"field": "requirement ICD10CM|ckd-not-on-dialysis",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-0",
+"entry": null,
+"field": "requirement LOINC|98979-8",
+"expected": "absent",
+"got": "invented",
+"ftype": "test element",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [],
+"ftype": "condition",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|85354-9 group",
+"expected": [
+"LOINC|29463-7",
+"LOINC|85354-9"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|85354-9 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|29463-7 group",
+"expected": [
+"LOINC|29463-7",
+"LOINC|85354-9"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|29463-7 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|718-7 group",
+"expected": [
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|718-7 logic",
+"expected": "any",
+"got": "all",
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement LOINC|4544-3",
+"expected": "present",
+"got": "missing",
+"ftype": "test element",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement KCDE|anemia-other-causes-assessed group",
+"expected": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement KCDE|anemia-other-causes-assessed when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement KCDE|esa-dose-and-route group",
+"expected": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-1",
+"entry": null,
+"field": "requirement KCDE|esa-dose-and-route when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|29463-7 group",
+"expected": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|29463-7"
+],
+"got": [
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement KCDE|esa-dose-units-per-kg",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|718-7 group",
+"expected": [
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"got": [
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|718-7 logic",
+"expected": "any",
+"got": "all",
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|718-7 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|4544-3",
+"expected": "present",
+"got": "missing",
+"ftype": "test element",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 op",
+"expected": "present",
+"got": "ge",
+"ftype": "comparator",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 value",
+"expected": null,
+"got": 20,
+"ftype": "value",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 unit",
+"expected": null,
+"got": "%",
+"ftype": "unit",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 group",
+"expected": [
+"LOINC|2276-4",
+"LOINC|2502-3"
+],
+"got": [
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 when",
+"expected": "initial",
+"got": "continuation",
+"ftype": "phase",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 op",
+"expected": "present",
+"got": "ge",
+"ftype": "comparator",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 value",
+"expected": null,
+"got": 100,
+"ftype": "value",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 group",
+"expected": [
+"LOINC|2276-4",
+"LOINC|2502-3"
+],
+"got": [
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 when",
+"expected": "initial",
+"got": "continuation",
+"ftype": "phase",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3",
+"expected": "present",
+"got": "missing",
+"ftype": "test element",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4",
+"expected": "present",
+"got": "missing",
+"ftype": "test element",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": null,
+"draft_rule": null,
+"entry": "UHC-MA-PA",
+"field": "authority.key",
+"expected": "UHC-MA-PA",
+"got": "UHC-UHC-MA-PA-LIST",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J1439/uhc-ma-pa",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-pa-list-0",
+"entry": null,
+"field": "locator.page",
+"expected": 17,
+"got": 19,
+"ftype": "page",
+"cause": "reader or table error",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J1439/uhc-ma-pa",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-pa-list-0",
+"entry": null,
+"field": "payload.submit_via",
+"expected": "Prior Authorization and Notification tool, phone",
+"got": "Use the Prior Authorization and Notification tool, UnitedHealthcare Provider Portal, Specialty Pharmacy, phone",
+"ftype": "route",
+"cause": "modelling choice made differently",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "rule_kind",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "subject",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "scope",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "conditions",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "locator.page",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "required",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "applies_to",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab6",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J0885/uhc-ma-pa-cancer",
+"draft_rule": null,
+"entry": null,
+"field": "submit_via",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-HOPD",
+"field": "authority.key",
+"expected": "CMS-PA-HOPD",
+"got": "CMS-OPD",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-HOPD",
+"field": "edition.valid_from",
+"expected": "2025-09-16",
+"got": "2020-07-01",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-RSNAT",
+"field": "authority.key",
+"expected": "CMS-PA-RSNAT",
+"got": "CMS-RSNAT",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-RSNAT",
+"field": "edition.valid_from",
+"expected": "2025-09-16",
+"got": "2021-12-01",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-DMEPOS",
+"field": "authority.key",
+"expected": "CMS-PA-DMEPOS",
+"got": "CMS-NPAPACPD",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-HH",
+"field": "authority.key",
+"expected": "CMS-RCD-HH",
+"got": "CMS-HHSHR",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-HH",
+"field": "edition.valid_from",
+"expected": "2025-09-16",
+"got": "2019-06-01",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-HH",
+"field": "bindings",
+"expected": [
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'IL', None, 'all')",
+"('medicare_ffs', 'NC', None, 'all')",
+"('medicare_ffs', 'OH', None, 'all')",
+"('medicare_ffs', 'OK', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"got": [
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'IL', None, 'all')",
+"('medicare_ffs', 'NC', None, 'all')",
+"('medicare_ffs', 'OH', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"ftype": "patient group (places and plans)",
+"cause": "misread",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF",
+"field": "entry found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-WISER",
+"field": "entry found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-ASC",
+"field": "authority.key",
+"expected": "CMS-PA-ASC",
+"got": "CMS-ASC",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PA-ASC",
+"field": "bindings",
+"expected": [
+"('medicare_ffs', 'AZ', None, 'all')",
+"('medicare_ffs', 'CA', None, 'all')",
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'GA', None, 'all')",
+"('medicare_ffs', 'MD', None, 'all')",
+"('medicare_ffs', 'NY', None, 'all')",
+"('medicare_ffs', 'OH', None, 'all')",
+"('medicare_ffs', 'PA', None, 'all')",
+"('medicare_ffs', 'TN', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"got": [
+"('medicare_ffs', 'CA', None, 'all')",
+"('medicare_ffs', 'FL', None, 'all')",
+"('medicare_ffs', 'GA', None, 'all')",
+"('medicare_ffs', 'MD', None, 'all')",
+"('medicare_ffs', 'NY', None, 'all')",
+"('medicare_ffs', 'PA', None, 'all')",
+"('medicare_ffs', 'TN', None, 'all')"
+],
+"ftype": "patient group (places and plans)",
+"cause": "missing",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-PPA-DMEPOS",
+"field": "authority.key",
+"expected": "CMS-PPA-DMEPOS",
+"got": "CMS-DMEPOS",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF-EXP",
+"field": "authority.key",
+"expected": "CMS-RCD-IRF-EXP",
+"got": "CMS-IRF",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF-EXP",
+"field": "edition.valid_from",
+"expected": "2026-03-02",
+"got": "2027-01-01",
+"ftype": "program key or edition",
+"cause": "misread",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "cms-pa-programs",
+"rule": null,
+"draft_rule": null,
+"entry": "CMS-RCD-IRF-EXP",
+"field": "bindings",
+"expected": [
+"('medicare_ffs', 'AL', None, 'all')",
+"('medicare_ffs', 'CA', None, 'all')",
+"('medicare_ffs', 'GA', None, 'all')",
+"('medicare_ffs', 'TN', None, 'all')",
+"('medicare_ffs', 'TX', None, 'all')"
+],
+"got": [
+"('medicare_ffs', 'US', None, 'all')"
+],
+"ftype": "patient group (places and plans)",
+"cause": "misread",
+"decision": "outside decide",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-3",
+"entry": null,
+"field": "requirement ICD10CM|D63.1 op",
+"expected": "includes",
+"got": "present",
+"ftype": "comparator",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-3",
+"entry": null,
+"field": "requirement ICD10CM|D63.1 value",
+"expected": "D63.1",
+"got": null,
+"ftype": "value",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-3",
+"entry": null,
+"field": "requirement ICD10CM|D63.1 group",
+"expected": [
+"ICD10CM|D63.1"
+],
+"got": [
+"ICD10CM|D63.1",
+"ICD10CM|ckd-not-on-dialysis"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-3",
+"entry": null,
+"field": "requirement ICD10CM|ckd-not-on-dialysis group",
+"expected": [
+"ICD10CM|ckd-not-on-dialysis"
+],
+"got": [
+"ICD10CM|D63.1",
+"ICD10CM|ckd-not-on-dialysis"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-3",
+"entry": null,
+"field": "requirement LOINC|98979-8",
+"expected": "absent",
+"got": "invented",
+"ftype": "test element",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-3",
+"entry": null,
+"field": "requirement LOINC|2160-0",
+"expected": "absent",
+"got": "invented",
+"ftype": "test element",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [],
+"ftype": "condition",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|85354-9 group",
+"expected": [
+"LOINC|29463-7",
+"LOINC|85354-9"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|85354-9 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|29463-7 group",
+"expected": [
+"LOINC|29463-7",
+"LOINC|85354-9"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|29463-7 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|718-7 group",
+"expected": [
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|718-7 logic",
+"expected": "any",
+"got": "all",
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|4544-3 group",
+"expected": [
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement LOINC|4544-3 logic",
+"expected": "any",
+"got": "all",
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement KCDE|anemia-other-causes-assessed group",
+"expected": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement KCDE|anemia-other-causes-assessed when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement KCDE|esa-dose-and-route group",
+"expected": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route"
+],
+"got": [
+"KCDE|anemia-other-causes-assessed",
+"KCDE|esa-dose-and-route",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7",
+"LOINC|85354-9"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/A58982-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A58982-2",
+"entry": null,
+"field": "requirement KCDE|esa-dose-and-route when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-article-a58982",
+"rule": "kc:rule/esa-ckd-nd/draft-A58982-4",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-0",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [
+[
+"dialysis_status",
+"in",
+"[\"home\", \"in_center\"]"
+],
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"ftype": "condition",
+"cause": "misread",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [],
+"ftype": "condition",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|29463-7 group",
+"expected": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|29463-7"
+],
+"got": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement KCDE|esa-dose-units-per-kg group",
+"expected": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|29463-7"
+],
+"got": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|718-7 group",
+"expected": [
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"got": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|718-7 logic",
+"expected": "any",
+"got": "all",
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|718-7 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|4544-3 group",
+"expected": [
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"got": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|4544-3 logic",
+"expected": "any",
+"got": "all",
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|4544-3 when",
+"expected": "both",
+"got": "initial",
+"ftype": "phase",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 op",
+"expected": "present",
+"got": "ge",
+"ftype": "comparator",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 value",
+"expected": null,
+"got": 20,
+"ftype": "value",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 unit",
+"expected": null,
+"got": "%",
+"ftype": "unit",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 group",
+"expected": [
+"LOINC|2276-4",
+"LOINC|2502-3"
+],
+"got": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3 when",
+"expected": "initial",
+"got": "continuation",
+"ftype": "phase",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 op",
+"expected": "present",
+"got": "ge",
+"ftype": "comparator",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 value",
+"expected": null,
+"got": 100,
+"ftype": "value",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 unit",
+"expected": null,
+"got": "ng/ml",
+"ftype": "unit",
+"cause": "scorer pairing after a missing item",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 group",
+"expected": [
+"LOINC|2276-4",
+"LOINC|2502-3"
+],
+"got": [
+"KCDE|esa-dose-units-per-kg",
+"LOINC|2276-4",
+"LOINC|2502-3",
+"LOINC|29463-7",
+"LOINC|4544-3",
+"LOINC|718-7"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4 when",
+"expected": "initial",
+"got": "continuation",
+"ftype": "phase",
+"cause": "scorer pairing after a missing item",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2502-3",
+"expected": "present",
+"got": "missing",
+"ftype": "test element",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|2276-4",
+"expected": "present",
+"got": "missing",
+"ftype": "test element",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement LOINC|98979-8 group",
+"expected": [
+"LOINC|98979-8"
+],
+"got": [
+"ICD10CM|ckd-not-on-dialysis",
+"LOINC|98979-8"
+],
+"ftype": "any/all and grouping",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/L39237-record",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L39237-4",
+"entry": null,
+"field": "requirement ICD10CM|ckd-not-on-dialysis",
+"expected": "absent",
+"got": "invented",
+"ftype": "subject or code",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "mcd-lcd-l39237",
+"rule": "kc:rule/esa-ckd-nd/draft-L39237-1",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "uhc-ma-pa-list",
+"rule": null,
+"draft_rule": null,
+"entry": "UHC-MA-PA",
+"field": "authority.key",
+"expected": "UHC-MA-PA",
+"got": "UHC-UHC-MA-PA-LIST",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J1439/uhc-ma-pa",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-pa-list-0",
+"entry": null,
+"field": "locator.page",
+"expected": 17,
+"got": 19,
+"ftype": "page",
+"cause": "reader or table error",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-dev-stab7",
+"doc": "uhc-ma-pa-list",
+"rule": "kc:rule/J1439/uhc-ma-pa",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-pa-list-0",
+"entry": null,
+"field": "payload.submit_via",
+"expected": "Prior Authorization and Notification tool, phone",
+"got": "Use the Prior Authorization and Notification tool, UnitedHealthcare Provider Portal, Specialty Pharmacy, phone",
+"ftype": "route",
+"cause": "modelling choice made differently",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "rule_kind",
+"expected": "coverage_criteria",
+"got": "documentation_requirement",
+"ftype": "kind",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "locator.page",
+"expected": 9,
+"got": 6,
+"ftype": "page",
+"cause": "wrong passage",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "payload.logic",
+"expected": "all",
+"got": "any",
+"ftype": "any/all",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement ICD10CM|D63.1",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement ICD10CM|ckd-not-on-dialysis",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "rule_kind",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "subject",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "scope",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "conditions",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "locator.page",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "logic",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|29463-7",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement KCDE|esa-dose-units-per-kg",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|718-7",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|4544-3",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|2502-3",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|2276-4",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-1",
+"doc": "mcd-lcd-l34356",
+"rule": "kc:rule/esa-ckd-nd/L34356",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-2",
+"entry": null,
+"field": "payload.not_modelled",
+"expected": null,
+"got": [
+"Hemoglobin upper target during therapy; not a test for coverage.: \"Hemoglobin levels should not intentionally exceed 11g/dL due to increased risk of adverse events.\"",
+"Dose titration expectation; no testable limit.: \"Doses must be titrated according to the patient's response.\"",
+"Dosing guidance with no testable limit.: \"Use the lowest dose of an ESA that will gradually increase the Hgb concentration to the lowest level sufficient to avoid the need for red blood cell transfusion.\""
+],
+"ftype": "notes (not modelled)",
+"cause": "modelling choice made differently",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": null,
+"draft_rule": null,
+"entry": "UHC-MA-PARTB-STEP",
+"field": "authority.key",
+"expected": "UHC-MA-PARTB-STEP",
+"got": "UHC-UHC-MA-PARTB-STEP-THERAPY",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "rule_kind",
+"expected": "documentation_requirement",
+"got": "approval_required",
+"ftype": "kind",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [],
+"ftype": "condition",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "locator.page",
+"expected": 8,
+"got": 2,
+"ftype": "page",
+"cause": "wrong passage",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "payload.logic",
+"expected": "any",
+"got": null,
+"ftype": "any/all",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-preferred-trials",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "missing",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-preferred-intolerance",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-continuation-365d",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-1",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "rule_kind",
+"expected": "coverage_criteria",
+"got": "documentation_requirement",
+"ftype": "kind",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "locator.page",
+"expected": 9,
+"got": 6,
+"ftype": "page",
+"cause": "wrong passage",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "payload.logic",
+"expected": "all",
+"got": "any",
+"ftype": "any/all",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement ICD10CM|D63.1",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement ICD10CM|ckd-not-on-dialysis",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "rule_kind",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "subject",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "scope",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "conditions",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "locator.page",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "logic",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|29463-7",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement KCDE|esa-dose-units-per-kg",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|718-7",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|4544-3",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|2502-3",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|2276-4",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-lcd-l34356",
+"rule": "kc:rule/esa-ckd-nd/L34356",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-1",
+"entry": null,
+"field": "payload.not_modelled",
+"expected": null,
+"got": [
+"Target hemoglobin ceiling during therapy (dosing goal, not a coverage test): \"Hemoglobin levels should not intentionally exceed 11g/dL due to increased risk of adverse events.\"",
+"Dose titration expectation: \"Doses must be titrated according to the patient's response.\"",
+"Lowest effective dose guidance: \"Use the lowest dose of an ESA that will gradually increase the Hgb concentration to the lowest level sufficient to avoid the need for red blood cell transfusion.\""
+],
+"ftype": "notes (not modelled)",
+"cause": "modelling choice made differently",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "mcd-lcd-l34356",
+"rule": "kc:rule/esa-ckd-nd/draft-L34356-0",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": null,
+"draft_rule": null,
+"entry": "UHC-MA-PARTB-STEP",
+"field": "authority.key",
+"expected": "UHC-MA-PARTB-STEP",
+"got": "UHC-UHC-MA-PARTB-STEP-THERAPY",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "rule_kind",
+"expected": "documentation_requirement",
+"got": "approval_required",
+"ftype": "kind",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [],
+"ftype": "condition",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "locator.page",
+"expected": 8,
+"got": 2,
+"ftype": "page",
+"cause": "wrong passage",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "payload.logic",
+"expected": "any",
+"got": null,
+"ftype": "any/all",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-preferred-trials",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "missing",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-preferred-intolerance",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-continuation-365d",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-2",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "rule_kind",
+"expected": "coverage_criteria",
+"got": "documentation_requirement",
+"ftype": "kind",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "locator.page",
+"expected": 9,
+"got": 6,
+"ftype": "page",
+"cause": "wrong passage",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement ICD10CM|D63.1",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement ICD10CM|ckd-not-on-dialysis",
+"expected": "present",
+"got": "missing",
+"ftype": "subject or code",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement LOINC|2164-2",
+"expected": "absent",
+"got": "invented",
+"ftype": "test element",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement LOINC|98979-8",
+"expected": "absent",
+"got": "invented",
+"ftype": "test element",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-dx",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+"entry": null,
+"field": "requirement LOINC|2160-0",
+"expected": "absent",
+"got": "invented",
+"ftype": "test element",
+"cause": "wrong passage",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "found",
+"expected": true,
+"got": false,
+"ftype": "missed rule or entry",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "rule_kind",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "subject",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "scope",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "conditions",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "locator.page",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "logic",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|29463-7",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement KCDE|esa-dose-units-per-kg",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|718-7",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|4544-3",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|2502-3",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-article-a56462",
+"rule": "kc:rule/esa-ckd-nd/A56462-record",
+"draft_rule": null,
+"entry": null,
+"field": "requirement LOINC|2276-4",
+"expected": "(rule missed)",
+"got": null,
+"ftype": "field of a missed rule",
+"cause": "missing",
+"decision": "(counted with the missed rule)",
+"signals": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": true
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-lcd-l34356",
+"rule": "kc:rule/esa-ckd-nd/L34356",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-2",
+"entry": null,
+"field": "payload.not_modelled",
+"expected": null,
+"got": [
+"The item names the anemia as anemia of ESRD, although the lead-in is for chronic kidney disease patients not on dialysis. Only the Hgb/Hct thresholds are modelled.: \"Anemia of ESRD\"",
+"A therapy goal and dose-titration guidance for all non-chemotherapy indications, not a coverage test.: \"Hemoglobin levels should not intentionally exceed 11g/dL due to increased risk of adverse events.\"",
+"Dose-titration expectation, with no testable limit.: \"Doses must be titrated according to the patient's response.\"",
+"Dosing guidance with no testable threshold.: \"Use the lowest dose of an ESA that will gradually increase the Hgb concentration to the lowest level sufficient to avoid the need for red blood cell transfusion.\""
+],
+"ftype": "notes (not modelled)",
+"cause": "modelling choice made differently",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-lcd-l34356",
+"rule": "kc:rule/esa-ckd-nd/L34356",
+"draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-2",
+"entry": null,
+"field": "requirement LOINC|2160-0 unit",
+"expected": "mg/dl",
+"got": null,
+"ftype": "unit",
+"cause": "misread",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "mcd-lcd-l34356",
+"rule": "kc:rule/esa-ckd-nd/draft-L34356-0",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "modelling choice made differently",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": null,
+"draft_rule": null,
+"entry": "UHC-MA-PARTB-STEP",
+"field": "authority.key",
+"expected": "UHC-MA-PARTB-STEP",
+"got": "UHC-UHC-MA-PARTB-STEP-THERAPY",
+"ftype": "program key or edition",
+"cause": "modelling choice made differently",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "rule_kind",
+"expected": "documentation_requirement",
+"got": "approval_required",
+"ftype": "kind",
+"cause": "wrong passage",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "conditions",
+"expected": [
+[
+"dialysis_status",
+"in",
+"[\"none\"]"
+]
+],
+"got": [],
+"ftype": "condition",
+"cause": "missing",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": true,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "locator.page",
+"expected": 8,
+"got": 2,
+"ftype": "page",
+"cause": "wrong passage",
+"decision": "outside decide",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "payload.logic",
+"expected": "any",
+"got": null,
+"ftype": "any/all",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-preferred-trials",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "missing",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-preferred-intolerance",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/J1439/uhc-step-therapy",
+"draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+"entry": null,
+"field": "requirement KCDE|iv-iron-continuation-365d",
+"expected": "present",
+"got": "missing",
+"ftype": "list items",
+"cause": "misplaced onto another rule or record",
+"decision": "changes",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": false,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": false,
+"completeness": false
+}
+},
+{
+"run": "v4-held-3",
+"doc": "uhc-ma-partb-step-therapy",
+"rule": "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0",
+"draft_rule": null,
+"entry": null,
+"field": "invented rule",
+"expected": "absent",
+"got": "invented",
+"ftype": "extra rule",
+"cause": "misplaced onto another rule or record",
+"decision": "no change",
+"signals": {
+"code checks": true,
+"checker": true,
+"two readers": true,
+"completeness": false
+},
+"strict": {
+"code checks": false,
+"checker": false,
+"two readers": true,
+"completeness": false
+}
+}
+]

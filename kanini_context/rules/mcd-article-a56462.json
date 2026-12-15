@@ -142,7 +142,7 @@
       ],
       "payload": {
         "logic": "all",
-        "applies_when": "Medical record items; medical justification is also needed for ESA doses above the usual dose. The article does not name the iron tests; transferrin saturation or ferritin is the usual evidence"
+        "applies_when": "Medical record items; medical justification is also needed for ESA doses above the usual dose. The article does not name the iron tests; transferrin saturation or ferritin is the usual evidence. Not modelled as tests: delayed reductions or reductions of less than 25% must be justified in the medical record; the medical record must support the necessity of a target Hgb greater than 12 g/dL or Hct greater than 36%"
       },
       "basis": "stated",
       "locator": {
@@ -205,8 +205,40 @@
             "op": "present"
           },
           "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|2160-0",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|2164-2",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|98979-8",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
         }
-      ]
+      ],
+      "quote_continued": {
+        "page": 6,
+        "section": "Non-dialysis Patients",
+        "quote": "For chronic kidney disease (CKD) patients: documentation must include serum creatinine, creatinine clearance, or GFR."
+      }
     }
   ],
   "review": {
@@ -215,13 +247,13 @@
       "NANDHU S K"
     ],
     "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
-    "reviewed_at": "2026-12-07",
+    "reviewed_at": "2026-12-15",
     "approvals": [
       {
         "by": "NANDHU S K",
-        "at": "2026-12-07"
+        "at": "2026-12-15"
       }
     ],
-    "reviewed_sha": "8810936d456c2d874e066efa9f69f00540428dac6e750f082b9dbeb50cf5e99f"
+    "reviewed_sha": "4ea879cae9223b20a01ea5bd7447d5863be26ac8d6d96876689cccb3409c7de1"
   }
 }

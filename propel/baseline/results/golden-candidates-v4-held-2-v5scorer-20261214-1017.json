@@ -1,0 +1,874 @@
+{
+  "folder": "..\\kanini-context-prototype-v4\\kanini_context\\ingest\\drafts\\v4-held-2",
+  "label": "v4-held-2-v5scorer",
+  "final": true,
+  "pipeline": {
+    "code_hash": "43658d6e3311b133",
+    "git_commit": "a2ee73b664dbe5fcf445e695c59918fa5bc2a155",
+    "v3_uncommitted_changes": false,
+    "v4_code_hash": "93149fd29d5c2a80",
+    "v4_uncommitted_changes": false
+  },
+  "totals": {
+    "drafts": 3,
+    "drafts_pass": 0,
+    "fields": 92,
+    "fields_ok": 63,
+    "field_accuracy": 0.6848,
+    "gold_fields": 90,
+    "gold_fields_ok": 63,
+    "gold_field_accuracy": 0.7,
+    "rules_missed": 1,
+    "entries_missed": 0,
+    "rules_invented": 2,
+    "meaning_errors": 25,
+    "errors": 31,
+    "errors_caught_loose": 3,
+    "errors_caught_strict": 0,
+    "errors_in_passing_drafts": 0,
+    "errors_in_passing_drafts_unwarned": 0,
+    "drafts_pass_automated": 0,
+    "errors_in_drafts_passing_automated_checks": 0,
+    "gold_disputed_errors": 0,
+    "decision_patients": 176,
+    "decision_agree": 83,
+    "decision_agreement": 0.4716,
+    "decision_rules": 4,
+    "decision_rules_agree": 1,
+    "v3_rules_drafted": 5,
+    "v3_rules_flagged": 5,
+    "v3_errors_unflagged": 0
+  },
+  "drafts": [
+    {
+      "file": "mcd-article-a56462.json",
+      "approved": "mcd-article-a56462.json",
+      "checks_pass": false,
+      "fields": 28,
+      "fields_ok": 10,
+      "field_accuracy": 0.3571,
+      "gold_fields": 28,
+      "gold_fields_ok": 10,
+      "gold_field_accuracy": 0.3571,
+      "rules_approved": 2,
+      "rules_found": 1,
+      "rules_missed": 1,
+      "entries_approved": 1,
+      "entries_missed": 0,
+      "rules_invented": 0,
+      "invented": [],
+      "codes_precision": 1.0,
+      "codes_recall": 1.0,
+      "meaning_errors": 15,
+      "meaning_rules": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "patients": 17,
+          "disagreements": 15,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "I12.0",
+                  "N18.32"
+                ]
+              },
+              "approved": "met",
+              "draft": "{\"applies_when\": \"For chronic kidney disease (CKD) patients\", \"logic\": \"any\"}"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1"
+                ]
+              },
+              "approved": "not_met",
+              "draft": "{\"applies_when\": \"For chronic kidney disease (CKD) patients\", \"logic\": \"any\"}"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "Z00.00"
+                ]
+              },
+              "approved": "not_met",
+              "draft": "{\"applies_when\": \"For chronic kidney disease (CKD) patients\", \"logic\": \"any\"}"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "rule_kind",
+          "expected": "coverage_criteria",
+          "got": "documentation_requirement",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "locator.page",
+          "expected": 9,
+          "got": 6,
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "payload.logic",
+          "expected": "all",
+          "got": "any",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "requirement ICD10CM|D63.1",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "requirement ICD10CM|ckd-not-on-dialysis",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "found",
+          "expected": true,
+          "got": false,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "rule_kind",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "subject",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "scope",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "conditions",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "locator.page",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "logic",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|29463-7",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement KCDE|esa-dose-units-per-kg",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|718-7",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|4544-3",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|2502-3",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|2276-4",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        }
+      ],
+      "decision_patients": 70,
+      "decision_agree": 4,
+      "decision_rules": 2,
+      "decision_rules_agree": 0,
+      "decisions": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "patients": 33,
+          "agree": 4
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "draft_rule": null,
+          "patients": 37,
+          "agree": 0
+        }
+      ],
+      "errors_checked": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "rule_kind",
+          "expected": "coverage_criteria",
+          "got": "documentation_requirement",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "locator.page",
+          "expected": 9,
+          "got": 6,
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "payload.logic",
+          "expected": "all",
+          "got": "any",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "requirement ICD10CM|D63.1",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "field": "requirement ICD10CM|ckd-not-on-dialysis",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "found",
+          "expected": true,
+          "got": false,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "rule_kind",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "subject",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "scope",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "conditions",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "locator.page",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "logic",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|29463-7",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement KCDE|esa-dose-units-per-kg",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|718-7",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|4544-3",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|2502-3",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-record",
+          "field": "requirement LOINC|2276-4",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/A56462-dx",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-A56462-3",
+          "field": "meaning",
+          "disagreements": 15,
+          "caught_by_checks": [],
+          "caught_strict": []
+        }
+      ],
+      "errors_caught": 0,
+      "errors_caught_strict": 0,
+      "check_findings": [
+        {
+          "check": "codes",
+          "level": "error",
+          "message": "code Q5106 is not in the codes quote"
+        }
+      ],
+      "errors_in_passing_draft": 0,
+      "errors_in_passing_draft_unwarned": 0,
+      "errors_in_auto_passing_draft": 0,
+      "passes_automated_checks": false,
+      "gold_disputed_errors": [],
+      "v3_rules_drafted": 1,
+      "v3_rules_flagged": 1,
+      "v3_flag_rate": 1.0,
+      "v3_errors_unflagged": 0,
+      "v3_unflagged": [],
+      "set": "held_out"
+    },
+    {
+      "file": "mcd-lcd-l34356.json",
+      "approved": "mcd-lcd-l34356.json",
+      "checks_pass": false,
+      "fields": 48,
+      "fields_ok": 46,
+      "field_accuracy": 0.9583,
+      "gold_fields": 47,
+      "gold_fields_ok": 46,
+      "gold_field_accuracy": 0.9787,
+      "rules_approved": 1,
+      "rules_found": 1,
+      "rules_missed": 0,
+      "entries_approved": 1,
+      "entries_missed": 0,
+      "rules_invented": 1,
+      "invented": [
+        "kc:rule/esa-ckd-nd/draft-L34356-0"
+      ],
+      "codes_precision": 1.0,
+      "codes_recall": 1.0,
+      "meaning_errors": 0,
+      "meaning_rules": [],
+      "errors": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/L34356",
+          "field": "payload.not_modelled",
+          "expected": null,
+          "got": [
+            "Target hemoglobin ceiling during therapy (dosing goal, not a coverage test): \"Hemoglobin levels should not intentionally exceed 11g/dL due to increased risk of adverse events.\"",
+            "Dose titration expectation: \"Doses must be titrated according to the patient's response.\"",
+            "Lowest effective dose guidance: \"Use the lowest dose of an ESA that will gradually increase the Hgb concentration to the lowest level sufficient to avoid the need for red blood cell transfusion.\""
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/draft-L34356-0",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false
+        }
+      ],
+      "decision_patients": 79,
+      "decision_agree": 79,
+      "decision_rules": 1,
+      "decision_rules_agree": 1,
+      "decisions": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/L34356",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-1",
+          "patients": 79,
+          "agree": 79
+        }
+      ],
+      "errors_checked": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/L34356",
+          "field": "payload.not_modelled",
+          "expected": null,
+          "got": [
+            "Target hemoglobin ceiling during therapy (dosing goal, not a coverage test): \"Hemoglobin levels should not intentionally exceed 11g/dL due to increased risk of adverse events.\"",
+            "Dose titration expectation: \"Doses must be titrated according to the patient's response.\"",
+            "Lowest effective dose guidance: \"Use the lowest dose of an ESA that will gradually increase the Hgb concentration to the lowest level sufficient to avoid the need for red blood cell transfusion.\""
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-L34356-1",
+          "caught_by_checks": [
+            "scope"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/draft-L34356-0",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        }
+      ],
+      "errors_caught": 1,
+      "errors_caught_strict": 0,
+      "check_findings": [
+        {
+          "check": "scope",
+          "level": "warning",
+          "message": "kc:rule/esa-ckd-nd/draft-L34356-1: scope: drafted rule is outside the scope list (ESA for anemia caused by cancer chemotherapy: another ESA indication); the approver decides whether it belongs"
+        },
+        {
+          "check": "codes",
+          "level": "error",
+          "message": "3 in-scope codes found in the document are neither drafted nor in not_drafted: J0881 (page 10), J0885 (page 10), Q5106 (page 22)"
+        }
+      ],
+      "errors_in_passing_draft": 0,
+      "errors_in_passing_draft_unwarned": 0,
+      "errors_in_auto_passing_draft": 0,
+      "passes_automated_checks": false,
+      "gold_disputed_errors": [],
+      "v3_rules_drafted": 2,
+      "v3_rules_flagged": 2,
+      "v3_flag_rate": 1.0,
+      "v3_errors_unflagged": 0,
+      "v3_unflagged": [],
+      "set": "held_out"
+    },
+    {
+      "file": "uhc-ma-partb-step-therapy.json",
+      "approved": "uhc-ma-partb-step-therapy.json",
+      "checks_pass": false,
+      "fields": 16,
+      "fields_ok": 7,
+      "field_accuracy": 0.4375,
+      "gold_fields": 15,
+      "gold_fields_ok": 7,
+      "gold_field_accuracy": 0.4667,
+      "rules_approved": 1,
+      "rules_found": 1,
+      "rules_missed": 0,
+      "entries_approved": 1,
+      "entries_missed": 0,
+      "rules_invented": 1,
+      "invented": [
+        "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0"
+      ],
+      "codes_precision": 1.0,
+      "codes_recall": 1.0,
+      "meaning_errors": 10,
+      "meaning_rules": [
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "patients": 10,
+          "disagreements": 10,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ]
+              },
+              "approved": "unknown",
+              "draft": "required"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "in_center",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ]
+              },
+              "approved": "not_applicable",
+              "draft": "required"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "home",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ]
+              },
+              "approved": "not_applicable",
+              "draft": "required"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "rule": null,
+          "entry": "UHC-MA-PARTB-STEP",
+          "field": "authority.key",
+          "expected": "UHC-MA-PARTB-STEP",
+          "got": "UHC-UHC-MA-PARTB-STEP-THERAPY",
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "rule_kind",
+          "expected": "documentation_requirement",
+          "got": "approval_required",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "conditions",
+          "expected": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "got": [],
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "locator.page",
+          "expected": 8,
+          "got": 2,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "payload.logic",
+          "expected": "any",
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "requirement KCDE|iv-iron-preferred-trials",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "requirement KCDE|iv-iron-preferred-intolerance",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "requirement KCDE|iv-iron-continuation-365d",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0"
+        },
+        {
+          "rule": "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false
+        }
+      ],
+      "decision_patients": 27,
+      "decision_agree": 0,
+      "decision_rules": 1,
+      "decision_rules_agree": 0,
+      "decisions": [
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "patients": 27,
+          "agree": 0
+        }
+      ],
+      "errors_checked": [
+        {
+          "rule": null,
+          "entry": "UHC-MA-PARTB-STEP",
+          "field": "authority.key",
+          "expected": "UHC-MA-PARTB-STEP",
+          "got": "UHC-UHC-MA-PARTB-STEP-THERAPY",
+          "ok": false,
+          "caught_by_checks": [
+            "codes",
+            "quote"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "rule_kind",
+          "expected": "documentation_requirement",
+          "got": "approval_required",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "conditions",
+          "expected": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "got": [],
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "locator.page",
+          "expected": 8,
+          "got": 2,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "payload.logic",
+          "expected": "any",
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "requirement KCDE|iv-iron-preferred-trials",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "requirement KCDE|iv-iron-preferred-intolerance",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "field": "requirement KCDE|iv-iron-continuation-365d",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "caught_by_checks": [
+            "quote"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/uhc-step-therapy",
+          "draft_rule": "kc:rule/J1439/draft-uhc-ma-partb-step-therapy-0",
+          "field": "meaning",
+          "disagreements": 10,
+          "caught_by_checks": [],
+          "caught_strict": []
+        }
+      ],
+      "errors_caught": 2,
+      "errors_caught_strict": 0,
+      "check_findings": [
+        {
+          "check": "quote",
+          "level": "error",
+          "message": "kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0: quote not at page 8 (not found anywhere in the document): 'Intravenous Iron Replacement Therapy [Feraheme (ferumoxytol), Ferrlecit (sodium ferric glu'"
+        },
+        {
+          "check": "codes",
+          "level": "error",
+          "message": "5 codes on the cited pages are neither drafted nor in not_drafted: J1950, J1954, J9196, J9201, J9217"
+        }
+      ],
+      "errors_in_passing_draft": 0,
+      "errors_in_passing_draft_unwarned": 0,
+      "errors_in_auto_passing_draft": 0,
+      "passes_automated_checks": false,
+      "gold_disputed_errors": [],
+      "v3_rules_drafted": 2,
+      "v3_rules_flagged": 2,
+      "v3_flag_rate": 1.0,
+      "v3_errors_unflagged": 0,
+      "v3_unflagged": [],
+      "set": "held_out"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import contextlib
 import copy
 import datetime as dt
 import json
@@ -284,6 +285,55 @@ def meaning_check(approved: dict, candidate: dict, as_of: dt.date = AS_OF) -> li
     return out
 
 
+# --- decision-level agreement (v5 scorer fix 3) -----------------------------------------------------------------------
+# Field scores count every difference; this counts only differences that change an answer. Two gaps of the boundary
+# patients are closed here and only here: every element gets a fact (an element with no registered fact otherwise
+# makes a whole record rule "unknown"), and every patient is also tried as a continuation request (otherwise no
+# patient has a missing item at continuation, and phase errors never show). meaning_check above is unchanged.
+
+NO_RULE = "no rule"
+
+
+@contextlib.contextmanager
+def _synthetic_facts(rules: list[dict]):
+    added = []
+    for r in rules:
+        for q in r.get("requirements", []):
+            el = q.get("element")
+            if el and el not in ELEMENT_FACT:
+                ELEMENT_FACT[el] = "x_" + re.sub(r"\W", "_", el)
+                added.append(el)
+    try:
+        yield
+    finally:
+        for el in added:
+            ELEMENT_FACT.pop(el, None)
+
+
+def decision_patients(rules: list[dict], as_of: dt.date = AS_OF) -> list[dict]:
+    """Boundary patients of the rules, each also as a continuation request. Call inside _synthetic_facts."""
+    ps = patients(rules, as_of)
+    return ps + [{**p, "request_type": "continuation"} for p in ps if p.get("request_type") != "continuation"]
+
+
+def _safe_decide(rule: dict | None, p: dict, as_of: dt.date) -> str:
+    if rule is None:
+        return NO_RULE
+    try:
+        return decide(rule, p, as_of)
+    except (TypeError, ValueError, KeyError):   # a drafted test that cannot be evaluated (a comparator with no value)
+        return "cannot be evaluated"
+
+
+def decision_agreement(approved: dict, draft: dict | None, as_of: dt.date = AS_OF) -> dict:
+    """Patients on which the approved rule and its drafted match (None: missed) give the same answer."""
+    rules = [approved] + ([draft] if draft else [])
+    with _synthetic_facts(rules):
+        ps = decision_patients(rules, as_of)
+        agree = sum(_safe_decide(approved, p, as_of) == _safe_decide(draft, p, as_of) for p in ps)
+    return {"patients": len(ps), "agree": agree}
+
+
 # --- field comparison -----------------------------------------------------------------------------------------------
 
 def _entries(d: dict) -> list[dict]:
@@ -362,13 +412,24 @@ def compare_rule(a: dict, c: dict | None) -> list[dict]:
     pa, pc = _partition(a), _partition(c)
     creqs = {rq.get("element"): rq for rq in c.get("requirements", [])}
     unused = list(c.get("requirements", []))
-    for rq in a.get("requirements", []):
-        # an element can be tested twice (e.g. on file at the start, a limit on continuation): match on when too
-        el = rq["element"]
-        got = next((x for x in unused if x.get("element") == el and x.get("when") == rq.get("when")), None) \
-            or next((x for x in unused if x.get("element") == el), None)
+    # an element can be tested twice (e.g. on file at the start, a limit on continuation). Pair by element and phase
+    # first, over the whole rule, and only then by element alone, so one missing test counts once (v5 scorer fix 1:
+    # matching only; every paired field is still compared exactly)
+    paired: dict[int, dict] = {}
+    for i, rq in enumerate(a.get("requirements", [])):
+        got = next((x for x in unused if x.get("element") == rq["element"] and x.get("when") == rq.get("when")), None)
         if got is not None:
             unused.remove(got)
+            paired[i] = got
+    for i, rq in enumerate(a.get("requirements", [])):
+        if i not in paired:
+            got = next((x for x in unused if x.get("element") == rq["element"]), None)
+            if got is not None:
+                unused.remove(got)
+                paired[i] = got
+    for i, rq in enumerate(a.get("requirements", [])):
+        el = rq["element"]
+        got = paired.get(i)
         name = f"requirement {el}"
         if got is None:
             row(name, "present", "missing")
@@ -410,24 +471,43 @@ def _match_rules(arules: list[dict], crules: list[dict]) -> list[tuple[dict, dic
 def _match_entry(ae: dict, cands: list[dict]) -> dict | None:
     """A program entry whose authority key differs (a naming convention no document states): the drafted entry from
     the same source document whose places and title overlap the approved entry's most. The key is still scored."""
-    def feats(e):
+    # v5 scorer fix 2 (matching only; the key and every other field are still scored): the distinctive words of the
+    # titles, as a share of the shorter title, so a short drafted title ("WISeR Model") pairs with the long approved
+    # one; places only break ties. Never across source documents.
+    def words(e):
+        return _words((e.get("authority") or {}).get("title", "")) - _GENERIC_TITLE_WORDS
+
+    def places(e):
+        return {b.get("jurisdiction") for b in e.get("bindings", [])}
+
+    def feats(e):   # the v4 measure: places and title words together
         return ({("j", b.get("jurisdiction")) for b in e.get("bindings", [])} |
                 {("w", w) for w in _words((e.get("authority") or {}).get("title", "")) - {"cms", "prior", "authorization"}})
-    fa = feats(ae)
-    best, score = None, 0.0
+
+    wa, pa, fa = words(ae), places(ae), feats(ae)
+    best, score = None, (0, 0.0, 0.0)
     for c in cands:
         if c.get("source_id") != ae.get("source_id"):
             continue
-        fc = feats(c)
-        s = len(fa & fc) / max(1, len(fa | fc))
+        wc, fc = words(c), feats(c)
+        shared = wa & wc
+        title = len(shared) / max(1, min(len(wa), len(wc))) if shared else 0.0
+        v4 = len(fa & fc) / max(1, len(fa | fc))
+        tier = 2 if title >= 0.5 else 1 if v4 >= 0.2 else 0   # the new title measure first, the v4 measure as before
+        s = (tier, title if tier == 2 else v4, len(pa & places(c)) / max(1, len(pa | places(c))))
         if s > score:
             best, score = c, s
-    return best if score >= 0.2 else None
+    return best if score[0] > 0 else None
+
+
+_GENERIC_TITLE_WORDS = {"cms", "prior", "authorization", "demonstration", "review", "choice", "model", "process",
+                        "program", "services", "service", "certain", "for", "the", "and", "medicare", "fiscal", "year",
+                        "provided", "condition", "payment"}
 
 
 def compare(approved: dict, candidate: dict) -> dict:
     """Field comparison and meaning check of a drafted file against the approved file of the same source."""
-    rows, meaning, invented = [], [], []
+    rows, meaning, invented, decisions = [], [], [], []
     centries = {(e.get("authority") or {}).get("key"): e for e in _entries(candidate)} \
         if "programs" in candidate or "authority" in candidate else {}
     cents = _entries(candidate)
@@ -447,6 +527,7 @@ def compare(approved: dict, candidate: dict) -> dict:
             frow("entry found", True, False)
             for r in ae.get("rules", []):
                 rows.extend(compare_rule(r, None))
+                decisions.append({"rule": r["rule_key"], "draft_rule": None, **decision_agreement(r, None)})
             continue
         frow("authority.key", who, ce.get("authority", {}).get("key"))
         frow("authority.kind", ae["authority"]["kind"], ce.get("authority", {}).get("kind"))
@@ -460,6 +541,7 @@ def compare(approved: dict, candidate: dict) -> dict:
             frow("endpoints", sorted(map(str, _endpoints(ae))), sorted(map(str, _endpoints(ce))))
         pairs, extra = _match_rules(ae.get("rules", []), ce.get("rules", []))
         for a, c in pairs:
+            decisions.append({"rule": a["rule_key"], "draft_rule": (c or {}).get("rule_key"), **decision_agreement(a, c)})
             rr = compare_rule(a, c)
             if c is not None:
                 for x in rr:
@@ -490,6 +572,10 @@ def compare(approved: dict, candidate: dict) -> dict:
         "codes_recall": round(len(ac & cc) / len(ac), 4) if ac else 1.0,
         "meaning_errors": sum(m["disagreements"] for m in meaning), "meaning_rules": meaning,
         "errors": [r for r in rows if not r["ok"]],
+        # decision level (missed rules count, against "no rule"); a rule agrees when every patient gets the same answer
+        "decision_patients": sum(x["patients"] for x in decisions), "decision_agree": sum(x["agree"] for x in decisions),
+        "decision_rules": len(decisions), "decision_rules_agree": sum(x["agree"] == x["patients"] for x in decisions),
+        "decisions": decisions,
     }
 
 
@@ -848,7 +934,7 @@ def score_candidates(folder: Path, final: bool = False) -> list[dict]:
         if "errors" in res:
             res["gold_disputed_errors"] = disputed(p.stem, res["errors"]) or disputed(sid, res["errors"])
         rv = cand.get("review") or {}
-        if rv.get("pipeline") in ("v3", "v4"):
+        if rv.get("pipeline") in ("v3", "v4", "v5"):
             # v3: "passes everything" also needs both cross-checks and no flag on the rule; errors on flagged rules
             # reach the approver with a flag, so they are not counted in the safety number
             res.update(v3_safety(cand, res, approved))
@@ -874,6 +960,9 @@ def totals(rows: list[dict]) -> dict:
             "drafts_pass_automated": sum(1 for r in rows if r.get("passes_automated_checks")),
             "errors_in_drafts_passing_automated_checks": n("errors_in_auto_passing_draft"),
             "gold_disputed_errors": sum(len(r.get("gold_disputed_errors") or []) for r in s),
+            "decision_patients": n("decision_patients"), "decision_agree": n("decision_agree"),
+            "decision_agreement": round(n("decision_agree") / n("decision_patients"), 4) if s and n("decision_patients") else None,
+            "decision_rules": n("decision_rules"), "decision_rules_agree": n("decision_rules_agree"),
             **({"v3_rules_drafted": sum(r.get("v3_rules_drafted", 0) for r in s),
                 "v3_rules_flagged": sum(r.get("v3_rules_flagged", 0) for r in s),
                 "v3_errors_unflagged": sum(r.get("v3_errors_unflagged", 0) for r in s)}
@@ -923,6 +1012,8 @@ def candidates_md(rows: list[dict], folder: Path) -> str:
         lines += ["", f"All drafts: {t['fields_ok']} of {t['fields']} fields right ({t['field_accuracy']:.0%}); "
                   f"{t['gold_fields_ok']} of {t['gold_fields']} fields of the approved files ({t['gold_field_accuracy']:.0%}); "
                   f"{t['rules_missed']} rules and {t['entries_missed']} program entries missed; {t['rules_invented']} extra rules; "
+                  f"decisions: {t['decision_agree']} of {t['decision_patients']} patient answers agree"
+                  f" ({t['decision_agreement'] or 0:.0%}), {t['decision_rules_agree']} of {t['decision_rules']} approved rules agree on every patient; "
                   f"{t['meaning_errors']} meaning disagreements; {t['errors_caught_strict']} of {t['errors']} errors caught strictly, "
                   f"{t['errors_caught_loose']} loosely; {t['errors_in_passing_drafts']} errors in drafts that pass every check "
                   f"({t['errors_in_passing_drafts_unwarned']} of them with no warning on the rule); "

@@ -1,0 +1,125 @@
+{
+  "about": "Running spend of the v5 ingestion runs (OpenRouter only), across runs: the cost OpenRouter reports per response (usage.cost), else the listed price.",
+  "openrouter_usd": 32.724686,
+  "azure_usd": 0.0,
+  "by_model": {
+    "openrouter:anthropic/claude-opus-5.5": {
+      "calls": 432,
+      "in": 10017969,
+      "out": 772490,
+      "usd": 29.499682
+    },
+    "openrouter:anthropic/claude-sonnet-5.5": {
+      "calls": 226,
+      "in": 706622,
+      "out": 181176,
+      "usd": 3.225004
+    }
+  },
+  "by_part": {
+    "openrouter:anthropic/claude-opus-5.5:mark": {
+      "calls": 26,
+      "in": 426998,
+      "out": 97293,
+      "usd": 4.038748
+    },
+    "openrouter:anthropic/claude-opus-5.5:draft": {
+      "calls": 240,
+      "in": 5323187,
+      "out": 396695,
+      "usd": 16.417516
+    },
+    "openrouter:anthropic/claude-sonnet-5.5:break": {
+      "calls": 226,
+      "in": 706622,
+      "out": 181176,
+      "usd": 3.225004
+    },
+    "openrouter:anthropic/claude-opus-5.5:repair": {
+      "calls": 120,
+      "in": 3437344,
+      "out": 202687,
+      "usd": 6.30165
+    },
+    "openrouter:anthropic/claude-opus-5.5:targeted": {
+      "calls": 46,
+      "in": 830440,
+      "out": 75815,
+      "usd": 2.741768
+    }
+  },
+  "by_run": {
+    "dev-r1": {
+      "calls": 121,
+      "in": 2313655,
+      "out": 229769,
+      "usd": 7.429699
+    },
+    "dev-r2": {
+      "calls": 42,
+      "in": 748534,
+      "out": 43640,
+      "usd": 1.801085
+    },
+    "dev-r3": {
+      "calls": 39,
+      "in": 792484,
+      "out": 69216,
+      "usd": 2.638953
+    },
+    "abl-examples": {
+      "calls": 102,
+      "in": 1714476,
+      "out": 140594,
+      "usd": 4.637555
+    },
+    "abl-flat_items": {
+      "calls": 92,
+      "in": 1782468,
+      "out": 117766,
+      "usd": 4.610444
+    },
+    "abl-template": {
+      "calls": 78,
+      "in": 1616249,
+      "out": 125582,
+      "usd": 4.943558
+    },
+    "stab1": {
+      "calls": 90,
+      "in": 1414617,
+      "out": 148281,
+      "usd": 5.190996
+    },
+    "plant5-sonnet-1": {
+      "calls": 94,
+      "in": 342108,
+      "out": 78818,
+      "usd": 1.472396
+    }
+  },
+  "calls": 658,
+  "updated": "2026-12-15T09:47:28",
+  "cache_tokens": {
+    "anthropic/claude-opus-5.5:mark": {
+      "cached_in": 0,
+      "cache_write_in": 384896
+    },
+    "anthropic/claude-opus-5.5:draft": {
+      "cached_in": 3566689,
+      "cache_write_in": 744278
+    },
+    "anthropic/claude-sonnet-5.5:break": {
+      "cached_in": 0,
+      "cache_write_in": 0
+    },
+    "anthropic/claude-opus-5.5:repair": {
+      "cached_in": 3054831,
+      "cache_write_in": 106880
+    },
+    "anthropic/claude-opus-5.5:targeted": {
+      "cached_in": 567301,
+      "cache_write_in": 59455
+    }
+  }
+}

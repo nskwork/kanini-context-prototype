@@ -41,3 +41,6 @@ kanini_context/ingest/drafts/
 kanini_context/ingest/cache/
 
 .venv-docling/
+
+# v5 model response cache (never committed)
+kanini_context/ingest/v5/cache/

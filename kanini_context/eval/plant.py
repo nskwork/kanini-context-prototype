@@ -312,7 +312,7 @@ def cited_nodes(t, rule: dict) -> list[str]:
         if n["kind"] in ("heading", "list") or not nq:
             continue
         for q in qs:
-            if nq and (nq in q or (len(q) > 25 and q in nq)):
+            if nq and ((len(nq) >= 25 and nq in q) or (len(q) > 25 and q in nq)):   # v5: a short node ("2.") inside a quote is not the quote
                 out.append(n["id"])
                 break
     if not out:   # a quote the tree splits differently: nodes sharing a long run of words with it

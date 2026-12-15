@@ -238,8 +238,31 @@
             "op": "present"
           },
           "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|2160-0",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|98979-8",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
         }
-      ]
+      ],
+      "quote_continued": {
+        "page": 10,
+        "section": "For CKD NOT on Dialysis with Modifier EC ESA Claims:",
+        "quote": "Serum creatinine and/or GFR"
+      }
     }
   ],
   "not_drafted": {
@@ -257,13 +280,13 @@
       "NANDHU S K"
     ],
     "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
-    "reviewed_at": "2026-12-11",
+    "reviewed_at": "2026-12-14",
     "approvals": [
       {
         "by": "NANDHU S K",
-        "at": "2026-12-11"
+        "at": "2026-12-14"
       }
     ],
-    "reviewed_sha": "0eda463f9e7b63b59301fb9971962bb0d1c8f14e46971266c826d8397037b377"
+    "reviewed_sha": "2f881613429201ba964f71da90ce212b3b132e389e3ac1733ff139536b1707b9"
   }
 }

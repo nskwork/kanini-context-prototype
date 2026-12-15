@@ -84,11 +84,14 @@ F572 = {"p001.18": {"amount": {"piece": "p001.18", "words": "no later than 24"},
 def test_split_is_disjoint_and_pairs_siblings():
     s = golden.split()
     assert not set(s["development"]) & set(s["held_out"])
-    assert {"mcd-lcd-l34356", "mcd-article-a56462"} <= set(s["held_out"])
+    # v5 moved v4's held-out set to development and lists it as used up (split.json "used_up_held_out")
+    assert {"mcd-lcd-l34356", "mcd-article-a56462"} <= set(s["held_out"]) | set(s.get("used_up_held_out", {}).get("v4", []))
     assert "mcd-lcd-l34356" in s["gold_disputed"]
 
 
-def test_golden_refuses_held_out_without_final(tmp_path):
+def test_golden_refuses_held_out_without_final(tmp_path, monkeypatch):
+    # v5's split has no held-out document until the new set is approved; the refusal is tested on a held-out list
+    monkeypatch.setattr(golden, "split", lambda: {"development": [], "held_out": ["mcd-lcd-l34356"]})
     (tmp_path / "mcd-lcd-l34356.json").write_text(json.dumps({"source_id": "mcd-lcd-l34356", "rules": [], "review": {"status": "draft"}}), encoding="utf-8")
     with pytest.raises(golden.HeldOutRefused):
         golden.score_candidates(tmp_path)

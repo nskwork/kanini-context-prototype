@@ -1,0 +1,51 @@
+# Drafts scored against the approved rules
+
+Folder: `..\kanini-context-prototype-v4\kanini_context\ingest\drafts\v4-held-2`
+
+| Draft | Checks pass | Field accuracy | Gold fields | Missed rules | Extra rules | Codes P/R | Meaning errors | Caught strict | Caught loose | Errors in a passing draft |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mcd-article-a56462.json | no | 36% (10/28) | 36% (10/28) | 1 | 0 | 100%/100% | 15 | 0/19 | 0/19 | 0 |
+| mcd-lcd-l34356.json | no | 96% (46/48) | 98% (46/47) | 0 | 1 | 100%/100% | 0 | 0/2 | 1/2 | 0 |
+| uhc-ma-partb-step-therapy.json | no | 44% (7/16) | 47% (7/15) | 0 | 1 | 100%/100% | 10 | 0/10 | 2/10 | 0 |
+
+All drafts: 63 of 92 fields right (68%); 63 of 90 fields of the approved files (70%); 1 rules and 0 program entries missed; 2 extra rules; decisions: 83 of 176 patient answers agree (47%), 1 of 4 approved rules agree on every patient; 25 meaning disagreements; 0 of 31 errors caught strictly, 3 loosely; 0 errors in drafts that pass every check (0 of them with no warning on the rule); 0 errors in the 0 drafts that pass the automated checks (leaving out the model's second check).
+
+## mcd-article-a56462.json
+
+- kc:rule/esa-ckd-nd/A56462-dx: rule_kind: expected `coverage_criteria`, got `documentation_requirement`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-dx: locator.page: expected `9`, got `6`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-dx: payload.logic: expected `all`, got `any`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-dx: requirement ICD10CM|D63.1: expected `present`, got `missing`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-dx: requirement ICD10CM|ckd-not-on-dialysis: expected `present`, got `missing`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: found: expected `True`, got `False`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: rule_kind: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: subject: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: scope: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: conditions: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: locator.page: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: logic: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: requirement LOINC|29463-7: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: requirement KCDE|esa-dose-units-per-kg: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: requirement LOINC|718-7: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: requirement LOINC|4544-3: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: requirement LOINC|2502-3: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-record: requirement LOINC|2276-4: expected `(rule missed)`, got `None`; loose: none; strict: none
+- kc:rule/esa-ckd-nd/A56462-dx: meaning, 15 patients disagree; loose: none; strict: none
+
+## mcd-lcd-l34356.json
+
+- kc:rule/esa-ckd-nd/L34356: payload.not_modelled: expected `None`, got `['Target hemoglobin ceiling during therapy (dosing goal, not a coverage test): "Hemoglobin levels should not intentionally exceed 11g/dL due to increased risk of adverse events."', 'Dose titration expectation: "Doses must be titrated according to the patient\'s response."', 'Lowest effective dose guidance: "Use the lowest dose of an ESA that will gradually increase the Hgb concentration to the lowest level sufficient to avoid the need for red blood cell transfusion."']`; loose: scope; strict: none
+- kc:rule/esa-ckd-nd/draft-L34356-0: invented rule: expected `absent`, got `invented`; loose: none; strict: none
+
+## uhc-ma-partb-step-therapy.json
+
+- UHC-MA-PARTB-STEP: authority.key: expected `UHC-MA-PARTB-STEP`, got `UHC-UHC-MA-PARTB-STEP-THERAPY`; loose: codes, quote; strict: none
+- kc:rule/J1439/uhc-step-therapy: rule_kind: expected `documentation_requirement`, got `approval_required`; loose: none; strict: none
+- kc:rule/J1439/uhc-step-therapy: conditions: expected `[('dialysis_status', 'in', '["none"]')]`, got `[]`; loose: none; strict: none
+- kc:rule/J1439/uhc-step-therapy: locator.page: expected `8`, got `2`; loose: none; strict: none
+- kc:rule/J1439/uhc-step-therapy: payload.logic: expected `any`, got `None`; loose: none; strict: none
+- kc:rule/J1439/uhc-step-therapy: requirement KCDE|iv-iron-preferred-trials: expected `present`, got `missing`; loose: none; strict: none
+- kc:rule/J1439/uhc-step-therapy: requirement KCDE|iv-iron-preferred-intolerance: expected `present`, got `missing`; loose: none; strict: none
+- kc:rule/J1439/uhc-step-therapy: requirement KCDE|iv-iron-continuation-365d: expected `present`, got `missing`; loose: none; strict: none
+- kc:rule/iv-iron/draft-uhc-ma-partb-step-therapy-0: invented rule: expected `absent`, got `invented`; loose: quote; strict: none
+- kc:rule/J1439/uhc-step-therapy: meaning, 10 patients disagree; loose: none; strict: none

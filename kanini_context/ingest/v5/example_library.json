@@ -1,0 +1,720 @@
+{
+ "about": "The v5 example library: approved rules indexed by document type, rule kind and the fields they cover.",
+ "files": [
+  "mcd-lcd-l39237.json",
+  "mcd-article-a58982.json",
+  "mcd-lcd-l34356.json",
+  "mcd-article-a56462.json",
+  "ecfr-42-422-568.json",
+  "cfr-42-422-572.json",
+  "uhc-ma-pa-list.json",
+  "uhc-ma-partb-step-therapy.json",
+  "cms-pa-programs.json",
+  "caresource-oh-iv-iron.json"
+ ],
+ "examples": [
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/L39237",
+   "file": "mcd-lcd-l39237.json",
+   "source_id": "mcd-lcd-l39237",
+   "doc_type": "LCD",
+   "rule_kind": "coverage_criteria",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [
+     "LOINC"
+    ],
+    "comparators": [
+     "lt",
+     "present"
+    ],
+    "limit_by_other_fact": false,
+    "units": [
+     "%",
+     "g/dL",
+     "mL/min/{1.73_m2}"
+    ],
+    "lookback": true,
+    "phases": [
+     "both",
+     "initial"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 3,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "indication",
+     "logic",
+     "not_modelled"
+    ],
+    "notes_not_modelled": true,
+    "route": false,
+    "page": 7
+   }
+  },
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/L39237-record",
+   "file": "mcd-lcd-l39237.json",
+   "source_id": "mcd-lcd-l39237",
+   "doc_type": "LCD",
+   "rule_kind": "documentation_requirement",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [
+     "KCDE",
+     "LOINC"
+    ],
+    "comparators": [
+     "gt",
+     "gte",
+     "present"
+    ],
+    "limit_by_other_fact": false,
+    "units": [
+     "%",
+     "ng/mL"
+    ],
+    "lookback": false,
+    "phases": [
+     "both",
+     "continuation",
+     "initial"
+    ],
+    "same_element_in_two_phases": true,
+    "groups": 5,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "applies_when",
+     "logic"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 20
+   }
+  },
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/A58982-dx",
+   "file": "mcd-article-a58982.json",
+   "source_id": "mcd-article-a58982",
+   "doc_type": "billing article",
+   "rule_kind": "coverage_criteria",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [
+     "ICD10CM"
+    ],
+    "comparators": [
+     "includes",
+     "includes_any"
+    ],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [
+     "both"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 2,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "indication",
+     "logic",
+     "not_modelled"
+    ],
+    "notes_not_modelled": true,
+    "route": false,
+    "page": 10
+   }
+  },
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/A58982-record",
+   "file": "mcd-article-a58982.json",
+   "source_id": "mcd-article-a58982",
+   "doc_type": "billing article",
+   "rule_kind": "documentation_requirement",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [
+     "dialysis_status"
+    ],
+    "element_systems": [
+     "KCDE",
+     "LOINC"
+    ],
+    "comparators": [
+     "present"
+    ],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [
+     "both"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 3,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "applies_when",
+     "logic"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 8
+   }
+  },
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/L34356",
+   "file": "mcd-lcd-l34356.json",
+   "source_id": "mcd-lcd-l34356",
+   "doc_type": "LCD",
+   "rule_kind": "coverage_criteria",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [
+     "LOINC"
+    ],
+    "comparators": [
+     "gte",
+     "lt"
+    ],
+    "limit_by_other_fact": false,
+    "units": [
+     "%",
+     "g/dL",
+     "mL/min",
+     "mL/min/{1.73_m2}",
+     "mg/dL"
+    ],
+    "lookback": false,
+    "phases": [
+     "initial"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 2,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "indication",
+     "logic",
+     "wording_note"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 8
+   }
+  },
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/A56462-dx",
+   "file": "mcd-article-a56462.json",
+   "source_id": "mcd-article-a56462",
+   "doc_type": "billing article",
+   "rule_kind": "coverage_criteria",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [
+     "ICD10CM"
+    ],
+    "comparators": [
+     "includes",
+     "includes_any"
+    ],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [
+     "both"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 2,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "indication",
+     "logic",
+     "wording_note"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 9
+   }
+  },
+  {
+   "rule_key": "kc:rule/esa-ckd-nd/A56462-record",
+   "file": "mcd-article-a56462.json",
+   "source_id": "mcd-article-a56462",
+   "doc_type": "billing article",
+   "rule_kind": "documentation_requirement",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [
+     "dialysis_status"
+    ],
+    "element_systems": [
+     "KCDE",
+     "LOINC"
+    ],
+    "comparators": [
+     "present"
+    ],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [
+     "both"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 3,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "applies_when",
+     "logic"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 6
+   }
+  },
+  {
+   "rule_key": "kc:rule/part-b-drug/422.568-b3",
+   "file": "ecfr-42-422-568.json",
+   "source_id": "ecfr-42-422-568",
+   "doc_type": "CFR section",
+   "rule_kind": "decision_timeframe",
+   "covers": {
+    "conditions": [],
+    "condition_from_heading": [],
+    "element_systems": [],
+    "comparators": [],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [],
+    "same_element_in_two_phases": false,
+    "groups": 0,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "clock_starts",
+     "standard_hours"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 2
+   }
+  },
+  {
+   "rule_key": "kc:rule/part-b-drug/422.572-a2",
+   "file": "cfr-42-422-572.json",
+   "source_id": "cfr-42-422-572",
+   "doc_type": "CFR section",
+   "rule_kind": "decision_timeframe",
+   "covers": {
+    "conditions": [],
+    "condition_from_heading": [],
+    "element_systems": [],
+    "comparators": [],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [],
+    "same_element_in_two_phases": false,
+    "groups": 0,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "clock_starts",
+     "expedited_hours"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 1
+   }
+  },
+  {
+   "rule_key": "kc:rule/all-items/uhc-ma-emergency-urgent",
+   "file": "uhc-ma-pa-list.json",
+   "source_id": "uhc-ma-pa-list",
+   "doc_type": "payer PDF",
+   "rule_kind": "exemption",
+   "covers": {
+    "conditions": [
+     "encounter_type"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [],
+    "comparators": [],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [],
+    "same_element_in_two_phases": false,
+    "groups": 0,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "exempt",
+     "reason"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 1
+   }
+  },
+  {
+   "rule_key": "kc:rule/J1439/uhc-ma-pa",
+   "file": "uhc-ma-pa-list.json",
+   "source_id": "uhc-ma-pa-list",
+   "doc_type": "payer PDF",
+   "rule_kind": "approval_required",
+   "covers": {
+    "conditions": [],
+    "condition_from_heading": [],
+    "element_systems": [],
+    "comparators": [],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [],
+    "same_element_in_two_phases": false,
+    "groups": 0,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "required",
+     "submit_via"
+    ],
+    "notes_not_modelled": false,
+    "route": true,
+    "page": 17
+   }
+  },
+  {
+   "rule_key": "kc:rule/J0885/uhc-ma-pa-cancer",
+   "file": "uhc-ma-pa-list.json",
+   "source_id": "uhc-ma-pa-list",
+   "doc_type": "payer PDF",
+   "rule_kind": "approval_required",
+   "covers": {
+    "conditions": [
+     "diagnosis_codes"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [],
+    "comparators": [],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [],
+    "same_element_in_two_phases": false,
+    "groups": 0,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "required",
+     "submit_via"
+    ],
+    "notes_not_modelled": false,
+    "route": true,
+    "page": 7
+   }
+  },
+  {
+   "rule_key": "kc:rule/J1439/uhc-step-therapy",
+   "file": "uhc-ma-partb-step-therapy.json",
+   "source_id": "uhc-ma-partb-step-therapy",
+   "doc_type": "payer PDF",
+   "rule_kind": "documentation_requirement",
+   "covers": {
+    "conditions": [
+     "dialysis_status"
+    ],
+    "condition_from_heading": [],
+    "element_systems": [
+     "KCDE"
+    ],
+    "comparators": [
+     "present"
+    ],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [
+     "both",
+     "initial"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 1,
+    "alternatives_group": true,
+    "rule_any": true,
+    "payload_fields": [
+     "applies_when",
+     "logic"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 8
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-PA-HOPD",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-pa-program-stats",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-PA-RSNAT",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-pa-program-stats",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-PA-DMEPOS",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-pa-program-stats",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-RCD-HH",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-pa-program-stats",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-RCD-IRF",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-pa-program-stats",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-WISER",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-wiser-factsheet",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-PA-ASC",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-asc-pa-demo",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-PPA-DMEPOS",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-dmepos-ppa",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": null,
+   "entry": "CMS-RCD-IRF-EXP",
+   "file": "cms-pa-programs.json",
+   "source_id": "cms-irf-rcd",
+   "doc_type": "CMS program page",
+   "rule_kind": "program entry",
+   "covers": {
+    "program_fields": [
+     "authority",
+     "bindings",
+     "edition"
+    ]
+   }
+  },
+  {
+   "rule_key": "kc:rule/J1439/caresource-oh-pa",
+   "file": "caresource-oh-iv-iron.json",
+   "source_id": "caresource-oh-iv-iron",
+   "doc_type": "payer PDF",
+   "rule_kind": "approval_required",
+   "covers": {
+    "conditions": [],
+    "condition_from_heading": [],
+    "element_systems": [],
+    "comparators": [],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [],
+    "same_element_in_two_phases": false,
+    "groups": 0,
+    "alternatives_group": false,
+    "rule_any": false,
+    "payload_fields": [
+     "applies_to",
+     "required"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 1
+   }
+  },
+  {
+   "rule_key": "kc:rule/J1439/caresource-oh-ida",
+   "file": "caresource-oh-iv-iron.json",
+   "source_id": "caresource-oh-iv-iron",
+   "doc_type": "payer PDF",
+   "rule_kind": "coverage_criteria",
+   "covers": {
+    "conditions": [],
+    "condition_from_heading": [],
+    "element_systems": [
+     "LOINC"
+    ],
+    "comparators": [
+     "lt"
+    ],
+    "limit_by_other_fact": true,
+    "units": [
+     "%",
+     "g/dL",
+     "ng/mL"
+    ],
+    "lookback": false,
+    "phases": [
+     "initial"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 2,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "indication",
+     "logic",
+     "not_modelled"
+    ],
+    "notes_not_modelled": true,
+    "route": false,
+    "page": 1
+   }
+  },
+  {
+   "rule_key": "kc:rule/J1439/caresource-oh-ida-records",
+   "file": "caresource-oh-iv-iron.json",
+   "source_id": "caresource-oh-iv-iron",
+   "doc_type": "payer PDF",
+   "rule_kind": "documentation_requirement",
+   "covers": {
+    "conditions": [],
+    "condition_from_heading": [],
+    "element_systems": [
+     "KCDE"
+    ],
+    "comparators": [
+     "present"
+    ],
+    "limit_by_other_fact": false,
+    "units": [],
+    "lookback": false,
+    "phases": [
+     "continuation",
+     "initial"
+    ],
+    "same_element_in_two_phases": false,
+    "groups": 4,
+    "alternatives_group": true,
+    "rule_any": false,
+    "payload_fields": [
+     "applies_when",
+     "logic"
+    ],
+    "notes_not_modelled": false,
+    "route": false,
+    "page": 1
+   }
+  }
+ ]
+}
