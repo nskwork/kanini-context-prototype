@@ -1,0 +1,292 @@
+{
+  "source_id": "mcd-article-a58982",
+  "authority": {
+    "key": "ART-A58982",
+    "kind": "billing_article",
+    "issuer": "cms",
+    "layer": "T1",
+    "citation": "Article A58982",
+    "title": "Billing and Coding: Erythropoiesis Stimulating Agents (Palmetto GBA, for LCD L39237)"
+  },
+  "edition": {
+    "label": "Revision effective 2026-10-01 (version 21)",
+    "valid_from_basis": "stated",
+    "valid_from": "2026-10-01",
+    "locator": {
+      "page": 2,
+      "section": "Article Information"
+    },
+    "quote": "Revision Effective Date 10/01/2026"
+  },
+  "bindings": [
+    {
+      "program": "medicare_ffs",
+      "jurisdiction": "JJ",
+      "item_scope": "drugs"
+    },
+    {
+      "program": "medicare_ffs",
+      "jurisdiction": "JM",
+      "item_scope": "drugs"
+    },
+    {
+      "program": "medicare_advantage",
+      "jurisdiction": "JJ",
+      "item_scope": "drugs",
+      "note": "Medicare Advantage plans follow Medicare coverage determinations where they exist (42 CFR 422.101(b))"
+    },
+    {
+      "program": "medicare_advantage",
+      "jurisdiction": "JM",
+      "item_scope": "drugs",
+      "note": "Medicare Advantage plans follow Medicare coverage determinations where they exist (42 CFR 422.101(b))"
+    }
+  ],
+  "codes": [
+    {
+      "code": "HCPCS|J0881",
+      "display": "Injection, darbepoetin alfa, 1 microgram (non-ESRD use)",
+      "item_type": "drug"
+    },
+    {
+      "code": "HCPCS|J0885",
+      "display": "Injection, epoetin alfa, (for non-ESRD use), 1000 units",
+      "item_type": "drug"
+    },
+    {
+      "code": "HCPCS|J0888",
+      "display": "Injection, epoetin beta, 1 microgram, (for non ESRD use)",
+      "item_type": "drug"
+    },
+    {
+      "code": "HCPCS|Q5106",
+      "display": "Injection, epoetin alfa-epbx, biosimilar, (Retacrit) (for non-ESRD use), 1000 units",
+      "item_type": "drug"
+    }
+  ],
+  "codes_valid_from": "2026-10-01",
+  "codes_locator": {
+    "page": 17,
+    "section": "CPT/HCPCS Codes",
+    "item": "Group 2"
+  },
+  "codes_quote": "Group 2 Paragraph For anemia in patients with CKD (non-dialysis requiring) Group 2 Codes Code Description J0881 INJECTION, DARBEPOETIN ALFA, 1 MICROGRAM (NON-ESRD USE) J0885 INJECTION, EPOETIN ALFA, (FOR NON-ESRD USE), 1000 UNITS J0888 INJECTION, EPOETIN BETA, 1 MICROGRAM, (FOR NON ESRD USE) Q5106 INJECTION, EPOETIN ALFA-EPBX, BIOSIMILAR, (RETACRIT) (FOR NON-ESRD USE)",
+  "concepts": [
+    {
+      "key": "esa-ckd-nd",
+      "label": "ESA, CKD not on dialysis",
+      "definition": "Erythropoiesis stimulating agents billed for anemia in chronic kidney disease, patient not on dialysis (non-ESRD use)",
+      "maps": [
+        {
+          "code": "HCPCS|J0881",
+          "map_kind": "narrower"
+        },
+        {
+          "code": "HCPCS|J0885",
+          "map_kind": "narrower"
+        },
+        {
+          "code": "HCPCS|J0888",
+          "map_kind": "narrower"
+        },
+        {
+          "code": "HCPCS|Q5106",
+          "map_kind": "narrower"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/A58982-dx",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "indication": "Diagnoses that must be billed for CKD not on dialysis",
+        "not_modelled": [
+          "Iron stores evaluated before and during ESA therapy: transferrin saturation at least 20% and ferritin at least 100 ng/mL, checked again before dose increases (page 10)",
+          "Billing modifiers are out of scope for a prior authorization check: the EC modifier and a JA or JB modifier are required on the claim, and any other ICD-10 diagnosis on the claim that is non-covered with an EC modifier (NCD 110.21) precludes payment (page 10)"
+        ]
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 10,
+        "section": "Article Text",
+        "item": "CKD NOT on Dialysis"
+      },
+      "quote": "For patients with CKD who are not on dialysis, a diagnosis code of D63.1 and a diagnosis of I12.0, I13.11, I13.2, N18.32, N18.4, or N18.5 must be billed with HCPCS code J0881, J0885, J0888, or Q5106.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "ICD10CM|D63.1",
+          "test": {
+            "op": "includes",
+            "value": "D63.1"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "all",
+          "element": "ICD10CM|ckd-not-on-dialysis",
+          "test": {
+            "op": "includes_any",
+            "value": [
+              "I12.0",
+              "I13.11",
+              "I13.2",
+              "N18.32",
+              "N18.4",
+              "N18.5"
+            ]
+          },
+          "when": "both"
+        }
+      ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/A58982-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Medical record items for any ESA claim; kept on file and sent when the contractor asks"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 8,
+        "section": "Documentation Requirements"
+      },
+      "quote": "The medical record must document the most recent blood pressure and demonstrate reasonable control not in significant excess of a baseline range for a given patient, weight in kilograms, date and results of HCT or Hb level prior to the administration of ESA therapy, evidence of assessment ruling out other causative factors of anemia or, if causative factors are present, that they have been managed and that it is still necessary to initiate ESA. The dosage and route of administration must be documented.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|85354-9",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "KCDE|anemia-other-causes-assessed",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "all",
+          "element": "KCDE|esa-dose-and-route",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|2160-0",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|98979-8",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        }
+      ],
+      "quote_continued": {
+        "page": 10,
+        "section": "For CKD NOT on Dialysis with Modifier EC ESA Claims:",
+        "quote": "Serum creatinine and/or GFR"
+      }
+    }
+  ],
+  "not_drafted": {
+    "reason": "On page 8 (claims reporting of Hb or HCT) but for ESRD on dialysis, outside the service 'ESA, CKD not on dialysis'",
+    "codes": [
+      "J0882",
+      "J0887",
+      "Q4081",
+      "Q5105"
+    ]
+  },
+  "review": {
+    "drafted_by": "AI-assisted draft from the saved copy, 2026-11-12",
+    "reviewed_by": [
+      "NANDHU S K"
+    ],
+    "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
+    "reviewed_at": "2026-12-11",
+    "approvals": [
+      {
+        "by": "NANDHU S K",
+        "at": "2026-12-11"
+      }
+    ],
+    "reviewed_sha": "0eda463f9e7b63b59301fb9971962bb0d1c8f14e46971266c826d8397037b377"
+  }
+}

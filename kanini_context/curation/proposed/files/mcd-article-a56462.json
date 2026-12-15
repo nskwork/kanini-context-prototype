@@ -1,0 +1,259 @@
+{
+  "source_id": "mcd-article-a56462",
+  "authority": {
+    "key": "ART-A56462",
+    "kind": "billing_article",
+    "issuer": "cms",
+    "layer": "T1",
+    "citation": "Article A56462",
+    "title": "Billing and Coding: Erythropoiesis Stimulating Agents (ESA) (CGS, for LCD L34356)"
+  },
+  "edition": {
+    "label": "Effective 2026-09-27 (version 38)",
+    "valid_from_basis": "stated",
+    "valid_from": "2026-09-27",
+    "locator": {
+      "page": 72,
+      "section": "Public Versions"
+    },
+    "quote": "10/07/2026 09/27/2026 - N/A Currently in Effect"
+  },
+  "bindings": [
+    {
+      "program": "medicare_ffs",
+      "jurisdiction": "J15",
+      "item_scope": "drugs"
+    },
+    {
+      "program": "medicare_advantage",
+      "jurisdiction": "J15",
+      "item_scope": "drugs",
+      "note": "Medicare Advantage plans follow Medicare coverage determinations where they exist (42 CFR 422.101(b))"
+    }
+  ],
+  "codes": [
+    {
+      "code": "HCPCS|J0881",
+      "display": "Injection, darbepoetin alfa, 1 microgram (non-ESRD use)",
+      "item_type": "drug"
+    },
+    {
+      "code": "HCPCS|J0885",
+      "display": "Injection, epoetin alfa, (for non-ESRD use), 1000 units",
+      "item_type": "drug"
+    },
+    {
+      "code": "HCPCS|Q5106",
+      "display": "Injection, epoetin alfa-epbx, biosimilar, (Retacrit) (for non-ESRD use), 1000 units",
+      "item_type": "drug"
+    }
+  ],
+  "codes_note": "Group 1 also lists J0882, J0890, Q4081 and Q5105, which are for ESRD on dialysis and outside the service 'ESA, CKD not on dialysis'. J0888, listed in A58982, is not in this article.",
+  "codes_valid_from": "2026-09-27",
+  "codes_locator": {
+    "page": 7,
+    "section": "CPT/HCPCS Codes",
+    "item": "Group 1"
+  },
+  "codes_quote": "J0881 INJECTION, DARBEPOETIN ALFA, 1 MICROGRAM (NON-ESRD USE) J0882 INJECTION, DARBEPOETIN ALFA, 1 MICROGRAM (FOR ESRD ON DIALYSIS) J0885 INJECTION, EPOETIN ALFA, (FOR NON-ESRD USE), 1000 UNITS J0890 INJECTION, PEGINESATIDE, 0.1 MG (FOR ESRD ON DIALYSIS) Q4081 INJECTION, EPOETIN ALFA, 100 UNITS (FOR ESRD ON DIALYSIS) Q5105 INJECTION, EPOETIN ALFA-EPBX, BIOSIMILAR, (RETACRIT) (FOR ESRD ON DIALYSIS), 100 UNITS Q5106 INJECTION, EPOETIN ALFA-EPBX, BIOSIMILAR, (RETACRIT) (FOR NON-ESRD USE), 1000 UNITS",
+  "rules": [
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/A56462-dx",
+      "rule_kind": "coverage_criteria",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "indication": "Diagnoses that support medical necessity for CKD not yet on dialysis (ICD-10-CM Group 2)",
+        "wording_note": "Group 2 marks I12.9* and I13.0*: patients with CKD stage I and II do not meet the creatinine clearance or GFR requirements of L34356 coverage criteria B (page 9). The LCD's lab tests apply that."
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 9,
+        "section": "ICD-10-CM Codes that Support Medical Necessity",
+        "item": "Group 2"
+      },
+      "quote": "For patients with chronic kidney disease (not yet on dialysis) and anemia - must include D63.1 and one other listed diagnosis.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "ICD10CM|D63.1",
+          "test": {
+            "op": "includes",
+            "value": "D63.1"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "all",
+          "element": "ICD10CM|ckd-not-on-dialysis",
+          "test": {
+            "op": "includes_any",
+            "value": [
+              "I12.0",
+              "I12.9",
+              "I13.0",
+              "I13.10",
+              "I13.11",
+              "I13.2",
+              "N18.30",
+              "N18.31",
+              "N18.32",
+              "N18.4",
+              "N18.5"
+            ]
+          },
+          "when": "both",
+          "list_locator": {
+            "page": 9,
+            "section": "ICD-10-CM Codes that Support Medical Necessity",
+            "item": "Group 2 Codes (pages 9 and 10)"
+          }
+        }
+      ]
+    },
+    {
+      "rule_key": "kc:rule/esa-ckd-nd/A56462-record",
+      "rule_kind": "documentation_requirement",
+      "subject": {
+        "concept": "esa-ckd-nd"
+      },
+      "conditions": [
+        {
+          "fact": "dialysis_status",
+          "op": "in",
+          "value": [
+            "none"
+          ]
+        }
+      ],
+      "payload": {
+        "logic": "all",
+        "applies_when": "Medical record items; medical justification is also needed for ESA doses above the usual dose. The article does not name the iron tests; transferrin saturation or ferritin is the usual evidence"
+      },
+      "basis": "stated",
+      "locator": {
+        "page": 6,
+        "section": "Documentation Requirements"
+      },
+      "quote": "Documentation the provider is to maintain in the patient’s medical record includes: patient’s weight in kilograms, ESA units administered per kilogram of body weight, and medical justification for administration of ESAs exceeding usual doses. Documentation supporting the indication for ESA administration must be made available upon the request of CGS; for all patients, this includes Hgb/Hct and documentation of adequate iron stores.",
+      "extracted_by": "llm_assisted",
+      "requirements": [
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "LOINC|29463-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 1,
+          "logic": "all",
+          "element": "KCDE|esa-dose-units-per-kg",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|718-7",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 2,
+          "logic": "any",
+          "element": "LOINC|4544-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "any",
+          "element": "LOINC|2502-3",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 3,
+          "logic": "any",
+          "element": "LOINC|2276-4",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|2160-0",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|2164-2",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        },
+        {
+          "group": 4,
+          "logic": "any",
+          "element": "LOINC|98979-8",
+          "test": {
+            "op": "present"
+          },
+          "when": "both"
+        }
+      ],
+      "quote_continued": {
+        "page": 6,
+        "section": "Non-dialysis Patients",
+        "quote": "For chronic kidney disease (CKD) patients: documentation must include serum creatinine, creatinine clearance, or GFR."
+      }
+    }
+  ],
+  "review": {
+    "drafted_by": "AI-assisted draft from the saved copy, 2026-11-12",
+    "reviewed_by": [
+      "NANDHU S K"
+    ],
+    "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
+    "reviewed_at": "2026-12-07",
+    "approvals": [
+      {
+        "by": "NANDHU S K",
+        "at": "2026-12-07"
+      }
+    ],
+    "reviewed_sha": "8810936d456c2d874e066efa9f69f00540428dac6e750f082b9dbeb50cf5e99f"
+  }
+}

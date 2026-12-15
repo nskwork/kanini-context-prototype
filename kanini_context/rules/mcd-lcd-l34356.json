@@ -92,7 +92,7 @@
             "value": 3,
             "unit": "mg/dL"
           },
-          "when": "initial"
+          "when": "both"
         },
         {
           "group": 2,
@@ -103,7 +103,7 @@
             "value": 60,
             "unit": "mL/min"
           },
-          "when": "initial"
+          "when": "both"
         },
         {
           "group": 2,
@@ -114,7 +114,7 @@
             "value": 60,
             "unit": "mL/min/{1.73_m2}"
           },
-          "when": "initial"
+          "when": "both"
         }
       ]
     }
@@ -125,13 +125,13 @@
       "NANDHU S K"
     ],
     "review_exception": "Prototype scope: one engineer checked each rule against its source; formal two-person review at a later stage",
-    "reviewed_at": "2026-11-17",
+    "reviewed_at": "2026-12-15",
     "approvals": [
       {
         "by": "NANDHU S K",
-        "at": "2026-11-17"
+        "at": "2026-12-15"
       }
     ],
-    "reviewed_sha": "89e1360d090cdf9ae3be6231aa486479e76d72327473dcbcfd6bc36b31a1a64f"
+    "reviewed_sha": "42af2c776664af5640b2da732ab0f23c052d07f66e7de3ede032107c75c5647e"
   }
 }

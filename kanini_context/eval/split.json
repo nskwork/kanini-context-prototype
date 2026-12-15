@@ -21,8 +21,12 @@
   },
   "gold_disputed": {
     "mcd-lcd-l34356": {
+      "status": "resolved",
+      "resolved_at": "2026-12-15",
+      "resolution": "Resolved by the project owner on 15 December 2026: the three kidney-function tests of Coverage Criteria B item 2 (serum creatinine, creatinine clearance, GFR) become phase \"both\"; the Hb and Hct tests of item 1 stay \"initial\" (\"at initiation of therapy\"). Reason: item 2 states no phase and section B has no continuation wording, so guide line 1 applies, the same reading as the L39237 GFR decision. Takes effect in the approved file once the project owner approves the proposal curation/proposed/files/mcd-lcd-l34356.json.",
       "note": "Initial against continuation for the kidney-function tests (bench orders B119 and B121): does the GFR, creatinine clearance or serum creatinine test apply to a continuation request? Scored, and listed separately.",
-      "fields": [
+      "fields": [],
+      "fields_were": [
         "requirement LOINC|98979-8 when",
         "requirement LOINC|2164-2 when",
         "requirement LOINC|2160-0 when",

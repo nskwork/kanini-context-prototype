@@ -1100,3 +1100,44 @@ sit in `applies_when`, which is neither a scored field nor a test, so no field o
 Criteria B, page 8) are marked "initial" in the approved file and listed as disputed in split.json. The passage was
 quoted to the project owner, who will decide whether they stay "initial" or become "both" under guide line 1. The
 split.json note is unchanged.
+
+## The L34356 phase decision and the rescore (15 December 2026)
+
+**Decision.** In L34356 Coverage Criteria B (page 8), the project owner set the three kidney-function tests of item 2
+to phase "both": serum creatinine, creatinine clearance and GFR. The Hb and Hct tests of item 1 stay "initial" ("at
+initiation of therapy"). The reason: item 2 states no phase and section B has no continuation wording, so guide line 1
+applies. This is the same reading as the L39237 GFR decision.
+
+The proposal is `curation/proposed/mcd-lcd-l34356-phase.md`, with the file `curation/proposed/files/mcd-lcd-l34356.json`.
+It was approved with approve.py, and the approved file matches the proposal apart from its review block.
+
+split.json's gold_disputed entry for L34356 is now marked resolved, with this reason. Its field list is empty, and
+the old list is kept as `fields_were`. This replaces the earlier rule that the note stays unchanged, on the project
+owner's instruction.
+
+**Rescore.** No model call. Results are in `propel/baseline/results/v5-rescore-l34356-20261215.md` and `.json`.
+
+| Measure | v4 A | v4 B | v5 r1 | v5 r2 | v5 r3 | v5 stab1 |
+|---|---|---|---|---|---|---|
+| Fields right | 271/365 | 238/333 | 277/374 | 282/374 | 301/395 | 304/390 |
+| Patient answers agreeing | 298/491 | 317/495 | 368/523 | 410/551 | 384/505 | 448/589 |
+| Rules right on every patient | 6 | 5 | 5 | 6 | 7 | 6 |
+| Unflagged errors, field / rule | 0/0 | 0/0 | 14/1 | 2/2 | 3/2 | 3/3 |
+| Unflagged errors changing a patient answer | 0 | 0 | 1 | 1 | 0 | 2 |
+| Flag rate | 12/15 | 11/14 | 11/15 | 14/19 | 16/21 | 13/19 |
+| Flag precision | 8/12 | 7/11 | 7/11 | 8/14 | 8/16 | 9/13 |
+| Recall | 12/13 | 11/13 | 11/13 | 12/13 | 13/13 | 13/13 |
+| Program entries missed | 1 | 1 | 0 | 0 | 0 | 2 |
+| Extra rules | 3 | 3 | 4 | 7 | 8 | 6 |
+
+**What moved, and why.** Only L34356's scores moved. The cause is the change to the approved file, not a change in
+either version: no draft and no code changed.
+- v4 drafted the kidney tests as "initial", matching the old approved file. It loses 3 fields and 6 patient answers
+  in each of held-1 and held-2, and the L34356 rule is no longer right on every patient.
+- v5 drafted them as "both" (guide line 1). It gains 3 fields and 6 patient answers in every run, and the rule is now
+  right on every patient (79 of 79).
+- The flag and unflagged measures do not change.
+- The three disputed-field errors that v5 runs had are now ordinary agreements.
+
+As a result, rules right on every patient are now v4 A 6 and v4 B 5, against v5 r3 7 and stab1 6. Before the decision
+they were 7 and 6 against 6 and 5.
