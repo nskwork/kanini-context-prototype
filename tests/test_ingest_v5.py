@@ -602,3 +602,35 @@ def test_guide_line_7_reaches_the_extractor_and_the_checker(monkeypatch):
     assert "7. " + g7 in guides.text() and "A56462 sec_text/p_45" in guides.GUIDES[6][1]
     monkeypatch.setattr(breaker, "messages", lambda t, r, n: ([{"role": "user", "content": "TASK"}], set()))
     assert g7 in checker.messages(None, {}, [])[0][0]["content"]
+
+
+# --- 15 December 2026: the v5 held-out set and L40334 as a guarded sibling -------------------------------------------
+
+def test_l40334_is_a_guarded_sibling_of_l39237_and_l34356_in_both_guards(monkeypatch):
+    monkeypatch.setattr(ex, "in_play", lambda t, g: {"list": 0, "phase_words": 0, "route": 0, "heading_condition": 0})
+    from kanini_context.ingest import leak
+    for a in ("mcd-lcd-l39237", "mcd-lcd-l34356"):
+        assert "mcd-lcd-l40334" in leak.protected_sources([a]) and a in leak.protected_sources(["mcd-lcd-l40334"])
+        assert "mcd-lcd-l40334" in ex.refused_sources(a) and a in ex.refused_sources("mcd-lcd-l40334")
+    lib = ex.library()["examples"]
+    # nor from the siblings' billing articles (21 December 2026)
+    for a in ("mcd-article-a58982", "mcd-article-a56462"):
+        assert a in leak.protected_sources(["mcd-lcd-l40334"]) and a in ex.refused_sources("mcd-lcd-l40334")
+    for sib in ("mcd-lcd-l39237", "mcd-lcd-l34356", "mcd-article-a58982", "mcd-article-a56462"):
+        # no example from a sibling or a sibling's article while L40334 is drafted
+        x = next(y for y in lib if y["source_id"] == sib and y["rule_key"])
+        with pytest.raises(ex.ExampleRefused):
+            ex.check_allowed(x, "mcd-lcd-l40334")
+        assert all(y["source_id"] != sib for y in ex.pick(None, {"kind": x["rule_kind"], "nodes": []}, "mcd-lcd-l40334"))
+
+
+def test_the_held_out_set_is_refused_as_examples_and_never_in_the_library():
+    held = {"mcd-lcd-l40334", "chpw-epoetin-pm136", "excellus-iv-iron-116"}
+    from kanini_context.eval import golden
+    assert set(golden.split()["held_out"]) == held and not held & set(golden.split()["development"])
+    assert not any(f.replace(".json", "") in held for f in ex.LIBRARY_FILES)
+    own = next(x for x in ex.library()["examples"] if x["rule_key"])
+    for sid in held:
+        assert sid in ex.refused_sources("uhc-ma-pa-list")
+        with pytest.raises(ex.ExampleRefused):
+            ex.check_allowed(dict(own, source_id=sid, file=sid + ".json"), "uhc-ma-pa-list")

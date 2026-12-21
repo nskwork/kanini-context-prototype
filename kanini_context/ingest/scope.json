@@ -56,8 +56,9 @@
     {"key": "other_codes", "reason": "Codes outside the use case (other drugs and services, including the ESA codes for ESRD on dialysis and other IV iron products)", "words": []}
   ],
   "siblings": {
-    "mcd-lcd-l39237": ["mcd-lcd-l34356"],
-    "mcd-lcd-l34356": ["mcd-lcd-l39237"],
+    "mcd-lcd-l39237": ["mcd-lcd-l34356", "mcd-lcd-l40334"],
+    "mcd-lcd-l34356": ["mcd-lcd-l39237", "mcd-lcd-l40334"],
+    "mcd-lcd-l40334": ["mcd-lcd-l39237", "mcd-lcd-l34356", "mcd-article-a58982", "mcd-article-a56462"],
     "mcd-article-a58982": ["mcd-article-a56462"],
     "mcd-article-a56462": ["mcd-article-a58982"]
   }

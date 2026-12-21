@@ -138,9 +138,10 @@ def report(lib: dict) -> str:
 # The project owner's pairs (an LCD and its billing article): never an example for each other (14 December 2026).
 PAIRS = [{"mcd-lcd-l39237", "mcd-article-a58982"}, {"mcd-lcd-l34356", "mcd-article-a56462"},
          {"mcd-lcd-l40334", "mcd-article-a60381"}]
-# Words of the new held-out candidates' identifiers. Their approved files are never in LIBRARY_FILES; this list makes
-# the guard refuse them by name too, whatever source id they are saved under.
-HELD_OUT_WORDS = ["l40334", "a60381", "422-570", "422.570", "connecticare", "amerihealth"]
+# Words of the held-out identifiers. Their approved files are never in LIBRARY_FILES; this list makes the guard refuse
+# them by name too, whatever source id they are saved under. The v5 held-out set (15 December 2026): L40334, CHPW
+# PM136, Excellus 116. The earlier candidates' words stay, which only makes the guard stricter.
+HELD_OUT_WORDS = ["l40334", "chpw", "pm136", "excellus", "a60381", "422-570", "422.570", "connecticare", "amerihealth"]
 
 
 class ExampleRefused(RuntimeError):

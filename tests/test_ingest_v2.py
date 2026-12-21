@@ -289,7 +289,11 @@ def test_the_manifest_records_related_documents_with_their_page():
 # --- rule 3: no gold leakage -------------------------------------------------------------------------------------
 
 def test_siblings_and_protected_sources():
-    assert leak.protected_sources(["mcd-lcd-l39237"]) == {"mcd-lcd-l39237", "mcd-lcd-l34356"}
+    # L40334 (v5 held out, 15 December 2026) is a guarded sibling of L39237 and L34356
+    assert leak.protected_sources(["mcd-lcd-l39237"]) == {"mcd-lcd-l39237", "mcd-lcd-l34356", "mcd-lcd-l40334"}
+    assert leak.protected_sources(["mcd-lcd-l34356"]) == {"mcd-lcd-l34356", "mcd-lcd-l39237", "mcd-lcd-l40334"}
+    assert leak.protected_sources(["mcd-lcd-l40334"]) == {"mcd-lcd-l40334", "mcd-lcd-l39237", "mcd-lcd-l34356",
+                                                         "mcd-article-a58982", "mcd-article-a56462"}
     assert leak.protected_sources(["mcd-article-a56462"]) == {"mcd-article-a56462", "mcd-article-a58982"}
     assert leak.protected_sources(["uhc-ma-pa-list"]) == {"uhc-ma-pa-list"}
 

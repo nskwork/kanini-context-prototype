@@ -1,9 +1,9 @@
 {
- "frozen_at": "2026-12-15T10:02:29",
- "after_round": "dev-r3-guide7",
+ "frozen_at": "2026-12-21T09:45:49",
+ "after_round": "dev-r3-heldout-guard-2",
  "code": {
-  "code_hash": "58188777c44a0352",
-  "git_commit": "a2ee73b664dbe5fcf445e695c59918fa5bc2a155",
+  "code_hash": "d706965d3ffbd7da",
+  "git_commit": "d56ecc33ab9ed353ecbf1cce27fc90b57caba104",
   "v5_uncommitted_changes": true
  },
  "switches": {
@@ -25,7 +25,7 @@
   "kanini_context/ingest/v5/config.py": "68f93c1e230ad81c8af769fc572b9c23f233b7ffbe6364e28ce886d31c25f981",
   "kanini_context/ingest/v5/draft.py": "572bc8a858dc6556e6936a03cc40dc121cde8ce45dfa517650bd2c9840fabe74",
   "kanini_context/ingest/v5/estimate.py": "57a6a9f5702e9a2fe3ca3a5dacefa4c12edff6338a66a141bf22cf2f96ef07b0",
-  "kanini_context/ingest/v5/examples.py": "13859fda0e332268382e30be6ddfb6db8a17608ab4a9d71f03a34e4f02b3cb5a",
+  "kanini_context/ingest/v5/examples.py": "e952faee5bc96abdc00daddec0018f9af07789c53b7610db2d0c00d088c04ad4",
   "kanini_context/ingest/v5/guides.py": "aa02db994c4cd041c17b72964212a834520a006668463f209e699c3dce164393",
   "kanini_context/ingest/v5/repair.py": "16e74e77cfdff574ad2531a9b8236d7b0c3c248b84861de25304861ae855a380",
   "kanini_context/ingest/v5/run.py": "c174a4ed0b24c45518664e10122f82ec0afb80258f3e6843ae735daffbc46bea",
@@ -42,7 +42,7 @@
   "kanini_context/ingest/v4/run.py": "7a60c08e576643fdaa8046977c0f54450cf2c3f3741bcb67e6fc7aa0cc10fc63",
   "kanini_context/ingest/v4/sources.py": "2cf3779656c8488760c3672589e21f26b32d49f69834f58dabebedff475aa496",
   "kanini_context/ingest/v4/tree.py": "b6f2ebea08a130fb2f94fa4402ed18a1e8901871cb9a40b178e62c8820fb44e4",
-  "kanini_context/ingest/scope.json": "45b8b576cb2183ba332699deb5925b7d749b440fdac3cd914ab8c9720a50da12",
+  "kanini_context/ingest/scope.json": "3a4bee924bd4986b695ca43b6965464fe77570e767732fb47a7976cb50dee6cd",
   "kanini_context/ingest/compiler.py": "caa95b58c88b897f7a34f99f92dcd17a22d99a03568cbd7e8959bb0cbf16dc08",
   "kanini_context/ingest/metadata.py": "8cae35df0a8e9fa0624d86e5f9bf18e17d2183e3784a9670663da3bbe5efec70",
   "kanini_context/ingest/leak.py": "b7d35d52a124845b2680a720cffa6f872b3b04f7ca8c580e17907860fd67d9be",
@@ -91,7 +91,7 @@
  },
  "parser": "pdftext",
  "week_stop_usd": 45.0,
- "note": "Re-frozen 15 December 2026 with one change, on the project owner's instruction: guide line 7 for the extractor and the checker (guides.py; both read guides.text). Source: the project owner's decision on A56462 sec_text/p_45. Previous code 775cc3fd2fd0bad0. The drafting and checker prompts changed, so their cached answers no longer apply.",
+ "note": "Re-frozen 21 December 2026 on the project owner's instruction, before the held-out run: in scope.json siblings, mcd-lcd-l40334 also lists mcd-article-a58982 and mcd-article-a56462 (the billing articles of its siblings L39237 and L34356), so the leak guard protects them and the example guard refuses their examples while L40334 is drafted. One line changed. The examples allowed and the protected sources of all nine development targets are identical before and after. Previous code ee1c6a10a1d25cde.",
  "refrozen": [
   {
    "from": "ec85e650bc2e0a76",
@@ -116,6 +116,18 @@
    "to": "58188777c44a0352",
    "at": "2026-12-15T10:02:29",
    "note": "Re-frozen 15 December 2026 with one change, on the project owner's instruction: guide line 7 for the extractor and the checker (guides.py; both read guides.text). Source: the project owner's decision on A56462 sec_text/p_45. Previous code 775cc3fd2fd0bad0. The drafting and checker prompts changed, so their cached answers no longer apply."
+  },
+  {
+   "from": "58188777c44a0352",
+   "to": "ee1c6a10a1d25cde",
+   "at": "2026-12-15T12:36:59",
+   "note": "Re-frozen 15 December 2026 on the project owner's instruction, for the v5 held-out set (mcd-lcd-l40334, chpw-epoetin-pm136, excellus-iv-iron-116; split.json held_out): mcd-lcd-l40334 is a guarded sibling of mcd-lcd-l39237 and mcd-lcd-l34356 in the leak guard (scope.json siblings, both ways) and so in the example guard (refused_sources); the example guard's held-out words add l40334, chpw, pm136 and excellus. No pipeline logic changed. Previous code 58188777c44a0352."
+  },
+  {
+   "from": "ee1c6a10a1d25cde",
+   "to": "d706965d3ffbd7da",
+   "at": "2026-12-21T09:45:49",
+   "note": "Re-frozen 21 December 2026 on the project owner's instruction, before the held-out run: in scope.json siblings, mcd-lcd-l40334 also lists mcd-article-a58982 and mcd-article-a56462 (the billing articles of its siblings L39237 and L34356), so the leak guard protects them and the example guard refuses their examples while L40334 is drafted. One line changed. The examples allowed and the protected sources of all nine development targets are identical before and after. Previous code ee1c6a10a1d25cde."
   }
  ]
 }

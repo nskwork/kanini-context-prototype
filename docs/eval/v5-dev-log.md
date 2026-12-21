@@ -1141,3 +1141,53 @@ either version: no draft and no code changed.
 
 As a result, rules right on every patient are now v4 A 6 and v4 B 5, against v5 r3 7 and stab1 6. Before the decision
 they were 7 and 6 against 6 and 5.
+
+## The v5 held-out set and the guards (15 December 2026)
+
+The project owner chose the held-out set and committed its approved files (commit d56ecc3): mcd-lcd-l40334,
+chpw-epoetin-pm136 and excellus-iv-iron-116. The same commit added registry lines for the new payers and regions.
+Those approved files were not opened. Only the leak guard's code reads them, to build the fingerprints it blocks.
+
+On the project owner's instruction:
+- **Held-out list.** split.json `held_out` lists the three documents, and its "about" note says so.
+- **Leak guard.** mcd-lcd-l40334 is a guarded sibling of mcd-lcd-l39237 and mcd-lcd-l34356, both ways, in scope.json
+  `siblings`. While any one of the three is drafted, the approved files of all three are protected.
+- **Example guard.** It takes its siblings from the leak guard (refused_sources), so no example from L39237 or L34356
+  is shown while L40334 is drafted, and the reverse. Its held-out words add l40334, chpw, pm136 and excellus. The
+  earlier candidates' words stay, which only makes the guard stricter.
+- **Tests.** One v2 test now expects the larger protected set. Two new v5 tests cover the sibling in both guards and
+  the held-out set: it is refused as examples and is never in the example library. 229 pass and 1 is skipped (v5,
+  golden v5, v4, v3, v2, golden eval, update); approve passes 8.
+
+**Re-freeze.** 58188777c44a0352 to ee1c6a10a1d25cde. The only frozen files that changed are scope.json and
+examples.py; no pipeline logic changed. split.json is not a frozen file.
+
+**Not changed, for the project owner.** The example guard's document types do not cover the two new payer prefixes:
+"chpw-" and "excellus-" fall under "other", not "payer PDF". Examples for them are then picked by rule kind and the
+fields in play, without the document-type match.
+
+## L40334 guarded against its siblings' articles (21 December 2026)
+
+**What was found.** The Phase 0 check before the held-out run found that the example guard still allowed four
+examples while L40334 is drafted: A58982-dx, A58982-record, A56462-dx and A56462-record. These are the billing
+articles of L40334's siblings, L39237 and L34356.
+
+**The change.** On the project owner's instruction, one line in scope.json `siblings`: mcd-lcd-l40334 now also lists
+mcd-article-a58982 and mcd-article-a56462. While L40334 is drafted:
+- the leak guard protects those two articles' approved files;
+- the example guard refuses their examples.
+
+**Nothing changes for development.** For each of the nine development targets, the allowed examples, the refused
+sources and the protected sources are identical before and after the change.
+
+**Tests and freeze.** The v2 and v5 guard tests now expect the two articles. 229 pass and 1 is skipped; approve
+passes 8. Re-frozen: ee1c6a10a1d25cde to d706965d3ffbd7da.
+
+**Phase 0, redone.**
+- The working tree matches the freeze.
+- The leak guard protects L39237, L34356 and L40334 together, and the two articles for L40334.
+- Example guard for L40334:
+  - allowed (9): 422.568-b3, 422.572-a2, the three UHC MA rules, UHC step therapy and the three CareSource rules;
+  - refused (7): L39237, L39237-record, L34356, A58982-dx, A58982-record, A56462-dx, A56462-record.
+- Example guard for CHPW PM136 and Excellus 116: all 16 library examples allowed, since neither has a sibling in the
+  library. The held-out files are never in the library.
