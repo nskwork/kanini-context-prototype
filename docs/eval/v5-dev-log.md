@@ -1320,3 +1320,32 @@ It was found, the patch was applied again, and v4's proof was rerun on the patch
 Key field note: for L40334, the drafted authority key is CMS-MCD-LCD-L40334, from the manifest fallback in
 entry_for. Approved LCD keys use the header form LCD-L#####, so that field scores wrong in both versions. It was
 left as it is, at the project owner's direction.
+
+## Phase C: held-out run (21 December 2026)
+
+v5 was run three times (final-1 to final-3) at freeze 36c31d1aed9973f6, and v4 once (v5set-final-1) at freeze
+af2d796796627c5a. All three documents finished in every run. Both versions read L40334 from the same download
+rows. The run logs give $6.90 for the new calls; the earlier crashed attempts' cached drafting was reused. Each run
+was scored with golden.py --final (propel/baseline/results/golden-candidates-heldout-*-20261221-1240) and on the
+fixed base.
+
+Totals over the three documents (8 approved rules). v5 is the mean of three runs, with min and max in brackets.
+
+| Measure | v5 | v4 |
+|---|---|---|
+| Fields, fixed base | 53% (42 to 67) of 263 | 104/263 (40%) |
+| Patient answers, fixed base | 48% (42 to 58) of 310 | 89/310 (29%) |
+| Fields, current method | 64% (55 to 73) | 104/179 (58%) |
+| Patient answers, current method | 54% (41 to 65) | 119/366 (33%) |
+| Recall | 83% (6 to 7 of 8) | 7/8 |
+| Extra rules | 4.0 (1 to 8) | 1 |
+| Flag rate | 100% in every run | 8/8 |
+| Flag precision | 67% (43 to 88) | 7/8 |
+| Unflagged errors changing a patient answer | 1, 1, 2 | 1 |
+| Rules right on every patient, fixed base | 2, 2, 1 of 8 | 1 of 8 |
+
+Every drafted held-out rule was flagged, in both versions. Every unflagged error is either a missed Excellus rule or
+the bindings field of the two payer files.
+- Missed rules: kc:rule/J1439/excellus-ma-ida (v5 runs 1 and 3; 0 of 49 boundary patients agree) and
+  kc:rule/J1439/excellus-ma-records (v5 runs 2 and 3 and v4; 0 of 21 agree).
+- The bindings field changes no patient answer.

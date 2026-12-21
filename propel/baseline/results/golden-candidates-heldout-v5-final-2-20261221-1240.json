@@ -1,0 +1,2463 @@
+{
+  "folder": "kanini_context\\ingest\\drafts\\v5-final-2",
+  "label": "heldout-v5-final-2",
+  "final": true,
+  "pipeline": {
+    "code_hash": "3d2fa3dd47045bb1",
+    "git_commit": "b5493aee8fb3fba2a839e89440cd0679ffc6815b",
+    "v3_uncommitted_changes": true,
+    "v4_code_hash": "70a2d07e98bb1edc",
+    "v4_uncommitted_changes": false
+  },
+  "totals": {
+    "drafts": 3,
+    "drafts_pass": 1,
+    "fields": 209,
+    "fields_ok": 133,
+    "field_accuracy": 0.6364,
+    "gold_fields": 206,
+    "gold_fields_ok": 133,
+    "gold_field_accuracy": 0.6456,
+    "rules_missed": 1,
+    "entries_missed": 0,
+    "rules_invented": 3,
+    "meaning_errors": 60,
+    "errors": 81,
+    "errors_caught_loose": 19,
+    "errors_caught_strict": 14,
+    "errors_in_passing_drafts": 43,
+    "errors_in_passing_drafts_unwarned": 40,
+    "drafts_pass_automated": 1,
+    "errors_in_drafts_passing_automated_checks": 43,
+    "gold_disputed_errors": 0,
+    "decision_patients": 464,
+    "decision_agree": 256,
+    "decision_agreement": 0.5517,
+    "decision_rules": 8,
+    "decision_rules_agree": 1,
+    "v3_rules_drafted": 10,
+    "v3_rules_flagged": 10,
+    "v3_errors_unflagged": 10
+  },
+  "drafts": [
+    {
+      "file": "chpw-epoetin-pm136.json",
+      "approved": "chpw-epoetin-pm136.json",
+      "checks_pass": false,
+      "fields": 45,
+      "fields_ok": 31,
+      "field_accuracy": 0.6889,
+      "gold_fields": 44,
+      "gold_fields_ok": 31,
+      "gold_field_accuracy": 0.7045,
+      "rules_approved": 2,
+      "rules_found": 2,
+      "rules_missed": 0,
+      "entries_approved": 1,
+      "entries_missed": 0,
+      "rules_invented": 1,
+      "invented": [
+        "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-1"
+      ],
+      "codes_precision": 0.0,
+      "codes_recall": 1.0,
+      "meaning_errors": 14,
+      "meaning_rules": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "patients": 19,
+          "disagreements": 14,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ],
+                "hgb_g_dl": 11.9
+              },
+              "approved": "not_met",
+              "draft": "met"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ],
+                "hgb_g_dl": 10
+              },
+              "approved": "not_met",
+              "draft": "met"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ],
+                "hgb_g_dl": 10.1
+              },
+              "approved": "not_met",
+              "draft": "met"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "authority.key",
+          "expected": "CHPW-PM136",
+          "got": "SRC-CHPW-EPOETIN-PM136",
+          "ok": false
+        },
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "edition.valid_from",
+          "expected": "2026-05-15",
+          "got": "2026-12-15",
+          "ok": false
+        },
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'WA', 'chpw-ma', 'drugs')"
+          ],
+          "got": [],
+          "ok": false
+        },
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "codes",
+          "expected": [],
+          "got": [
+            "HCPCS|J0888",
+            "HCPCS|Q5106"
+          ],
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "chpw"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "payload.logic",
+          "expected": "all",
+          "got": "any",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "requirement LOINC|718-7 value",
+          "expected": 12,
+          "got": 11,
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "requirement LOINC|718-7 when",
+          "expected": "continuation",
+          "got": "initial",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "requirement KCDE|esa-dose-and-route",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "chpw"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "requirement LOINC|29463-7 group",
+          "expected": [
+            "KCDE|esa-dose-and-route",
+            "LOINC|29463-7"
+          ],
+          "got": [
+            "LOINC|29463-7"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "requirement KCDE|esa-dose-and-route",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "requirement KCDE|prescriber-specialty",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-1",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false
+        }
+      ],
+      "decision_patients": 102,
+      "decision_agree": 58,
+      "decision_rules": 2,
+      "decision_rules_agree": 0,
+      "decisions": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "patients": 75,
+          "agree": 35
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0",
+          "patients": 27,
+          "agree": 23
+        }
+      ],
+      "errors_checked": [
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "authority.key",
+          "expected": "CHPW-PM136",
+          "got": "SRC-CHPW-EPOETIN-PM136",
+          "ok": false,
+          "caught_by_checks": [
+            "codes",
+            "logic",
+            "quote",
+            "scope"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "edition.valid_from",
+          "expected": "2026-05-15",
+          "got": "2026-12-15",
+          "ok": false,
+          "caught_by_checks": [
+            "codes",
+            "logic",
+            "quote",
+            "scope"
+          ],
+          "caught_strict": [
+            "quote"
+          ]
+        },
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'WA', 'chpw-ma', 'drugs')"
+          ],
+          "got": [],
+          "ok": false,
+          "caught_by_checks": [
+            "codes",
+            "logic",
+            "quote",
+            "scope"
+          ],
+          "caught_strict": [
+            "quote"
+          ]
+        },
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "codes",
+          "expected": [],
+          "got": [
+            "HCPCS|J0888",
+            "HCPCS|Q5106"
+          ],
+          "ok": false,
+          "caught_by_checks": [
+            "codes",
+            "logic",
+            "quote",
+            "scope"
+          ],
+          "caught_strict": [
+            "codes"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "chpw"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "scope"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "payload.logic",
+          "expected": "all",
+          "got": "any",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "requirement LOINC|718-7 value",
+          "expected": 12,
+          "got": 11,
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "requirement LOINC|718-7 when",
+          "expected": "continuation",
+          "got": "initial",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "field": "requirement KCDE|esa-dose-and-route",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "chpw"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "requirement LOINC|29463-7 group",
+          "expected": [
+            "KCDE|esa-dose-and-route",
+            "LOINC|29463-7"
+          ],
+          "got": [
+            "LOINC|29463-7"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "requirement KCDE|esa-dose-and-route",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma-record",
+          "field": "requirement KCDE|prescriber-specialty",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-1",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "caught_by_checks": [
+            "logic"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/chpw-ma",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3",
+          "field": "meaning",
+          "disagreements": 14,
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        }
+      ],
+      "errors_caught": 11,
+      "errors_caught_strict": 9,
+      "check_findings": [
+        {
+          "check": "quote",
+          "level": "warning",
+          "message": "SRC-CHPW-EPOETIN-PM136 edition: no quote; the edition date was not found in the document, the approver checks it"
+        },
+        {
+          "check": "codes",
+          "level": "error",
+          "message": "code Q5106 is not in the codes quote"
+        },
+        {
+          "check": "logic",
+          "level": "error",
+          "message": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-1: logic: the quote asks for any one of the criteria, but the rule requires all of them"
+        },
+        {
+          "check": "logic",
+          "level": "error",
+          "message": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3: logic: the quote says 'within the past 365 days' but no matching requirement has a lookback"
+        },
+        {
+          "check": "logic",
+          "level": "error",
+          "message": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3: logic: the quote says 'within the past 365 days' but no matching requirement has a lookback"
+        },
+        {
+          "check": "scope",
+          "level": "warning",
+          "message": "kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-3: scope: a second coverage rule for the same concept and conditions as kc:rule/esa-ckd-nd/draft-chpw-epoetin-pm136-1; the scope list has one rule per indication"
+        },
+        {
+          "check": "codes",
+          "level": "error",
+          "message": "1 in-scope codes found in the document are neither drafted nor in not_drafted: J0885 (page 11)"
+        }
+      ],
+      "errors_in_passing_draft": 0,
+      "errors_in_passing_draft_unwarned": 0,
+      "errors_in_auto_passing_draft": 0,
+      "passes_automated_checks": false,
+      "gold_disputed_errors": [],
+      "v3_rules_drafted": 3,
+      "v3_rules_flagged": 3,
+      "v3_flag_rate": 1.0,
+      "v3_errors_unflagged": 1,
+      "v3_unflagged": [
+        {
+          "rule": null,
+          "entry": "CHPW-PM136",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'WA', 'chpw-ma', 'drugs')"
+          ],
+          "got": [],
+          "ok": false,
+          "caught_by_checks": [
+            "codes",
+            "logic",
+            "quote",
+            "scope"
+          ],
+          "caught_strict": [
+            "quote"
+          ]
+        }
+      ],
+      "set": "held_out"
+    },
+    {
+      "file": "excellus-iv-iron-116.json",
+      "approved": "excellus-iv-iron-116.json",
+      "checks_pass": true,
+      "fields": 62,
+      "fields_ok": 21,
+      "field_accuracy": 0.3387,
+      "gold_fields": 60,
+      "gold_fields_ok": 21,
+      "gold_field_accuracy": 0.35,
+      "rules_approved": 4,
+      "rules_found": 3,
+      "rules_missed": 1,
+      "entries_approved": 1,
+      "entries_missed": 0,
+      "rules_invented": 2,
+      "invented": [
+        "kc:rule/iv-iron/draft-excellus-iv-iron-116-1",
+        "kc:rule/iv-iron/draft-excellus-iv-iron-116-3"
+      ],
+      "codes_precision": 1.0,
+      "codes_recall": 1.0,
+      "meaning_errors": 41,
+      "meaning_rules": [
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "patients": 27,
+          "disagreements": 27,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ],
+                "hgb_g_dl": 11.4,
+                "ferritin_ng_ml": 99,
+                "tsat_pct": 29
+              },
+              "approved": "met",
+              "draft": "required"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ],
+                "hgb_g_dl": 11.5,
+                "ferritin_ng_ml": 99,
+                "tsat_pct": 29
+              },
+              "approved": "met",
+              "draft": "required"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  "D63.1",
+                  "N18.32"
+                ],
+                "hgb_g_dl": 11.6,
+                "ferritin_ng_ml": 99,
+                "tsat_pct": 29
+              },
+              "approved": "not_met",
+              "draft": "required"
+            }
+          ]
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "patients": 43,
+          "disagreements": 14,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  " ",
+                  "D63.1",
+                  "N18.32",
+                  "e",
+                  "f",
+                  "i",
+                  "l",
+                  "n",
+                  "o"
+                ],
+                "ferritin_ng_ml": 29,
+                "tsat_pct": 29,
+                "hgb_g_dl": 11.4
+              },
+              "approved": "unknown",
+              "draft": "met"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  " ",
+                  "D63.1",
+                  "N18.32",
+                  "e",
+                  "f",
+                  "i",
+                  "l",
+                  "n",
+                  "o"
+                ],
+                "ferritin_ng_ml": 30,
+                "tsat_pct": 29,
+                "hgb_g_dl": 11.4
+              },
+              "approved": "not_met",
+              "draft": "met"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "diagnosis_codes": [
+                  " ",
+                  "D63.1",
+                  "N18.32",
+                  "e",
+                  "f",
+                  "i",
+                  "l",
+                  "n",
+                  "o"
+                ],
+                "ferritin_ng_ml": 31,
+                "tsat_pct": 29,
+                "hgb_g_dl": 11.4
+              },
+              "approved": "not_met",
+              "draft": "met"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "authority.key",
+          "expected": "EXCELLUS-PHARMACY-116",
+          "got": "SRC-EXCELLUS-IV-IRON-116",
+          "ok": false
+        },
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "edition.valid_from",
+          "expected": "2026-09-14",
+          "got": "2026-12-15",
+          "ok": false
+        },
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'NY', 'excellus-ma', 'drugs')"
+          ],
+          "got": [],
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-pa",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "excellus"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-pa",
+          "field": "payload.applies_to",
+          "expected": "initial",
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "rule_kind",
+          "expected": "coverage_criteria",
+          "got": "approval_required",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "excellus"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "conditions",
+          "expected": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "got": [],
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "locator.page",
+          "expected": 5,
+          "got": 4,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "payload.logic",
+          "expected": "all",
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "payload.not_modelled",
+          "expected": [
+            "Serum ferritin of 100 ng/mL or less, or 300 ng/mL or less with TSAT 30% or less, is written as ferritin 300 or less and (ferritin 100 or less or TSAT 30% or less), which means the same",
+            "Adults only; age is not a registered fact",
+            "Not for any non-FDA approved indication; initial approval 6 months, recertification 1 year"
+          ],
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|718-7",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|2276-4",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|2276-4",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|2502-3",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "subject",
+          "expected": {
+            "code": "HCPCS|J1439"
+          },
+          "got": {
+            "concept": "iv-iron"
+          },
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "excellus"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "conditions",
+          "expected": [],
+          "got": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 op",
+          "expected": "lt",
+          "got": "le",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 value",
+          "expected": 30,
+          "got": 100,
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 when",
+          "expected": "initial",
+          "got": "both",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 op",
+          "expected": "lt",
+          "got": "le",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 value",
+          "expected": 20,
+          "got": 30,
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 when",
+          "expected": "initial",
+          "got": "both",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement KCDE|oral-iron-30d-inadequate",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement KCDE|oral-iron-intolerance",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement KCDE|oral-iron-not-appropriate",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement ICD10CM|D63.1",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|718-7",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0"
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "found",
+          "expected": true,
+          "got": false,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "rule_kind",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "subject",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "scope",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "conditions",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "locator.page",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "logic",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "requirement KCDE|iron-labs-improved",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-1",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-3",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false
+        }
+      ],
+      "decision_patients": 192,
+      "decision_agree": 59,
+      "decision_rules": 4,
+      "decision_rules_agree": 1,
+      "decisions": [
+        {
+          "rule": "kc:rule/J1439/excellus-ma-pa",
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-0",
+          "patients": 19,
+          "agree": 19
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "patients": 53,
+          "agree": 0
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "patients": 99,
+          "agree": 40
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "draft_rule": null,
+          "patients": 21,
+          "agree": 0
+        }
+      ],
+      "errors_checked": [
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "authority.key",
+          "expected": "EXCELLUS-PHARMACY-116",
+          "got": "SRC-EXCELLUS-IV-IRON-116",
+          "ok": false,
+          "caught_by_checks": [
+            "quote"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "edition.valid_from",
+          "expected": "2026-09-14",
+          "got": "2026-12-15",
+          "ok": false,
+          "caught_by_checks": [
+            "quote"
+          ],
+          "caught_strict": [
+            "quote"
+          ]
+        },
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'NY', 'excellus-ma', 'drugs')"
+          ],
+          "got": [],
+          "ok": false,
+          "caught_by_checks": [
+            "quote"
+          ],
+          "caught_strict": [
+            "quote"
+          ]
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-pa",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "excellus"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-pa",
+          "field": "payload.applies_to",
+          "expected": "initial",
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "rule_kind",
+          "expected": "coverage_criteria",
+          "got": "approval_required",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "excellus"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "conditions",
+          "expected": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "got": [],
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "locator.page",
+          "expected": 5,
+          "got": 4,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "payload.logic",
+          "expected": "all",
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "payload.not_modelled",
+          "expected": [
+            "Serum ferritin of 100 ng/mL or less, or 300 ng/mL or less with TSAT 30% or less, is written as ferritin 300 or less and (ferritin 100 or less or TSAT 30% or less), which means the same",
+            "Adults only; age is not a registered fact",
+            "Not for any non-FDA approved indication; initial approval 6 months, recertification 1 year"
+          ],
+          "got": null,
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|718-7",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|2276-4",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|2276-4",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "field": "requirement LOINC|2502-3",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "subject",
+          "expected": {
+            "code": "HCPCS|J1439"
+          },
+          "got": {
+            "concept": "iv-iron"
+          },
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "scope",
+          "expected": {
+            "program": "medicare_advantage",
+            "payer": "excellus"
+          },
+          "got": {},
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "conditions",
+          "expected": [],
+          "got": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 op",
+          "expected": "lt",
+          "got": "le",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 value",
+          "expected": 30,
+          "got": 100,
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2276-4 when",
+          "expected": "initial",
+          "got": "both",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 op",
+          "expected": "lt",
+          "got": "le",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 value",
+          "expected": 20,
+          "got": 30,
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|2502-3 when",
+          "expected": "initial",
+          "got": "both",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement KCDE|oral-iron-30d-inadequate",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement KCDE|oral-iron-intolerance",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement KCDE|oral-iron-not-appropriate",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement ICD10CM|D63.1",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "field": "requirement LOINC|718-7",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "found",
+          "expected": true,
+          "got": false,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "rule_kind",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "subject",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "scope",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "conditions",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "locator.page",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "logic",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "requirement KCDE|iron-labs-improved",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-1",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-3",
+          "field": "invented rule",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ndd-ckd",
+          "draft_rule": "kc:rule/J1439/draft-excellus-iv-iron-116-1",
+          "field": "meaning",
+          "disagreements": 27,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-ida",
+          "draft_rule": "kc:rule/iv-iron/draft-excellus-iv-iron-116-0",
+          "field": "meaning",
+          "disagreements": 14,
+          "caught_by_checks": [],
+          "caught_strict": []
+        }
+      ],
+      "errors_caught": 3,
+      "errors_caught_strict": 2,
+      "check_findings": [
+        {
+          "check": "quote",
+          "level": "warning",
+          "message": "SRC-EXCELLUS-IV-IRON-116 edition: no quote; the edition date was not found in the document, the approver checks it"
+        }
+      ],
+      "errors_in_passing_draft": 43,
+      "errors_in_passing_draft_unwarned": 40,
+      "errors_in_auto_passing_draft": 43,
+      "passes_automated_checks": true,
+      "gold_disputed_errors": [],
+      "v3_rules_drafted": 5,
+      "v3_rules_flagged": 5,
+      "v3_flag_rate": 1.0,
+      "v3_errors_unflagged": 9,
+      "v3_unflagged": [
+        {
+          "rule": null,
+          "entry": "EXCELLUS-PHARMACY-116",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'NY', 'excellus-ma', 'drugs')"
+          ],
+          "got": [],
+          "ok": false,
+          "caught_by_checks": [
+            "quote"
+          ],
+          "caught_strict": [
+            "quote"
+          ]
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "found",
+          "expected": true,
+          "got": false,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "rule_kind",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "subject",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "scope",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "conditions",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "locator.page",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "logic",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/J1439/excellus-ma-records",
+          "field": "requirement KCDE|iron-labs-improved",
+          "expected": "(rule missed)",
+          "got": null,
+          "ok": false,
+          "caught_by_checks": [],
+          "caught_strict": []
+        }
+      ],
+      "set": "held_out"
+    },
+    {
+      "file": "mcd-lcd-l40334.json",
+      "approved": "mcd-lcd-l40334.json",
+      "checks_pass": false,
+      "fields": 102,
+      "fields_ok": 81,
+      "field_accuracy": 0.7941,
+      "gold_fields": 102,
+      "gold_fields_ok": 81,
+      "gold_field_accuracy": 0.7941,
+      "rules_approved": 2,
+      "rules_found": 2,
+      "rules_missed": 0,
+      "entries_approved": 1,
+      "entries_missed": 0,
+      "rules_invented": 0,
+      "invented": [],
+      "codes_precision": 1.0,
+      "codes_recall": 1.0,
+      "meaning_errors": 5,
+      "meaning_rules": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0",
+          "patients": 50,
+          "disagreements": 3,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "hgb_g_dl": 9.9,
+                "creatinine_date": "2026-11-12",
+                "egfr": 59
+              },
+              "approved": "met",
+              "draft": "unknown"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "hct_pct": 29,
+                "creatinine_date": "2026-11-12",
+                "egfr": 59
+              },
+              "approved": "met",
+              "draft": "unknown"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "none",
+                "hgb_g_dl": 9.9,
+                "hct_pct": 29,
+                "creatinine_date": "2026-11-12",
+                "egfr": 59
+              },
+              "approved": "met",
+              "draft": "unknown"
+            }
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "patients": 32,
+          "disagreements": 2,
+          "examples": [
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "in_center",
+                "diagnosis_codes": [
+                  " ",
+                  "D63.1",
+                  "N18.32",
+                  "e",
+                  "f",
+                  "i",
+                  "l",
+                  "n",
+                  "o"
+                ],
+                "hgb_g_dl": "on file",
+                "hct_pct": "on file",
+                "tsat_pct": 21,
+                "ferritin_ng_ml": 101,
+                "egfr": "on file"
+              },
+              "approved": "not_applicable",
+              "draft": "unknown"
+            },
+            {
+              "facts": {
+                "encounter_type": "elective",
+                "urgency": "standard",
+                "request_type": "initial",
+                "dialysis_status": "home",
+                "diagnosis_codes": [
+                  " ",
+                  "D63.1",
+                  "N18.32",
+                  "e",
+                  "f",
+                  "i",
+                  "l",
+                  "n",
+                  "o"
+                ],
+                "hgb_g_dl": "on file",
+                "hct_pct": "on file",
+                "tsat_pct": 21,
+                "ferritin_ng_ml": 101,
+                "egfr": "on file"
+              },
+              "approved": "not_applicable",
+              "draft": "unknown"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "rule": null,
+          "entry": "LCD-L40334",
+          "field": "authority.key",
+          "expected": "LCD-L40334",
+          "got": "CMS-MCD-LCD-L40334",
+          "ok": false
+        },
+        {
+          "rule": null,
+          "entry": "LCD-L40334",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'J6', None, 'drugs')",
+            "('medicare_advantage', 'JK', None, 'drugs')",
+            "('medicare_ffs', 'J6', None, 'drugs')",
+            "('medicare_ffs', 'JK', None, 'drugs')"
+          ],
+          "got": [
+            "('medicare_advantage', 'JK', None, 'drugs')",
+            "('medicare_ffs', 'JK', None, 'drugs')"
+          ],
+          "ok": false
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "field": "requirement ICD10CM|ckd-not-on-dialysis",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "field": "requirement ICD10CM|D63.1",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "conditions",
+          "expected": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "got": [],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|29463-7 group",
+          "expected": [
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|29463-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement KCDE|esa-dose-units-per-kg group",
+          "expected": [
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|29463-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|718-7 group",
+          "expected": [
+            "LOINC|4544-3",
+            "LOINC|718-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|718-7 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|718-7 when",
+          "expected": "both",
+          "got": "initial",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|4544-3 group",
+          "expected": [
+            "LOINC|4544-3",
+            "LOINC|718-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|4544-3 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|4544-3 when",
+          "expected": "both",
+          "got": "initial",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2502-3",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2276-4",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2502-3 group",
+          "expected": [
+            "LOINC|2276-4",
+            "LOINC|2502-3"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2276-4 op",
+          "expected": "gt",
+          "got": "ge",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2276-4 group",
+          "expected": [
+            "LOINC|2276-4",
+            "LOINC|2502-3"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|98979-8 group",
+          "expected": [
+            "LOINC|98979-8"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement ICD10CM|ckd-not-on-dialysis",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement KCDE|anemia-other-causes-assessed",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1"
+        }
+      ],
+      "decision_patients": 170,
+      "decision_agree": 139,
+      "decision_rules": 2,
+      "decision_rules_agree": 0,
+      "decisions": [
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0",
+          "patients": 99,
+          "agree": 88
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "patients": 71,
+          "agree": 51
+        }
+      ],
+      "errors_checked": [
+        {
+          "rule": null,
+          "entry": "LCD-L40334",
+          "field": "authority.key",
+          "expected": "LCD-L40334",
+          "got": "CMS-MCD-LCD-L40334",
+          "ok": false,
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": null,
+          "entry": "LCD-L40334",
+          "field": "bindings",
+          "expected": [
+            "('medicare_advantage', 'J6', None, 'drugs')",
+            "('medicare_advantage', 'JK', None, 'drugs')",
+            "('medicare_ffs', 'J6', None, 'drugs')",
+            "('medicare_ffs', 'JK', None, 'drugs')"
+          ],
+          "got": [
+            "('medicare_advantage', 'JK', None, 'drugs')",
+            "('medicare_ffs', 'JK', None, 'drugs')"
+          ],
+          "ok": false,
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "field": "requirement ICD10CM|ckd-not-on-dialysis",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "field": "requirement ICD10CM|D63.1",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0",
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "conditions",
+          "expected": [
+            [
+              "dialysis_status",
+              "in",
+              "[\"none\"]"
+            ]
+          ],
+          "got": [],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|29463-7 group",
+          "expected": [
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|29463-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement KCDE|esa-dose-units-per-kg group",
+          "expected": [
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|29463-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|718-7 group",
+          "expected": [
+            "LOINC|4544-3",
+            "LOINC|718-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|718-7 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|718-7 when",
+          "expected": "both",
+          "got": "initial",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|4544-3 group",
+          "expected": [
+            "LOINC|4544-3",
+            "LOINC|718-7"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|4544-3 logic",
+          "expected": "any",
+          "got": "all",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|4544-3 when",
+          "expected": "both",
+          "got": "initial",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2502-3",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2276-4",
+          "expected": "present",
+          "got": "missing",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2502-3 group",
+          "expected": [
+            "LOINC|2276-4",
+            "LOINC|2502-3"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2276-4 op",
+          "expected": "gt",
+          "got": "ge",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|2276-4 group",
+          "expected": [
+            "LOINC|2276-4",
+            "LOINC|2502-3"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement LOINC|98979-8 group",
+          "expected": [
+            "LOINC|98979-8"
+          ],
+          "got": [
+            "ICD10CM|ckd-not-on-dialysis",
+            "KCDE|esa-dose-units-per-kg",
+            "LOINC|2276-4",
+            "LOINC|2502-3",
+            "LOINC|29463-7",
+            "LOINC|4544-3",
+            "LOINC|718-7",
+            "LOINC|98979-8"
+          ],
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement ICD10CM|ckd-not-on-dialysis",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "field": "requirement KCDE|anemia-other-causes-assessed",
+          "expected": "absent",
+          "got": "invented",
+          "ok": false,
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "caught_by_checks": [],
+          "caught_strict": []
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0",
+          "field": "meaning",
+          "disagreements": 3,
+          "caught_by_checks": [
+            "logic",
+            "scope"
+          ],
+          "caught_strict": [
+            "logic"
+          ]
+        },
+        {
+          "rule": "kc:rule/esa-ckd-nd/L40334-record",
+          "draft_rule": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-1",
+          "field": "meaning",
+          "disagreements": 2,
+          "caught_by_checks": [],
+          "caught_strict": []
+        }
+      ],
+      "errors_caught": 5,
+      "errors_caught_strict": 3,
+      "check_findings": [
+        {
+          "check": "logic",
+          "level": "error",
+          "message": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0: logic: the quote says 'within the past month' but no matching requirement has a lookback"
+        },
+        {
+          "check": "scope",
+          "level": "warning",
+          "message": "kc:rule/esa-ckd-nd/draft-mcd-lcd-l40334-0: scope: drafted rule is outside the scope list (ESA for anemia caused by cancer chemotherapy: another ESA indication); the approver decides whether it belongs"
+        }
+      ],
+      "errors_in_passing_draft": 0,
+      "errors_in_passing_draft_unwarned": 0,
+      "errors_in_auto_passing_draft": 0,
+      "passes_automated_checks": false,
+      "gold_disputed_errors": [],
+      "v3_rules_drafted": 2,
+      "v3_rules_flagged": 2,
+      "v3_flag_rate": 1.0,
+      "v3_errors_unflagged": 0,
+      "v3_unflagged": [],
+      "set": "held_out"
+    }
+  ]
+}
