@@ -1,9 +1,9 @@
 {
- "frozen_at": "2026-12-11T11:42:56",
- "after_round": "dev-r3",
+ "frozen_at": "2026-12-21T11:48:02",
+ "after_round": "held-out-fix1",
  "code": {
-  "code_hash": "93149fd29d5c2a80",
-  "git_commit": "ad5cb31d1eaeec547dd35d0f2dbba3bf75a12c7a",
+  "code_hash": "6798d6c192d87db4",
+  "git_commit": "52e022ccf8d0f055fc67c55e803e5890a41da7be",
   "v4_uncommitted_changes": true
  },
  "files": {
@@ -11,7 +11,7 @@
   "kanini_context/ingest/v4/breaker.py": "5ad336065b8c0b28b9e3e31e7966b4a13006058241b38f19aa7231903501dec8",
   "kanini_context/ingest/v4/checks.py": "d0ab3726118a1ea741d9ece04fced09594b1fd5af9ac39e58e29f8c864f7525f",
   "kanini_context/ingest/v4/client.py": "a28bd4a7f8233c983b8dfbcaf9727d6d43339135804cd77d628aec3081347f54",
-  "kanini_context/ingest/v4/draft.py": "124cbc0b2e639f3dc6198d3b96c335c20a83ea3ee3e443412944ca3041af9046",
+  "kanini_context/ingest/v4/draft.py": "06acbd0485ba8acaacfa259bcabd0976225a83c3bedab3acdad5732046456be4",
   "kanini_context/ingest/v4/leakguard.py": "14a908a2bd215e8d6d25693747fdec845352f4c5298bd8271879e6342495ff28",
   "kanini_context/ingest/v4/mark.py": "8779187dedb7be2cc7fec5331f711367a9baaaa99865804a5af058f2acdb9e6e",
   "kanini_context/ingest/v4/readers.py": "b962da0bc0d2c6555cdf9c5cfe59a4e9f1d2d837f5685e50d92b07f0007bd838",
@@ -69,9 +69,9 @@
  },
  "parser": "pdftext",
  "week_stop_usd": 45.0,
- "note": "Final freeze before the held-out run: a rule whose cited passages are all background or evidence (not marked as a rule source, under an evidence or bibliography heading, or worded as a study or guideline summary) is flagged; planted kind background_source.",
- "previous_code_hash": "19df7a520b7c5e7f",
- "previous_frozen_at": "2026-12-11T10:48:16",
+ "note": "Held-out crash fix, approved by the project owner: when the PDF header gives no LCD ID line, an mcd-lcd source gets authority.kind lcd from its manifest id (as the key already is), flagged for the approver. Offline proof: every development document's authority, entry, tree and replayed drafts are identical with and without it.",
+ "previous_code_hash": "93149fd29d5c2a80",
+ "previous_frozen_at": "2026-12-11T11:42:56",
  "refrozen": [
   {
    "from": "3b548b423f13972f",
@@ -114,6 +114,12 @@
    "to": "93149fd29d5c2a80",
    "at": "2026-12-11T11:42:56",
    "note": "Final freeze before the held-out run: a rule whose cited passages are all background or evidence (not marked as a rule source, under an evidence or bibliography heading, or worded as a study or guideline summary) is flagged; planted kind background_source."
+  },
+  {
+   "from": "93149fd29d5c2a80",
+   "to": "6798d6c192d87db4",
+   "at": "2026-12-21T11:48:02",
+   "note": "Held-out crash fix, approved by the project owner: when the PDF header gives no LCD ID line, an mcd-lcd source gets authority.kind lcd from its manifest id (as the key already is), flagged for the approver. Offline proof: every development document's authority, entry, tree and replayed drafts are identical with and without it."
   }
  ]
 }

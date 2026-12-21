@@ -939,6 +939,10 @@ def entry_for(sid: str, flags_out: list) -> dict:
         a["key"] = f"{(a.get('issuer') or 'src').upper()}-{sid.upper()}"
         flags_out.append({"layer": "metadata", "field": "authority.key",
                           "message": f"authority.key {a['key']} is not stated in the document; set from the manifest id, the approver checks it"})
+    if not a.get("kind") and sid.startswith("mcd-lcd-"):   # no "LCD ID" line in the header: an LCD by its manifest id
+        a["kind"] = "lcd"
+        flags_out.append({"layer": "metadata", "field": "authority.kind",
+                          "message": "authority.kind lcd is not stated in the document header; set from the manifest id, the approver checks it"})
     if not a.get("citation"):
         a["citation"] = a.get("title") or MANIFEST[sid]["title"]
         flags_out.append({"layer": "metadata", "field": "authority.citation",
