@@ -636,7 +636,17 @@
         "ok": true,
         "note": "saved copy recorded"
       }
-    ]
+    ],
+    "structured": {
+      "file": "structured/2026-12-21/mcd-lcd-l40334-v3.json",
+      "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_lcd.zip",
+      "sha256": "21eda2e3fbe1b4223e9440f4410a8b4432f788335d21a8087e4544a07a1d2f04",
+      "bytes": 95159,
+      "fetched_at": "2026-12-21T11:18:20-06:00",
+      "format": "mcd_csv_rows",
+      "version": "3",
+      "download_sha256": "8ed940165a1b58ebf52a01c2cfa643910afc1cd3d6d8466b47a16bfdab499e8c"
+    }
   },
   {
     "source_id": "chpw-epoetin-pm136",

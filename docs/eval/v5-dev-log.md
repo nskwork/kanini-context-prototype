@@ -1191,3 +1191,91 @@ passes 8. Re-frozen: ee1c6a10a1d25cde to d706965d3ffbd7da.
   - refused (7): L39237, L39237-record, L34356, A58982-dx, A58982-record, A56462-dx, A56462-record.
 - Example guard for CHPW PM136 and Excellus 116: all 16 library examples allowed, since neither has a sibling in the
   library. The held-out files are never in the library.
+
+## Phase A: stability run 2 (21 December 2026)
+
+Frozen code d706965d3ffbd7da, fresh nonce (stab2), the same nine targets and switches as stab1. Repair was off.
+81 calls cost $5.06; the week's spend is about $5.06 of $45. Scored with eval/golden.py:
+`propel/baseline/results/golden-candidates-v5-dev-stab2-20261221-1011.md`.
+
+stab1 is scored against the current approved files (A56462 p_41 and p_45, L34356 phases). stab1 ran on code
+71ff97a976053cda; stab2 adds the three checks, guide line 7 and the held-out guards.
+
+| Measure | stab1 | stab2 | Moved |
+|---|---|---|---|
+| Fields right | 304/390 (78%) | 263/347 (76%) | -2 points |
+| Patient answers agreeing | 448/589 (76%) | 411/519 (79%) | +3 points |
+| Rules right on every patient | 6/13 | 6/13 | 0 |
+| Recall | 13/13 | 13/13 | 0 |
+| Program entries missed | 2 | 2 | 0 |
+| Extra rules | 6 | 6 | 0 |
+| Flag rate | 13/19 (68%) | 15/19 (79%) | +11 points |
+| Flag precision | 9/13 (69%) | 9/15 (60%) | -9 points |
+| Unflagged errors, field / rule | 3/3 | 1/1 | -2 rules |
+| Unflagged errors changing a patient answer | 2 | 1 | -1 |
+
+**Unflagged errors that change a patient answer.**
+- stab1 (2):
+  - A56462-3: p_45 drafted as a patient threshold.
+  - L39237-1: the list of anemia causes to consider.
+- stab2 (1): kc:rule/esa-ckd-nd/draft-A56462-1. It drafts p_37 ("Documentation supporting the indication for ESA
+  administration must be made available ... this includes Hgb/Hct and documentation of adequate iron stores") as a
+  separate rule: Hb present, with no condition. The approved A56462-record asks for Hb or Hct, for patients not on
+  dialysis. The extra rule changes 6 of 71 boundary patients:
+  - a patient not on dialysis with Hct but no Hb on file goes from met to unknown;
+  - a patient on dialysis gets an Hb requirement the approved file does not have.
+
+  stab1 drafted the same passage as a rule too, but its checker flagged it.
+
+**The two stab1 errors in stab2.**
+- The consider list: L39237-1 is drafted again and is now flagged (guide line 5 and the checker). L34356-0, drafted
+  from the lead-in only, is flagged by guide line 5 and the checker.
+- p_45: no rule cites p_45 in stab2, so the patient-threshold mistake did not recur. A single run cannot say whether
+  guide line 7 or run-to-run variance is the cause.
+
+**Swings by file.**
+- A58982: 55/79 fields to 41/62; 79/132 patient answers to 48/84; extra rules 0 to 1.
+- L39237: 85/102 fields to 58/77; 133/164 patient answers to 109/142.
+- A56462: 62/92 patient answers to 80/92; extra rules 3 to 2.
+- The other six files are the same in both runs.
+
+## Held-out finding: an LCD cannot be read from its PDF alone (21 December 2026)
+
+The first held-out attempt (v5 held-1 to held-3, and v4 once) stopped on mcd-lcd-l40334 before any rule was
+checked. It stopped in every run, at the same point (the file check, `authority.kind` missing). It cost $2.19 in all:
+$1.83 for the three v5 attempts and $0.36 for v4.
+
+Cause: `metadata.authority` takes an LCD's key and kind only from an "LCD ID L#####" line on the first two pages of
+the PDF. The L40334 print has no such line there, so the entry has no kind. The run fills a missing key from the
+manifest id but never a missing kind, and the file check then fails. The development LCDs never met this: L39237
+has the line on page 2, and both were read from saved Medicare Coverage Database download rows.
+
+At the project owner's direction the code is not changed. The finding is that the frozen code cannot read an LCD
+from its PDF alone when it lacks the "LCD ID" line. It goes in INGEST_V5.md under errors and limits.
+
+The download rows for L40334 were then saved, as for the development LCDs. CMS current_lcd.zip was downloaded on
+21 December 2026, sha256 8ed94016...99e8c. It holds L40334 version 3 only, with revision effective 2026-07-15 and
+status active. Only the L40334 rows were saved, to structured/2026-12-21/mcd-lcd-l40334-v3.json: the same files and
+the same manifest record that `sources.py --mcd` writes. The other MCD records were left as they were. The rows
+change how the tree is read (265 nodes from the rows; 460 from the PDF). They do not change the authority kind,
+which the frozen code still takes from the PDF header. So L40334 still cannot run at the frozen code.
+
+Fixed-base scoring was added for every report from here on. Its base is every field and every patient answer in
+the approved files. A missed rule or test counts every one of its fields wrong. Patients are built from the
+approved rule alone. Extra rules are counted apart. The earlier method's denominators depend on the draft:
+- a missed rule counts one field per test;
+- an extra test in a matched rule adds a wrong row;
+- the draft's own thresholds add patients.
+
+Development figures on the fixed base, all scored against the current approved files:
+
+| Run | Six common documents: fields | Patient answers | Rules right on every patient | L34356, A56462, step therapy: fields | Patient answers |
+|---|---|---|---|---|---|
+| v4 B (dev-stab6) | 178/293 (61%) | 210/283 (74%) | 5/9 | (v4 held-out) | |
+| v4 A (dev-stab7) | 211/293 (72%) | 181/283 (64%) | 5/9 | (v4 held-out) | |
+| v5 stab1 | 210/293 (72%) | 242/283 (86%) | 6/9 | 94/177 (53%) | 130/184 (71%) |
+| v5 stab2 | 169/293 (58%) | 212/283 (75%) | 5/9 | 94/177 (53%) | 143/184 (78%) |
+
+v4's development set was six documents. L34356, A56462 and the UHC step therapy policy were v4's held-out set,
+and v5 added them to development. On those three, v4's held-out runs (held-1 and held-2) score 60/177 fields
+and 77/184 patient answers on the fixed base.
