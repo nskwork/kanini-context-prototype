@@ -506,7 +506,10 @@ def check_file(path: Path) -> Report:
                 j = b.get("jurisdiction")
                 if j and j != "US" and STATES.get(j, j) not in text:
                     rep.err(f"{e['authority']['key']}: binding to {j} ({STATES.get(j, j)}) is not in the program's quoted text", QUOTE)
-        check_quote(rep, f, ed["locator"], ed["quote"], f"{e['authority']['key']} edition")
+        if blocking and not ed.get("quote"):   # a drafted edition with no quote: its date was not found in the document
+            rep.warn(f"{e['authority']['key']} edition: no quote; the edition date was not found in the document, the approver checks it", QUOTE)
+        else:
+            check_quote(rep, f, ed["locator"], ed["quote"], f"{e['authority']['key']} edition")
         if "list_quote" in e:
             check_quote(rep, f, e["list_quote"]["locator"], e["list_quote"]["quote"], f"{e['authority']['key']} list")
         if "bindings_locator" in e:
