@@ -1,9 +1,9 @@
 {
- "frozen_at": "2026-12-21T11:48:00",
- "after_round": "held-out-fix1",
+ "frozen_at": "2026-12-21T12:15:43",
+ "after_round": "held-out-fix2",
  "code": {
-  "code_hash": "27aff4c029e3e92f",
-  "git_commit": "71bb0f808d25da8983d584d0e9ae850a9d496e01",
+  "code_hash": "36c31d1aed9973f6",
+  "git_commit": "44e8f55695a8ff770636cb16fcb3d8cb76c09949",
   "v5_uncommitted_changes": true
  },
  "switches": {
@@ -52,7 +52,7 @@
   "kanini_context/ingest/v3/checks.py": "d0089b26781e9d8b3314337aef26b2aa2b13227aeb33c7488ef0c2afb26a9927",
   "kanini_context/ingest/v3/client.py": "39023a59309bab3579af21252ef36f8866293797fb49fc128195dbe0cbdb0e1b",
   "kanini_context/ingest/v3/run.py": "9312c70e4e11251b83da3906d139a5177d05fa42b26434005d12dd4fc7703880",
-  "kanini_context/curation/checks.py": "5cb8e82eeea5253ed70c98a7c60468043d96f09be67408a40501bd4df3c3fc84",
+  "kanini_context/curation/checks.py": "8e4134c75e41b45a698046631689c7e459dd3dddb418d79a0990b9323bdfdbc0",
   "kanini_context/curation/pdftext.py": "986d133a39540abd8e3a8a619cacc4d91a6868fd225cf98b65472be43a782295",
   "kanini_context/eval/golden.py": "01098109e87f3c730b0f8acf296050584ce74c129c49e680797b0001690bc811",
   "kanini_context/eval/plant.py": "90ac06e2996c09f3dea1f35e6068571bae500b273b0570d6fa37e1ba2a8444a4"
@@ -91,7 +91,7 @@
  },
  "parser": "pdftext",
  "week_stop_usd": 45.0,
- "note": "Held-out crash fix, approved by the project owner: when the PDF header gives no LCD ID line, an mcd-lcd source gets authority.kind lcd from its manifest id (as the key already is), flagged for the approver. Offline proof: every development document's authority, entry, tree and replayed drafts are identical with and without it.",
+ "note": "Held-out crash fix 2, approved by the project owner: in the file check on a drafted file only, an edition with no quote (its date not found in the document) skips the edition quote and locator check and is flagged for the approver. Checks on approved files unchanged. Offline proof: replays of v5 stab2 and v4 dev-stab7 identical with and without it and identical to the original runs; check_file findings on every non-held-out approved file identical.",
  "refrozen": [
   {
    "from": "ec85e650bc2e0a76",
@@ -134,6 +134,12 @@
    "to": "27aff4c029e3e92f",
    "at": "2026-12-21T11:48:00",
    "note": "Held-out crash fix, approved by the project owner: when the PDF header gives no LCD ID line, an mcd-lcd source gets authority.kind lcd from its manifest id (as the key already is), flagged for the approver. Offline proof: every development document's authority, entry, tree and replayed drafts are identical with and without it."
+  },
+  {
+   "from": "27aff4c029e3e92f",
+   "to": "36c31d1aed9973f6",
+   "at": "2026-12-21T12:15:43",
+   "note": "Held-out crash fix 2, approved by the project owner: in the file check on a drafted file only, an edition with no quote (its date not found in the document) skips the edition quote and locator check and is flagged for the approver. Checks on approved files unchanged. Offline proof: replays of v5 stab2 and v4 dev-stab7 identical with and without it and identical to the original runs; check_file findings on every non-held-out approved file identical."
   }
  ]
 }

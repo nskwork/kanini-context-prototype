@@ -1298,3 +1298,25 @@ Second held-out crash, not fixed. The CHPW and Excellus runs (v5 hc-1 to hc-3, v
 Its edition date is not found in the document, so the edition falls back to the saved date with no quote or page,
 and the file check needs `edition.locator`. As frozen, neither version can read a document whose edition date it
 cannot find.
+
+## Held-out crash fix 2: drafted edition with no quote (21 December 2026)
+
+The second held-out finding: as frozen, neither v4 nor v5 could finish a document whose edition date it could not
+find. The edition falls back to the saved date with no quote or page, and the file check needs `edition.locator`.
+The project owner approved one fix, the same in both versions, in `curation/checks.py` `check_file`. On a drafted
+file only (`is_draft`), an edition with no quote skips the edition quote and locator check and gets a warning. The
+warning reaches the approver as a file flag on edition.valid_from. Approved files and approve.py are unchanged.
+Teaching the date reader the held-out documents' wording was refused: that would be tuning on held-out documents.
+
+The offline proof cost nothing:
+- Replaying v5 stab2 and v4 dev-stab7 gives identical drafts with and without the fix. Both replays also match the
+  original runs.
+- check_file gives identical findings, with and without the fix, on every approved file except the three held-out
+  ones, which were not opened.
+
+During the proof, the v4 patch was first written back unchanged, by a line-ending bug in the scratch patch script.
+It was found, the patch was applied again, and v4's proof was rerun on the patched code.
+
+Key field note: for L40334, the drafted authority key is CMS-MCD-LCD-L40334, from the manifest fallback in
+entry_for. Approved LCD keys use the header form LCD-L#####, so that field scores wrong in both versions. It was
+left as it is, at the project owner's direction.
