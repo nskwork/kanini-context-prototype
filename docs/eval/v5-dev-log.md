@@ -1279,3 +1279,22 @@ Development figures on the fixed base, all scored against the current approved f
 v4's development set was six documents. L34356, A56462 and the UHC step therapy policy were v4's held-out set,
 and v5 added them to development. On those three, v4's held-out runs (held-1 and held-2) score 60/177 fields
 and 77/184 patient answers on the fixed base.
+
+## Held-out crash fix: LCD kind from the manifest (21 December 2026)
+
+As frozen, neither v4 nor v5 could read an LCD that has no "LCD ID" line in its header. This remains a held-out
+finding. The project owner approved one fix, made the same way in both versions in `ingest/v4/draft.py`
+`entry_for`, the place where a missing key is already filled. When the header gives no kind and the source id is
+mcd-lcd-, the kind is set to lcd and flagged for the approver. Nothing else changed.
+
+The offline proof was run with and without the fix, at no cost:
+- Authority, entry and tree are identical for all 13 development sources in v5 and all 10 in v4.
+- Replaying v5 stab2 (nonce stab2, 81 calls) and v4 dev-stab7 (nonce stab7, 52 calls) from the response cache
+  gives identical drafts for every file. Both replays also match the original runs.
+- Only L40334's entry changes. Its kind is now lcd, and its key stays CMS-MCD-LCD-L40334, filled from the manifest
+  id as before. The approved key is LCD-L40334, so that field will score wrong.
+
+Second held-out crash, not fixed. The CHPW and Excellus runs (v5 hc-1 to hc-3, v4 once, $2.36) stopped on CHPW.
+Its edition date is not found in the document, so the edition falls back to the saved date with no quote or page,
+and the file check needs `edition.locator`. As frozen, neither version can read a document whose edition date it
+cannot find.

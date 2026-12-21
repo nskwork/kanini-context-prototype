@@ -1,9 +1,9 @@
 {
- "frozen_at": "2026-12-21T09:45:49",
- "after_round": "dev-r3-heldout-guard-2",
+ "frozen_at": "2026-12-21T11:48:00",
+ "after_round": "held-out-fix1",
  "code": {
-  "code_hash": "d706965d3ffbd7da",
-  "git_commit": "d56ecc33ab9ed353ecbf1cce27fc90b57caba104",
+  "code_hash": "27aff4c029e3e92f",
+  "git_commit": "71bb0f808d25da8983d584d0e9ae850a9d496e01",
   "v5_uncommitted_changes": true
  },
  "switches": {
@@ -34,7 +34,7 @@
   "kanini_context/ingest/v4/breaker.py": "5ad336065b8c0b28b9e3e31e7966b4a13006058241b38f19aa7231903501dec8",
   "kanini_context/ingest/v4/checks.py": "d0ab3726118a1ea741d9ece04fced09594b1fd5af9ac39e58e29f8c864f7525f",
   "kanini_context/ingest/v4/client.py": "a28bd4a7f8233c983b8dfbcaf9727d6d43339135804cd77d628aec3081347f54",
-  "kanini_context/ingest/v4/draft.py": "124cbc0b2e639f3dc6198d3b96c335c20a83ea3ee3e443412944ca3041af9046",
+  "kanini_context/ingest/v4/draft.py": "06acbd0485ba8acaacfa259bcabd0976225a83c3bedab3acdad5732046456be4",
   "kanini_context/ingest/v4/leakguard.py": "14a908a2bd215e8d6d25693747fdec845352f4c5298bd8271879e6342495ff28",
   "kanini_context/ingest/v4/mark.py": "8779187dedb7be2cc7fec5331f711367a9baaaa99865804a5af058f2acdb9e6e",
   "kanini_context/ingest/v4/readers.py": "b962da0bc0d2c6555cdf9c5cfe59a4e9f1d2d837f5685e50d92b07f0007bd838",
@@ -91,7 +91,7 @@
  },
  "parser": "pdftext",
  "week_stop_usd": 45.0,
- "note": "Re-frozen 21 December 2026 on the project owner's instruction, before the held-out run: in scope.json siblings, mcd-lcd-l40334 also lists mcd-article-a58982 and mcd-article-a56462 (the billing articles of its siblings L39237 and L34356), so the leak guard protects them and the example guard refuses their examples while L40334 is drafted. One line changed. The examples allowed and the protected sources of all nine development targets are identical before and after. Previous code ee1c6a10a1d25cde.",
+ "note": "Held-out crash fix, approved by the project owner: when the PDF header gives no LCD ID line, an mcd-lcd source gets authority.kind lcd from its manifest id (as the key already is), flagged for the approver. Offline proof: every development document's authority, entry, tree and replayed drafts are identical with and without it.",
  "refrozen": [
   {
    "from": "ec85e650bc2e0a76",
@@ -128,6 +128,12 @@
    "to": "d706965d3ffbd7da",
    "at": "2026-12-21T09:45:49",
    "note": "Re-frozen 21 December 2026 on the project owner's instruction, before the held-out run: in scope.json siblings, mcd-lcd-l40334 also lists mcd-article-a58982 and mcd-article-a56462 (the billing articles of its siblings L39237 and L34356), so the leak guard protects them and the example guard refuses their examples while L40334 is drafted. One line changed. The examples allowed and the protected sources of all nine development targets are identical before and after. Previous code ee1c6a10a1d25cde."
+  },
+  {
+   "from": "d706965d3ffbd7da",
+   "to": "27aff4c029e3e92f",
+   "at": "2026-12-21T11:48:00",
+   "note": "Held-out crash fix, approved by the project owner: when the PDF header gives no LCD ID line, an mcd-lcd source gets authority.kind lcd from its manifest id (as the key already is), flagged for the approver. Offline proof: every development document's authority, entry, tree and replayed drafts are identical with and without it."
   }
  ]
 }
